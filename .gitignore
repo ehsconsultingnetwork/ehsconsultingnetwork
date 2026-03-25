@@ -1,0 +1,42 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+
+# build
+build/
+dist/
+
+# env files
+.env
+.env.local
+.env.*.local
+
+# debug
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# superpowers brainstorm sessions
+.superpowers/
+
+# playwright mcp logs
+.playwright-mcp/
+
+# env files with credentials
+env_ehscn.env
+
+# old Angular frontend (separate repo)
+PTS_EHSCN_FrontEnd/

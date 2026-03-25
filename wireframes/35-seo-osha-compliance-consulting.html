@@ -151,24 +151,76 @@
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .form-row { grid-template-columns: 1fr; }
   }
+
+  /* ─── DROPDOWN NAV ─── */
+  .nav-dropdown { position: relative; }
+  .nav-link { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; display: inline-flex; align-items: center; gap: 0.25rem; }
+  .nav-link:hover { color: var(--white); }
+  .caret { font-size: 0.6rem; transition: transform 0.2s; }
+  .nav-dropdown:hover .caret { transform: rotate(180deg); }
+  .dropdown-menu {
+    position: absolute; top: 100%; left: -1rem; min-width: 200px;
+    background: var(--navy); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 0.5rem 0; opacity: 0; visibility: hidden;
+    transform: translateY(8px); transition: all 0.2s ease;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3); z-index: 200;
+  }
+  .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .dropdown-menu a {
+    display: block; padding: 0.625rem 1.25rem; color: rgba(255,255,255,0.6);
+    text-decoration: none; font-size: 0.825rem; font-weight: 500; transition: all 0.15s;
+  }
+  .dropdown-menu a:hover { color: var(--white); background: rgba(255,255,255,0.05); }
 </style>
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
     <div class="nav-links">
-      <a href="02-services.html">Services</a>
-      <a href="04-industries.html">Industries</a>
-      <a href="03-how-it-works.html">How It Works</a>
-      <a href="#">Resources</a>
-      <a href="06-about.html">About</a>
-      <a href="08-become-consultant.html">For Consultants</a>
+      <div class="nav-dropdown">
+        <a href="02-services.html" class="nav-link">Services <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="02-services.html">All Services</a>
+          <a href="11-service-detail-audits.html">Safety Audits</a>
+          <a href="13-service-training.html">Training</a>
+          <a href="14-service-policy-development.html">Policy Development</a>
+          <a href="15-service-consulting.html">Consulting</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="04-industries.html" class="nav-link">Industries <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="04-industries.html">All Industries</a>
+          <a href="12-industry-construction.html">Construction</a>
+          <a href="16-industry-manufacturing.html">Manufacturing</a>
+          <a href="17-industry-logistics.html">Logistics</a>
+          <a href="18-industry-energy.html">Energy</a>
+          <a href="19-industry-facilities.html">Facilities &amp; CRE</a>
+          <a href="20-industry-insurance.html">Insurance</a>
+          <a href="21-industry-automotive.html">Automotive</a>
+          <a href="22-industry-ehs-compliance.html">EHS Compliance</a>
+        </div>
+      </div>
+      <a href="03-how-it-works.html" class="nav-link">How It Works</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link">Resources <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="09-case-studies.html">Case Studies</a>
+          <a href="24-podcast.html">Podcast</a>
+          <a href="23-events.html">Events</a>
+          <a href="06-faq.html">FAQ</a>
+          <a href="25-new-features.html">New Features</a>
+          <a href="41-whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <a href="05-about.html" class="nav-link">About</a>
+      <a href="08-become-consultant.html" class="nav-link">For Consultants</a>
     </div>
     <div style="display:flex; gap:0.75rem; align-items:center;">
       <a href="#" class="nav-cta nav-cta-outline">Log In</a>
-      <a href="#contact" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+      <a href="07-contact.html" class="nav-cta nav-cta-primary">Book a Call <span>&rarr;</span></a>
     </div>
   </div>
 </nav>
@@ -408,9 +460,21 @@
         <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:36px;"></a>
         <p>EHSCN connects organizations with vetted EHS consulting professionals for audits, training, compliance, and program development — nationwide.</p>
       </div>
-      <div><h4>Services</h4><ul><li><a href="#">Safety Audits</a></li><li><a href="#">OSHA Compliance</a></li><li><a href="#">Safety Training</a></li><li><a href="#">EHS Program Development</a></li><li><a href="#">Industrial Hygiene</a></li></ul></div>
+      <div><h4>Services</h4>        <ul>
+          <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+          <li><a href="13-service-training.html">Training</a></li>
+          <li><a href="14-service-policy-development.html">Policy Development</a></li>
+          <li><a href="15-service-consulting.html">Risk Management</a></li>
+          <li><a href="15-service-consulting.html">Consulting</a></li>
+        </ul></div>
       <div><h4>Industries</h4><ul><li><a href="#">Construction</a></li><li><a href="#">Manufacturing</a></li><li><a href="#">Oil &amp; Gas</a></li><li><a href="#">Healthcare</a></li><li><a href="#">Logistics</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="06-about.html">About EHSCN</a></li><li><a href="08-become-consultant.html">Become a Consultant</a></li><li><a href="#">Resources</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Company</h4>        <ul>
+          <li><a href="05-about.html">About Us</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="07-contact.html">Contact</a></li>
+        </ul></div>
     </div>
     <div class="footer-bottom">
       <div>&copy; 2025 EHS Consulting Network. All rights reserved.</div>

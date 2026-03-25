@@ -4,15 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Construction Safety Experts — EHSCN</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+</style>
 <style>
   :root {
-    --navy: #0B1D3A;
+    --navy: #0d1a33;
     --navy-light: #132B4F;
-    --teal: #1A6B6A;
-    --teal-light: #2A8F8E;
-    --aqua: #3BBFBF;
+    --blue: #2d80b9;
+    --blue-light: #3a92cc;
+    --aqua: #36c6aa;
+    --aqua-light: #4dd4b8;
     --amber: #E8913A;
     --amber-light: #F2A94B;
     --cream: #FAF7F2;
@@ -24,7 +30,7 @@
     --gray-700: #48484A;
     --gray-900: #1C1C1E;
     --font-display: 'Playfair Display', Georgia, serif;
-    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
     --max-width: 1240px;
     /* construction accent */
     --hazard: #F5C518;
@@ -107,7 +113,7 @@
 
   .section-label {
     font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--teal); margin-bottom: 1rem;
+    letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1rem;
   }
   .section-title {
     font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
@@ -221,7 +227,7 @@
   }
   .hero h1 em {
     font-style: italic;
-    background: linear-gradient(135deg, var(--aqua), var(--teal-light));
+    background: linear-gradient(135deg, var(--aqua), var(--blue-light));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
 
@@ -304,7 +310,7 @@
   }
   .stat-card-accent.danger { background: linear-gradient(90deg, #E84545, #FF7B7B); }
   .stat-card-accent.warning { background: linear-gradient(90deg, var(--amber), var(--hazard)); }
-  .stat-card-accent.teal { background: linear-gradient(90deg, var(--teal), var(--aqua)); }
+  .stat-card-accent.teal { background: linear-gradient(90deg, var(--blue), var(--aqua)); }
   .stat-card-accent.amber { background: linear-gradient(90deg, var(--amber), var(--amber-light)); }
 
   .stat-num {
@@ -341,7 +347,7 @@
   }
   .service-card::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--teal), var(--aqua));
+    background: linear-gradient(90deg, var(--blue), var(--aqua));
     opacity: 0; transition: opacity 0.3s;
   }
   .service-card:hover {
@@ -366,10 +372,10 @@
   .service-tag {
     font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.6rem;
     border-radius: 100px; background: rgba(26,107,106,0.07);
-    color: var(--teal); letter-spacing: 0.02em;
+    color: var(--blue); letter-spacing: 0.02em;
   }
   .service-link {
-    font-size: 0.85rem; font-weight: 600; color: var(--teal);
+    font-size: 0.85rem; font-weight: 600; color: var(--blue);
     text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
     transition: gap 0.2s;
   }
@@ -435,7 +441,7 @@
     text-transform: uppercase;
   }
   .cert-badge-light {
-    background: rgba(26,107,106,0.1); color: var(--teal);
+    background: rgba(26,107,106,0.1); color: var(--blue);
   }
   .cert-badge-dark {
     background: rgba(59,191,191,0.12); color: var(--aqua);
@@ -485,7 +491,7 @@
   }
   .case-avatar {
     width: 48px; height: 48px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
     display: flex; align-items: center; justify-content: center;
     font-size: 1.1rem; font-weight: 700; color: var(--white);
     flex-shrink: 0;
@@ -543,7 +549,7 @@
   }
   .related-header .section-title { margin-bottom: 0; }
   .related-see-all {
-    font-size: 0.875rem; font-weight: 600; color: var(--teal);
+    font-size: 0.875rem; font-weight: 600; color: var(--blue);
     text-decoration: none; white-space: nowrap;
     display: flex; align-items: center; gap: 0.35rem; transition: gap 0.2s;
   }
@@ -567,7 +573,7 @@
     transform: translateY(-4px); box-shadow: 0 12px 40px rgba(11,29,58,0.08);
     border-color: transparent;
   }
-  .related-card:hover::after { color: var(--teal); transform: translateX(3px); }
+  .related-card:hover::after { color: var(--blue); transform: translateX(3px); }
 
   .related-card-icon {
     width: 54px; height: 54px; border-radius: 14px;
@@ -613,7 +619,7 @@
     letter-spacing: -0.025em; margin-bottom: 1rem;
   }
   .cta-section h2 em {
-    font-style: italic; color: var(--teal);
+    font-style: italic; color: var(--blue);
   }
   .cta-section p {
     font-size: 1.05rem; color: var(--gray-500); line-height: 1.6;
@@ -632,7 +638,7 @@
     display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;
     font-size: 0.8rem; color: var(--gray-500);
   }
-  .cta-guarantee-icon { color: var(--teal); font-size: 0.9rem; }
+  .cta-guarantee-icon { color: var(--blue); font-size: 0.9rem; }
 
   /* urgency strip */
   .urgency-strip {
@@ -722,7 +728,7 @@
 <!-- ─── NAV ─── -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
     <div class="nav-links">
       <a href="02-services.html">Services</a>
       <a href="04-industries.html" class="active">Industries</a>
@@ -1127,7 +1133,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+        <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
         <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
       </div>
       <div>

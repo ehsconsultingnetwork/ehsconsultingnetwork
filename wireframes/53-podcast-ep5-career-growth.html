@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ep 5: Career Growth in EHS — From Field to Leadership — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+</style>
+<style>
+  :root {
+    --navy: #0d1a33; --navy-light: #132B4F;
+    --blue: #2d80b9; --blue-light: #3a92cc;
+    --aqua: #36c6aa; --aqua-light: #4dd4b8;
+    --amber: #E8913A; --amber-light: #F2A94B;
+    --cream: #FAF7F2; --white: #FFFFFF;
+    --gray-100: #F5F5F7; --gray-200: #E8E8EC;
+    --gray-500: #8E8E93; --gray-700: #48484A; --gray-900: #1C1C1E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
+    --max-width: 1240px; --podcast-purple: #7C3AED;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,29,58,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 72px; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a.active { color: var(--aqua); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
+  .nav-cta-outline { border: 1px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+  .nav-cta-primary { background: var(--amber); color: var(--white); border: 1px solid var(--amber); }
+  .nav-cta-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .hero { position: relative; min-height: 52vh; background: linear-gradient(160deg, #0A0E1A 0%, #0D1533 30%, #0E1D38 60%, #0A1828 100%); display: flex; align-items: flex-end; padding-top: 72px; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 65% at 72% 28%, rgba(54,198,170,0.1) 0%, transparent 60%), radial-gradient(ellipse 45% 45% at 15% 75%, rgba(45,128,185,0.12) 0%, transparent 60%), radial-gradient(ellipse 30% 30% at 90% 90%, rgba(232,145,58,0.08) 0%, transparent 55%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; padding: 3.5rem 2rem 4rem; width: 100%; }
+  .breadcrumb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; }
+  .breadcrumb a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.8rem; font-weight: 500; transition: color 0.2s; }
+  .breadcrumb a:hover { color: rgba(255,255,255,0.75); }
+  .breadcrumb-sep { color: rgba(255,255,255,0.25); font-size: 0.8rem; }
+  .breadcrumb-current { color: rgba(255,255,255,0.65); font-size: 0.8rem; font-weight: 500; }
+  .ep-number-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 1rem; border-radius: 100px; background: rgba(54,198,170,0.1); border: 1px solid rgba(54,198,170,0.22); color: var(--aqua-light); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; color: var(--white); line-height: 1.1; max-width: 760px; margin-bottom: 1.25rem; letter-spacing: -0.025em; }
+  .hero h1 em { font-style: italic; background: linear-gradient(135deg, var(--aqua), var(--amber-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+  .hero-meta-item { display: flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.5); font-size: 0.82rem; font-weight: 500; }
+  .hero-meta-item strong { color: rgba(255,255,255,0.75); }
+
+  .page-body { max-width: var(--max-width); margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 1fr 340px; gap: 4rem; align-items: start; }
+
+  .audio-player { background: var(--navy); border-radius: 20px; padding: 2rem; margin-bottom: 2.5rem; position: relative; overflow: hidden; }
+  .audio-player::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(54,198,170,0.08), transparent 70%); pointer-events: none; }
+  .audio-player-inner { position: relative; z-index: 1; }
+  .audio-player-top { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .player-art { width: 72px; height: 72px; border-radius: 12px; background: linear-gradient(135deg, #0a2218, #0d3d28); border: 1px solid rgba(54,198,170,0.2); display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; }
+  .player-info { flex: 1; }
+  .player-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--aqua); margin-bottom: 0.3rem; }
+  .player-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--white); line-height: 1.3; }
+  .player-controls { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .play-btn-lg { width: 52px; height: 52px; border-radius: 50%; background: var(--amber); border: none; color: var(--white); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; box-shadow: 0 4px 20px rgba(232,145,58,0.35); }
+  .play-btn-lg:hover { background: var(--amber-light); transform: scale(1.05); }
+  .skip-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.65); font-size: 0.75rem; font-weight: 600; padding: 0.4rem 0.85rem; border-radius: 100px; cursor: pointer; transition: all 0.2s; font-family: var(--font-body); }
+  .skip-btn:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+  .player-time { margin-left: auto; font-size: 0.82rem; color: rgba(255,255,255,0.45); font-weight: 500; }
+  .progress-bar-wrap { height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; cursor: pointer; margin-bottom: 0.5rem; }
+  .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--aqua), var(--amber)); border-radius: 2px; position: relative; }
+  .progress-bar-fill::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; border-radius: 50%; background: var(--white); box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+  .progress-timestamps { display: flex; justify-content: space-between; font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 0.25rem; }
+
+  .section-block { margin-bottom: 2.5rem; }
+  .section-block h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.875rem; }
+  .section-block p { font-size: 0.95rem; color: var(--gray-700); line-height: 1.75; margin-bottom: 1rem; }
+  .section-block p:last-child { margin-bottom: 0; }
+  .topics-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .topic-tag { padding: 0.35rem 0.9rem; border-radius: 100px; background: var(--gray-100); border: 1px solid var(--gray-200); font-size: 0.78rem; font-weight: 600; color: var(--gray-700); }
+  .topic-tag.teal { background: rgba(54,198,170,0.08); border-color: rgba(54,198,170,0.25); color: #0d8a75; }
+
+  .takeaways { background: var(--cream); border-radius: 20px; padding: 2rem; margin-bottom: 2.5rem; }
+  .takeaways h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1.25rem; }
+  .takeaway-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .takeaway-list li { display: flex; align-items: flex-start; gap: 0.875rem; font-size: 0.9rem; color: var(--gray-700); line-height: 1.6; }
+  .takeaway-icon { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--aqua), var(--navy-light)); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.75rem; flex-shrink: 0; margin-top: 0.1rem; font-weight: 700; }
+
+  .transcript { border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; margin-bottom: 2.5rem; }
+  .transcript-header { padding: 1.25rem 1.5rem; background: var(--gray-100); display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
+  .transcript-header-title { font-size: 0.85rem; font-weight: 700; color: var(--navy); }
+  .transcript-toggle { font-size: 0.75rem; font-weight: 600; color: var(--blue); }
+  .transcript-body { padding: 1.5rem; display: none; }
+  .transcript-body.open { display: block; }
+  .transcript-excerpt { font-size: 0.875rem; color: var(--gray-700); line-height: 1.8; }
+  .transcript-speaker { font-weight: 700; display: block; margin-top: 1.25rem; margin-bottom: 0.25rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); }
+  .transcript-speaker:first-child { margin-top: 0; }
+  .transcript-fade { position: relative; overflow: hidden; max-height: 280px; }
+  .transcript-fade::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: linear-gradient(transparent, var(--white)); }
+
+  /* ─── CAREER MILESTONE CALLOUT ─── */
+  .career-callout { background: var(--navy); border-radius: 16px; padding: 1.75rem; margin-bottom: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .career-stat { text-align: center; }
+  .career-stat-number { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--aqua); display: block; margin-bottom: 0.25rem; }
+  .career-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.4; }
+
+  .related { margin-bottom: 2.5rem; }
+  .related h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--navy); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .related-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; padding: 1.35rem; transition: all 0.3s ease; text-decoration: none; display: block; }
+  .related-card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(11,29,58,0.08); border-color: transparent; }
+  .related-ep-badge { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--podcast-purple); margin-bottom: 0.4rem; }
+  .related-card h4 { font-size: 0.875rem; font-weight: 700; color: var(--navy); line-height: 1.35; margin-bottom: 0.5rem; }
+  .related-card .guest { font-size: 0.78rem; color: var(--gray-500); margin-bottom: 0.75rem; }
+  .related-card .meta { font-size: 0.72rem; color: var(--gray-500); display: flex; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--gray-100); }
+
+  /* ─── EHSCN CONNECT CTA ─── */
+  .connect-cta { background: linear-gradient(135deg, var(--aqua), var(--blue)); border-radius: 20px; padding: 2.25rem; margin-bottom: 2.5rem; text-align: center; }
+  .connect-cta h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--white); margin-bottom: 0.75rem; line-height: 1.3; }
+  .connect-cta p { font-size: 0.875rem; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 1.25rem; }
+  .connect-cta a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 10px; background: var(--white); color: var(--navy); font-size: 0.875rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+  .connect-cta a:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+  .guest-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 20px; padding: 1.75rem; margin-bottom: 1.5rem; }
+  .guest-card-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1.25rem; }
+  .guest-photo { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #0a2218, #0d3d28); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1rem; border: 3px solid var(--gray-100); }
+  .guest-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+  .guest-role { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 1rem; line-height: 1.4; }
+  .guest-bio { font-size: 0.85rem; color: var(--gray-700); line-height: 1.65; }
+
+  .subscribe-card { background: var(--navy); border-radius: 20px; padding: 1.75rem; position: relative; overflow: hidden; }
+  .subscribe-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(54,198,170,0.1), transparent 70%); pointer-events: none; }
+  .subscribe-card-inner { position: relative; z-index: 1; }
+  .subscribe-card h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .subscribe-card p { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 1.25rem; }
+  .platform-btn-sm { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 10px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); text-decoration: none; transition: all 0.2s; margin-bottom: 0.5rem; }
+  .platform-btn-sm:last-child { margin-bottom: 0; }
+  .platform-btn-sm:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); }
+  .p-icon { font-size: 1.1rem; }
+  .p-text strong { display: block; font-size: 0.82rem; font-weight: 700; color: var(--white); }
+  .p-text span { font-size: 0.72rem; color: rgba(255,255,255,0.45); }
+  .p-arrow { margin-left: auto; color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+
+  .footer { background: var(--navy); padding: 4rem 2rem 2rem; color: rgba(255,255,255,0.5); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+
+  @media (max-width: 1024px) { .page-body { grid-template-columns: 1fr; gap: 2.5rem; } .side-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; } }
+  @media (max-width: 768px) { .nav-links { display: none; } .related-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } .side-col { grid-template-columns: 1fr; } .career-callout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="24-podcast.html" class="active">Resources</a>
+      <a href="06-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="24-podcast.html">Podcast</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Episode 5</span>
+    </div>
+    <div class="ep-number-badge">&#9679; Episode 5</div>
+    <h1>Career Growth in EHS &mdash; <em>From Field to Leadership</em></h1>
+    <div class="hero-meta">
+      <div class="hero-meta-item">&#128197;&ensp;<span>July 30, 2025</span></div>
+      <div class="hero-meta-item">&#9201;&ensp;<span>38 min</span></div>
+      <div class="hero-meta-item">&#127911;&ensp;<span>With <strong>Robert Osei</strong></span></div>
+      <div class="hero-meta-item">&#128218;&ensp;<span>EHS Careers</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="page-body">
+  <div class="main-col">
+
+    <div class="audio-player">
+      <div class="audio-player-inner">
+        <div class="audio-player-top">
+          <div class="player-art">&#128218;</div>
+          <div class="player-info">
+            <div class="player-label">The Safety Network Podcast &bull; Ep. 5</div>
+            <div class="player-title">Career Growth in EHS &mdash; From Field to Leadership</div>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button class="play-btn-lg" aria-label="Play episode">&#9654;</button>
+          <button class="skip-btn">&laquo; 15s</button>
+          <button class="skip-btn">15s &raquo;</button>
+          <div class="player-time">0:00 / 38:17</div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:0%"></div>
+        </div>
+        <div class="progress-timestamps"><span>0:00</span><span>38:17</span></div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3>About This Episode</h3>
+      <p>EHS is a profession where a lot of talented people plateau. They become excellent at the technical work &mdash; auditing, compliance, investigation &mdash; but struggle to make the transition into leadership. The problem isn't capability; it's that nobody teaches EHS professionals how to manage upward, build business cases, or think about their career strategically.</p>
+      <p>Marcus Webb talks with Robert Osei, VP of Global EHS at Cornerstone Logistics, who made that exact journey &mdash; from field safety specialist to leading a 40-person EHS team across 12 countries. Robert is direct about the transitions that were hard, the mistakes he made, and the moment he realized that the skills that made him a great safety professional were not automatically the skills that would make him a great safety leader.</p>
+      <p>This is one of the most practically useful conversations the show has had. Robert covers certifications worth pursuing and ones that are mostly credential theater, how to have salary conversations in a profession where ranges are wildly inconsistent, and his framework for deciding whether to pursue a corporate path or independent consulting &mdash; a question he thought about seriously himself at two different career inflection points.</p>
+      <div class="topics-tags">
+        <span class="topic-tag teal">Career Development</span>
+        <span class="topic-tag teal">EHS Leadership</span>
+        <span class="topic-tag">Certifications</span>
+        <span class="topic-tag">Consulting vs In-House</span>
+        <span class="topic-tag">EHS Salaries</span>
+      </div>
+    </div>
+
+    <!-- Career Stat Callout -->
+    <div class="career-callout">
+      <div class="career-stat">
+        <span class="career-stat-number">$118K</span>
+        <span class="career-stat-label">Median salary, EHS Manager with 10+ years experience (2025)</span>
+      </div>
+      <div class="career-stat">
+        <span class="career-stat-number">62%</span>
+        <span class="career-stat-label">Of EHS Directors say field experience was most important career factor</span>
+      </div>
+      <div class="career-stat">
+        <span class="career-stat-number">3&ndash;5 yrs</span>
+        <span class="career-stat-label">Typical path from Specialist to Manager in EHS</span>
+      </div>
+    </div>
+
+    <div class="takeaways">
+      <h3>Key Takeaways</h3>
+      <ul class="takeaway-list">
+        <li>
+          <div class="takeaway-icon">1</div>
+          <span>The transition from EHS specialist to manager is not about becoming better at safety &mdash; it's about learning to influence people who don't report to you and making business cases to people who think in dollars, not incident rates.</span>
+        </li>
+        <li>
+          <div class="takeaway-icon">2</div>
+          <span>The CSP is worth it. Everything else is situational. Understand what certifications are valued in your specific industry before investing time and money in credentials that won't move your career.</span>
+        </li>
+        <li>
+          <div class="takeaway-icon">3</div>
+          <span>If you're considering independent consulting, don't wait until you're burned out or laid off. Build your network and your reputation while you still have the platform of a full-time role to amplify them.</span>
+        </li>
+        <li>
+          <div class="takeaway-icon">4</div>
+          <span>EHS salary ranges are wide and negotiation is expected. Research market rates aggressively &mdash; most safety professionals leave 10-15% on the table because they don't benchmark before accepting offers.</span>
+        </li>
+        <li>
+          <div class="takeaway-icon">5</div>
+          <span>The best investment a mid-career EHS professional can make is in business communication: learning to write executive summaries, present risk in financial terms, and facilitate rather than lecture in meetings.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="transcript" id="transcript-5">
+      <div class="transcript-header" onclick="toggleTranscript('transcript-5')" role="button" tabindex="0" aria-expanded="false">
+        <div class="transcript-header-title">&#128221; Episode Transcript</div>
+        <div class="transcript-toggle" id="transcript-5-toggle">Expand &#8964;</div>
+      </div>
+      <div class="transcript-body" id="transcript-5-body">
+        <div class="transcript-fade">
+          <div class="transcript-excerpt">
+            <span class="transcript-speaker">Marcus Webb (Host):</span>
+            Robert, you went from field safety specialist to VP. What's the thing most EHS professionals don't understand about that journey?
+            <span class="transcript-speaker">Robert Osei (Guest):</span>
+            That the skills that make you excellent as an individual contributor are not the same skills that make you effective as a leader. I was a very good investigator. I was thorough, methodical, I could find root cause in a complicated incident. None of that made me a good manager. Being a good manager required me to learn things I didn't think I needed to learn.
+            <span class="transcript-speaker">Marcus Webb:</span>
+            Like what?
+            <span class="transcript-speaker">Robert Osei:</span>
+            How to have a difficult conversation with someone who isn't performing without making them feel attacked. How to present a budget request in a way that makes a CFO actually want to say yes. How to let my team solve problems instead of jumping in because I could solve them faster. That last one took me embarrassingly long. I had to learn to be comfortable being the slowest person in the room on the technical stuff.
+            <span class="transcript-speaker">Marcus Webb:</span>
+            What about the consulting question? You mentioned you thought about it seriously twice. What held you back?
+            <span class="transcript-speaker">Robert Osei:</span>
+            The first time, I wasn't ready. I thought I was marketable, but I hadn't built the network to support it. The second time, I had the network &mdash; I could have made it work. But I got an offer to lead something genuinely interesting inside a company, and that was more compelling than the independence of consulting at that point in my career. I don't rule it out. A lot of the best EHS consultants I know hit their stride in their 50s, after they've accumulated the credibility that makes clients seek you out.
+            <span class="transcript-speaker">Marcus Webb:</span>
+            What would you tell someone who's five years into their EHS career and feeling stuck?
+            <span class="transcript-speaker">Robert Osei:</span>
+            Get outside your organization. The EHS community is incredibly generous &mdash; ASSP chapters, LinkedIn, podcasts like this one. The people who plateau are usually the people who only benchmark themselves against their own company. You need to know what excellent looks like somewhere else before you can build it where you are.
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--gray-500); margin-top:1.25rem;">Full transcript available for download. <a href="#" style="color:var(--blue); font-weight:600;">Download PDF &rarr;</a></p>
+      </div>
+    </div>
+
+    <!-- EHSCN Connect CTA -->
+    <div class="connect-cta">
+      <h3>Ready to Take the Next Step in Your EHS Career?</h3>
+      <p>EHSCN connects EHS consultants and safety professionals with organizations that need their expertise. Whether you're going independent or looking to grow in-house, we can help.</p>
+      <a href="08-become-consultant.html">Explore Consulting Opportunities &rarr;</a>
+    </div>
+
+    <div class="related">
+      <h2>More Episodes</h2>
+      <div class="related-grid">
+        <a href="49-podcast-ep1-welcome.html" class="related-card">
+          <div class="related-ep-badge">Ep. 1</div>
+          <h4>Welcome to The Safety Network Podcast</h4>
+          <div class="guest">With Sarah Chen &amp; Marcus Webb, EHSCN</div>
+          <div class="meta"><span>&#9201; 28 min</span><span>Intro</span></div>
+        </a>
+        <a href="52-podcast-ep4-safety-culture.html" class="related-card">
+          <div class="related-ep-badge">Ep. 4</div>
+          <h4>Building Safety Culture from the Ground Up</h4>
+          <div class="guest">With Denise Okafor, VP EHS</div>
+          <div class="meta"><span>&#9201; 45 min</span><span>Safety Culture</span></div>
+        </a>
+        <a href="50-podcast-ep2-ai-safety.html" class="related-card">
+          <div class="related-ep-badge">Ep. 2</div>
+          <h4>How AI is Changing Safety Management</h4>
+          <div class="guest">With Dr. Priya Nair, AI Safety Researcher</div>
+          <div class="meta"><span>&#9201; 34 min</span><span>AI &amp; Tech</span></div>
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /main-col -->
+
+  <div class="side-col">
+    <div class="guest-card">
+      <div class="guest-card-label">Featured Guest</div>
+      <div class="guest-photo">&#128104;</div>
+      <div class="guest-name">Robert Osei</div>
+      <div class="guest-role">VP Global EHS, Cornerstone Logistics &bull; CSP, CHMM &bull; Board Member, ASSP</div>
+      <p class="guest-bio">Robert started his EHS career as a field safety specialist in warehousing and distribution, working his way through safety management and director roles before being promoted to VP. He now leads a team of 40 EHS professionals across 12 countries. He serves on the ASSP board of directors and is a frequent mentor to early-career EHS professionals through EHSCN's career development program. He's particularly known for his practical, non-jargon approach to EHS business case development.</p>
+    </div>
+
+    <div class="subscribe-card">
+      <div class="subscribe-card-inner">
+        <h4>Subscribe &amp; Never Miss an Episode</h4>
+        <p>New episodes every week. Subscribe on your platform of choice.</p>
+        <a href="#" class="platform-btn-sm">
+          <span class="p-icon">&#127925;</span>
+          <div class="p-text"><strong>Apple Podcasts</strong><span>Subscribe free</span></div>
+          <span class="p-arrow">&rarr;</span>
+        </a>
+        <a href="#" class="platform-btn-sm">
+          <span class="p-icon">&#127911;</span>
+          <div class="p-text"><strong>Spotify</strong><span>Stream anywhere</span></div>
+          <span class="p-arrow">&rarr;</span>
+        </a>
+        <a href="#" class="platform-btn-sm">
+          <span class="p-icon">&#9654;&#65038;</span>
+          <div class="p-text"><strong>YouTube</strong><span>Full video episodes</span></div>
+          <span class="p-arrow">&rarr;</span>
+        </a>
+        <a href="#" class="platform-btn-sm">
+          <span class="p-icon">&#128231;</span>
+          <div class="p-text"><strong>Newsletter</strong><span>Episode summaries</span></div>
+          <span class="p-arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div><!-- /side-col -->
+
+</div><!-- /page-body -->
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Safety Audits</a></li>
+          <li><a href="#">Training</a></li>
+          <li><a href="#">Policy Development</a></li>
+          <li><a href="#">Risk Management</a></li>
+          <li><a href="#">Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">How It Works</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="24-podcast.html">Podcast</a></li>
+          <li><a href="25-new-features.html">Platform Updates</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleTranscript(id) {
+  var body = document.getElementById(id + '-body');
+  var toggle = document.getElementById(id + '-toggle');
+  var header = body.previousElementSibling;
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  toggle.textContent = isOpen ? 'Expand \u2304' : 'Collapse \u2303';
+  header.setAttribute('aria-expanded', String(!isOpen));
+}
+</script>
+</body>
+</html>

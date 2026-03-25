@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Environmental Health & Safety Consulting — Comprehensive EHS Guide | EHSCN</title>
+<meta name="description" content="The comprehensive guide to Environmental Health & Safety consulting. Understand the full scope of EHS — occupational safety, industrial hygiene, environmental compliance, and how expert EHS consulting protects your people, operations, and license to operate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+
+  :root {
+    --navy: #0d1a33; --navy-light: #132B4F; --blue: #2d80b9; --blue-light: #3a92cc;
+    --aqua: #36c6aa; --aqua-light: #4dd4b8; --amber: #E8913A; --amber-light: #F2A94B;
+    --cream: #FAF7F2; --white: #FFFFFF; --gray-100: #F5F5F7; --gray-200: #E8E8EC;
+    --gray-300: #D1D1D6; --gray-500: #8E8E93; --gray-700: #48484A; --gray-900: #1C1C1E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
+    --max-width: 1240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,29,58,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 72px; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
+  .nav-cta-outline { border: 1px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+  .nav-cta-primary { background: var(--amber); color: var(--white); border: 1px solid var(--amber); }
+  .nav-cta-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .hero { position: relative; min-height: 68vh; background: linear-gradient(165deg, var(--navy) 0%, #0E2547 45%, var(--navy-light) 100%); display: flex; align-items: center; padding-top: 72px; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,107,106,0.18) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(59,191,191,0.08) 0%, transparent 60%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 1rem; border-radius: 100px; background: rgba(59,191,191,0.1); border: 1px solid rgba(59,191,191,0.2); color: var(--aqua); font-size: 0.8rem; font-weight: 500; margin-bottom: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 600; color: var(--white); line-height: 1.1; max-width: 820px; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: italic; background: linear-gradient(135deg, var(--aqua), var(--blue-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.15rem; color: rgba(255,255,255,0.6); line-height: 1.65; max-width: 620px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 10px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; }
+  .btn-primary { background: var(--amber); color: var(--white); box-shadow: 0 4px 24px rgba(232,145,58,0.25); }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+  .btn-secondary { background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid rgba(255,255,255,0.15); }
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 3rem; }
+  .hero-stat-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--white); margin-bottom: 0.25rem; }
+  .hero-stat-num span { color: var(--aqua); }
+  .hero-stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+  .breadcrumb { background: var(--gray-100); border-bottom: 1px solid var(--gray-200); padding: 0.875rem 2rem; }
+  .breadcrumb-inner { max-width: var(--max-width); margin: 0 auto; font-size: 0.8rem; color: var(--gray-500); }
+  .breadcrumb a { color: var(--blue); text-decoration: none; }
+  .breadcrumb span { margin: 0 0.5rem; }
+
+  .content-section { padding: 5rem 2rem; }
+  .content-section.alt { background: var(--gray-100); }
+  .content-inner { max-width: var(--max-width); margin: 0 auto; }
+  .content-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .section-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 600; color: var(--navy); line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .body-text p { font-size: 1rem; color: var(--gray-700); line-height: 1.8; margin-bottom: 1.25rem; }
+  .body-text h3 { font-family: var(--font-body); font-size: 1.15rem; font-weight: 700; color: var(--navy); margin: 2rem 0 0.75rem; }
+  .body-text ul { margin: 0.75rem 0 1.25rem 1.5rem; }
+  .body-text ul li { font-size: 1rem; color: var(--gray-700); line-height: 1.7; margin-bottom: 0.5rem; }
+  .callout-box { background: linear-gradient(135deg, rgba(45,128,185,0.06), rgba(54,198,170,0.06)); border: 1px solid rgba(45,128,185,0.15); border-left: 4px solid var(--aqua); border-radius: 0 12px 12px 0; padding: 1.5rem 1.75rem; margin: 2rem 0; }
+  .callout-box p { font-size: 0.95rem; color: var(--navy); line-height: 1.7; margin: 0; font-weight: 500; }
+
+  /* EHS PILLARS */
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2.5rem 0; }
+  .pillar-card { border-radius: 16px; padding: 2rem; border: 1px solid var(--gray-200); background: var(--white); position: relative; overflow: hidden; transition: all 0.3s ease; }
+  .pillar-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .pillar-card.safety::before { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
+  .pillar-card.health::before { background: linear-gradient(90deg, var(--aqua), var(--aqua-light)); }
+  .pillar-card.environment::before { background: linear-gradient(90deg, #2ECC71, #27AE60); }
+  .pillar-card:hover { box-shadow: 0 12px 40px rgba(11,29,58,0.08); transform: translateY(-4px); border-color: transparent; }
+  .pillar-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .pillar-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 0.75rem; }
+  .pillar-card p { font-size: 0.9rem; color: var(--gray-500); line-height: 1.65; margin-bottom: 1.25rem; }
+  .pillar-card ul { list-style: none; margin: 0; }
+  .pillar-card ul li { font-size: 0.85rem; color: var(--gray-700); padding: 0.35rem 0; border-bottom: 1px solid var(--gray-200); display: flex; gap: 0.5rem; }
+  .pillar-card ul li:last-child { border-bottom: none; }
+  .pillar-card ul li::before { content: '—'; color: var(--gray-300); flex-shrink: 0; }
+
+  /* INDUSTRIES GRID */
+  .industries-section { padding: 5rem 2rem; background: var(--navy); position: relative; overflow: hidden; }
+  .industries-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 30%, rgba(26,107,106,0.12) 0%, transparent 70%); }
+  .industries-inner { max-width: var(--max-width); margin: 0 auto; position: relative; z-index: 1; }
+  .industries-section .section-label { color: var(--aqua); }
+  .industries-section .section-title { color: var(--white); }
+  .industries-section .section-sub { color: rgba(255,255,255,0.5); font-size: 1.05rem; line-height: 1.6; max-width: 560px; margin-bottom: 3rem; }
+  .industry-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .industry-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.75rem 1.5rem; transition: all 0.3s ease; }
+  .industry-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(54,198,170,0.3); transform: translateY(-4px); }
+  .industry-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+  .industry-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .industry-card p { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.5; }
+
+  /* BENEFITS GRID */
+  .benefits-section { padding: 5rem 2rem; background: var(--white); }
+  .benefits-inner { max-width: var(--max-width); margin: 0 auto; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .benefit-card { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 16px; padding: 2rem; transition: all 0.3s ease; }
+  .benefit-card:hover { background: var(--white); box-shadow: 0 8px 32px rgba(11,29,58,0.07); transform: translateY(-3px); border-color: var(--gray-300); }
+  .benefit-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .benefit-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem; }
+  .benefit-card p { font-size: 0.875rem; color: var(--gray-500); line-height: 1.65; }
+
+  .faq-section { padding: 5rem 2rem; background: var(--cream); }
+  .faq-inner { max-width: 800px; margin: 0 auto; }
+  .faq-header { text-align: center; margin-bottom: 3rem; }
+  .faq-item { background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; margin-bottom: 1rem; }
+  .faq-question { padding: 1.5rem 2rem; font-size: 1rem; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .faq-question::after { content: '+'; font-size: 1.4rem; color: var(--blue); flex-shrink: 0; font-weight: 400; }
+  .faq-answer { padding: 0 2rem 1.5rem; font-size: 0.95rem; color: var(--gray-700); line-height: 1.75; }
+
+  .cta-banner { padding: 5rem 2rem; background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%); text-align: center; position: relative; overflow: hidden; }
+  .cta-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, rgba(59,191,191,0.15) 0%, transparent 50%); }
+  .cta-banner-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta-banner h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--white); margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .cta-banner p { color: rgba(255,255,255,0.7); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; }
+
+  .contact-section { padding: 5rem 2rem; background: var(--white); }
+  .contact-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h2 { font-family: var(--font-display); font-size: 2.2rem; color: var(--navy); margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .contact-info p { font-size: 1rem; color: var(--gray-500); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-detail { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--gray-700); margin-bottom: 1rem; }
+  .contact-detail-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(26,107,106,0.08); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .contact-form { background: var(--gray-100); border-radius: 20px; padding: 2.5rem; border: 1px solid var(--gray-200); }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.5rem; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.875rem 1rem; border-radius: 10px; border: 1px solid var(--gray-200); background: var(--white); font-family: var(--font-body); font-size: 0.9rem; color: var(--gray-900); transition: border-color 0.2s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,128,185,0.08); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-submit { width: 100%; padding: 1rem; border-radius: 10px; background: var(--amber); color: var(--white); font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer; transition: all 0.25s; }
+  .btn-submit:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .footer { background: var(--navy); padding: 4rem 2rem 2rem; color: rgba(255,255,255,0.5); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-badge { animation: fadeUp 0.6s ease both 0.2s; }
+  .hero h1 { animation: fadeUp 0.6s ease both 0.35s; }
+  .hero-sub { animation: fadeUp 0.6s ease both 0.5s; }
+  .hero-actions { animation: fadeUp 0.6s ease both 0.65s; }
+  .hero-stats { animation: fadeUp 0.6s ease both 0.8s; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .content-2col { grid-template-columns: 1fr; gap: 2rem; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .industry-grid { grid-template-columns: repeat(2, 1fr); }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="#">Resources</a>
+      <a href="06-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#contact" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Comprehensive EHS Guide</div>
+    <h1>Environmental Health &amp; Safety Consulting:<br><em>The Complete Overview</em></h1>
+    <p class="hero-sub">EHS is not a department — it is a management discipline that protects your people, your operations, and your license to operate. This guide covers the full scope of environmental, health, and safety consulting and how expert EHS professionals help organizations build programs that last.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Connect with an EHS Expert &rarr;</a>
+      <a href="#what-is-ehs" class="btn btn-secondary">Read the Guide &rarr;</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">500<span>+</span></div>
+        <div class="hero-stat-label">Vetted EHS Consultants Nationwide</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">50<span></span></div>
+        <div class="hero-stat-label">States with Available Specialists</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">48<span>hr</span></div>
+        <div class="hero-stat-label">Average Time to Consultant Match</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">15<span>+</span></div>
+        <div class="hero-stat-label">Industry Sectors Served</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="01-home.html">Home</a><span>&rsaquo;</span><a href="#">Resources</a><span>&rsaquo;</span>Environmental Health &amp; Safety Consulting
+  </div>
+</div>
+
+<!-- SECTION 1: WHAT IS EHS -->
+<section class="content-section" id="what-is-ehs">
+  <div class="content-inner">
+    <div class="section-label">Defining EHS</div>
+    <h2 class="section-title">What Is Environmental Health &amp; Safety Consulting?</h2>
+    <div class="content-2col">
+      <div class="body-text">
+        <p>Environmental Health and Safety (EHS) consulting encompasses the professional services that help organizations identify, assess, and control risks to people, communities, and the environment arising from their operations. Depending on the organization's industry and risk profile, EHS work spans three interconnected domains — often requiring deep expertise in each.</p>
+        <p>The term "EHS" is sometimes used interchangeably with "HSE" (Health, Safety, and Environment) or "SHE" (Safety, Health, Environment). The naming convention varies by industry and geography, but the core disciplines are the same.</p>
+        <h3>Why Organizations Engage EHS Consultants</h3>
+        <ul>
+          <li>Navigate complex and frequently changing regulatory requirements from OSHA, EPA, state agencies, and international standards bodies</li>
+          <li>Access specialist expertise (industrial hygiene, process safety, environmental science) that cannot be justified as a full-time hire</li>
+          <li>Obtain independent, objective assessments free from organizational bias</li>
+          <li>Respond rapidly to incidents, inspections, or enforcement actions</li>
+          <li>Build or improve safety management systems that reduce injury rates and regulatory exposure</li>
+          <li>Support M&amp;A due diligence with EHS liability assessments</li>
+        </ul>
+      </div>
+      <div class="body-text">
+        <h3>EHS as a Business Function vs. a Compliance Exercise</h3>
+        <p>Organizations that treat EHS purely as a compliance exercise — building written programs to satisfy regulators without changing workplace behavior — consistently perform worse on both safety outcomes and regulatory standing than those who treat EHS as an operational discipline.</p>
+        <p>The shift from compliance-driven EHS to performance-driven EHS is the defining difference between organizations that merely avoid OSHA citations and those that achieve genuine injury reduction. EHSCN consultants are specifically selected for their ability to drive this organizational shift — not just produce compliant paperwork.</p>
+        <div class="callout-box">
+          <p>NSC data consistently shows that organizations with mature EHS programs achieve 25–40% lower workers' compensation costs, 30–50% lower incident rates, and significantly higher employee retention than industry peers with reactive safety programs.</p>
+        </div>
+        <h3>The ROI of EHS Consulting</h3>
+        <p>Every dollar invested in proactive EHS consulting yields an estimated $4–6 return through reduced incident costs, lower insurance premiums, avoided regulatory penalties, and productivity gains from a healthier workforce. The business case for EHS is not just ethical — it is financially compelling at virtually every scale of operation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: THREE PILLARS -->
+<section class="content-section alt">
+  <div class="content-inner">
+    <div class="section-label">The Three Pillars</div>
+    <h2 class="section-title">The Core Disciplines of EHS Consulting</h2>
+    <p style="font-size:1rem; color:var(--gray-700); line-height:1.7; max-width:680px; margin-bottom:2rem;">Each domain within EHS requires distinct regulatory knowledge, technical expertise, and professional credentials. EHSCN's network includes specialists in all three.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card safety">
+        <div class="pillar-icon">&#128736;</div>
+        <h3>Occupational Safety</h3>
+        <p>Prevention of workplace injuries and illnesses through engineering controls, administrative procedures, and behavioral programs. Governed primarily by OSHA.</p>
+        <ul>
+          <li>Safety audits &amp; compliance inspections</li>
+          <li>Fall protection program development</li>
+          <li>Lockout/tagout program management</li>
+          <li>Process safety management (PSM)</li>
+          <li>Confined space entry programs</li>
+          <li>Incident investigation &amp; root cause analysis</li>
+          <li>Behavior-based safety programs</li>
+          <li>OSHA inspection preparation &amp; response</li>
+        </ul>
+      </div>
+      <div class="pillar-card health">
+        <div class="pillar-icon">&#127973;</div>
+        <h3>Industrial Hygiene &amp; Occupational Health</h3>
+        <p>Recognition, evaluation, and control of health hazards arising from chemical, physical, biological, and ergonomic exposures in the workplace.</p>
+        <ul>
+          <li>Air quality monitoring &amp; exposure assessment</li>
+          <li>Noise monitoring &amp; hearing conservation</li>
+          <li>Respiratory protection program design</li>
+          <li>Chemical hazard evaluation &amp; HazCom</li>
+          <li>Ergonomic risk assessment</li>
+          <li>Lead, asbestos, silica exposure programs</li>
+          <li>Biological hazard assessment</li>
+          <li>Medical surveillance program support</li>
+        </ul>
+      </div>
+      <div class="pillar-card environment">
+        <div class="pillar-icon">&#127758;</div>
+        <h3>Environmental Compliance</h3>
+        <p>Management of environmental risks and regulatory obligations arising from air emissions, wastewater discharge, solid and hazardous waste generation, and land use.</p>
+        <ul>
+          <li>Clean Air Act permit compliance</li>
+          <li>Clean Water Act / stormwater management</li>
+          <li>RCRA hazardous waste management</li>
+          <li>SPCC / facility response plans</li>
+          <li>Environmental due diligence (Phase I/II)</li>
+          <li>Regulatory agency negotiation</li>
+          <li>Environmental management systems (ISO 14001)</li>
+          <li>Sustainability reporting support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: EHS MANAGEMENT SYSTEMS -->
+<section class="content-section">
+  <div class="content-inner">
+    <div class="section-label">Management Systems</div>
+    <h2 class="section-title">Building a Safety Management System That Actually Works</h2>
+    <div class="content-2col">
+      <div class="body-text">
+        <p>The most effective EHS programs are not collections of individual safety procedures — they are management systems that define how an organization systematically identifies hazards, evaluates risk, implements controls, and verifies performance. The dominant frameworks for this are ISO 45001 (occupational health and safety) and ISO 14001 (environmental management), with OSHA's own VPP criteria providing a practical benchmark for occupational safety programs.</p>
+        <h3>The PDCA Cycle in EHS</h3>
+        <p>All major EHS management system frameworks are built on the Plan-Do-Check-Act cycle:</p>
+        <ul>
+          <li><strong>Plan</strong> — Hazard identification, risk assessment, legal compliance mapping, objective setting</li>
+          <li><strong>Do</strong> — Program implementation, training delivery, operational controls, emergency preparedness</li>
+          <li><strong>Check</strong> — Incident investigation, internal auditing, performance monitoring, management review</li>
+          <li><strong>Act</strong> — Corrective action, management of change, continual improvement planning</li>
+        </ul>
+        <p>EHSCN consultants specialize in gap assessments against these frameworks — identifying where an organization's existing programs fit within the management system model and where critical gaps exist.</p>
+      </div>
+      <div class="body-text">
+        <h3>ISO 45001 vs. OSHA VPP</h3>
+        <p>ISO 45001 is an international voluntary standard for occupational health and safety management systems, designed to integrate with ISO 14001 (environmental) and ISO 9001 (quality). It is most relevant for organizations with international operations, supply chain requirements, or those seeking third-party certification.</p>
+        <p>OSHA's Voluntary Protection Program (VPP) is a US-specific recognition program for employers with exemplary occupational safety programs. VPP Star status — the highest designation — is one of the most credible safety recognitions an employer can achieve. EHSCN has consultants with VPP application experience who can assess readiness and guide the application process.</p>
+        <h3>Where Most Organizations Start</h3>
+        <p>Most EHSCN engagements begin with a baseline assessment — a structured gap analysis that maps the organization's current programs and practices against applicable regulatory requirements and selected best-practice benchmarks. This assessment produces a prioritized roadmap that focuses resources on the highest-risk gaps first. Starting with the roadmap prevents the common mistake of investing in sophisticated programs before basic fundamentals are in place.</p>
+        <div class="callout-box">
+          <p>The fundamentals — hazard identification, trained supervision, incident reporting culture, and prompt corrective action — account for the majority of injury prevention. Sophisticated management systems built on a weak foundation rarely deliver their theoretical potential.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries-section">
+  <div class="industries-inner">
+    <div class="section-label">Industries We Serve</div>
+    <h2 class="section-title">EHS Consulting Across Every Major Sector</h2>
+    <p class="section-sub">Regulatory requirements, hazard profiles, and industry culture vary significantly across sectors. EHSCN matches clients with consultants who have worked in their specific industry — not generalists applying generic solutions.</p>
+    <div class="industry-grid">
+      <div class="industry-card">
+        <div class="industry-icon">&#127959;</div>
+        <h3>Construction</h3>
+        <p>Fall protection, excavation, scaffolding, OSHA 29 CFR 1926 compliance</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">&#127981;</div>
+        <h3>Manufacturing</h3>
+        <p>Machine guarding, LOTO, chemical safety, process safety management</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">&#128165;</div>
+        <h3>Oil, Gas &amp; Energy</h3>
+        <p>PSM, SEMS, H2S safety, permit-to-work systems, incident command</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">&#9879;</div>
+        <h3>Chemical &amp; Petrochemical</h3>
+        <p>RMP, HAZOP, PHAs, RCRA compliance, emergency response planning</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">&#127968;</div>
+        <h3>Healthcare</h3>
+        <p>Bloodborne pathogens, ergonomics, chemical exposures, HIPAA-safe incident reporting</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">&#128666;</div>
+        <h3>Logistics &amp; Warehousing</h3>
+        <p>Forklift safety, pedestrian separation, fire prevention, ergonomic programs</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">&#127807;</div>
+        <h3>Agriculture &amp; Food Processing</h3>
+        <p>Heat illness prevention, chemical handling, confined space, grain handling</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">&#9889;</div>
+        <h3>Utilities &amp; Electrical</h3>
+        <p>Arc flash, electrical safety programs, work in proximity to energized conductors</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS GRID -->
+<section class="benefits-section">
+  <div class="benefits-inner">
+    <div class="section-label">Why EHSCN</div>
+    <h2 class="section-title">What Sets EHSCN Apart in EHS Consulting</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128269;</div>
+        <h3>Credential-Verified Network</h3>
+        <p>Every EHSCN consultant has been independently verified for credentials (CSP, CIH, CHMM, and others), background-checked, and reference-evaluated. You know exactly who is working your engagement.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#127758;</div>
+        <h3>True National Coverage</h3>
+        <p>500+ credentialed professionals covering all 50 states. Whether your facilities are in Mississippi, Maine, or Montana, EHSCN can deploy a qualified local expert without travel markups.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#9889;</div>
+        <h3>Rapid Mobilization</h3>
+        <p>From the time you describe your need to a consultant on site typically takes 48–72 hours. For urgent situations — active OSHA inspections, fatality investigations, emergency environmental releases — our on-call protocol is even faster.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128200;</div>
+        <h3>Outcome-Oriented Engagements</h3>
+        <p>EHSCN engagements are scoped around defined deliverables and measurable outcomes — not billable hours. You know what you're getting before the engagement begins, and we measure whether it achieved the intended result.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128176;</div>
+        <h3>Cost-Effective Access to Expertise</h3>
+        <p>The EHSCN model delivers 25–35% lower cost than traditional EHS consulting firms for comparable services — without compromising credential quality. Our lean overhead model passes savings directly to clients.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128203;</div>
+        <h3>Full-Spectrum EHS Services</h3>
+        <p>From a one-time mock OSHA inspection to a multi-year fractional EHS management program, EHSCN structures engagements to match your organization's actual need — no service you don't need, no gap in the coverage you do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-label">Common Questions</div>
+      <h2 class="section-title" style="font-size:clamp(1.8rem,3vw,2.4rem);">Frequently Asked Questions About EHS Consulting</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What is the difference between EHS, HSE, and SHEQ?</div>
+      <div class="faq-answer">These are regional and industry-specific naming conventions for the same fundamental disciplines. EHS (Environmental Health and Safety) is the dominant term in the US. HSE (Health, Safety and Environment) is common in the UK, oil and gas, and many multinational corporations. SHEQ adds Quality to the acronym and is common in manufacturing and ISO-certified organizations. Regardless of the label, the core disciplines — occupational safety, industrial hygiene, environmental compliance, and management systems — are consistent across all three.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Does my company need an EHS consultant if we already have safety programs?</div>
+      <div class="faq-answer">Having written safety programs is not the same as having an effective safety program. EHSCN consultants regularly find organizations with extensive documentation that bears little resemblance to actual workplace practice — a gap that creates significant regulatory and liability exposure. If your safety programs haven't been independently audited within the past two years, if you've experienced a significant incident, or if your OSHA recordable rate is above industry average, a gap assessment is a prudent investment regardless of how robust your documentation appears.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What industries benefit most from EHS consulting?</div>
+      <div class="faq-answer">Every industry with occupational hazards benefits from qualified EHS consulting, but the value proposition is strongest in high-hazard sectors: construction, manufacturing, oil and gas, chemical processing, agriculture, and logistics. These industries face the highest incident rates, the most complex regulatory requirements, and the greatest financial consequences from EHS failures. That said, healthcare organizations, public agencies, and even office environments benefit significantly from industrial hygiene consulting and OSHA compliance program development.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How do I know if an EHS consultant is qualified for my specific needs?</div>
+      <div class="faq-answer">Look for industry-specific experience first, then credentials. A Certified Safety Professional (CSP) with 10 years in petrochemical facilities is an excellent choice for a refinery audit. The same person may not be the best choice for a healthcare ergonomics program. EHSCN's matching process accounts for both credential depth and industry experience to ensure the consultant assigned to your engagement has done directly comparable work before. We also recommend requesting a sample work product from any consultant before committing to an engagement.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How does EHS consulting help with worker's compensation costs?</div>
+      <div class="faq-answer">Workers' compensation costs are driven primarily by incident frequency and severity. EHS consulting reduces both: frequency through hazard elimination and control programs, severity through emergency response capability and effective case management. Organizations that engage EHSCN for sustained EHS program development typically see experience modification rate (EMR) improvements within 2–3 years that reduce insurance premiums by 15–30%. For a mid-size manufacturer paying $500,000 annually in workers' comp premiums, that represents $75,000–$150,000 in annual savings — a substantial return on a modest consulting investment.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <h2>Ready to Strengthen Your EHS Program?</h2>
+    <p>Connect with an EHSCN consultant matched to your industry and specific needs. We'll assess where you are, identify the highest-priority gaps, and outline a consulting engagement that delivers measurable results.</p>
+    <a href="#contact" class="btn btn-primary" style="font-size:1.05rem; padding:1rem 2rem;">Connect with an EHS Expert &rarr;</a>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Start the Conversation</h2>
+      <p>Tell us about your industry, your current EHS state, and what you're trying to accomplish. We'll recommend the right consultant and the right engagement structure — and you'll hear from us within 2 business hours.</p>
+      <div class="contact-detail"><div class="contact-detail-icon">&#128222;</div><div>(800) 555-0EHS</div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">&#9993;</div><div>info@ehscn.com</div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">&#127759;</div><div>All 50 states — consultant match within 48 hours</div></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+      </div>
+      <div class="form-group"><label>Work Email</label><input type="email" placeholder="jane@company.com"></div>
+      <div class="form-group"><label>Company</label><input type="text" placeholder="Acme Manufacturing"></div>
+      <div class="form-group">
+        <label>Industry</label>
+        <select>
+          <option value="">Select your industry</option>
+          <option>Construction</option>
+          <option>Manufacturing</option>
+          <option>Oil, Gas &amp; Energy</option>
+          <option>Chemical &amp; Petrochemical</option>
+          <option>Healthcare</option>
+          <option>Logistics &amp; Warehousing</option>
+          <option>Agriculture &amp; Food Processing</option>
+          <option>Utilities &amp; Electrical</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Primary EHS Need</label>
+        <select>
+          <option value="">Select your primary need</option>
+          <option>Safety Audit / Compliance Assessment</option>
+          <option>OSHA Inspection Support</option>
+          <option>Safety Training</option>
+          <option>Program Development</option>
+          <option>Fractional EHS Management</option>
+          <option>Industrial Hygiene / Exposure Assessment</option>
+          <option>Environmental Compliance</option>
+          <option>Incident Investigation</option>
+          <option>Not sure — need guidance</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Tell Us More (Optional)</label><textarea placeholder="Employee count, number of facilities, current EHS challenges, or any urgent situation we should know about..."></textarea></div>
+      <button class="btn-submit">Connect Me with the Right Expert &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:36px;"></a>
+        <p>EHSCN connects organizations with vetted EHS consulting professionals for audits, training, compliance, and program development — nationwide.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#">Safety Audits</a></li><li><a href="#">OSHA Compliance</a></li><li><a href="#">Safety Training</a></li><li><a href="#">EHS Program Development</a></li><li><a href="#">Industrial Hygiene</a></li></ul></div>
+      <div><h4>Industries</h4><ul><li><a href="#">Construction</a></li><li><a href="#">Manufacturing</a></li><li><a href="#">Oil &amp; Gas</a></li><li><a href="#">Healthcare</a></li><li><a href="#">Logistics</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="06-about.html">About EHSCN</a></li><li><a href="08-become-consultant.html">Become a Consultant</a></li><li><a href="#">Resources</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2025 EHS Consulting Network. All rights reserved.</div>
+      <div style="display:flex; gap:1.5rem;"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

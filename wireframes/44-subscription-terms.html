@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Terms — EHS Consulting Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+
+  :root {
+    --navy: #0d1a33; --navy-light: #132B4F;
+    --blue: #2d80b9; --blue-light: #3a92cc;
+    --aqua: #36c6aa;
+    --amber: #E8913A; --amber-light: #F2A94B;
+    --cream: #FAF7F2; --white: #FFFFFF;
+    --gray-100: #F5F5F7; --gray-200: #E8E8EC;
+    --gray-300: #D1D1D6; --gray-500: #8E8E93;
+    --gray-700: #48484A; --gray-900: #1C1C1E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
+    --max-width: 1240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); -webkit-font-smoothing: antialiased; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,29,58,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 72px; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
+  .nav-cta-outline { border: 1px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+  .nav-cta-primary { background: var(--amber); color: var(--white); border: 1px solid var(--amber); }
+  .nav-cta-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .legal-header { background: var(--navy); padding: 120px 2rem 60px; }
+  .legal-header-inner { max-width: var(--max-width); margin: 0 auto; }
+  .legal-breadcrumb { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; }
+  .legal-breadcrumb a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  .legal-breadcrumb a:hover { color: var(--aqua); }
+  .legal-breadcrumb span { margin: 0 0.5rem; }
+  .legal-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; color: var(--white); margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .legal-meta { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .legal-meta-item { font-size: 0.82rem; color: rgba(255,255,255,0.45); display: flex; align-items: center; gap: 0.5rem; }
+  .legal-meta-item strong { color: rgba(255,255,255,0.7); }
+
+  .legal-layout { max-width: var(--max-width); margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 280px 1fr; gap: 4rem; align-items: start; }
+
+  .legal-toc { position: sticky; top: 100px; }
+  .toc-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-500); margin-bottom: 1rem; }
+  .toc-list { list-style: none; }
+  .toc-list li { margin-bottom: 0.25rem; }
+  .toc-list a { display: block; font-size: 0.85rem; color: var(--gray-500); text-decoration: none; padding: 0.4rem 0.75rem; border-radius: 8px; border-left: 2px solid transparent; transition: all 0.2s; line-height: 1.4; }
+  .toc-list a:hover { color: var(--blue); background: rgba(45,128,185,0.05); border-left-color: var(--blue); }
+  .toc-list a.active { color: var(--blue); background: rgba(45,128,185,0.08); border-left-color: var(--blue); font-weight: 600; }
+  .toc-divider { border: none; border-top: 1px solid var(--gray-200); margin: 1.25rem 0; }
+  .toc-other-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-300); margin-bottom: 0.75rem; margin-top: 0.5rem; }
+  .toc-other a { font-size: 0.82rem; color: var(--gray-400); display: block; padding: 0.35rem 0.75rem; text-decoration: none; border-radius: 8px; transition: all 0.2s; }
+  .toc-other a:hover { color: var(--blue); background: rgba(45,128,185,0.05); }
+
+  .legal-content { max-width: 760px; }
+  .legal-intro { background: var(--gray-100); border-radius: 14px; padding: 1.75rem 2rem; margin-bottom: 3rem; border-left: 4px solid var(--amber); }
+  .legal-intro p { font-size: 0.9rem; color: var(--gray-700); line-height: 1.7; }
+  .legal-intro strong { color: var(--navy); }
+
+  .legal-section { margin-bottom: 3.5rem; scroll-margin-top: 100px; }
+  .legal-section-num { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.5rem; }
+  .legal-section h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--navy); margin-bottom: 1.25rem; letter-spacing: -0.01em; line-height: 1.25; padding-bottom: 0.75rem; border-bottom: 2px solid var(--gray-200); }
+  .legal-section h3 { font-size: 1rem; font-weight: 600; color: var(--navy); margin: 1.5rem 0 0.75rem; }
+  .legal-section p { font-size: 0.9rem; color: var(--gray-700); line-height: 1.8; margin-bottom: 1rem; }
+  .legal-section ul, .legal-section ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  .legal-section li { font-size: 0.9rem; color: var(--gray-700); line-height: 1.75; margin-bottom: 0.4rem; }
+  .legal-section a { color: var(--blue); }
+  .legal-section a:hover { text-decoration: none; }
+  .definition-term { font-weight: 700; color: var(--navy); }
+  .legal-section-highlight { background: var(--gray-100); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+  .legal-section-highlight p { margin-bottom: 0; font-size: 0.875rem; }
+
+  /* PLAN TABLE */
+  .plan-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+  .plan-table th { background: var(--navy); color: var(--white); text-align: left; padding: 0.75rem 1rem; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .plan-table td { padding: 0.875rem 1rem; border-bottom: 1px solid var(--gray-200); color: var(--gray-700); vertical-align: top; line-height: 1.55; }
+  .plan-table tr:nth-child(even) td { background: var(--gray-100); }
+  .plan-table tr:last-child td { border-bottom: none; }
+  .plan-table td:first-child { font-weight: 600; color: var(--navy); }
+  .check { color: var(--aqua); font-weight: 700; }
+  .dash { color: var(--gray-300); }
+
+  .footer { background: var(--navy); padding: 4rem 2rem 2rem; color: rgba(255,255,255,0.5); border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+
+  @media (max-width: 1024px) {
+    .legal-layout { grid-template-columns: 1fr; }
+    .legal-toc { display: none; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="#">Resources</a>
+      <a href="06-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<div class="legal-header">
+  <div class="legal-header-inner">
+    <div class="legal-breadcrumb"><a href="01-home.html">Home</a><span>/</span>Legal<span>/</span>Subscription Terms</div>
+    <h1 class="legal-title">Subscription Terms</h1>
+    <div class="legal-meta">
+      <div class="legal-meta-item"><strong>Effective Date:</strong> January 1, 2026</div>
+      <div class="legal-meta-item"><strong>Last Updated:</strong> March 1, 2026</div>
+      <div class="legal-meta-item"><strong>Governing Law:</strong> State of Arizona</div>
+    </div>
+  </div>
+</div>
+
+<div class="legal-layout">
+
+  <aside class="legal-toc">
+    <div class="toc-label">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#st1" class="active">1. Scope &amp; Applicability</a></li>
+      <li><a href="#st2">2. Subscription Plans</a></li>
+      <li><a href="#st3">3. Plan Features</a></li>
+      <li><a href="#st4">4. Billing &amp; Payment</a></li>
+      <li><a href="#st5">5. Free Trials</a></li>
+      <li><a href="#st6">6. Upgrades &amp; Downgrades</a></li>
+      <li><a href="#st7">7. Cancellation</a></li>
+      <li><a href="#st8">8. Refund Policy</a></li>
+      <li><a href="#st9">9. Platform Service Credits</a></li>
+      <li><a href="#st10">10. Usage Limits &amp; Fair Use</a></li>
+      <li><a href="#st11">11. Multi-Seat &amp; Enterprise</a></li>
+      <li><a href="#st12">12. Price Changes</a></li>
+      <li><a href="#st13">13. Suspension &amp; Termination</a></li>
+      <li><a href="#st14">14. Relationship to General Terms</a></li>
+      <li><a href="#st15">15. Contact &amp; Support</a></li>
+    </ul>
+    <hr class="toc-divider">
+    <div class="toc-other-label">Other Legal</div>
+    <div class="toc-other">
+      <a href="42-terms-of-service.html">Terms of Service</a>
+      <a href="43-privacy-policy.html">Privacy Policy</a>
+    </div>
+  </aside>
+
+  <article class="legal-content">
+
+    <div class="legal-intro">
+      <p><strong>These Subscription Terms govern all paid subscription plans offered by EHS Consulting Network, LLC.</strong> They supplement and should be read in conjunction with the general <a href="42-terms-of-service.html">Terms of Service</a>. In the event of a conflict, these Subscription Terms control with respect to subscription-related matters.</p>
+    </div>
+
+    <div class="legal-section" id="st1">
+      <div class="legal-section-num">Section 1</div>
+      <h2>Scope &amp; Applicability</h2>
+      <p>These Subscription Terms apply to all users who purchase or access a paid subscription plan through the EHSCN platform, including Client subscriptions (e.g., Starter, Professional, Enterprise) and Consultant Membership tiers.</p>
+      <p>A &ldquo;Subscription&rdquo; means a recurring payment arrangement that grants you access to specified platform features for a defined billing period. Subscriptions are separate from per-Engagement service fees, which are governed by the applicable Engagement agreement.</p>
+    </div>
+
+    <div class="legal-section" id="st2">
+      <div class="legal-section-num">Section 2</div>
+      <h2>Subscription Plans</h2>
+      <p>EHSCN offers the following subscription tiers for Clients. Current pricing is displayed in the platform at time of purchase and may be updated with notice as described in Section 12.</p>
+
+      <h3>Client Plans</h3>
+      <table class="plan-table">
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Billing</th>
+            <th>Active Jobs</th>
+            <th>Priority Matching</th>
+            <th>Dedicated CSM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Starter</td>
+            <td>Monthly or Annual</td>
+            <td>Up to 3</td>
+            <td><span class="dash">&mdash;</span></td>
+            <td><span class="dash">&mdash;</span></td>
+          </tr>
+          <tr>
+            <td>Professional</td>
+            <td>Monthly or Annual</td>
+            <td>Up to 15</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="dash">&mdash;</span></td>
+          </tr>
+          <tr>
+            <td>Enterprise</td>
+            <td>Annual (custom)</td>
+            <td>Unlimited</td>
+            <td><span class="check">&#10003;</span></td>
+            <td><span class="check">&#10003;</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Consultant Membership Tiers</h3>
+      <table class="plan-table">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Billing</th>
+            <th>Profile Visibility</th>
+            <th>Direct Invitations</th>
+            <th>Platform Fee Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Basic (Free)</td>
+            <td>&mdash;</td>
+            <td>Standard</td>
+            <td><span class="dash">&mdash;</span></td>
+            <td>Standard</td>
+          </tr>
+          <tr>
+            <td>Pro Member</td>
+            <td>Monthly or Annual</td>
+            <td>Enhanced</td>
+            <td><span class="check">&#10003;</span></td>
+            <td>Reduced</td>
+          </tr>
+          <tr>
+            <td>Elite Member</td>
+            <td>Annual</td>
+            <td>Priority Placement</td>
+            <td><span class="check">&#10003;</span></td>
+            <td>Lowest Available</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Full feature comparisons and current pricing are available on the <a href="#">Pricing page</a>.</p>
+    </div>
+
+    <div class="legal-section" id="st3">
+      <div class="legal-section-num">Section 3</div>
+      <h2>Plan Features</h2>
+      <p>Features included in each subscription plan are described in the plan description at time of purchase and in your account dashboard. EHSCN reserves the right to:</p>
+      <ul>
+        <li>Add new features to any plan at any time without additional charge;</li>
+        <li>Remove features from a plan with at least 60 days&rsquo; prior written notice for paid subscribers;</li>
+        <li>Modify feature functionality in ways that do not materially reduce the core value of the plan.</li>
+      </ul>
+      <p>Access to features is limited to the account holder and authorized users within the same organization account. Features may not be transferred, resold, or shared with external parties.</p>
+    </div>
+
+    <div class="legal-section" id="st4">
+      <div class="legal-section-num">Section 4</div>
+      <h2>Billing &amp; Payment</h2>
+      <h3>Recurring Billing</h3>
+      <p>Subscriptions are billed on a recurring basis (monthly or annually) on the same day each billing period, beginning on the date you first subscribe. By subscribing, you authorize EHSCN to charge your payment method on file automatically at the start of each billing period.</p>
+      <h3>Annual Subscriptions</h3>
+      <p>Annual subscriptions are billed in full at the start of the annual term. Annual plans are generally offered at a discounted rate compared to the equivalent monthly billing. Annual subscriptions are non-refundable except as described in Section 8.</p>
+      <h3>Failed Payments</h3>
+      <p>If a payment fails, EHSCN will attempt to retry the charge up to three times over a 10-day period. If payment is not collected within this period, your subscription may be downgraded or suspended. You will receive email notifications for each failed attempt and be given the opportunity to update your payment method.</p>
+      <h3>Taxes</h3>
+      <p>Subscription prices are exclusive of applicable taxes, including sales tax, VAT, or GST where required by law. You are responsible for any taxes applicable to your subscription.</p>
+    </div>
+
+    <div class="legal-section" id="st5">
+      <div class="legal-section-num">Section 5</div>
+      <h2>Free Trials</h2>
+      <p>EHSCN may offer free trials of paid subscription plans. Unless you cancel before the end of the free trial period, your subscription will automatically convert to a paid subscription and your payment method will be charged at the applicable subscription rate.</p>
+      <p>Free trials are available to new subscribers only. EHSCN reserves the right to determine eligibility for free trials and to modify or discontinue trial offers at any time. Only one free trial per organization per plan type.</p>
+    </div>
+
+    <div class="legal-section" id="st6">
+      <div class="legal-section-num">Section 6</div>
+      <h2>Upgrades &amp; Downgrades</h2>
+      <h3>Upgrades</h3>
+      <p>You may upgrade your subscription plan at any time. Upgrades take effect immediately, and you will be charged a prorated amount for the remainder of your current billing period at the higher plan rate.</p>
+      <h3>Downgrades</h3>
+      <p>You may downgrade your plan at any time. Downgrades take effect at the start of the next billing period. You will retain access to your current plan features until the end of the period. EHSCN is not responsible for any data loss resulting from plan downgrades (e.g., if active job postings exceed the lower plan&rsquo;s limit).</p>
+      <h3>Plan Changes at Renewal</h3>
+      <p>If you change plans within 7 days of your renewal date, the change will take effect at the following renewal period. You will be notified of this delay at the time of your change request.</p>
+    </div>
+
+    <div class="legal-section" id="st7">
+      <div class="legal-section-num">Section 7</div>
+      <h2>Cancellation</h2>
+      <p>You may cancel your subscription at any time by navigating to Account Settings &gt; Subscription &gt; Cancel Plan, or by contacting support at <a href="mailto:support@ehsconsultingnetwork.com">support@ehsconsultingnetwork.com</a>.</p>
+      <p>Upon cancellation:</p>
+      <ul>
+        <li>Your subscription will remain active until the end of the current billing period;</li>
+        <li>You will not be charged for subsequent periods;</li>
+        <li>Access to paid features will end at the conclusion of the current period;</li>
+        <li>Existing data will be retained in read-only format for 90 days following cancellation, after which it may be deleted;</li>
+        <li>Any active Engagements will continue to be governed by the applicable Engagement agreement regardless of subscription status.</li>
+      </ul>
+      <div class="legal-section-highlight">
+        <p>Cancellation of a subscription does not cancel active Engagements or relieve you of payment obligations for services already rendered.</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="st8">
+      <div class="legal-section-num">Section 8</div>
+      <h2>Refund Policy</h2>
+      <h3>Monthly Subscriptions</h3>
+      <p>Monthly subscriptions are generally non-refundable. If you cancel a monthly subscription, you will retain access through the end of the current billing period with no further charges. No partial-month refunds are issued.</p>
+      <h3>Annual Subscriptions</h3>
+      <p>Annual subscriptions may be refunded on a prorated basis within 30 days of the initial annual purchase or renewal, if the subscriber has not used the platform in a manner that would constitute material use of the subscription benefits. After 30 days, annual subscriptions are non-refundable except where required by applicable law.</p>
+      <h3>Extenuating Circumstances</h3>
+      <p>Refund requests based on extenuating circumstances (e.g., documented medical emergency, company closure) are evaluated on a case-by-case basis. Submit requests to <a href="mailto:billing@ehsconsultingnetwork.com">billing@ehsconsultingnetwork.com</a> with supporting documentation.</p>
+      <h3>Exceptions</h3>
+      <p>No refunds are issued for: (a) partial periods following plan downgrades; (b) periods where the account was suspended for Terms violations; or (c) free trial conversions if the trial was used to access significant platform value.</p>
+    </div>
+
+    <div class="legal-section" id="st9">
+      <div class="legal-section-num">Section 9</div>
+      <h2>Platform Service Credits</h2>
+      <p>If the EHSCN platform experiences unplanned downtime affecting paid subscribers in excess of the service level targets described in our Service Level Agreement (SLA), eligible subscribers may receive service credits applied to their next billing period.</p>
+      <p>Service credits:</p>
+      <ul>
+        <li>Are calculated based on the duration and severity of the outage;</li>
+        <li>Are the sole remedy for service availability failures;</li>
+        <li>Do not constitute a cash refund;</li>
+        <li>Are not transferable or redeemable for cash;</li>
+        <li>Must be claimed within 30 days of the qualifying incident.</li>
+      </ul>
+      <p>To request a service credit, contact <a href="mailto:support@ehsconsultingnetwork.com">support@ehsconsultingnetwork.com</a> with the date, time, and description of the service disruption.</p>
+    </div>
+
+    <div class="legal-section" id="st10">
+      <div class="legal-section-num">Section 10</div>
+      <h2>Usage Limits &amp; Fair Use</h2>
+      <p>Each subscription plan includes defined usage limits (e.g., number of active job postings, API calls, document storage). You may not circumvent usage limits through technical means or by creating multiple accounts.</p>
+      <p>If your usage materially exceeds your plan limits on a recurring basis, EHSCN may: (a) notify you and request an upgrade; (b) apply overage charges as specified in your plan; or (c) temporarily restrict access until usage returns to plan limits.</p>
+      <p>Automated access, scraping, or bulk API use beyond platform-supported workflows requires prior written authorization. Unauthorized automated use may result in immediate account suspension.</p>
+    </div>
+
+    <div class="legal-section" id="st11">
+      <div class="legal-section-num">Section 11</div>
+      <h2>Multi-Seat &amp; Enterprise Accounts</h2>
+      <p>Enterprise plans and multi-seat licenses are governed by a separate Enterprise Agreement, which takes precedence over these Subscription Terms where they conflict. Enterprise customers should consult their account agreement for specific terms regarding:</p>
+      <ul>
+        <li>Seat definitions and user access management;</li>
+        <li>Data processing agreements and security requirements;</li>
+        <li>Custom SLA commitments;</li>
+        <li>Dedicated support and customer success arrangements;</li>
+        <li>Volume pricing and annual true-up processes.</li>
+      </ul>
+      <p>To inquire about Enterprise terms, contact your account executive or email <a href="mailto:enterprise@ehsconsultingnetwork.com">enterprise@ehsconsultingnetwork.com</a>.</p>
+    </div>
+
+    <div class="legal-section" id="st12">
+      <div class="legal-section-num">Section 12</div>
+      <h2>Price Changes</h2>
+      <p>EHSCN may modify subscription pricing at any time. For existing subscribers:</p>
+      <ul>
+        <li>Price increases will be communicated via email at least <strong>60 days before taking effect</strong>;</li>
+        <li>Your subscription will continue at the current price until your next renewal date following the effective date of the price change;</li>
+        <li>If you do not wish to pay the new price, you may cancel your subscription before the renewal date at which the new price takes effect;</li>
+        <li>Continued use of the subscription after the new price takes effect constitutes your acceptance of the new pricing.</li>
+      </ul>
+      <p>Annual subscribers who have prepaid will not be subject to price increases until their next annual renewal.</p>
+    </div>
+
+    <div class="legal-section" id="st13">
+      <div class="legal-section-num">Section 13</div>
+      <h2>Suspension &amp; Termination by EHSCN</h2>
+      <p>EHSCN may suspend or terminate your subscription without refund if you:</p>
+      <ul>
+        <li>Violate these Subscription Terms or the general Terms of Service;</li>
+        <li>Engage in fraudulent activity or misrepresent your identity or organization;</li>
+        <li>Fail to pay subscription fees after the cure period described in Section 4;</li>
+        <li>Use the platform in a manner that could harm other users, Consultants, or EHSCN;</li>
+        <li>Attempt to circumvent platform fees or engage in unauthorized off-platform transactions.</li>
+      </ul>
+      <p>In the event of termination for cause, EHSCN will provide written notice where practicable. You remain liable for any outstanding fees and for obligations under active Engagements.</p>
+    </div>
+
+    <div class="legal-section" id="st14">
+      <div class="legal-section-num">Section 14</div>
+      <h2>Relationship to General Terms of Service</h2>
+      <p>These Subscription Terms are incorporated into and form part of the EHSCN <a href="42-terms-of-service.html">Terms of Service</a>. All provisions of the general Terms of Service, including those regarding disclaimers, limitation of liability, indemnification, and dispute resolution, apply equally to subscription-related matters.</p>
+      <p>Where these Subscription Terms expressly conflict with the general Terms of Service on a subscription-specific matter, these Subscription Terms will control. In all other respects, the general Terms of Service govern.</p>
+    </div>
+
+    <div class="legal-section" id="st15">
+      <div class="legal-section-num">Section 15</div>
+      <h2>Contact &amp; Support</h2>
+      <p>For billing questions, cancellation requests, or subscription support:</p>
+      <div style="background:var(--gray-100); border-radius:12px; padding:1.5rem 2rem; margin-top:1rem;">
+        <p style="margin-bottom:0.4rem;"><strong>Billing Support</strong></p>
+        <p style="margin-bottom:0.4rem;"><a href="mailto:billing@ehsconsultingnetwork.com">billing@ehsconsultingnetwork.com</a></p>
+        <p style="margin-bottom:0.4rem;">(602) 555-0191 &middot; Monday&ndash;Friday, 8am&ndash;6pm MST</p>
+        <p style="margin-bottom:0.4rem;"><strong>General Support:</strong> <a href="mailto:support@ehsconsultingnetwork.com">support@ehsconsultingnetwork.com</a></p>
+        <p><strong>Enterprise Accounts:</strong> <a href="mailto:enterprise@ehsconsultingnetwork.com">enterprise@ehsconsultingnetwork.com</a></p>
+      </div>
+      <p style="margin-top:1rem;">You may also manage your subscription at any time from your <a href="#">Account Settings</a>.</p>
+    </div>
+
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Safety Audits</a></li>
+          <li><a href="#">Training</a></li>
+          <li><a href="#">Policy Development</a></li>
+          <li><a href="#">Risk Management</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="06-about.html">About Us</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="39-media-kit.html">Media Kit</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="42-terms-of-service.html">Terms of Service</a></li>
+          <li><a href="43-privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="44-subscription-terms.html">Subscription Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms</a>
+        <a href="43-privacy-policy.html">Privacy</a>
+        <a href="38-careers.html">Careers</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.legal-section');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-80px 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

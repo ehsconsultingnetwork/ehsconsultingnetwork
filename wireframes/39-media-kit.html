@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Kit — EHS Consulting Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+
+  :root {
+    --navy: #0d1a33; --navy-light: #132B4F;
+    --blue: #2d80b9; --blue-light: #3a92cc;
+    --aqua: #36c6aa; --aqua-light: #4dd4b8;
+    --amber: #E8913A; --amber-light: #F2A94B;
+    --cream: #FAF7F2; --white: #FFFFFF;
+    --gray-100: #F5F5F7; --gray-200: #E8E8EC;
+    --gray-300: #D1D1D6; --gray-500: #8E8E93;
+    --gray-700: #48484A; --gray-900: #1C1C1E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
+    --max-width: 1240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,29,58,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 72px; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
+  .nav-cta-outline { border: 1px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+  .nav-cta-primary { background: var(--amber); color: var(--white); border: 1px solid var(--amber); }
+  .nav-cta-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .hero { position: relative; padding: 160px 2rem 100px; background: linear-gradient(165deg, var(--navy) 0%, #0E2547 45%, var(--navy-light) 100%); text-align: center; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(54,198,170,0.12) 0%, transparent 70%); }
+  .hero-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 1rem; border-radius: 100px; background: rgba(54,198,170,0.1); border: 1px solid rgba(54,198,170,0.2); color: var(--aqua); font-size: 0.8rem; font-weight: 500; margin-bottom: 2rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 600; color: var(--white); line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: italic; background: linear-gradient(135deg, var(--aqua), var(--blue-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.15rem; color: rgba(255,255,255,0.6); line-height: 1.65; max-width: 540px; margin: 0 auto 2.5rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 10px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; }
+  .btn-primary { background: var(--amber); color: var(--white); box-shadow: 0 4px 24px rgba(232,145,58,0.25); }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+  .btn-secondary { background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid rgba(255,255,255,0.15); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.14); }
+  .btn-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .btn-outline:hover { background: var(--blue); color: var(--white); }
+  .btn-arrow { transition: transform 0.2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  .section-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 600; color: var(--navy); line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .section-sub { font-size: 1.05rem; color: var(--gray-500); line-height: 1.65; }
+
+  .media-section { padding: 5rem 2rem; }
+  .media-section:nth-child(even) { background: var(--gray-100); }
+  .media-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-header { margin-bottom: 3rem; }
+
+  /* LOGOS */
+  .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .logo-card { border-radius: 16px; overflow: hidden; border: 1px solid var(--gray-200); }
+  .logo-preview { padding: 3rem 2rem; display: flex; align-items: center; justify-content: center; min-height: 160px; }
+  .logo-preview-dark { background: var(--navy); }
+  .logo-preview-light { background: var(--white); }
+  .logo-preview-gray { background: var(--gray-100); }
+  .logo-info { padding: 1.25rem 1.5rem; background: var(--white); border-top: 1px solid var(--gray-200); display: flex; justify-content: space-between; align-items: center; }
+  .logo-name { font-size: 0.85rem; font-weight: 600; color: var(--gray-900); }
+  .logo-formats { font-size: 0.75rem; color: var(--gray-500); margin-top: 0.2rem; }
+  .logo-dl { font-size: 0.82rem; font-weight: 600; color: var(--blue); text-decoration: none; display: flex; align-items: center; gap: 0.3rem; }
+  .logo-dl:hover { color: var(--navy); }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .color-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--gray-200); }
+  .color-swatch { height: 120px; }
+  .color-info { padding: 1rem; background: var(--white); }
+  .color-name { font-size: 0.85rem; font-weight: 600; color: var(--gray-900); margin-bottom: 0.3rem; }
+  .color-hex { font-size: 0.8rem; color: var(--gray-500); font-family: monospace; }
+  .color-role { font-size: 0.72rem; color: var(--gray-500); margin-top: 0.2rem; }
+
+  /* TYPOGRAPHY */
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .type-card { background: var(--white); border-radius: 16px; padding: 2.5rem; border: 1px solid var(--gray-200); }
+  .type-sample { margin-bottom: 1.5rem; }
+  .type-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-500); margin-bottom: 0.75rem; }
+  .type-info { font-size: 0.85rem; color: var(--gray-500); line-height: 1.6; }
+  .type-info strong { color: var(--navy); }
+
+  /* BOILERPLATE */
+  .boilerplate-card { background: var(--gray-100); border-radius: 16px; padding: 2.5rem; border: 1px solid var(--gray-200); position: relative; }
+  .boilerplate-card p { font-size: 0.95rem; color: var(--gray-700); line-height: 1.75; }
+  .copy-btn { position: absolute; top: 1.5rem; right: 1.5rem; background: var(--white); border: 1px solid var(--gray-200); border-radius: 8px; padding: 0.4rem 0.85rem; font-size: 0.78rem; font-weight: 600; color: var(--blue); cursor: pointer; font-family: var(--font-body); transition: all 0.2s; }
+  .copy-btn:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+
+  /* PRESS CONTACT */
+  .press-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .press-card { background: var(--white); border-radius: 16px; padding: 2.5rem; border: 1px solid var(--gray-200); }
+  .press-card h3 { font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 1.25rem; }
+  .press-detail { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--gray-700); margin-bottom: 0.85rem; }
+  .press-icon { width: 34px; height: 34px; border-radius: 8px; background: rgba(45,128,185,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+  .press-card a { color: var(--blue); text-decoration: none; }
+  .press-card a:hover { text-decoration: underline; }
+
+  .guidelines-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .guidelines-list li { display: flex; gap: 1rem; align-items: flex-start; background: var(--white); border-radius: 12px; padding: 1.25rem 1.5rem; border: 1px solid var(--gray-200); }
+  .guide-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .guide-icon.do { background: rgba(54,198,170,0.12); }
+  .guide-icon.dont { background: rgba(232,145,58,0.12); }
+  .guide-text { font-size: 0.875rem; color: var(--gray-700); line-height: 1.55; }
+  .guide-text strong { display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem; }
+  .guide-text strong.do-label { color: var(--aqua); }
+  .guide-text strong.dont-label { color: var(--amber); }
+
+  .footer { background: var(--navy); padding: 4rem 2rem 2rem; color: rgba(255,255,255,0.5); border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .type-grid { grid-template-columns: 1fr; }
+    .press-grid { grid-template-columns: 1fr; }
+    .guidelines-list { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="#">Resources</a>
+      <a href="06-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Press &amp; Media</div>
+    <h1>EHSCN <em>Media Kit</em></h1>
+    <p class="hero-sub">Everything you need to accurately represent the EHS Consulting Network in print, digital, and broadcast media.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#logos" class="btn btn-primary">Download Assets <span class="btn-arrow">&rarr;</span></a>
+      <a href="#press-contact" class="btn btn-secondary">Press Contact</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="media-section" id="logos">
+  <div class="media-inner">
+    <div class="section-header">
+      <div class="section-label">Brand Assets</div>
+      <h2 class="section-title">Logo Downloads</h2>
+      <p class="section-sub" style="max-width:520px;">Available in SVG, PNG, and EPS formats. Use the version that provides the strongest contrast against your background.</p>
+    </div>
+    <div class="logo-grid">
+      <div class="logo-card">
+        <div class="logo-preview logo-preview-dark">
+          <img src="assets/EHS Logo White.png" alt="EHSCN White Logo" style="max-height:56px; max-width:220px; object-fit:contain;">
+        </div>
+        <div class="logo-info">
+          <div>
+            <div class="logo-name">Primary &mdash; White</div>
+            <div class="logo-formats">SVG &middot; PNG &middot; EPS</div>
+          </div>
+          <a href="#" class="logo-dl">&#8595; Download</a>
+        </div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-preview logo-preview-light" style="border-bottom:1px solid var(--gray-200);">
+          <!-- Navy logo on white -->
+          <div style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--navy); letter-spacing:-0.02em;">EHS<span style="color:var(--aqua);">CN</span></div>
+        </div>
+        <div class="logo-info">
+          <div>
+            <div class="logo-name">Primary &mdash; Dark</div>
+            <div class="logo-formats">SVG &middot; PNG &middot; EPS</div>
+          </div>
+          <a href="#" class="logo-dl">&#8595; Download</a>
+        </div>
+      </div>
+      <div class="logo-card">
+        <div class="logo-preview logo-preview-gray" style="border-bottom:1px solid var(--gray-200);">
+          <!-- Mark only -->
+          <div style="width:64px; height:64px; background:var(--navy); border-radius:14px; display:flex; align-items:center; justify-content:center;">
+            <span style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--aqua);">E</span>
+          </div>
+        </div>
+        <div class="logo-info">
+          <div>
+            <div class="logo-name">Icon / Favicon</div>
+            <div class="logo-formats">SVG &middot; PNG &middot; ICO</div>
+          </div>
+          <a href="#" class="logo-dl">&#8595; Download</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem; background:rgba(232,145,58,0.08); border:1px solid rgba(232,145,58,0.2); border-radius:12px; padding:1rem 1.5rem; display:flex; align-items:flex-start; gap:0.75rem;">
+      <span style="font-size:1.1rem;">&#9888;&#65039;</span>
+      <p style="font-size:0.85rem; color:var(--gray-700); line-height:1.55;">Do not alter logo colors, distort proportions, or place the logo on backgrounds with insufficient contrast. See brand guidelines below for full usage rules.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR PALETTE -->
+<section class="media-section" id="colors">
+  <div class="media-inner">
+    <div class="section-header">
+      <div class="section-label">Visual Identity</div>
+      <h2 class="section-title">Color Palette</h2>
+      <p class="section-sub" style="max-width:480px;">Our palette is built on trust, clarity, and environmental responsibility. Navy anchors authority; aqua signals partnership and growth.</p>
+    </div>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#0d1a33;"></div>
+        <div class="color-info">
+          <div class="color-name">Navy</div>
+          <div class="color-hex">#0d1a33</div>
+          <div class="color-role">Primary brand color</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#2d80b9;"></div>
+        <div class="color-info">
+          <div class="color-name">Blue</div>
+          <div class="color-hex">#2d80b9</div>
+          <div class="color-role">Interactive / links</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#36c6aa;"></div>
+        <div class="color-info">
+          <div class="color-name">Aqua</div>
+          <div class="color-hex">#36c6aa</div>
+          <div class="color-role">Accent / highlights</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#E8913A;"></div>
+        <div class="color-info">
+          <div class="color-name">Amber</div>
+          <div class="color-hex">#E8913A</div>
+          <div class="color-role">CTA / conversion</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FAF7F2; border-bottom:1px solid #e8e8ec;"></div>
+        <div class="color-info">
+          <div class="color-name">Cream</div>
+          <div class="color-hex">#FAF7F2</div>
+          <div class="color-role">Background / warm neutral</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section class="media-section" id="typography">
+  <div class="media-inner">
+    <div class="section-header">
+      <div class="section-label">Typography</div>
+      <h2 class="section-title">Brand Fonts</h2>
+    </div>
+    <div class="type-grid">
+      <div class="type-card">
+        <div class="type-label">Display / Headlines</div>
+        <div class="type-sample">
+          <p style="font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:600; color:var(--navy); line-height:1.15; letter-spacing:-0.02em;">Playfair Display</p>
+          <p style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:400; color:var(--gray-500); margin-top:0.5rem; font-style:italic;">For impact. For trust. For headlines.</p>
+        </div>
+        <div class="type-info">
+          <strong>Playfair Display</strong> &mdash; Serif, editorial. Used for all primary headlines, section titles, and hero text. Weights: 400, 500, 600, 700. Available via Google Fonts.
+        </div>
+      </div>
+      <div class="type-card">
+        <div class="type-label">Body / UI</div>
+        <div class="type-sample">
+          <p style="font-family:'Montserrat',sans-serif; font-size:1.8rem; font-weight:600; color:var(--navy); letter-spacing:-0.01em;">Montserrat</p>
+          <p style="font-family:'Montserrat',sans-serif; font-size:1rem; font-weight:400; color:var(--gray-500); margin-top:0.5rem;">Clean, professional, highly legible.</p>
+        </div>
+        <div class="type-info">
+          <strong>Montserrat</strong> &mdash; Sans-serif, geometric. Used for body copy, UI labels, navigation, and captions. Weights: 300, 400, 500, 600, 700.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND GUIDELINES -->
+<section class="media-section" id="guidelines">
+  <div class="media-inner">
+    <div class="section-header">
+      <div class="section-label">Brand Guidelines</div>
+      <h2 class="section-title">Logo Usage Rules</h2>
+      <p class="section-sub" style="max-width:520px;">Follow these guidelines to ensure consistent representation of the EHSCN brand across all media.</p>
+    </div>
+    <ul class="guidelines-list">
+      <li>
+        <div class="guide-icon do">&#10003;</div>
+        <div class="guide-text"><strong class="do-label">Do</strong>Use the white logo on dark backgrounds (navy, dark photography).</div>
+      </li>
+      <li>
+        <div class="guide-icon do">&#10003;</div>
+        <div class="guide-text"><strong class="do-label">Do</strong>Maintain clear space equal to the height of the &ldquo;E&rdquo; around all sides of the logo.</div>
+      </li>
+      <li>
+        <div class="guide-icon do">&#10003;</div>
+        <div class="guide-text"><strong class="do-label">Do</strong>Use the dark logo on light or white backgrounds for maximum legibility.</div>
+      </li>
+      <li>
+        <div class="guide-icon do">&#10003;</div>
+        <div class="guide-text"><strong class="do-label">Do</strong>Refer to the company as &ldquo;EHS Consulting Network&rdquo; or &ldquo;EHSCN&rdquo; on first reference.</div>
+      </li>
+      <li>
+        <div class="guide-icon dont">&#10007;</div>
+        <div class="guide-text"><strong class="dont-label">Don&rsquo;t</strong>Alter logo colors, add drop shadows, or apply gradients to the mark.</div>
+      </li>
+      <li>
+        <div class="guide-icon dont">&#10007;</div>
+        <div class="guide-text"><strong class="dont-label">Don&rsquo;t</strong>Stretch, skew, or change the proportions of the logo in any way.</div>
+      </li>
+      <li>
+        <div class="guide-icon dont">&#10007;</div>
+        <div class="guide-text"><strong class="dont-label">Don&rsquo;t</strong>Place the logo on busy photography or backgrounds with insufficient contrast.</div>
+      </li>
+      <li>
+        <div class="guide-icon dont">&#10007;</div>
+        <div class="guide-text"><strong class="dont-label">Don&rsquo;t</strong>Use outdated logos or create your own versions of the EHSCN mark.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- BOILERPLATE -->
+<section class="media-section" id="boilerplate">
+  <div class="media-inner">
+    <div class="section-header">
+      <div class="section-label">For Press Releases</div>
+      <h2 class="section-title">Company Boilerplate</h2>
+      <p class="section-sub" style="max-width:520px;">Use this standard description when writing about or quoting EHSCN in media coverage.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1.5rem;">
+      <div class="boilerplate-card">
+        <div class="type-label" style="margin-bottom:1rem;">Long Version (100 words)</div>
+        <button class="copy-btn">Copy</button>
+        <p>EHS Consulting Network (EHSCN) is the leading on-demand marketplace connecting organizations with vetted environmental, health, and safety (EHS) professionals. Founded to address the critical shortage of accessible safety expertise, EHSCN enables businesses of all sizes to find, hire, and manage certified EHS consultants for audits, training, policy development, risk management, and ongoing compliance programs. With over 500 credentialed professionals across all 50 states, EHSCN helps clients reduce workplace incidents, maintain regulatory compliance, and build sustainable safety cultures &mdash; faster and more cost-effectively than traditional consulting firms. Headquartered in Phoenix, Arizona.</p>
+      </div>
+      <div class="boilerplate-card">
+        <div class="type-label" style="margin-bottom:1rem;">Short Version (40 words)</div>
+        <button class="copy-btn">Copy</button>
+        <p>EHS Consulting Network (EHSCN) is an on-demand marketplace connecting organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide. With 500+ credentialed consultants across all 50 states, EHSCN makes expert EHS support accessible and affordable for every industry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS CONTACT -->
+<section class="media-section" id="press-contact">
+  <div class="media-inner">
+    <div class="section-header">
+      <div class="section-label">Media Inquiries</div>
+      <h2 class="section-title">Press Contact</h2>
+      <p class="section-sub" style="max-width:480px;">For press inquiries, interview requests, or additional assets, please reach out directly.</p>
+    </div>
+    <div class="press-grid">
+      <div class="press-card">
+        <h3>Media Relations</h3>
+        <div class="press-detail">
+          <div class="press-icon">&#128100;</div>
+          <div>
+            <div style="font-weight:600; color:var(--navy);">Communications Team</div>
+            <div style="font-size:0.82rem; color:var(--gray-500);">EHS Consulting Network</div>
+          </div>
+        </div>
+        <div class="press-detail">
+          <div class="press-icon">&#128231;</div>
+          <a href="mailto:press@ehsconsultingnetwork.com">press@ehsconsultingnetwork.com</a>
+        </div>
+        <div class="press-detail">
+          <div class="press-icon">&#128222;</div>
+          <span>(602) 555-0180</span>
+        </div>
+        <div class="press-detail">
+          <div class="press-icon">&#9201;</div>
+          <span>Response within 4 business hours</span>
+        </div>
+      </div>
+      <div class="press-card">
+        <h3>Quick Links</h3>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <a href="#logos" style="display:flex; align-items:center; gap:0.75rem; padding:0.875rem 1rem; background:var(--gray-100); border-radius:10px; text-decoration:none; font-size:0.875rem; font-weight:500; color:var(--navy); transition:background 0.2s;">
+            <span>&#128230;</span> Download Logo Package (.zip)
+          </a>
+          <a href="#" style="display:flex; align-items:center; gap:0.75rem; padding:0.875rem 1rem; background:var(--gray-100); border-radius:10px; text-decoration:none; font-size:0.875rem; font-weight:500; color:var(--navy); transition:background 0.2s;">
+            <span>&#128444;&#65039;</span> Executive Headshots
+          </a>
+          <a href="#" style="display:flex; align-items:center; gap:0.75rem; padding:0.875rem 1rem; background:var(--gray-100); border-radius:10px; text-decoration:none; font-size:0.875rem; font-weight:500; color:var(--navy); transition:background 0.2s;">
+            <span>&#128202;</span> EHSCN Fact Sheet (PDF)
+          </a>
+          <a href="#" style="display:flex; align-items:center; gap:0.75rem; padding:0.875rem 1rem; background:var(--gray-100); border-radius:10px; text-decoration:none; font-size:0.875rem; font-weight:500; color:var(--navy); transition:background 0.2s;">
+            <span>&#128222;</span> Book a Spokesperson Interview
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Safety Audits</a></li>
+          <li><a href="#">Training</a></li>
+          <li><a href="#">Policy Development</a></li>
+          <li><a href="#">Risk Management</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="06-about.html">About Us</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="39-media-kit.html">Media Kit</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="42-terms-of-service.html">Terms of Service</a></li>
+          <li><a href="43-privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="44-subscription-terms.html">Subscription Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms</a>
+        <a href="43-privacy-policy.html">Privacy</a>
+        <a href="38-careers.html">Careers</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

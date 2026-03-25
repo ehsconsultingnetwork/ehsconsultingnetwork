@@ -4,15 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How It Works — EHSCN</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+</style>
 <style>
   :root {
-    --navy: #0B1D3A;
+    --navy: #0d1a33;
     --navy-light: #132B4F;
-    --teal: #1A6B6A;
-    --teal-light: #2A8F8E;
-    --aqua: #3BBFBF;
+    --blue: #2d80b9;
+    --blue-light: #3a92cc;
+    --aqua: #36c6aa;
+    --aqua-light: #4dd4b8;
     --amber: #E8913A;
     --amber-light: #F2A94B;
     --cream: #FAF7F2;
@@ -24,7 +30,7 @@
     --gray-700: #48484A;
     --gray-900: #1C1C1E;
     --font-display: 'Playfair Display', Georgia, serif;
-    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
     --max-width: 1240px;
   }
 
@@ -106,7 +112,7 @@
   /* ─── SECTION UTILITIES ─── */
   .section-label {
     font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--teal); margin-bottom: 1rem;
+    letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1rem;
   }
   .section-title {
     font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
@@ -170,7 +176,7 @@
   }
   .hero h1 em {
     font-style: italic;
-    background: linear-gradient(135deg, var(--aqua), var(--teal-light));
+    background: linear-gradient(135deg, var(--aqua), var(--blue-light));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .hero-sub {
@@ -291,7 +297,7 @@
     font-family: var(--font-body);
   }
   .mock-chip-active {
-    background: rgba(59,191,191,0.15); color: var(--teal); border: 1px solid rgba(59,191,191,0.3);
+    background: rgba(59,191,191,0.15); color: var(--blue); border: 1px solid rgba(59,191,191,0.3);
   }
   .mock-chip-inactive {
     background: var(--gray-100); color: var(--gray-500); border: 1px solid var(--gray-200);
@@ -323,7 +329,7 @@
   }
   .mock-avatar {
     width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
-    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
     display: flex; align-items: center; justify-content: center;
     font-size: 1rem;
   }
@@ -402,7 +408,7 @@
   }
   .step-num-label {
     font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.08em; color: var(--teal);
+    letter-spacing: 0.08em; color: var(--blue);
   }
   .step-title {
     font-family: var(--font-display); font-size: clamp(1.75rem, 2.5vw, 2.4rem);
@@ -451,7 +457,7 @@
   }
   .why-card::before {
     content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--teal), var(--aqua));
+    background: linear-gradient(90deg, var(--blue), var(--aqua));
     opacity: 0; transition: opacity 0.3s;
   }
   .why-card:hover {
@@ -518,7 +524,7 @@
   }
   .table-cell.ehscn-cell {
     background: rgba(59,191,191,0.03);
-    color: var(--teal); font-weight: 600;
+    color: var(--blue); font-weight: 600;
   }
   .table-cell.trad-cell { color: var(--gray-500); }
   .check-yes {
@@ -578,7 +584,7 @@
   .testimonial-person { display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
   .testimonial-avatar {
     width: 56px; height: 56px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
     display: flex; align-items: center; justify-content: center;
     font-size: 1.4rem; border: 2px solid rgba(255,255,255,0.1);
   }
@@ -598,7 +604,7 @@
   /* ─── CTA BANNER ─── */
   .cta-banner {
     padding: 6rem 2rem;
-    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
     text-align: center; position: relative; overflow: hidden;
   }
   .cta-banner::before {
@@ -699,7 +705,7 @@
 <!-- ─── NAV ─── -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
     <div class="nav-links">
       <a href="02-services.html">Services</a>
       <a href="04-industries.html">Industries</a>
@@ -885,7 +891,7 @@
       <!-- Visual -->
       <div class="step-visual reveal">
         <div class="step-visual-card visual-step3">
-          <div style="width:100%; font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal); margin-bottom:0.75rem;">Your Deliverables</div>
+          <div style="width:100%; font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--blue); margin-bottom:0.75rem;">Your Deliverables</div>
           <div class="mock-deliverable">
             <div class="mock-deliverable-icon icon-green">&#128203;</div>
             <div class="mock-deliverable-info">
@@ -1086,7 +1092,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+        <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
         <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
       </div>
       <div>

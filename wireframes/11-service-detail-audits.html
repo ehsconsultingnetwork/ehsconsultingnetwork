@@ -4,15 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Safety Audits & Inspections — EHSCN</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+</style>
 <style>
   :root {
-    --navy: #0B1D3A;
+    --navy: #0d1a33;
     --navy-light: #132B4F;
-    --teal: #1A6B6A;
-    --teal-light: #2A8F8E;
-    --aqua: #3BBFBF;
+    --blue: #2d80b9;
+    --blue-light: #3a92cc;
+    --aqua: #36c6aa;
+    --aqua-light: #4dd4b8;
     --amber: #E8913A;
     --amber-light: #F2A94B;
     --cream: #FAF7F2;
@@ -24,7 +30,7 @@
     --gray-700: #48484A;
     --gray-900: #1C1C1E;
     --font-display: 'Playfair Display', Georgia, serif;
-    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
     --max-width: 1240px;
   }
 
@@ -154,10 +160,10 @@
   }
   .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); }
   .btn-teal {
-    background: var(--teal); color: var(--white);
+    background: var(--blue); color: var(--white);
     box-shadow: 0 4px 16px rgba(26,107,106,0.2);
   }
-  .btn-teal:hover { background: var(--teal-light); transform: translateY(-2px); }
+  .btn-teal:hover { background: var(--blue-light); transform: translateY(-2px); }
   .btn-arrow { transition: transform 0.2s; }
   .btn:hover .btn-arrow { transform: translateX(3px); }
 
@@ -180,7 +186,7 @@
   /* ─── SHARED SECTION STYLES ─── */
   .section-label {
     font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--teal); margin-bottom: 0.75rem;
+    letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.75rem;
   }
   .section-title {
     font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.65rem);
@@ -209,7 +215,7 @@
   }
   .audit-card::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--teal), var(--aqua));
+    background: linear-gradient(90deg, var(--blue), var(--aqua));
     opacity: 0; transition: opacity 0.3s;
   }
   .audit-card:hover {
@@ -237,12 +243,12 @@
   .audit-tag {
     font-size: 0.72rem; font-weight: 500; padding: 0.25rem 0.65rem;
     border-radius: 100px; background: rgba(26,107,106,0.07);
-    color: var(--teal); border: 1px solid rgba(26,107,106,0.12);
+    color: var(--blue); border: 1px solid rgba(26,107,106,0.12);
     letter-spacing: 0.02em;
   }
   .audit-link {
     display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size: 0.875rem; font-weight: 600; color: var(--teal);
+    font-size: 0.875rem; font-weight: 600; color: var(--blue);
     text-decoration: none; transition: gap 0.2s;
     margin-top: auto;
   }
@@ -262,7 +268,7 @@
   .timeline::before {
     content: ''; position: absolute; left: 39px; top: 32px; bottom: 32px;
     width: 2px;
-    background: linear-gradient(180deg, var(--teal) 0%, var(--aqua) 50%, rgba(59,191,191,0.15) 100%);
+    background: linear-gradient(180deg, var(--blue) 0%, var(--aqua) 50%, rgba(59,191,191,0.15) 100%);
   }
   .timeline-step {
     display: grid; grid-template-columns: 80px 1fr; gap: 2rem;
@@ -278,7 +284,7 @@
     box-shadow: 0 4px 20px rgba(11,29,58,0.2);
   }
   .timeline-step.active .timeline-num {
-    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
     box-shadow: 0 4px 24px rgba(26,107,106,0.3);
   }
   .timeline-content {
@@ -302,7 +308,7 @@
   }
   .timeline-detail-item {
     display: flex; align-items: center; gap: 0.4rem;
-    font-size: 0.78rem; color: var(--teal); font-weight: 500;
+    font-size: 0.78rem; color: var(--blue); font-weight: 500;
   }
   .timeline-detail-item::before {
     content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--aqua); flex-shrink: 0;
@@ -372,7 +378,7 @@
   .pricing-header .section-sub { margin: 0 auto; }
   .pricing-note {
     display: inline-flex; align-items: center; gap: 0.5rem;
-    font-size: 0.82rem; color: var(--teal); font-weight: 500;
+    font-size: 0.82rem; color: var(--blue); font-weight: 500;
     background: rgba(26,107,106,0.07); border: 1px solid rgba(26,107,106,0.12);
     padding: 0.4rem 1rem; border-radius: 100px; margin-top: 1rem;
   }
@@ -407,7 +413,7 @@
   }
   .pricing-tier {
     font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--teal); margin-bottom: 0.75rem;
+    letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.75rem;
   }
   .pricing-card.featured .pricing-tier { color: var(--aqua); }
   .pricing-name {
@@ -450,7 +456,7 @@
   .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.6); }
   .pricing-features li::before {
     content: ''; width: 16px; height: 16px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
     flex-shrink: 0; margin-top: 2px;
     display: flex; align-items: center; justify-content: center;
     background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -462,12 +468,12 @@
     text-decoration: none; transition: all 0.25s ease; display: block;
   }
   .pricing-card:not(.featured) .btn-pricing {
-    background: rgba(26,107,106,0.08); color: var(--teal);
+    background: rgba(26,107,106,0.08); color: var(--blue);
     border: 1px solid rgba(26,107,106,0.2);
   }
   .pricing-card:not(.featured) .btn-pricing:hover {
-    background: var(--teal); color: var(--white);
-    border-color: var(--teal); transform: translateY(-1px);
+    background: var(--blue); color: var(--white);
+    border-color: var(--blue); transform: translateY(-1px);
   }
   .pricing-card.featured .btn-pricing {
     background: var(--amber); color: var(--white);
@@ -500,7 +506,7 @@
   }
   .related-card::after {
     content: '→'; position: absolute; bottom: 1.75rem; right: 1.75rem;
-    font-size: 1.1rem; color: var(--teal);
+    font-size: 1.1rem; color: var(--blue);
     opacity: 0; transform: translateX(-6px);
     transition: all 0.25s ease;
   }
@@ -524,13 +530,13 @@
   }
   .related-label {
     font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.08em; color: var(--teal);
+    letter-spacing: 0.08em; color: var(--blue);
   }
 
   /* ─── CTA SECTION ─── */
   .cta-section {
     padding: 6rem 2rem;
-    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
     position: relative; overflow: hidden;
   }
   .cta-section::before {
@@ -574,7 +580,7 @@
   }
   .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
     outline: none; background: var(--white);
-    border-color: var(--teal);
+    border-color: var(--blue);
     box-shadow: 0 0 0 3px rgba(26,107,106,0.08);
   }
   .form-group textarea { resize: vertical; min-height: 90px; }
@@ -661,7 +667,7 @@
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
     <div class="nav-links">
       <a href="02-services.html" class="active">Services</a>
       <a href="04-industries.html">Industries</a>
@@ -1162,7 +1168,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+        <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
         <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
       </div>
       <div>

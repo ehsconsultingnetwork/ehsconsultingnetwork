@@ -4,15 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Studies — EHSCN | Real Results for Real Companies</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+</style>
 <style>
   :root {
-    --navy: #0B1D3A;
+    --navy: #0d1a33;
     --navy-light: #132B4F;
-    --teal: #1A6B6A;
-    --teal-light: #2A8F8E;
-    --aqua: #3BBFBF;
+    --blue: #2d80b9;
+    --blue-light: #3a92cc;
+    --aqua: #36c6aa;
+    --aqua-light: #4dd4b8;
     --amber: #E8913A;
     --amber-light: #F2A94B;
     --cream: #FAF7F2;
@@ -37,7 +43,7 @@
     --chemical: #DB2777;
     --chemical-bg: rgba(219, 39, 119, 0.08);
     --font-display: 'Playfair Display', Georgia, serif;
-    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
     --max-width: 1240px;
   }
 
@@ -134,7 +140,7 @@
   }
   .hero h1 em {
     font-style: italic; color: var(--aqua);
-    background: linear-gradient(135deg, var(--aqua), var(--teal-light));
+    background: linear-gradient(135deg, var(--aqua), var(--blue-light));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .hero-sub {
@@ -158,12 +164,12 @@
 
   /* ─── STATS BANNER ─── */
   .stats-banner {
-    background: var(--teal);
+    background: var(--blue);
     position: relative; overflow: hidden;
   }
   .stats-banner::before {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(90deg, var(--teal) 0%, #1D7B7A 50%, var(--teal) 100%);
+    background: linear-gradient(90deg, var(--blue) 0%, #1D7B7A 50%, var(--blue) 100%);
   }
   .stats-banner::after {
     content: ''; position: absolute; inset: 0;
@@ -202,7 +208,7 @@
   .case-studies-inner { max-width: var(--max-width); margin: 0 auto; }
   .section-label {
     font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--teal); margin-bottom: 1rem;
+    letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1rem;
   }
   .section-title {
     font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
@@ -272,7 +278,7 @@
   }
   .cs-metric-label { font-size: 0.72rem; color: var(--gray-500); font-weight: 500; }
   .cs-read-link {
-    font-size: 0.85rem; font-weight: 600; color: var(--teal);
+    font-size: 0.85rem; font-weight: 600; color: var(--blue);
     text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
     transition: gap 0.2s, color 0.2s; white-space: nowrap;
   }
@@ -289,7 +295,7 @@
   .accent-construction { background: linear-gradient(90deg, var(--construction), #F59E0B); }
   .accent-manufacturing { background: linear-gradient(90deg, var(--manufacturing), #A855F7); }
   .accent-energy { background: linear-gradient(90deg, var(--energy), #F97316); }
-  .accent-healthcare { background: linear-gradient(90deg, var(--healthcare), var(--teal)); }
+  .accent-healthcare { background: linear-gradient(90deg, var(--healthcare), var(--blue)); }
   .accent-logistics { background: linear-gradient(90deg, var(--logistics), var(--aqua)); }
   .accent-chemical { background: linear-gradient(90deg, var(--chemical), #F43F5E); }
 
@@ -455,7 +461,7 @@
   .quote-attribution { display: flex; align-items: center; gap: 1rem; }
   .quote-avatar {
     width: 44px; height: 44px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
     display: flex; align-items: center; justify-content: center;
     font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
     color: var(--white);
@@ -466,7 +472,7 @@
   /* ─── CTA ─── */
   .cta {
     padding: 6rem 2rem;
-    background: linear-gradient(135deg, var(--teal) 0%, #0F3B3A 50%, var(--navy) 100%);
+    background: linear-gradient(135deg, var(--blue) 0%, #0F3B3A 50%, var(--navy) 100%);
     text-align: center; position: relative; overflow: hidden;
   }
   .cta::before {
@@ -573,7 +579,7 @@
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
     <div class="nav-links">
       <a href="02-services.html">Services</a>
       <a href="04-industries.html">Industries</a>
@@ -1039,7 +1045,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+        <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
         <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
       </div>
       <div>

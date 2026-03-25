@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Training Providers — OSHA Training & Certifications | EHSCN</title>
+<meta name="description" content="How to evaluate safety training providers. A complete guide to OSHA training, workplace safety certifications, adult learning best practices, and finding qualified trainers for your industry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+
+  :root {
+    --navy: #0d1a33; --navy-light: #132B4F; --blue: #2d80b9; --blue-light: #3a92cc;
+    --aqua: #36c6aa; --aqua-light: #4dd4b8; --amber: #E8913A; --amber-light: #F2A94B;
+    --cream: #FAF7F2; --white: #FFFFFF; --gray-100: #F5F5F7; --gray-200: #E8E8EC;
+    --gray-300: #D1D1D6; --gray-500: #8E8E93; --gray-700: #48484A; --gray-900: #1C1C1E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
+    --max-width: 1240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,29,58,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 72px; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
+  .nav-cta-outline { border: 1px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+  .nav-cta-primary { background: var(--amber); color: var(--white); border: 1px solid var(--amber); }
+  .nav-cta-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .hero { position: relative; min-height: 62vh; background: linear-gradient(165deg, var(--navy) 0%, #0E2547 45%, var(--navy-light) 100%); display: flex; align-items: center; padding-top: 72px; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,107,106,0.15) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(59,191,191,0.08) 0%, transparent 60%); pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 1rem; border-radius: 100px; background: rgba(59,191,191,0.1); border: 1px solid rgba(59,191,191,0.2); color: var(--aqua); font-size: 0.8rem; font-weight: 500; margin-bottom: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 600; color: var(--white); line-height: 1.1; max-width: 780px; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: italic; background: linear-gradient(135deg, var(--aqua), var(--blue-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.15rem; color: rgba(255,255,255,0.6); line-height: 1.65; max-width: 600px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 10px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; }
+  .btn-primary { background: var(--amber); color: var(--white); box-shadow: 0 4px 24px rgba(232,145,58,0.25); }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+  .btn-secondary { background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid rgba(255,255,255,0.15); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+
+  .breadcrumb { background: var(--gray-100); border-bottom: 1px solid var(--gray-200); padding: 0.875rem 2rem; }
+  .breadcrumb-inner { max-width: var(--max-width); margin: 0 auto; font-size: 0.8rem; color: var(--gray-500); }
+  .breadcrumb a { color: var(--blue); text-decoration: none; }
+  .breadcrumb span { margin: 0 0.5rem; }
+
+  .content-section { padding: 5rem 2rem; }
+  .content-section.alt { background: var(--gray-100); }
+  .content-inner { max-width: var(--max-width); margin: 0 auto; }
+  .content-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .section-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 600; color: var(--navy); line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .body-text p { font-size: 1rem; color: var(--gray-700); line-height: 1.8; margin-bottom: 1.25rem; }
+  .body-text h3 { font-family: var(--font-body); font-size: 1.15rem; font-weight: 700; color: var(--navy); margin: 2rem 0 0.75rem; }
+  .body-text ul { margin: 0.75rem 0 1.25rem 1.5rem; }
+  .body-text ul li { font-size: 1rem; color: var(--gray-700); line-height: 1.7; margin-bottom: 0.5rem; }
+  .callout-box { background: linear-gradient(135deg, rgba(45,128,185,0.06), rgba(54,198,170,0.06)); border: 1px solid rgba(45,128,185,0.15); border-left: 4px solid var(--blue); border-radius: 0 12px 12px 0; padding: 1.5rem 1.75rem; margin: 2rem 0; }
+  .callout-box p { font-size: 0.95rem; color: var(--navy); line-height: 1.7; margin: 0; font-weight: 500; }
+
+  .cert-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+  .cert-table th { background: var(--navy); color: var(--white); padding: 0.875rem 1rem; text-align: left; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.03em; }
+  .cert-table td { padding: 0.875rem 1rem; border-bottom: 1px solid var(--gray-200); color: var(--gray-700); vertical-align: top; line-height: 1.5; }
+  .cert-table tr:nth-child(even) td { background: var(--gray-100); }
+
+  .benefits-section { padding: 5rem 2rem; background: var(--navy); position: relative; overflow: hidden; }
+  .benefits-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 30%, rgba(26,107,106,0.12) 0%, transparent 70%); }
+  .benefits-inner { max-width: var(--max-width); margin: 0 auto; position: relative; z-index: 1; }
+  .benefits-section .section-label { color: var(--aqua); }
+  .benefits-section .section-title { color: var(--white); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .benefit-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2rem; transition: all 0.3s ease; }
+  .benefit-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(54,198,170,0.3); transform: translateY(-4px); }
+  .benefit-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .benefit-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.75rem; }
+  .benefit-card p { font-size: 0.875rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+  .faq-section { padding: 5rem 2rem; background: var(--cream); }
+  .faq-inner { max-width: 800px; margin: 0 auto; }
+  .faq-header { text-align: center; margin-bottom: 3rem; }
+  .faq-item { background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; margin-bottom: 1rem; }
+  .faq-question { padding: 1.5rem 2rem; font-size: 1rem; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .faq-question::after { content: '+'; font-size: 1.4rem; color: var(--blue); flex-shrink: 0; font-weight: 400; }
+  .faq-answer { padding: 0 2rem 1.5rem; font-size: 0.95rem; color: var(--gray-700); line-height: 1.75; }
+
+  .cta-banner { padding: 5rem 2rem; background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%); text-align: center; position: relative; overflow: hidden; }
+  .cta-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, rgba(59,191,191,0.15) 0%, transparent 50%); }
+  .cta-banner-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta-banner h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--white); margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .cta-banner p { color: rgba(255,255,255,0.7); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; }
+
+  .contact-section { padding: 5rem 2rem; background: var(--white); }
+  .contact-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h2 { font-family: var(--font-display); font-size: 2.2rem; color: var(--navy); margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .contact-info p { font-size: 1rem; color: var(--gray-500); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-detail { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--gray-700); margin-bottom: 1rem; }
+  .contact-detail-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(26,107,106,0.08); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .contact-form { background: var(--gray-100); border-radius: 20px; padding: 2.5rem; border: 1px solid var(--gray-200); }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.5rem; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.875rem 1rem; border-radius: 10px; border: 1px solid var(--gray-200); background: var(--white); font-family: var(--font-body); font-size: 0.9rem; color: var(--gray-900); transition: border-color 0.2s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,128,185,0.08); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-submit { width: 100%; padding: 1rem; border-radius: 10px; background: var(--amber); color: var(--white); font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer; transition: all 0.25s; }
+  .btn-submit:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .footer { background: var(--navy); padding: 4rem 2rem 2rem; color: rgba(255,255,255,0.5); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-badge { animation: fadeUp 0.6s ease both 0.2s; }
+  .hero h1 { animation: fadeUp 0.6s ease both 0.35s; }
+  .hero-sub { animation: fadeUp 0.6s ease both 0.5s; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .content-2col { grid-template-columns: 1fr; gap: 2rem; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="#">Resources</a>
+      <a href="06-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#contact" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Workplace Safety Training</div>
+    <h1>Safety Training Providers:<br><em>OSHA Training & Certifications</em></h1>
+    <p class="hero-sub">Effective safety training goes far beyond a once-a-year slide deck. This guide covers OSHA training requirements, professional certifications, delivery formats, and how to evaluate a provider who actually changes behavior on the floor.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Find a Trainer &rarr;</a>
+      <a href="#requirements" class="btn btn-secondary">Read the Guide &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="01-home.html">Home</a><span>&rsaquo;</span><a href="#">Resources</a><span>&rsaquo;</span>Safety Training Providers
+  </div>
+</div>
+
+<!-- SECTION 1: OSHA REQUIREMENTS -->
+<section class="content-section" id="requirements">
+  <div class="content-inner">
+    <div class="content-2col">
+      <div>
+        <div class="section-label">Regulatory Foundation</div>
+        <h2 class="section-title">What OSHA Actually Requires for Safety Training</h2>
+        <div class="body-text">
+          <p>OSHA's training requirements are scattered across dozens of standards, and the specificity varies enormously. Some standards mandate annual retraining with documented competency verification. Others require only "initial" training with no prescribed frequency. Navigating this patchwork is one of the highest-value services a qualified safety training provider delivers.</p>
+          <h3>Key OSHA Training Standards</h3>
+          <ul>
+            <li><strong>29 CFR 1910.132 (PPE)</strong> — Employers must certify that each affected employee received and understood PPE training.</li>
+            <li><strong>29 CFR 1910.178 (Powered Industrial Trucks)</strong> — Operators must be trained and evaluated before using forklifts; refresher training required after incidents or observations of unsafe behavior.</li>
+            <li><strong>29 CFR 1926.503 (Fall Protection)</strong> — Construction workers must receive training from a "competent person" on fall hazards and fall protection systems.</li>
+            <li><strong>29 CFR 1910.1200 (HazCom/GHS)</strong> — Employees must be trained on the SDS system, hazard communication, and chemical-specific hazards.</li>
+            <li><strong>29 CFR 1910.146 (Permit-Required Confined Spaces)</strong> — Entrants, attendants, and supervisors must each receive role-specific training.</li>
+          </ul>
+          <div class="callout-box">
+            <p>OSHA does not typically specify the number of training hours for most standards. What it does require is that training be effective — that employees understand and can demonstrate the required knowledge and skills.</p>
+          </div>
+        </div>
+      </div>
+      <div class="body-text">
+        <h3>State-Plan States</h3>
+        <p>Twenty-two states and territories operate their own OSHA-approved state plans with standards that are "at least as effective" as federal OSHA — and often more stringent. California's Cal/OSHA, for instance, requires specific training elements that exceed federal standards in areas like heat illness prevention, wildfire smoke, and silica. Ensure your training provider understands the applicable state plan for each of your facilities.</p>
+        <h3>OSHA 10 and OSHA 30 — What They Are and What They Are Not</h3>
+        <p>The OSHA Outreach Training Program (OSHA 10-hour and 30-hour courses) is one of the most widely recognized safety training credentials in construction and general industry. OSHA 10 provides a basic awareness of workplace hazards. OSHA 30 is designed for supervisors and covers topics in greater depth.</p>
+        <p>It is important to understand that OSHA 10/30 cards are <em>not</em> an OSHA requirement for most workplaces. They are an industry credential widely required by contractors and project owners. Qualified trainers must be authorized through OSHA's Outreach Training Program.</p>
+        <h3>Documentation Requirements</h3>
+        <p>Most OSHA standards require documented training records including: employee name, training date, topics covered, trainer name and qualifications, and evidence of employee comprehension. Training records must be maintained for defined retention periods — some as long as 30 years for certain health-related standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: CERTIFICATIONS TABLE -->
+<section class="content-section alt">
+  <div class="content-inner">
+    <div class="section-label">Professional Certifications</div>
+    <h2 class="section-title">Safety Certifications Worth Knowing</h2>
+    <p style="font-size:1rem; color:var(--gray-700); line-height:1.7; max-width:700px; margin-bottom:2rem;">Not every safety training engagement requires a certified trainer, but for specialized programs, credentialed professionals deliver measurably better outcomes. Here are the most respected credentials in the EHS field.</p>
+    <table class="cert-table">
+      <thead>
+        <tr>
+          <th>Credential</th>
+          <th>Issuing Body</th>
+          <th>Best For</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CSP</strong> — Certified Safety Professional</td>
+          <td>Board of Certified Safety Professionals (BCSP)</td>
+          <td>Safety program management, auditing, training program design</td>
+          <td>Gold standard in the safety profession. Requires bachelor's degree + experience.</td>
+        </tr>
+        <tr>
+          <td><strong>OHST</strong> — Occupational Health &amp; Safety Technologist</td>
+          <td>BCSP</td>
+          <td>Field-level safety training, hazard recognition</td>
+          <td>Entry-level credential; ideal for supervisors and lead trainers.</td>
+        </tr>
+        <tr>
+          <td><strong>CHST</strong> — Construction Health &amp; Safety Technician</td>
+          <td>BCSP</td>
+          <td>Construction safety training</td>
+          <td>Specifically designed for the construction sector.</td>
+        </tr>
+        <tr>
+          <td><strong>CIH</strong> — Certified Industrial Hygienist</td>
+          <td>ABIH</td>
+          <td>Chemical hazard training, health exposure assessments</td>
+          <td>Required for HazCom, respiratory protection, and health-based training.</td>
+        </tr>
+        <tr>
+          <td><strong>OSHA Authorized Outreach Trainer</strong></td>
+          <td>OSHA-authorized providers</td>
+          <td>OSHA 10-hour and 30-hour courses</td>
+          <td>Required to issue official OSHA 10/30 cards. Must maintain authorization through approved trainers.</td>
+        </tr>
+        <tr>
+          <td><strong>CHMM</strong> — Certified Hazardous Materials Manager</td>
+          <td>Institute of Hazardous Materials Management</td>
+          <td>Hazmat training, emergency response, HazCom programs</td>
+          <td>Best for chemical-intensive industries.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 3: EVALUATING PROVIDERS -->
+<section class="content-section">
+  <div class="content-inner">
+    <div class="section-label">Selection Framework</div>
+    <h2 class="section-title">How to Evaluate a Safety Training Provider</h2>
+    <div class="content-2col">
+      <div class="body-text">
+        <p>The market for safety training is crowded. Online platforms, local consultants, national firms, and equipment manufacturers all offer training programs of wildly varying quality. Here is what to probe before signing a contract.</p>
+        <h3>Trainer Qualifications vs. Company Brand</h3>
+        <p>Always ask who will actually deliver the training, not just who the company is. Many training firms use subcontractors or junior staff for on-site delivery. Request the resume of the specific trainer assigned to your program, including their credentials, industry experience, and OSHA trainer authorization status.</p>
+        <h3>Instructional Design Quality</h3>
+        <p>Adult learning principles matter. Effective safety training uses scenario-based exercises, hands-on practice, and competency verification — not just lectures and multiple-choice tests. Ask to see a sample module or participant guide before committing.</p>
+        <h3>Customization Capability</h3>
+        <p>Generic off-the-shelf content rarely produces behavior change on the floor. The best training providers adapt materials to your specific workplace, equipment, processes, and incident history. This customization is the single biggest differentiator between training that works and training that collects dust.</p>
+      </div>
+      <div class="body-text">
+        <h3>Delivery Formats</h3>
+        <p>Quality providers offer multiple delivery formats tailored to your operational reality:</p>
+        <ul>
+          <li><strong>On-site instructor-led</strong> — highest engagement, maximum customization</li>
+          <li><strong>Virtual instructor-led (VILT)</strong> — cost-effective for distributed teams</li>
+          <li><strong>Blended learning</strong> — online modules + in-person skills verification</li>
+          <li><strong>Train-the-trainer</strong> — builds internal capability for ongoing delivery</li>
+        </ul>
+        <h3>Competency Verification and Documentation</h3>
+        <p>Training without verified competency is a liability, not an asset. Ask whether the provider offers written knowledge assessments, practical skills evaluations, and OSHA-compliant training records. Can they provide documentation that would withstand scrutiny in an OSHA inspection or litigation?</p>
+        <div class="callout-box">
+          <p>Rule of thumb: if a training provider cannot show you their competency verification methodology, assume they don't have one. OSHA requires that training be "effective" — not merely delivered.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS GRID -->
+<section class="benefits-section">
+  <div class="benefits-inner">
+    <div class="section-label">The EHSCN Difference</div>
+    <h2 class="section-title" style="color:var(--white); max-width:620px;">Why Organizations Trust EHSCN for Safety Training</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">&#127891;</div>
+        <h3>OSHA-Authorized Trainers</h3>
+        <p>Every EHSCN training consultant who delivers OSHA Outreach courses holds current OSHA trainer authorization. We verify credentials before connecting you with any trainer — no exceptions.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128203;</div>
+        <h3>Custom Content Development</h3>
+        <p>Our trainers build programs around your specific workplace, equipment, and incident history. Training materials reference your actual SOPs, your actual chemicals, and your actual conditions — not a generic warehouse from a stock photo.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#127758;</div>
+        <h3>National Reach, Local Expertise</h3>
+        <p>Training consultants embedded in your region understand local regulatory nuances, industry norms, and workforce demographics. They know what actually resonates with workers in your sector.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128200;</div>
+        <h3>Measurable Outcomes</h3>
+        <p>EHSCN consultants define success metrics before training begins — incident rates, near-miss reporting frequency, audit scores — and help you measure whether the training investment actually moved the needle.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128736;</div>
+        <h3>Train-the-Trainer Programs</h3>
+        <p>For organizations that want to build internal training capability, EHSCN consultants design and deliver train-the-trainer programs that leave your team equipped to sustain the program long-term.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#9989;</div>
+        <h3>OSHA-Compliant Documentation</h3>
+        <p>Every training engagement produces properly formatted records — attendance sheets, competency evaluations, trainer qualifications — structured to satisfy OSHA documentation requirements and withstand a programmatic audit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-label">Common Questions</div>
+      <h2 class="section-title" style="font-size:clamp(1.8rem,3vw,2.4rem);">Frequently Asked Questions About Safety Training</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Does OSHA require annual safety training?</div>
+      <div class="faq-answer">It depends on the standard. Some OSHA regulations explicitly require annual refresher training (e.g., powered industrial trucks, LOTO in some cases), while others only require initial training or training "when" conditions change. There is no blanket annual requirement for all safety training. A qualified EHS consultant can map your specific regulatory obligations and design a training calendar that maintains compliance without unnecessary repetition.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What is the difference between OSHA 10 and OSHA 30?</div>
+      <div class="faq-answer">OSHA 10-hour courses provide a basic introduction to workplace hazard recognition and are typically aimed at entry-level workers. OSHA 30-hour courses cover topics in greater depth and are designed for supervisors, foremen, and workers with safety responsibilities. Both are voluntary from OSHA's standpoint but are widely required by contractors, project owners, and union agreements — particularly in construction.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can safety training be conducted online to satisfy OSHA requirements?</div>
+      <div class="faq-answer">OSHA has stated that computer-based training alone is generally insufficient when the standard requires hands-on demonstration or operation of equipment. For most standards, online training can be used for the knowledge component, but must be supplemented with in-person skills verification. EHSCN consultants design blended programs that satisfy both the content and methodology requirements of applicable standards.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How long must we keep safety training records?</div>
+      <div class="faq-answer">Retention requirements vary by standard. Most general safety training records should be retained for the duration of employment plus at least three years. Certain health-related training records (asbestos, lead, bloodborne pathogens) must be retained for 30 years from the date of employment. EHSCN can provide a compliance-mapped record retention schedule for your specific regulatory profile.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How much does professional safety training cost?</div>
+      <div class="faq-answer">Per-head costs for on-site instructor-led training typically range from $50–$200 per employee depending on course complexity, group size, and customization requirements. OSHA 10/30 outreach courses run $150–$300 per participant. Custom program development adds a one-time design fee. EHSCN provides transparent, scope-based pricing with no hidden retainer fees.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <h2>Connect with a Qualified Safety Trainer</h2>
+    <p>Tell us your industry, workforce size, and training needs. EHSCN will match you with a credentialed trainer who understands your specific regulatory environment.</p>
+    <a href="#contact" class="btn btn-primary" style="font-size:1.05rem; padding:1rem 2rem;">Request a Training Consultation &rarr;</a>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Talk to a Safety Training Expert</h2>
+      <p>Describe your training needs — topics, employee count, locations, timeline — and we'll match you with the right trainer and outline a program that fits your budget and compliance obligations.</p>
+      <div class="contact-detail"><div class="contact-detail-icon">&#128222;</div><div>(800) 555-0EHS</div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">&#9993;</div><div>training@ehscn.com</div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">&#9200;</div><div>Typical response within 2 business hours</div></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+      </div>
+      <div class="form-group"><label>Work Email</label><input type="email" placeholder="jane@company.com"></div>
+      <div class="form-group"><label>Company</label><input type="text" placeholder="Acme Manufacturing"></div>
+      <div class="form-group">
+        <label>Industry</label>
+        <select>
+          <option value="">Select your industry</option>
+          <option>Construction</option><option>Manufacturing</option><option>Oil, Gas &amp; Energy</option>
+          <option>Chemical &amp; Petrochemical</option><option>Logistics &amp; Warehousing</option>
+          <option>Healthcare</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Training Needs</label><textarea placeholder="Describe topics required, number of employees, locations, and any specific OSHA standards you need to address..."></textarea></div>
+      <button class="btn-submit">Request Training Consultation &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:36px;"></a>
+        <p>EHSCN connects organizations with vetted EHS consulting professionals for audits, training, compliance, and program development — nationwide.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#">Safety Audits</a></li><li><a href="#">OSHA Compliance</a></li><li><a href="#">Safety Training</a></li><li><a href="#">EHS Program Development</a></li><li><a href="#">Industrial Hygiene</a></li></ul></div>
+      <div><h4>Industries</h4><ul><li><a href="#">Construction</a></li><li><a href="#">Manufacturing</a></li><li><a href="#">Oil &amp; Gas</a></li><li><a href="#">Healthcare</a></li><li><a href="#">Logistics</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="06-about.html">About EHSCN</a></li><li><a href="08-become-consultant.html">Become a Consultant</a></li><li><a href="#">Resources</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2025 EHS Consulting Network. All rights reserved.</div>
+      <div style="display:flex; gap:1.5rem;"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

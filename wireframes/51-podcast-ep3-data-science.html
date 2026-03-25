@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ep 3: Data Science in EHS — What's Real and What's Hype — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+</style>
+<style>
+  :root {
+    --navy: #0d1a33; --navy-light: #132B4F;
+    --blue: #2d80b9; --blue-light: #3a92cc;
+    --aqua: #36c6aa; --aqua-light: #4dd4b8;
+    --amber: #E8913A; --amber-light: #F2A94B;
+    --cream: #FAF7F2; --white: #FFFFFF;
+    --gray-100: #F5F5F7; --gray-200: #E8E8EC;
+    --gray-500: #8E8E93; --gray-700: #48484A; --gray-900: #1C1C1E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
+    --max-width: 1240px; --podcast-purple: #7C3AED;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,29,58,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 72px; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a.active { color: var(--aqua); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
+  .nav-cta-outline { border: 1px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+  .nav-cta-primary { background: var(--amber); color: var(--white); border: 1px solid var(--amber); }
+  .nav-cta-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .hero { position: relative; min-height: 52vh; background: linear-gradient(160deg, #0A0E1A 0%, #0D1533 30%, #0E1D38 60%, #0A1828 100%); display: flex; align-items: flex-end; padding-top: 72px; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 65% 25%, rgba(45,128,185,0.16) 0%, transparent 60%), radial-gradient(ellipse 40% 50% at 10% 80%, rgba(232,145,58,0.08) 0%, transparent 60%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; padding: 3.5rem 2rem 4rem; width: 100%; }
+  .breadcrumb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; }
+  .breadcrumb a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.8rem; font-weight: 500; transition: color 0.2s; }
+  .breadcrumb a:hover { color: rgba(255,255,255,0.75); }
+  .breadcrumb-sep { color: rgba(255,255,255,0.25); font-size: 0.8rem; }
+  .breadcrumb-current { color: rgba(255,255,255,0.65); font-size: 0.8rem; font-weight: 500; }
+  .ep-number-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 1rem; border-radius: 100px; background: rgba(45,128,185,0.14); border: 1px solid rgba(45,128,185,0.3); color: #7ec8f4; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; color: var(--white); line-height: 1.1; max-width: 760px; margin-bottom: 1.25rem; letter-spacing: -0.025em; }
+  .hero h1 em { font-style: italic; background: linear-gradient(135deg, #7ec8f4, var(--aqua)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+  .hero-meta-item { display: flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.5); font-size: 0.82rem; font-weight: 500; }
+  .hero-meta-item strong { color: rgba(255,255,255,0.75); }
+
+  .page-body { max-width: var(--max-width); margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 1fr 340px; gap: 4rem; align-items: start; }
+
+  .audio-player { background: var(--navy); border-radius: 20px; padding: 2rem; margin-bottom: 2.5rem; position: relative; overflow: hidden; }
+  .audio-player::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(45,128,185,0.1), transparent 70%); pointer-events: none; }
+  .audio-player-inner { position: relative; z-index: 1; }
+  .audio-player-top { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .player-art { width: 72px; height: 72px; border-radius: 12px; background: linear-gradient(135deg, #091a2e, #0d3060); border: 1px solid rgba(45,128,185,0.25); display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; }
+  .player-info { flex: 1; }
+  .player-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #7ec8f4; margin-bottom: 0.3rem; }
+  .player-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--white); line-height: 1.3; }
+  .player-controls { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .play-btn-lg { width: 52px; height: 52px; border-radius: 50%; background: var(--amber); border: none; color: var(--white); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; flex-shrink: 0; box-shadow: 0 4px 20px rgba(232,145,58,0.35); }
+  .play-btn-lg:hover { background: var(--amber-light); transform: scale(1.05); }
+  .skip-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.65); font-size: 0.75rem; font-weight: 600; padding: 0.4rem 0.85rem; border-radius: 100px; cursor: pointer; transition: all 0.2s; font-family: var(--font-body); }
+  .skip-btn:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+  .player-time { margin-left: auto; font-size: 0.82rem; color: rgba(255,255,255,0.45); font-weight: 500; }
+  .progress-bar-wrap { height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; cursor: pointer; margin-bottom: 0.5rem; }
+  .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #7ec8f4, var(--aqua)); border-radius: 2px; position: relative; }
+  .progress-bar-fill::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; border-radius: 50%; background: var(--white); box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+  .progress-timestamps { display: flex; justify-content: space-between; font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 0.25rem; }
+
+  .section-block { margin-bottom: 2.5rem; }
+  .section-block h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.875rem; }
+  .section-block p { font-size: 0.95rem; color: var(--gray-700); line-height: 1.75; margin-bottom: 1rem; }
+  .section-block p:last-child { margin-bottom: 0; }
+  .topics-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .topic-tag { padding: 0.35rem 0.9rem; border-radius: 100px; background: var(--gray-100); border: 1px solid var(--gray-200); font-size: 0.78rem; font-weight: 600; color: var(--gray-700); }
+  .topic-tag.blue { background: rgba(45,128,185,0.08); border-color: rgba(45,128,185,0.2); color: var(--blue); }
+
+  .takeaways { background: var(--cream); border-radius: 20px; padding: 2rem; margin-bottom: 2.5rem; }
+  .takeaways h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1.25rem; }
+  .takeaway-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .takeaway-list li { display: flex; align-items: flex-start; gap: 0.875rem; font-size: 0.9rem; color: var(--gray-700); line-height: 1.6; }
+  .takeaway-icon { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--blue), var(--aqua)); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 0.75rem; flex-shrink: 0; margin-top: 0.1rem; font-weight: 700; }
+
+  .transcript { border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; margin-bottom: 2.5rem; }
+  .transcript-header { padding: 1.25rem 1.5rem; background: var(--gray-100); display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
+  .transcript-header-title { font-size: 0.85rem; font-weight: 700; color: var(--navy); }
+  .transcript-toggle { font-size: 0.75rem; font-weight: 600; color: var(--blue); }
+  .transcript-body { padding: 1.5rem; display: none; }
+  .transcript-body.open { display: block; }
+  .transcript-excerpt { font-size: 0.875rem; color: var(--gray-700); line-height: 1.8; }
+  .transcript-speaker { font-weight: 700; display: block; margin-top: 1.25rem; margin-bottom: 0.25rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); }
+  .transcript-speaker:first-child { margin-top: 0; }
+  .transcript-fade { position: relative; overflow: hidden; max-height: 280px; }
+  .transcript-fade::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: linear-gradient(transparent, var(--white)); }
+
+  .related { margin-bottom: 2.5rem; }
+  .related h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--navy); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .related-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; padding: 1.35rem; transition: all 0.3s ease; text-decoration: none; display: block; }
+  .related-card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(11,29,58,0.08); border-color: transparent; }
+  .related-ep-badge { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--podcast-purple); margin-bottom: 0.4rem; }
+  .related-card h4 { font-size: 0.875rem; font-weight: 700; color: var(--navy); line-height: 1.35; margin-bottom: 0.5rem; }
+  .related-card .guest { font-size: 0.78rem; color: var(--gray-500); margin-bottom: 0.75rem; }
+  .related-card .meta { font-size: 0.72rem; color: var(--gray-500); display: flex; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--gray-100); }
+
+  .guest-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 20px; padding: 1.75rem; margin-bottom: 1.5rem; }
+  .guest-card-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1.25rem; }
+  .guest-photo { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #091a2e, #0d3060); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1rem; border: 3px solid var(--gray-100); }
+  .guest-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+  .guest-role { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 1rem; line-height: 1.4; }
+  .guest-bio { font-size: 0.85rem; color: var(--gray-700); line-height: 1.65; }
+
+  .subscribe-card { background: var(--navy); border-radius: 20px; padding: 1.75rem; position: relative; overflow: hidden; }
+  .subscribe-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(45,128,185,0.12), transparent 70%); pointer-events: none; }
+  .subscribe-card-inner { position: relative; z-index: 1; }
+  .subscribe-card h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .subscribe-card p { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 1.25rem; }
+  .platform-btn-sm { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 10px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); text-decoration: none; transition: all 0.2s; margin-bottom: 0.5rem; }
+  .platform-btn-sm:last-child { margin-bottom: 0; }
+  .platform-btn-sm:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); }
+  .p-icon { font-size: 1.1rem; }
+  .p-text strong { display: block; font-size: 0.82rem; font-weight: 700; color: var(--white); }
+  .p-text span { font-size: 0.72rem; color: rgba(255,255,255,0.45); }
+  .p-arrow { margin-left: auto; color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+
+  .footer { background: var(--navy); padding: 4rem 2rem 2rem; color: rgba(255,255,255,0.5); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+
+  @media (max-width: 1024px) { .page-body { grid-template-columns: 1fr; gap: 2.5rem; } .side-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; } }
+  @media (max-width: 768px) { .nav-links { display: none; } .related-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } .side-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="24-podcast.html" class="active">Resources</a>
+      <a href="06-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="24-podcast.html">Podcast</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Episode 3</span>
+    </div>
+    <div class="ep-number-badge">&#9679; Episode 3</div>
+    <h1>Data Science in EHS &mdash; <em>What's Real</em> and What's Hype</h1>
+    <div class="hero-meta">
+      <div class="hero-meta-item">&#128197;&ensp;<span>July 2, 2025</span></div>
+      <div class="hero-meta-item">&#9201;&ensp;<span>41 min</span></div>
+      <div class="hero-meta-item">&#127911;&ensp;<span>With <strong>James Holloway</strong></span></div>
+      <div class="hero-meta-item">&#128202;&ensp;<span>Data Science</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="page-body">
+  <div class="main-col">
+
+    <div class="audio-player">
+      <div class="audio-player-inner">
+        <div class="audio-player-top">
+          <div class="player-art">&#128202;</div>
+          <div class="player-info">
+            <div class="player-label">The Safety Network Podcast &bull; Ep. 3</div>
+            <div class="player-title">Data Science in EHS &mdash; What's Real and What's Hype</div>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button class="play-btn-lg" aria-label="Play episode">&#9654;</button>
+          <button class="skip-btn">&laquo; 15s</button>
+          <button class="skip-btn">15s &raquo;</button>
+          <div class="player-time">0:00 / 41:08</div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:0%"></div>
+        </div>
+        <div class="progress-timestamps"><span>0:00</span><span>41:08</span></div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3>About This Episode</h3>
+      <p>"Data-driven safety" has become one of the most overused phrases in EHS. Every software vendor claims to offer it. Every conference presentation promises it. But what does it actually mean to practice data science in an EHS context &mdash; and how do you tell a meaningful signal from a chart that's mostly theater?</p>
+      <p>Marcus Webb sits down with James Holloway, Head of EHS Data &amp; Analytics at Arcturus Industrial, who has spent eight years building safety analytics programs from scratch. James has a rare combination: a statistics background, seven years of field EHS experience, and the scars from implementing data programs that failed before the ones that worked.</p>
+      <p>This conversation covers the full landscape &mdash; from why most companies are measuring the wrong things (lagging indicators dressed up as leading ones) to what it actually takes to build a predictive model that a safety committee will trust and act on. James also shares his framework for evaluating safety software claims: the three questions every EHS professional should ask before buying any analytics platform.</p>
+      <div class="topics-tags">
+        <span class="topic-tag blue">Data Analytics</span>
+        <span class="topic-tag blue">Leading Indicators</span>
+        <span class="topic-tag">EHS Software</span>
+        <span class="topic-tag">Predictive Safety</span>
+        <span class="topic-tag">Risk Metrics</span>
+      </div>
+    </div>
+
+    <div class="takeaways">
+      <h3>Key Takeaways</h3>
+      <ul class="takeaway-list">
+        <li>
+          <div class="takeaway-icon">1</div>
+          <span>Most "leading indicator" dashboards are actually lagging indicators in disguise &mdash; they measure completed trainings and closed findings, not the conditions that predict whether an incident will occur.</span>
+        </li>
+        <li>
+          <div class="takeaway-icon">2</div>
+          <span>The first data science project every EHS function should tackle is a retroactive analysis of its own incident history: what patterns does the data reveal that were invisible in the moment?</span>
+        </li>
+        <li>
+          <div class="takeaway-icon">3</div>
+          <span>Small sample sizes are the fundamental challenge in EHS analytics. Most organizations don't have enough incidents to build statistically valid predictive models &mdash; and pretending otherwise is more dangerous than admitting the limitation.</span>
+        </li>
+        <li>
+          <div class="takeaway-icon">4</div>
+          <span>Before buying any safety analytics platform, ask three things: What data does it require that I don't currently collect? How was the model trained and on whose data? And can you show me a false positive rate?</span>
+        </li>
+        <li>
+          <div class="takeaway-icon">5</div>
+          <span>The most actionable EHS data often isn't in the safety management system at all &mdash; it's in HR systems (turnover, new hires), operations data (production pressure, staffing levels), and maintenance records.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="transcript" id="transcript-3">
+      <div class="transcript-header" onclick="toggleTranscript('transcript-3')" role="button" tabindex="0" aria-expanded="false">
+        <div class="transcript-header-title">&#128221; Episode Transcript</div>
+        <div class="transcript-toggle" id="transcript-3-toggle">Expand &#8964;</div>
+      </div>
+      <div class="transcript-body" id="transcript-3-body">
+        <div class="transcript-fade">
+          <div class="transcript-excerpt">
+            <span class="transcript-speaker">Marcus Webb (Host):</span>
+            James, I want to start with a provocation. You told me before we started recording that you think most safety dashboards are basically lies. Unpack that.
+            <span class="transcript-speaker">James Holloway (Guest):</span>
+            I'd say misleading more than lies &mdash; though sometimes it's hard to tell the difference. The issue is what we're actually measuring. A safety dashboard that shows training completion rates, number of inspections conducted, and corrective actions closed is measuring activity, not safety. Those things feel like leading indicators because they happen before an incident. But what they're really measuring is whether the safety department is busy.
+            <span class="transcript-speaker">Marcus Webb:</span>
+            So what would a genuine leading indicator look like?
+            <span class="transcript-speaker">James Holloway:</span>
+            Genuine leading indicators are signals that change before injury rates change &mdash; and that you can actually act on in time to intervene. Near-miss reporting rates are one of the few I trust, because when reporting rates go down, either the workplace got safer overnight or people stopped feeling safe enough to report. And the latter is almost always what's happening.
+            <span class="transcript-speaker">Marcus Webb:</span>
+            What about predictive models? Some of the software vendors are making pretty aggressive claims.
+            <span class="transcript-speaker">James Holloway:</span>
+            The claims are often technically true and practically useless. Yes, you can train a model to predict that a particular shift or location has elevated risk. But if the model was trained on a dataset of fifty incidents over five years, the confidence intervals are so wide you can't actually act on the output. You're essentially automating your own uncertainty.
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--gray-500); margin-top:1.25rem;">Full transcript available for download. <a href="#" style="color:var(--blue); font-weight:600;">Download PDF &rarr;</a></p>
+      </div>
+    </div>
+
+    <div class="related">
+      <h2>More Episodes</h2>
+      <div class="related-grid">
+        <a href="50-podcast-ep2-ai-safety.html" class="related-card">
+          <div class="related-ep-badge">Ep. 2</div>
+          <h4>How AI is Changing Safety Management</h4>
+          <div class="guest">With Dr. Priya Nair, AI Safety Researcher</div>
+          <div class="meta"><span>&#9201; 34 min</span><span>AI &amp; Tech</span></div>
+        </a>
+        <a href="52-podcast-ep4-safety-culture.html" class="related-card">
+          <div class="related-ep-badge">Ep. 4</div>
+          <h4>Building Safety Culture from the Ground Up</h4>
+          <div class="guest">With Denise Okafor, VP EHS</div>
+          <div class="meta"><span>&#9201; 45 min</span><span>Safety Culture</span></div>
+        </a>
+        <a href="53-podcast-ep5-career-growth.html" class="related-card">
+          <div class="related-ep-badge">Ep. 5</div>
+          <h4>Career Growth in EHS &mdash; From Field to Leadership</h4>
+          <div class="guest">With Robert Osei, VP EHS</div>
+          <div class="meta"><span>&#9201; 38 min</span><span>Careers</span></div>
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /main-col -->
+
+  <div class="side-col">
+    <div class="guest-card">
+      <div class="guest-card-label">Featured Guest</div>
+      <div class="guest-photo">&#128104;&#8205;&#128187;</div>
+      <div class="guest-name">James Holloway</div>
+      <div class="guest-role">Head of EHS Data &amp; Analytics, Arcturus Industrial &bull; CSP, CPEA</div>
+      <p class="guest-bio">James holds a BS in Statistics and an MS in Occupational Safety. He spent his first seven years as a field EHS specialist in oil &amp; gas before transitioning into analytics. At Arcturus, he built the company's first centralized EHS data platform and reduced recordable rates by 31% over three years using predictive modeling. He speaks regularly at ASSP and AIChE on applied data science for safety professionals.</p>
+    </div>
+
+    <div class="subscribe-card">
+      <div class="subscribe-card-inner">
+        <h4>Subscribe &amp; Never Miss an Episode</h4>
+        <p>New episodes every week. Subscribe on your platform of choice.</p>
+        <a href="#" class="platform-btn-sm">
+          <span class="p-icon">&#127925;</span>
+          <div class="p-text"><strong>Apple Podcasts</strong><span>Subscribe free</span></div>
+          <span class="p-arrow">&rarr;</span>
+        </a>
+        <a href="#" class="platform-btn-sm">
+          <span class="p-icon">&#127911;</span>
+          <div class="p-text"><strong>Spotify</strong><span>Stream anywhere</span></div>
+          <span class="p-arrow">&rarr;</span>
+        </a>
+        <a href="#" class="platform-btn-sm">
+          <span class="p-icon">&#9654;&#65038;</span>
+          <div class="p-text"><strong>YouTube</strong><span>Full video episodes</span></div>
+          <span class="p-arrow">&rarr;</span>
+        </a>
+        <a href="#" class="platform-btn-sm">
+          <span class="p-icon">&#128231;</span>
+          <div class="p-text"><strong>Newsletter</strong><span>Episode summaries</span></div>
+          <span class="p-arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div><!-- /side-col -->
+
+</div><!-- /page-body -->
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Safety Audits</a></li>
+          <li><a href="#">Training</a></li>
+          <li><a href="#">Policy Development</a></li>
+          <li><a href="#">Risk Management</a></li>
+          <li><a href="#">Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">How It Works</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="24-podcast.html">Podcast</a></li>
+          <li><a href="25-new-features.html">Platform Updates</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleTranscript(id) {
+  var body = document.getElementById(id + '-body');
+  var toggle = document.getElementById(id + '-toggle');
+  var header = body.previousElementSibling;
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  toggle.textContent = isOpen ? 'Expand \u2304' : 'Collapse \u2303';
+  header.setAttribute('aria-expanded', String(!isOpen));
+}
+</script>
+</body>
+</html>

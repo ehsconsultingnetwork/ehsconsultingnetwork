@@ -4,15 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EHS Services — EHSCN | Safety Audits, Training, Compliance & Consulting</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+</style>
 <style>
   :root {
-    --navy: #0B1D3A;
+    --navy: #0d1a33;
     --navy-light: #132B4F;
-    --teal: #1A6B6A;
-    --teal-light: #2A8F8E;
-    --aqua: #3BBFBF;
+    --blue: #2d80b9;
+    --blue-light: #3a92cc;
+    --aqua: #36c6aa;
+    --aqua-light: #4dd4b8;
     --amber: #E8913A;
     --amber-light: #F2A94B;
     --cream: #FAF7F2;
@@ -24,7 +30,7 @@
     --gray-700: #48484A;
     --gray-900: #1C1C1E;
     --font-display: 'Playfair Display', Georgia, serif;
-    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
     --max-width: 1240px;
   }
 
@@ -121,7 +127,7 @@
   }
   .hero h1 em {
     font-style: italic; color: var(--aqua);
-    background: linear-gradient(135deg, var(--aqua), var(--teal-light));
+    background: linear-gradient(135deg, var(--aqua), var(--blue-light));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .hero-sub {
@@ -155,7 +161,7 @@
   /* ─── SHARED SECTION LABELS ─── */
   .section-label {
     font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--teal); margin-bottom: 1rem;
+    letter-spacing: 0.1em; color: var(--blue); margin-bottom: 1rem;
   }
   .section-title {
     font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
@@ -196,12 +202,12 @@
   .service-card:hover::before { opacity: 1; }
 
   /* Accent colors per card */
-  .sc-audit::before    { background: linear-gradient(90deg, #1A6B6A, #3BBFBF); }
+  .sc-audit::before    { background: linear-gradient(90deg, #2d80b9, #36c6aa); }
   .sc-training::before { background: linear-gradient(90deg, #E8913A, #F2A94B); }
-  .sc-policy::before   { background: linear-gradient(90deg, #2A8F8E, #3BBFBF); }
-  .sc-env::before      { background: linear-gradient(90deg, #1A6B6A, #2A8F8E); }
-  .sc-risk::before     { background: linear-gradient(90deg, #0B1D3A, #1A6B6A); }
-  .sc-consult::before  { background: linear-gradient(90deg, #3BBFBF, #2A8F8E); }
+  .sc-policy::before   { background: linear-gradient(90deg, #3a92cc, #36c6aa); }
+  .sc-env::before      { background: linear-gradient(90deg, #2d80b9, #3a92cc); }
+  .sc-risk::before     { background: linear-gradient(90deg, #0d1a33, #2d80b9); }
+  .sc-consult::before  { background: linear-gradient(90deg, #36c6aa, #3a92cc); }
 
   .service-card-top {
     display: flex; align-items: flex-start; gap: 1.25rem; margin-bottom: 1.5rem;
@@ -224,7 +230,7 @@
   }
   .service-tag {
     font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.07em; color: var(--teal);
+    letter-spacing: 0.07em; color: var(--blue);
   }
   .service-card > p {
     font-size: 0.9rem; color: var(--gray-500); line-height: 1.65;
@@ -241,18 +247,18 @@
   .service-bullets li:last-child { border-bottom: none; }
   .service-bullets li::before {
     content: ''; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--teal); flex-shrink: 0; margin-top: 0.45rem;
+    background: var(--blue); flex-shrink: 0; margin-top: 0.45rem;
   }
   .service-card-footer {
     display: flex; align-items: center; justify-content: space-between;
     padding-top: 1.25rem; border-top: 1px solid var(--gray-100);
   }
   .service-link {
-    font-size: 0.875rem; font-weight: 600; color: var(--teal);
+    font-size: 0.875rem; font-weight: 600; color: var(--blue);
     text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
     transition: gap 0.2s, color 0.2s;
   }
-  .service-link:hover { gap: 0.6rem; color: var(--teal-light); }
+  .service-link:hover { gap: 0.6rem; color: var(--blue-light); }
   .service-card-btn {
     display: inline-flex; align-items: center; gap: 0.4rem;
     padding: 0.5rem 1.1rem; border-radius: 8px;
@@ -309,7 +315,7 @@
   }
   .how-step-num {
     width: 72px; height: 72px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    background: linear-gradient(135deg, var(--blue), var(--blue-light));
     display: flex; align-items: center; justify-content: center;
     font-family: var(--font-display); font-size: 1.75rem; font-weight: 700;
     color: var(--white); margin: 0 auto 1.5rem;
@@ -383,7 +389,7 @@
   }
 
   .feature-content {}
-  .feature-content .section-label { color: var(--teal); }
+  .feature-content .section-label { color: var(--blue); }
   .feature-content h3 {
     font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.2rem);
     font-weight: 600; color: var(--navy); line-height: 1.2;
@@ -401,7 +407,7 @@
   .feature-checklist li:last-child { border-bottom: none; }
   .check-icon {
     width: 22px; height: 22px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
     display: flex; align-items: center; justify-content: center;
     color: white; font-size: 0.7rem; flex-shrink: 0; margin-top: 0.1rem;
     font-weight: 700;
@@ -421,7 +427,7 @@
   /* ─── CTA BANNER ─── */
   .cta-banner {
     padding: 6rem 2rem;
-    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
     text-align: center; position: relative; overflow: hidden;
   }
   .cta-banner::before {
@@ -476,7 +482,7 @@
     text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
   }
   .cat-tab:hover { color: var(--navy); border-color: var(--gray-300); }
-  .cat-tab.active { color: var(--teal); border-color: var(--teal); font-weight: 600; }
+  .cat-tab.active { color: var(--blue); border-color: var(--blue); font-weight: 600; }
 
   /* ─── CONTACT SECTION ─── */
   .contact-section { padding: 6rem 2rem; background: var(--cream); }
@@ -484,7 +490,7 @@
     max-width: var(--max-width); margin: 0 auto;
     display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
   }
-  .contact-info .section-label { color: var(--teal); }
+  .contact-info .section-label { color: var(--blue); }
   .contact-info h2 {
     font-family: var(--font-display); font-size: 2.2rem; color: var(--navy);
     margin-bottom: 1rem; letter-spacing: -0.02em;
@@ -542,7 +548,7 @@
     -webkit-appearance: none;
   }
   .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-    outline: none; border-color: var(--teal);
+    outline: none; border-color: var(--blue);
     box-shadow: 0 0 0 3px rgba(26,107,106,0.08);
   }
   .form-group textarea { resize: vertical; min-height: 110px; }
@@ -636,7 +642,7 @@
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
     <div class="nav-links">
       <a href="02-services.html" class="active">Services</a>
       <a href="04-industries.html">Industries</a>
@@ -930,7 +936,7 @@
 
     <!-- Deep Dive 2: Training (reversed) -->
     <div class="feature-block reverse reveal">
-      <div class="feature-visual" style="background: linear-gradient(135deg, #0E2547 0%, var(--teal) 100%);">
+      <div class="feature-visual" style="background: linear-gradient(135deg, #0E2547 0%, var(--blue) 100%);">
         <div class="feature-visual-icon">&#127891;</div>
         <div class="feature-visual-label">Training &amp;<br>Certification</div>
         <div class="feature-visual-sub">Engaging. Compliant. Documented.</div>
@@ -978,7 +984,7 @@
 
     <!-- Deep Dive 3: Environmental Compliance -->
     <div class="feature-block reveal">
-      <div class="feature-visual" style="background: linear-gradient(135deg, #0B2A1A 0%, #1A6B6A 100%);">
+      <div class="feature-visual" style="background: linear-gradient(135deg, #0d1a33 0%, #2d80b9 100%);">
         <div class="feature-visual-icon">&#9874;</div>
         <div class="feature-visual-label">Environmental<br>Compliance</div>
         <div class="feature-visual-sub">EPA. State. Local. Covered.</div>
@@ -1132,7 +1138,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+        <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
         <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
       </div>
       <div>

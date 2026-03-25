@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message Received — EHS Consulting Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+
+  :root {
+    --navy: #0d1a33; --navy-light: #132B4F;
+    --blue: #2d80b9; --blue-light: #3a92cc;
+    --aqua: #36c6aa; --aqua-light: #4dd4b8;
+    --amber: #E8913A; --amber-light: #F2A94B;
+    --cream: #FAF7F2; --white: #FFFFFF;
+    --gray-100: #F5F5F7; --gray-200: #E8E8EC;
+    --gray-300: #D1D1D6; --gray-500: #8E8E93;
+    --gray-700: #48484A; --gray-900: #1C1C1E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
+    --max-width: 1240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,29,58,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 72px; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
+  .nav-cta-outline { border: 1px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+  .nav-cta-primary { background: var(--amber); color: var(--white); border: 1px solid var(--amber); }
+  .nav-cta-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  /* CONFIRMATION */
+  .confirm-page {
+    min-height: 100vh; display: flex; flex-direction: column;
+    background: linear-gradient(165deg, var(--navy) 0%, #0E2547 60%, var(--navy-light) 100%);
+    position: relative; overflow: hidden;
+  }
+  .confirm-page::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(54,198,170,0.1) 0%, transparent 70%);
+  }
+  .confirm-main {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 120px 2rem 80px; position: relative; z-index: 2;
+  }
+  .confirm-card {
+    background: rgba(255,255,255,0.04); backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 24px;
+    padding: 4rem 3.5rem; max-width: 600px; width: 100%; text-align: center;
+  }
+  .checkmark-wrap {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--aqua), var(--blue-light));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2.5rem; font-size: 2.2rem;
+    box-shadow: 0 8px 32px rgba(54,198,170,0.3);
+    animation: scaleIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+  @keyframes scaleIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .confirm-title {
+    font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 600; color: var(--white); margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.5s ease both 0.3s;
+  }
+  .confirm-subtitle {
+    font-size: 1.1rem; color: rgba(255,255,255,0.7); margin-bottom: 0.75rem;
+    animation: fadeUp 0.5s ease both 0.45s;
+  }
+  .confirm-promise {
+    font-size: 0.9rem; color: var(--aqua); font-weight: 600;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.5s ease both 0.55s;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  .expect-list {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 2rem; margin-bottom: 2.5rem; text-align: left;
+    animation: fadeUp 0.5s ease both 0.65s;
+  }
+  .expect-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--aqua); margin-bottom: 1.25rem; }
+  .expect-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+  .expect-item:last-child { margin-bottom: 0; }
+  .expect-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(54,198,170,0.15); border: 1px solid rgba(54,198,170,0.3); color: var(--aqua); font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .expect-text { font-size: 0.875rem; color: rgba(255,255,255,0.65); line-height: 1.55; padding-top: 0.2rem; }
+  .expect-text strong { color: rgba(255,255,255,0.9); }
+
+  .explore-links {
+    display: flex; flex-direction: column; gap: 0.75rem;
+    animation: fadeUp 0.5s ease both 0.75s;
+  }
+  .explore-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.25rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; text-decoration: none; transition: all 0.25s;
+  }
+  .explore-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(54,198,170,0.3); transform: translateX(3px); }
+  .explore-link-left { display: flex; align-items: center; gap: 0.75rem; }
+  .explore-link-icon { font-size: 1.2rem; }
+  .explore-link-text { font-size: 0.875rem; font-weight: 500; color: rgba(255,255,255,0.8); }
+  .explore-link-desc { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 0.1rem; }
+  .explore-link-arrow { font-size: 0.85rem; color: rgba(255,255,255,0.35); }
+
+  .footer { background: var(--navy); padding: 3rem 2rem 2rem; color: rgba(255,255,255,0.5); border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-bottom { max-width: var(--max-width); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+  .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.8rem; }
+  .footer-bottom a:hover { color: var(--aqua); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .confirm-card { padding: 3rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="#">Resources</a>
+      <a href="06-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<div class="confirm-page">
+  <main class="confirm-main">
+    <div class="confirm-card">
+
+      <div class="checkmark-wrap">&#10003;</div>
+
+      <h1 class="confirm-title">Thank You!</h1>
+      <p class="confirm-subtitle">Your message has been received.</p>
+      <p class="confirm-promise">&#128338; We&rsquo;ll be in touch within 24 hours.</p>
+
+      <div class="expect-list">
+        <div class="expect-title">What Happens Next</div>
+        <div class="expect-item">
+          <div class="expect-num">1</div>
+          <div class="expect-text"><strong>Review &amp; Route</strong> &mdash; Our team reviews your inquiry and routes it to the right specialist within 2&ndash;4 hours.</div>
+        </div>
+        <div class="expect-item">
+          <div class="expect-num">2</div>
+          <div class="expect-text"><strong>Discovery Call</strong> &mdash; A member of our team will reach out to schedule a short call to understand your specific needs.</div>
+        </div>
+        <div class="expect-item">
+          <div class="expect-num">3</div>
+          <div class="expect-text"><strong>Consultant Match</strong> &mdash; We identify and introduce the right EHS professional for your project, industry, and location.</div>
+        </div>
+        <div class="expect-item">
+          <div class="expect-num">4</div>
+          <div class="expect-text"><strong>Get to Work</strong> &mdash; Once matched, your consultant is ready to start. Most projects begin within 48&ndash;72 hours.</div>
+        </div>
+      </div>
+
+      <div style="font-size:0.8rem; color:rgba(255,255,255,0.4); margin-bottom:1.5rem;">
+        While you wait, explore some of our most popular resources:
+      </div>
+
+      <div class="explore-links">
+        <a href="03-how-it-works.html" class="explore-link">
+          <div class="explore-link-left">
+            <span class="explore-link-icon">&#9881;&#65039;</span>
+            <div>
+              <div class="explore-link-text">How EHSCN Works</div>
+              <div class="explore-link-desc">Our matching process from start to finish</div>
+            </div>
+          </div>
+          <span class="explore-link-arrow">&rarr;</span>
+        </a>
+        <a href="02-services.html" class="explore-link">
+          <div class="explore-link-left">
+            <span class="explore-link-icon">&#128203;</span>
+            <div>
+              <div class="explore-link-text">Browse Our Services</div>
+              <div class="explore-link-desc">Audits, training, policy, risk management &amp; more</div>
+            </div>
+          </div>
+          <span class="explore-link-arrow">&rarr;</span>
+        </a>
+        <a href="41-whitepaper.html" class="explore-link">
+          <div class="explore-link-left">
+            <span class="explore-link-icon">&#128209;</span>
+            <div>
+              <div class="explore-link-text">Free EHS Guide</div>
+              <div class="explore-link-desc">The Complete Guide to EHS Consulting &mdash; download now</div>
+            </div>
+          </div>
+          <span class="explore-link-arrow">&rarr;</span>
+        </a>
+        <a href="09-case-studies.html" class="explore-link">
+          <div class="explore-link-left">
+            <span class="explore-link-icon">&#128202;</span>
+            <div>
+              <div class="explore-link-text">Case Studies</div>
+              <div class="explore-link-desc">See how we&rsquo;ve helped organizations like yours</div>
+            </div>
+          </div>
+          <span class="explore-link-arrow">&rarr;</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms</a>
+        <a href="43-privacy-policy.html">Privacy</a>
+        <a href="01-home.html">Home</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

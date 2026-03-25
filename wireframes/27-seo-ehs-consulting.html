@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHS Consulting Services | EHS Consulting Network</title>
+<meta name="description" content="Comprehensive EHS consulting services — audits, compliance programs, safety training, incident investigation, and environmental management. EHSCN connects you with expert consultants nationwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-Regular.ttf');font-weight:400}
+  @font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-Medium.ttf');font-weight:500}
+  @font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-SemiBold.ttf');font-weight:600}
+  @font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-Bold.ttf');font-weight:700}
+  @font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-Light.ttf');font-weight:300}
+  :root{--navy:#0d1a33;--navy-light:#132B4F;--blue:#2d80b9;--blue-light:#3a92cc;--aqua:#36c6aa;--aqua-light:#4dd4b8;--amber:#E8913A;--amber-light:#F2A94B;--cream:#FAF7F2;--white:#FFFFFF;--gray-100:#F5F5F7;--gray-200:#E8E8EC;--gray-300:#D1D1D6;--gray-500:#8E8E93;--gray-700:#48484A;--gray-900:#1C1C1E;--font-display:'Playfair Display',Georgia,serif;--font-body:'Montserrat',-apple-system,sans-serif;--max-width:1240px}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:var(--font-body);color:var(--gray-900);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,29,58,0.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.06)}
+  .nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px}
+  .nav-links{display:flex;gap:2rem;align-items:center}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.875rem;font-weight:500;transition:color 0.2s}
+  .nav-links a:hover{color:var(--white)}
+  .nav-cta{display:inline-flex;align-items:center;gap:0.5rem;padding:0.625rem 1.25rem;border-radius:8px;font-size:0.875rem;font-weight:600;text-decoration:none;transition:all 0.25s}
+  .nav-cta-outline{border:1px solid rgba(255,255,255,0.25);color:var(--white)}.nav-cta-outline:hover{border-color:var(--aqua);color:var(--aqua)}
+  .nav-cta-primary{background:var(--amber);color:var(--white);border:1px solid var(--amber)}.nav-cta-primary:hover{background:var(--amber-light);transform:translateY(-1px)}
+  .hero{position:relative;min-height:72vh;background:linear-gradient(165deg,var(--navy) 0%,#0E2547 45%,var(--navy-light) 100%);display:flex;align-items:center;padding-top:72px;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(26,107,106,0.15) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(59,191,191,0.08) 0%,transparent 60%);pointer-events:none}
+  .hero-inner{position:relative;z-index:2;max-width:var(--max-width);margin:0 auto;padding:5rem 2rem;width:100%}
+  .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.375rem 1rem;border-radius:100px;background:rgba(59,191,191,0.1);border:1px solid rgba(59,191,191,0.2);color:var(--aqua);font-size:0.8rem;font-weight:500;margin-bottom:2rem;letter-spacing:0.04em;text-transform:uppercase}
+  .hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--aqua)}
+  .hero h1{font-family:var(--font-display);font-size:clamp(2.6rem,5vw,4rem);font-weight:600;color:var(--white);line-height:1.1;max-width:780px;margin-bottom:1.5rem;letter-spacing:-0.02em}
+  .hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--aqua),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-sub{font-size:1.15rem;color:rgba(255,255,255,0.65);line-height:1.65;max-width:580px;margin-bottom:2.5rem}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.875rem 1.75rem;border-radius:10px;font-family:var(--font-body);font-size:0.95rem;font-weight:600;text-decoration:none;transition:all 0.3s;cursor:pointer;border:none}
+  .btn-primary{background:var(--amber);color:var(--white);box-shadow:0 4px 24px rgba(232,145,58,0.25)}.btn-primary:hover{background:var(--amber-light);transform:translateY(-2px)}
+  .btn-secondary{background:rgba(255,255,255,0.08);color:var(--white);border:1px solid rgba(255,255,255,0.15)}.btn-secondary:hover{background:rgba(255,255,255,0.12)}
+  .content-section{padding:5rem 2rem}.content-section.alt{background:var(--gray-100)}
+  .content-inner{max-width:860px;margin:0 auto}
+  .content-inner h2{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:600;color:var(--navy);margin-bottom:1.25rem;letter-spacing:-0.02em;line-height:1.2}
+  .content-inner h3{font-size:1.2rem;font-weight:600;color:var(--navy);margin:2.5rem 0 0.75rem}
+  .content-inner p{font-size:1rem;color:var(--gray-700);line-height:1.8;margin-bottom:1.25rem}
+  .content-inner ul{padding-left:1.5rem;margin-bottom:1.25rem}
+  .content-inner li{font-size:1rem;color:var(--gray-700);line-height:1.75;margin-bottom:0.5rem}
+  .intro-lead{font-size:1.2rem;color:var(--gray-700);line-height:1.85;margin-bottom:2.5rem}
+  .highlight-box{background:linear-gradient(135deg,rgba(45,128,185,0.06),rgba(54,198,170,0.06));border-left:4px solid var(--aqua);border-radius:0 12px 12px 0;padding:1.5rem 2rem;margin:2rem 0}
+  .highlight-box p{margin-bottom:0;color:var(--navy);font-weight:500;font-style:italic}
+  /* SERVICE PILLARS */
+  .pillars{padding:5rem 2rem;background:var(--navy);position:relative;overflow:hidden}
+  .pillars::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 30%,rgba(26,107,106,0.12) 0%,transparent 70%)}
+  .pillars-inner{max-width:var(--max-width);margin:0 auto;position:relative;z-index:1}
+  .pillars .section-label{color:var(--aqua)}
+  .pillars .section-title{color:var(--white)}
+  .pillars .section-sub{color:rgba(255,255,255,0.55)}
+  .pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .pillar-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:2rem;transition:all 0.3s}
+  .pillar-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(54,198,170,0.3);transform:translateY(-4px)}
+  .pillar-icon{font-size:2rem;margin-bottom:1rem}
+  .pillar-card h3{font-size:1rem;font-weight:600;color:var(--white);margin-bottom:0.6rem}
+  .pillar-card p{font-size:0.875rem;color:rgba(255,255,255,0.5);line-height:1.65}
+  .section-label{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--blue);margin-bottom:1rem}
+  .section-title{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:600;color:var(--navy);line-height:1.15;margin-bottom:1rem;letter-spacing:-0.02em}
+  .section-sub{font-size:1.05rem;color:var(--gray-500);max-width:560px;line-height:1.65;margin-bottom:3rem}
+  .benefits{padding:5rem 2rem;background:var(--white)}.benefits-inner{max-width:var(--max-width);margin:0 auto}
+  .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .benefit-card{background:var(--gray-100);border-radius:16px;padding:2rem;border:1px solid var(--gray-200);transition:all 0.3s;position:relative;overflow:hidden}
+  .benefit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--aqua));opacity:0;transition:opacity 0.3s}
+  .benefit-card:hover{box-shadow:0 12px 40px rgba(11,29,58,0.08);transform:translateY(-4px);border-color:transparent}.benefit-card:hover::before{opacity:1}
+  .benefit-icon{font-size:2rem;margin-bottom:1rem}
+  .benefit-card h3{font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:0.6rem}
+  .benefit-card p{font-size:0.9rem;color:var(--gray-500);line-height:1.65}
+  .faq{padding:5rem 2rem;background:var(--cream)}.faq-inner{max-width:760px;margin:0 auto}
+  .faq-header{text-align:center;margin-bottom:3rem}
+  .faq-item{border-bottom:1px solid var(--gray-200);padding:1.75rem 0}.faq-item:first-of-type{border-top:1px solid var(--gray-200)}
+  .faq-question{font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:0.75rem}
+  .faq-answer{font-size:0.95rem;color:var(--gray-700);line-height:1.8}
+  .cta-banner{padding:5.5rem 2rem;background:linear-gradient(135deg,var(--blue) 0%,var(--navy) 100%);text-align:center;position:relative;overflow:hidden}
+  .cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(59,191,191,0.15) 0%,transparent 50%)}
+  .cta-banner-inner{max-width:640px;margin:0 auto;position:relative;z-index:1}
+  .cta-banner h2{font-family:var(--font-display);font-size:clamp(1.9rem,3.5vw,2.8rem);color:var(--white);margin-bottom:1rem;letter-spacing:-0.02em}
+  .cta-banner p{color:rgba(255,255,255,0.7);font-size:1.1rem;line-height:1.6;margin-bottom:2rem}
+  .contact-section{padding:5rem 2rem;background:var(--white)}
+  .contact-inner{max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .contact-info h2{font-family:var(--font-display);font-size:2.2rem;color:var(--navy);margin-bottom:1rem;letter-spacing:-0.02em}
+  .contact-info p{font-size:1rem;color:var(--gray-500);line-height:1.7;margin-bottom:1.5rem}
+  .contact-detail{display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--gray-700);margin-bottom:1rem}
+  .contact-detail-icon{width:36px;height:36px;border-radius:8px;background:rgba(26,107,106,0.08);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .contact-form{background:var(--gray-100);border-radius:20px;padding:2.5rem;border:1px solid var(--gray-200)}
+  .form-group{margin-bottom:1.25rem}
+  .form-group label{display:block;font-size:0.8rem;font-weight:600;color:var(--gray-700);margin-bottom:0.5rem;letter-spacing:0.02em}
+  .form-group input,.form-group textarea,.form-group select{width:100%;padding:0.875rem 1rem;border-radius:10px;border:1px solid var(--gray-200);background:var(--white);font-family:var(--font-body);font-size:0.9rem;color:var(--gray-900);transition:border-color 0.2s}
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,128,185,0.08)}
+  .form-group textarea{resize:vertical;min-height:110px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .btn-submit{width:100%;padding:1rem;border-radius:10px;background:var(--amber);color:var(--white);font-family:var(--font-body);font-size:0.95rem;font-weight:600;border:none;cursor:pointer;transition:all 0.25s}.btn-submit:hover{background:var(--amber-light);transform:translateY(-1px)}
+  .footer{background:var(--navy);padding:4rem 2rem 2rem;color:rgba(255,255,255,0.5)}.footer-inner{max-width:var(--max-width);margin:0 auto}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+  .footer-brand p{font-size:0.85rem;line-height:1.6;max-width:280px;margin-top:1rem}
+  .footer h4{font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.3);margin-bottom:1.25rem}
+  .footer ul{list-style:none}.footer li{margin-bottom:0.75rem}
+  .footer a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.875rem;transition:color 0.2s}.footer a:hover{color:var(--aqua)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .hero-badge{animation:fadeUp 0.6s ease both;animation-delay:0.2s}.hero h1{animation:fadeUp 0.6s ease both;animation-delay:0.35s}
+  .hero-sub{animation:fadeUp 0.6s ease both;animation-delay:0.5s}.hero-actions{animation:fadeUp 0.6s ease both;animation-delay:0.65s}
+  @media(max-width:768px){.nav-links{display:none}.pillars-grid{grid-template-columns:1fr}.benefits-grid{grid-template-columns:1fr}.contact-inner{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a><a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a><a href="#">Resources</a>
+      <a href="06-about.html">About</a><a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#contact" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Comprehensive EHS Expertise</div>
+    <h1><em>EHS Consulting Services</em><br>Built for Real-World Compliance</h1>
+    <p class="hero-sub">From environmental permitting to OSHA compliance programs and safety training, EHSCN's network of expert consultants delivers the full spectrum of EHS consulting — on demand, on budget, and with verified credentials.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Discuss Your EHS Needs &rarr;</a>
+      <a href="02-services.html" class="btn btn-secondary">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="content-inner">
+    <p class="intro-lead">EHS consulting encompasses a broad range of professional services designed to help organizations identify hazards, achieve regulatory compliance, protect workers, and manage environmental impact. Whether you're a growing mid-market manufacturer navigating OSHA regulations for the first time or a Fortune 500 with multi-site compliance obligations, EHS consulting provides the specialized expertise to manage risk effectively and cost-efficiently.</p>
+
+    <h2>What Is EHS Consulting?</h2>
+    <p>Environmental, Health, and Safety (EHS) consulting refers to the professional advisory services delivered by credentialed EHS specialists to help organizations prevent incidents, achieve regulatory compliance, and build durable safety cultures. EHS consultants serve as objective outside advisors — bringing technical expertise and regulatory knowledge that many organizations cannot cost-effectively maintain in-house.</p>
+    <p>EHSCN's consulting model connects client organizations directly with independent EHS professionals who specialize in specific disciplines, industries, and regulatory frameworks. This direct-access model eliminates the markup layers common in traditional consulting firms, delivering better value without sacrificing expertise.</p>
+
+    <div class="highlight-box">
+      <p>"EHS consulting is not just a compliance function — it is a strategic investment in workforce protection, liability reduction, and operational continuity."</p>
+    </div>
+
+    <h2>The Core Disciplines of EHS Consulting</h2>
+    <p>EHS consulting is not a single service — it is a collection of interrelated disciplines, each requiring its own specialized knowledge. EHSCN's network covers the full spectrum:</p>
+
+    <h3>Safety Program Development</h3>
+    <p>Organizations operating under OSHA standards are required to maintain written safety programs covering topics from hazard communication to emergency action planning. An EHS consultant develops these programs from the ground up, tailoring each element to the specific operations, workforce, and regulatory requirements of the client. Poorly written or outdated programs are one of the most common OSHA citation categories — and one of the easiest to remediate with expert support.</p>
+
+    <h3>Regulatory Compliance Auditing</h3>
+    <p>A compliance audit conducted by a qualified EHS consultant systematically evaluates an organization's adherence to applicable OSHA, EPA, and state-level regulations. The output is a prioritized findings report with specific corrective actions, timelines, and regulatory references. Organizations typically use these audits both to prepare for regulatory inspections and as an annual program health check.</p>
+
+    <h3>Environmental Consulting</h3>
+    <p>Environmental EHS consulting spans air quality permitting, stormwater management (NPDES and SWPPP), hazardous waste program compliance, spill prevention plans (SPCC), and environmental management system (EMS) implementation. Industrial facilities, energy operators, and construction project owners frequently engage environmental EHS consultants to navigate permitting processes and maintain ongoing compliance.</p>
+
+    <h3>Industrial Hygiene Services</h3>
+    <p>Industrial hygienists (IH) identify, evaluate, and control occupational health hazards including chemical exposures, noise, heat stress, and ergonomic risk factors. IH consulting typically involves workplace exposure assessments, sampling and analysis, control recommendations, and documentation to satisfy OSHA recordkeeping requirements for occupational illness.</p>
+
+    <h3>Safety Training Program Design and Delivery</h3>
+    <p>Effective safety training must be tailored to specific job functions, hazards, and regulatory requirements. EHSCN consultants design and deliver instructor-led training programs that meet OSHA requirements for topics including confined space entry, lockout/tagout, respiratory protection, hazwoper, and fall protection. Consultant-led training produces stronger retention and more defensible records than generic online alternatives.</p>
+
+    <h3>Incident Investigation and Corrective Action</h3>
+    <p>After a serious workplace injury or near-miss, a thorough incident investigation is both a regulatory requirement and a liability management tool. EHS consultants conduct structured root cause analyses using methodologies such as TapRooT, Fault Tree Analysis, or the 5-Why approach, producing investigation reports that satisfy OSHA recordkeeping standards and inform corrective action planning.</p>
+  </div>
+</section>
+
+<!-- SERVICE PILLARS (dark bg) -->
+<section class="pillars">
+  <div class="pillars-inner">
+    <div class="section-label">What We Cover</div>
+    <h2 class="section-title" style="color:var(--white)">Six Pillars of EHS Consulting</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.55);margin-bottom:3rem;">Every EHSCN engagement is anchored in one or more of these core EHS disciplines — delivered by consultants with demonstrated expertise in that domain.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card"><div class="pillar-icon">&#128269;</div><h3>Compliance Auditing</h3><p>Gap analysis, mock inspections, corrective action planning, and OSHA/EPA regulatory review.</p></div>
+      <div class="pillar-card"><div class="pillar-icon">&#128196;</div><h3>Program Development</h3><p>Written safety programs, policies, SOPs, and EMS documentation tailored to your operations.</p></div>
+      <div class="pillar-card"><div class="pillar-icon">&#127807;</div><h3>Environmental Services</h3><p>Air permitting, SPCC plans, SWPPP, hazardous waste compliance, and environmental monitoring.</p></div>
+      <div class="pillar-card"><div class="pillar-icon">&#129302;</div><h3>Industrial Hygiene</h3><p>Exposure assessment, noise surveys, air sampling, ergonomic evaluation, and OSHA illness recordkeeping.</p></div>
+      <div class="pillar-card"><div class="pillar-icon">&#127979;</div><h3>Safety Training</h3><p>Instructor-led programs for OSHA-mandated and voluntary safety topics, custom to your workforce.</p></div>
+      <div class="pillar-card"><div class="pillar-icon">&#128221;</div><h3>Incident Investigation</h3><p>Root cause analysis, TapRooT, fault tree, OSHA recordkeeping, and corrective action management.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="benefits-inner">
+    <div class="section-label">Why EHSCN</div>
+    <h2 class="section-title">Why Organizations Choose EHSCN<br>for EHS Consulting</h2>
+    <p class="section-sub">Direct access to specialized EHS expertise, without the overhead of a large consulting firm.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card"><div class="benefit-icon">&#127775;</div><h3>Domain Specialists, Not Generalists</h3><p>Each EHSCN consultant has deep expertise in a specific EHS discipline — not a generalized knowledge base spread thin across dozens of practice areas.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">&#9200;</div><h3>Rapid Deployment</h3><p>Project briefs matched to qualified consultants within 48 hours. For urgent compliance situations, same-day introductions are available.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">&#128203;</div><h3>Transparent Deliverables</h3><p>Every engagement defines specific, measurable outputs — reports, programs, records, or certifications — so you know exactly what you're purchasing before work begins.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">&#128176;</div><h3>Lower Cost Than Firms</h3><p>EHSCN eliminates the layers of overhead built into traditional EHS firm pricing. You pay for expert time, not administrative overhead and firm profit margins.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">&#127758;</div><h3>National Reach</h3><p>Consultants available in all 50 states — with local regulatory knowledge critical for navigating state-plan OSHA programs and regional EPA requirements.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">&#128202;</div><h3>Flexible Engagements</h3><p>From single-day audits to multi-year program support agreements — EHSCN scales to your organization's actual needs at any stage of your EHS maturity.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section alt">
+  <div class="content-inner">
+    <h2>How to Determine What EHS Consulting Services You Need</h2>
+    <p>Many organizations recognize a gap between their current EHS program maturity and what regulators, insurers, or customers expect — but aren't certain where to begin. Here is a practical framework for identifying your highest-priority consulting needs.</p>
+
+    <h3>Start with a Regulatory Inventory</h3>
+    <p>Identify which OSHA standards and EPA regulations apply to your operations. For most employers, this includes OSHA 29 CFR 1910 (general industry) or 29 CFR 1926 (construction), plus applicable state-plan requirements. Environmental obligations depend on your SIC code, facility size, and the substances you manage. An initial regulatory gap assessment from an EHSCN consultant can produce this inventory in a structured, actionable format.</p>
+
+    <h3>Review Your Incident History</h3>
+    <p>Your OSHA 300 log is a data source for identifying the hazards and operational areas generating the most harm. If your incident history clusters around a specific activity — material handling, chemical exposures, struck-by events — that cluster points directly to the highest-value consulting engagement for your organization.</p>
+
+    <h3>Assess Your Current Program Documentation</h3>
+    <p>Organizations that have never had a formal safety program review often discover that their written programs are incomplete, out of date, or inapplicable to their current operations. A documentation audit is one of the fastest and most cost-effective ways to identify compliance gaps before a regulator does.</p>
+
+    <h3>Consider Upcoming Business Changes</h3>
+    <p>Facility expansions, new equipment introductions, workforce growth, or entry into new markets all generate new EHS obligations. Proactively engaging an EHS consultant during the planning phase of a business change is far less expensive than remediating compliance gaps after operations have begun.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-label">Common Questions</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub" style="margin:0 auto 0;">What organizations want to know before engaging EHS consulting services through EHSCN.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What types of organizations use EHS consulting services?</div>
+      <div class="faq-answer">EHS consulting services are used by organizations across virtually every industry — from small manufacturing operations to large multinational corporations. The most common clients include manufacturers, construction contractors, energy producers, logistics operators, healthcare facilities, and any organization subject to OSHA or EPA oversight. Organization size matters less than the complexity of the regulatory environment and the severity of workplace hazards.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How much do EHS consulting services cost?</div>
+      <div class="faq-answer">EHS consulting costs vary based on engagement type, scope, duration, and consultant expertise level. A single-day compliance audit may cost a fraction of what a multi-month safety program development project requires. EHSCN's direct-consultant model consistently delivers better value than traditional firm pricing. We provide transparent cost estimates before any work begins so organizations can make informed decisions.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can EHSCN consultants work with multi-site organizations?</div>
+      <div class="faq-answer">Yes. EHSCN's nationwide network is specifically designed to support multi-site compliance needs. We can coordinate consulting services across multiple locations, assign consultants in relevant geographic markets, and ensure consistency of deliverable formats and program standards across your entire operation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How does EHSCN ensure quality of consultant work product?</div>
+      <div class="faq-answer">EHSCN's quality assurance process begins with consultant vetting — credentials, experience verification, liability insurance confirmation, and reference checks. During active engagements, EHSCN maintains communication with both client and consultant to ensure deliverables meet the agreed scope. Post-engagement feedback is collected and factored into consultant profile ratings.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What is the difference between EHS consulting and EHS staffing?</div>
+      <div class="faq-answer">EHS consulting involves engaging an independent expert to perform a defined scope of work — an audit, a training program, a written plan — and deliver specific outputs. EHS staffing refers to placing a person into an ongoing role within your organization, whether temporary or permanent. EHSCN focuses exclusively on consulting engagements, not staffing or recruitment. If your need is a defined project or periodic expert support rather than a headcount addition, consulting is the right model.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <h2>Start Your EHS Consulting Engagement Today</h2>
+    <p>Tell us your compliance challenge and we'll match you with the right expert within 48 hours. Clear scope, transparent pricing, verified credentials.</p>
+    <a href="#contact" class="btn btn-primary">Request a Consultation &rarr;</a>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Let's Talk About Your EHS Needs</h2>
+      <p>Whether you're facing a specific compliance challenge, building an EHS program from scratch, or looking for ongoing consulting support — we'll find the right expert for your situation.</p>
+      <div class="contact-detail"><div class="contact-detail-icon">&#128222;</div><span>(512) 000-0000</span></div>
+      <div class="contact-detail"><div class="contact-detail-icon">&#9993;</div><span>info@ehscn.com</span></div>
+      <div class="contact-detail"><div class="contact-detail-icon">&#127759;</div><span>Serving organizations in all 50 states</span></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="James"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Rivera"></div>
+      </div>
+      <div class="form-group"><label>Company</label><input type="text" placeholder="Riverside Industrial"></div>
+      <div class="form-group"><label>Work Email</label><input type="email" placeholder="james@riverside.com"></div>
+      <div class="form-group">
+        <label>EHS Consulting Service Needed</label>
+        <select>
+          <option value="">Select a service area</option>
+          <option>Compliance Audit / Gap Analysis</option><option>Safety Program Development</option>
+          <option>Environmental Compliance</option><option>Industrial Hygiene</option>
+          <option>Safety Training</option><option>Incident Investigation</option><option>Multiple / Unsure</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Tell us more about your situation</label><textarea placeholder="Briefly describe your EHS challenge, timeline, and any regulatory deadlines..."></textarea></div>
+      <button class="btn-submit">Send Request &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:36px;"></a>
+        <p>The nation's leading on-demand EHS consulting network — connecting organizations with vetted safety professionals nationwide.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#">Safety Audits</a></li><li><a href="#">EHS Consulting</a></li><li><a href="#">Compliance Support</a></li><li><a href="#">Safety Training</a></li><li><a href="#">Program Development</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="06-about.html">About EHSCN</a></li><li><a href="03-how-it-works.html">How It Works</a></li><li><a href="08-become-consultant.html">For Consultants</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Industries</h4><ul><li><a href="#">Construction</a></li><li><a href="#">Manufacturing</a></li><li><a href="#">Oil &amp; Gas</a></li><li><a href="#">Logistics</a></li><li><a href="#">Healthcare</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

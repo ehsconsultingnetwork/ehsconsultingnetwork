@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSHA Compliance Consulting — Staying Compliant with OSHA | EHSCN</title>
+<meta name="description" content="A complete guide to OSHA compliance consulting. Learn how to stay compliant with OSHA regulations, navigate citations, prepare for inspections, and build a sustainable compliance program with expert EHS support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+
+  :root {
+    --navy: #0d1a33; --navy-light: #132B4F; --blue: #2d80b9; --blue-light: #3a92cc;
+    --aqua: #36c6aa; --aqua-light: #4dd4b8; --amber: #E8913A; --amber-light: #F2A94B;
+    --cream: #FAF7F2; --white: #FFFFFF; --gray-100: #F5F5F7; --gray-200: #E8E8EC;
+    --gray-300: #D1D1D6; --gray-500: #8E8E93; --gray-700: #48484A; --gray-900: #1C1C1E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, sans-serif;
+    --max-width: 1240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(11,29,58,0.97); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 72px; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; }
+  .nav-cta-outline { border: 1px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+  .nav-cta-primary { background: var(--amber); color: var(--white); border: 1px solid var(--amber); }
+  .nav-cta-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .hero { position: relative; min-height: 62vh; background: linear-gradient(165deg, var(--navy) 0%, #0E2547 45%, var(--navy-light) 100%); display: flex; align-items: center; padding-top: 72px; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,107,106,0.15) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(59,191,191,0.08) 0%, transparent 60%); pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 1rem; border-radius: 100px; background: rgba(59,191,191,0.1); border: 1px solid rgba(59,191,191,0.2); color: var(--aqua); font-size: 0.8rem; font-weight: 500; margin-bottom: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 600; color: var(--white); line-height: 1.1; max-width: 800px; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: italic; background: linear-gradient(135deg, var(--aqua), var(--blue-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.15rem; color: rgba(255,255,255,0.6); line-height: 1.65; max-width: 620px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 10px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; }
+  .btn-primary { background: var(--amber); color: var(--white); box-shadow: 0 4px 24px rgba(232,145,58,0.25); }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+  .btn-secondary { background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid rgba(255,255,255,0.15); }
+
+  .breadcrumb { background: var(--gray-100); border-bottom: 1px solid var(--gray-200); padding: 0.875rem 2rem; }
+  .breadcrumb-inner { max-width: var(--max-width); margin: 0 auto; font-size: 0.8rem; color: var(--gray-500); }
+  .breadcrumb a { color: var(--blue); text-decoration: none; }
+  .breadcrumb span { margin: 0 0.5rem; }
+
+  .content-section { padding: 5rem 2rem; }
+  .content-section.alt { background: var(--gray-100); }
+  .content-inner { max-width: var(--max-width); margin: 0 auto; }
+  .content-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .section-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 600; color: var(--navy); line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .body-text p { font-size: 1rem; color: var(--gray-700); line-height: 1.8; margin-bottom: 1.25rem; }
+  .body-text h3 { font-family: var(--font-body); font-size: 1.15rem; font-weight: 700; color: var(--navy); margin: 2rem 0 0.75rem; }
+  .body-text ul { margin: 0.75rem 0 1.25rem 1.5rem; }
+  .body-text ul li { font-size: 1rem; color: var(--gray-700); line-height: 1.7; margin-bottom: 0.5rem; }
+  .callout-box { background: linear-gradient(135deg, rgba(232,145,58,0.06), rgba(242,169,75,0.04)); border: 1px solid rgba(232,145,58,0.2); border-left: 4px solid var(--amber); border-radius: 0 12px 12px 0; padding: 1.5rem 1.75rem; margin: 2rem 0; }
+  .callout-box p { font-size: 0.95rem; color: var(--navy); line-height: 1.7; margin: 0; font-weight: 500; }
+  .callout-box.blue { background: linear-gradient(135deg, rgba(45,128,185,0.06), rgba(54,198,170,0.06)); border-color: rgba(45,128,185,0.15); border-left-color: var(--blue); }
+
+  .penalty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 2rem 0; }
+  .penalty-card { border-radius: 14px; padding: 1.75rem; border: 1px solid var(--gray-200); }
+  .penalty-card.serious { border-top: 3px solid var(--amber); background: rgba(232,145,58,0.03); }
+  .penalty-card.willful { border-top: 3px solid #C0392B; background: rgba(192,57,43,0.03); }
+  .penalty-card.other { border-top: 3px solid var(--blue); background: rgba(45,128,185,0.03); }
+  .penalty-type { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .penalty-card.serious .penalty-type { color: var(--amber); }
+  .penalty-card.willful .penalty-type { color: #C0392B; }
+  .penalty-card.other .penalty-type { color: var(--blue); }
+  .penalty-amount { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .penalty-desc { font-size: 0.825rem; color: var(--gray-500); line-height: 1.5; }
+
+  .benefits-section { padding: 5rem 2rem; background: var(--navy); position: relative; overflow: hidden; }
+  .benefits-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 30%, rgba(26,107,106,0.12) 0%, transparent 70%); }
+  .benefits-inner { max-width: var(--max-width); margin: 0 auto; position: relative; z-index: 1; }
+  .benefits-section .section-label { color: var(--aqua); }
+  .benefits-section .section-title { color: var(--white); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .benefit-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2rem; transition: all 0.3s ease; }
+  .benefit-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(54,198,170,0.3); transform: translateY(-4px); }
+  .benefit-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .benefit-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.75rem; }
+  .benefit-card p { font-size: 0.875rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+  .faq-section { padding: 5rem 2rem; background: var(--cream); }
+  .faq-inner { max-width: 800px; margin: 0 auto; }
+  .faq-header { text-align: center; margin-bottom: 3rem; }
+  .faq-item { background: var(--white); border: 1px solid var(--gray-200); border-radius: 14px; margin-bottom: 1rem; }
+  .faq-question { padding: 1.5rem 2rem; font-size: 1rem; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .faq-question::after { content: '+'; font-size: 1.4rem; color: var(--blue); flex-shrink: 0; font-weight: 400; }
+  .faq-answer { padding: 0 2rem 1.5rem; font-size: 0.95rem; color: var(--gray-700); line-height: 1.75; }
+
+  .cta-banner { padding: 5rem 2rem; background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%); text-align: center; position: relative; overflow: hidden; }
+  .cta-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, rgba(59,191,191,0.15) 0%, transparent 50%); }
+  .cta-banner-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta-banner h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--white); margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .cta-banner p { color: rgba(255,255,255,0.7); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; }
+
+  .contact-section { padding: 5rem 2rem; background: var(--white); }
+  .contact-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h2 { font-family: var(--font-display); font-size: 2.2rem; color: var(--navy); margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .contact-info p { font-size: 1rem; color: var(--gray-500); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-detail { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--gray-700); margin-bottom: 1rem; }
+  .contact-detail-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(26,107,106,0.08); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .contact-form { background: var(--gray-100); border-radius: 20px; padding: 2.5rem; border: 1px solid var(--gray-200); }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray-700); margin-bottom: 0.5rem; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.875rem 1rem; border-radius: 10px; border: 1px solid var(--gray-200); background: var(--white); font-family: var(--font-body); font-size: 0.9rem; color: var(--gray-900); transition: border-color 0.2s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,128,185,0.08); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-submit { width: 100%; padding: 1rem; border-radius: 10px; background: var(--amber); color: var(--white); font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; border: none; cursor: pointer; transition: all 0.25s; }
+  .btn-submit:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .footer { background: var(--navy); padding: 4rem 2rem 2rem; color: rgba(255,255,255,0.5); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-badge { animation: fadeUp 0.6s ease both 0.2s; }
+  .hero h1 { animation: fadeUp 0.6s ease both 0.35s; }
+  .hero-sub { animation: fadeUp 0.6s ease both 0.5s; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .content-2col { grid-template-columns: 1fr; gap: 2rem; }
+    .penalty-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:40px;"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="#">Resources</a>
+      <a href="06-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#contact" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">OSHA Compliance</div>
+    <h1>OSHA Compliance Consulting:<br><em>Staying Ahead of the Standard</em></h1>
+    <p class="hero-sub">OSHA enforcement has intensified. Penalties have increased. And the regulatory landscape keeps shifting. This guide explains how expert OSHA compliance consulting keeps your organization protected — proactively, not reactively.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Get a Compliance Assessment &rarr;</a>
+      <a href="#osha-basics" class="btn btn-secondary">Read the Guide &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="01-home.html">Home</a><span>&rsaquo;</span><a href="#">Resources</a><span>&rsaquo;</span>OSHA Compliance Consulting
+  </div>
+</div>
+
+<!-- SECTION 1: UNDERSTANDING OSHA -->
+<section class="content-section" id="osha-basics">
+  <div class="content-inner">
+    <div class="content-2col">
+      <div>
+        <div class="section-label">Understanding OSHA</div>
+        <h2 class="section-title">How OSHA Enforcement Actually Works</h2>
+        <div class="body-text">
+          <p>Many organizations treat OSHA compliance as a paperwork exercise — building binders of written programs that bear little resemblance to actual workplace practice. OSHA compliance officers are trained specifically to uncover that gap. Understanding how the enforcement process works is the foundation of an effective compliance strategy.</p>
+          <h3>How OSHA Selects Employers for Inspection</h3>
+          <p>OSHA's inspection priority system assigns resources in this order:</p>
+          <ul>
+            <li><strong>Imminent danger situations</strong> — allegations of conditions that could cause death or serious injury</li>
+            <li><strong>Catastrophe and fatality investigations</strong> — any fatality or hospitalization of three or more employees</li>
+            <li><strong>Complaints</strong> — written employee complaints (and increasingly, anonymous online submissions)</li>
+            <li><strong>Programmed inspections</strong> — establishments in high-hazard industries selected from OSHA's inspection targeting list based on injury rates</li>
+            <li><strong>Follow-up inspections</strong> — verification that prior violations were corrected</li>
+          </ul>
+          <div class="callout-box">
+            <p>Employee complaints are OSHA's most productive source of serious citations. A proactive safety culture — where workers report hazards internally because they trust the system — is your most effective defense against complaint-driven inspections.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-body); font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:1.25rem;">OSHA Penalty Structure (2025)</h3>
+        <div class="penalty-grid" style="grid-template-columns:1fr;">
+          <div class="penalty-card serious">
+            <div class="penalty-type">Serious / Other-Than-Serious</div>
+            <div class="penalty-amount">Up to $16,550</div>
+            <div class="penalty-desc">Per violation. Conditions where there is substantial probability of death or serious physical harm.</div>
+          </div>
+          <div class="penalty-card willful">
+            <div class="penalty-type">Willful or Repeated Violations</div>
+            <div class="penalty-amount">Up to $165,514</div>
+            <div class="penalty-desc">Per violation. Employer knew of the hazard or previously violated the same standard.</div>
+          </div>
+          <div class="penalty-card other">
+            <div class="penalty-type">Failure to Abate</div>
+            <div class="penalty-amount">Up to $16,550/day</div>
+            <div class="penalty-desc">Per day beyond the abatement deadline for uncorrected violations.</div>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--gray-500); margin-top:0.75rem;">Penalties adjusted annually for inflation. State-plan states may apply different penalty structures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: COMPLIANCE PROGRAM -->
+<section class="content-section alt">
+  <div class="content-inner">
+    <div class="section-label">Building Compliance</div>
+    <h2 class="section-title">The Elements of a Sustainable OSHA Compliance Program</h2>
+    <div class="content-2col">
+      <div class="body-text">
+        <p>A sustainable compliance program is not a stack of binders — it is a living management system that translates regulatory requirements into day-to-day workplace practice. EHSCN compliance consultants help organizations build these systems from scratch or strengthen existing programs.</p>
+        <h3>Regulatory Applicability Analysis</h3>
+        <p>The first step in any compliance program is determining which OSHA standards actually apply to your operations. Many organizations are unknowingly out of compliance with standards they were unaware applied to them — while spending resources maintaining programs for standards that don't apply to their industry or processes.</p>
+        <p>A regulatory applicability analysis maps your operations against the full scope of applicable federal and state OSHA standards, EPA requirements, and industry-specific codes. This analysis becomes the master framework for your compliance calendar.</p>
+        <h3>Written Program Development</h3>
+        <p>OSHA requires written programs for dozens of specific hazards: Hazard Communication, Lockout/Tagout, Respiratory Protection, Confined Space, Emergency Action Plan, and many more. Each program must be tailored to your specific facility and operations — not a generic template downloaded from the internet.</p>
+        <p>EHSCN consultants develop written programs that are legally defensible, operationally practical, and written at the appropriate reading level for your workforce — a detail that compliance consultants often overlook.</p>
+      </div>
+      <div class="body-text">
+        <h3>Training Matrix and Compliance Calendar</h3>
+        <p>A compliance calendar maps every training, inspection, testing, and recordkeeping obligation against its due date, responsible owner, and verification requirement. Without a calendar, organizations inevitably miss obligations under the pressure of daily operations.</p>
+        <h3>Recordkeeping and Documentation Systems</h3>
+        <p>OSHA recordkeeping violations (29 CFR 1904) are among the most commonly cited standards in programmatic inspections. Organizations frequently make avoidable errors: failing to record cases that meet the work-relatedness criteria, incorrectly classifying cases, or maintaining inadequate access to required forms. An EHSCN consultant can audit your recordkeeping system and build protocols that eliminate these exposures.</p>
+        <h3>Internal Inspection and Audit Program</h3>
+        <p>Regular internal audits catch hazards before OSHA does. More importantly, a documented internal inspection program demonstrates to OSHA — and to courts — that your organization takes compliance seriously and corrects known hazards promptly. This documentation can significantly reduce penalty severity and provide a good-faith defense.</p>
+        <div class="callout-box blue">
+          <p>OSHA's good-faith credit can reduce proposed penalties by up to 25%. Having a documented safety program with evidence of active implementation is the single most impactful factor in penalty negotiation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: INSPECTION RESPONSE -->
+<section class="content-section">
+  <div class="content-inner">
+    <div class="section-label">Inspection Readiness</div>
+    <h2 class="section-title">Preparing for and Responding to OSHA Inspections</h2>
+    <div class="body-text" style="max-width:860px;">
+      <p>OSHA inspections are inherently stressful, but organizations that have prepared for them systematically experience dramatically better outcomes than those who encounter a compliance officer unprepared. EHSCN compliance consultants help organizations build inspection readiness protocols and, when needed, provide real-time support during active inspections.</p>
+      <h3>Before an Inspection: The Inspection Readiness Audit</h3>
+      <p>An inspection readiness audit is a mock OSHA inspection conducted by an EHSCN consultant using the same protocols and documentation requests a compliance officer would use. The audit identifies vulnerabilities before OSHA does, giving you time to correct them rather than defend them. EHSCN recommends organizations in high-hazard industries conduct these annually — or following any significant operational change.</p>
+      <h3>When OSHA Arrives: The First 15 Minutes</h3>
+      <p>The first 15 minutes of an OSHA inspection are the most important. Designate a reception protocol in advance: who greets the compliance officer, who is contacted immediately, what documentation is assembled for the opening conference, and what areas the company representative will accompany the CO during the walkaround. Improvisation at this stage is a liability.</p>
+      <h3>Employee Interviews During Inspections</h3>
+      <p>OSHA compliance officers have the right to interview employees privately. Organizations cannot prohibit these interviews or penalize employees for participating. The best preparation is a safety culture in which employees' real experience matches what's in your written programs. Coaching employees on what to say — and then having them say something different to OSHA — is both illegal and counterproductive.</p>
+      <h3>Citation Response: The Informal Conference</h3>
+      <p>After citations are issued, employers have 15 working days to contest or participate in an informal conference with the Area Director. This conference is critical: it is the highest-leverage point for penalty reduction, reclassification of violation types, and negotiation of abatement timelines. EHSCN consultants with citation response experience regularly achieve 40–70% penalty reductions for clients in informal conference.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS GRID -->
+<section class="benefits-section">
+  <div class="benefits-inner">
+    <div class="section-label">EHSCN Compliance Services</div>
+    <h2 class="section-title" style="color:var(--white); max-width:640px;">How EHSCN Helps You Stay Ahead of OSHA</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128269;</div>
+        <h3>Compliance Gap Analysis</h3>
+        <p>A systematic assessment of your current state against all applicable OSHA standards, EPA requirements, and state-plan variations — mapped to a prioritized corrective action plan.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128203;</div>
+        <h3>Written Program Development</h3>
+        <p>OSHA-compliant, facility-specific safety programs written by credentialed consultants who understand both regulatory requirements and operational realities. Not templates — actual programs.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128736;</div>
+        <h3>Mock OSHA Inspections</h3>
+        <p>Pre-inspection walkthroughs using OSHA's own protocols and documentation standards. Find violations before the compliance officer does — and fix them on your timeline, not theirs.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#9889;</div>
+        <h3>Real-Time Inspection Support</h3>
+        <p>When OSHA knocks, you need experienced representation immediately. EHSCN can mobilize a qualified consultant to your facility within hours to support the inspection process.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#128176;</div>
+        <h3>Citation Contest and Penalty Negotiation</h3>
+        <p>EHSCN consultants with OSHA enforcement experience support your informal conference and citation response — consistently achieving significant penalty reductions for clients.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">&#127942;</div>
+        <h3>VPP and Recognition Program Support</h3>
+        <p>For organizations pursuing OSHA's Voluntary Protection Program status, EHSCN provides the program assessment, documentation development, and application support to achieve recognition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-label">Common Questions</div>
+      <h2 class="section-title" style="font-size:clamp(1.8rem,3vw,2.4rem);">Frequently Asked Questions About OSHA Compliance</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Do I have to let OSHA in without a warrant?</div>
+      <div class="faq-answer">Legally, you have the right to require a warrant before allowing OSHA entry for a programmed inspection. However, exercising this right has practical consequences: it signals uncooperativeness to the Area Director and may result in more thorough scrutiny once they do enter. For complaint-driven or fatality investigations, the calculus is different. An EHSCN compliance consultant can help you develop an inspection response protocol that protects your legal rights without unnecessarily antagonizing the agency.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What is the difference between a "serious" and "other-than-serious" violation?</div>
+      <div class="faq-answer">A "serious" violation exists when there is substantial probability that death or serious physical harm could result from the condition. "Other-than-serious" violations are those with a direct relationship to job safety or health, but where the resulting injury would not be expected to cause death or serious physical harm. The practical distinction matters for penalty levels — serious violations carry higher base penalties — and for your organization's compliance history when calculating repeat violation penalties.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">How long does OSHA have to issue citations after an inspection?</div>
+      <div class="faq-answer">OSHA must issue citations within six months of the inspection (the "statute of limitations" for citations). In practice, most citations are issued within 4–8 weeks of the closing conference. However, for complex investigations involving fatalities or willful violation allegations, the process can take longer. Your 15 working-day contest period begins when the citation is received — not when the inspection occurred.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can we use attorney-client privilege to protect audit findings from OSHA?</div>
+      <div class="faq-answer">Audit findings can potentially be protected as attorney work product if the audit was directed by counsel in anticipation of litigation. However, this protection is not absolute, is subject to ongoing legal debate, and requires specific procedural steps to establish. EHSCN recommends discussing your privilege strategy with qualified legal counsel before conducting any self-critical audit if you have significant known regulatory exposure. Our consultants can work within attorney-directed audit frameworks.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What is a "repeat" violation and how can we avoid it?</div>
+      <div class="faq-answer">A repeat violation occurs when OSHA finds a substantially similar violation at any of your establishments within three years of a prior final citation — regardless of whether it was at the same location. Repeat violations carry penalties up to $165,514. The best defense is genuine correction of cited items, not just paper abatement. EHSCN recommends a formal repeat citation review before any OSHA inspection to identify conditions that could be characterized as repeat.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <h2>Don't Wait for OSHA to Find the Gap</h2>
+    <p>Proactive compliance consulting is always less expensive than reactive citation response. Connect with an EHSCN compliance expert and get ahead of your regulatory obligations today.</p>
+    <a href="#contact" class="btn btn-primary" style="font-size:1.05rem; padding:1rem 2rem;">Schedule a Compliance Assessment &rarr;</a>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Talk to an OSHA Compliance Expert</h2>
+      <p>Whether you're facing an upcoming inspection, working through a citation, or building your compliance program from the ground up — EHSCN has the right consultant for your situation.</p>
+      <div class="contact-detail"><div class="contact-detail-icon">&#128222;</div><div>(800) 555-0EHS</div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">&#9993;</div><div>compliance@ehscn.com</div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">&#9200;</div><div>Urgent compliance matters handled same business day</div></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+      </div>
+      <div class="form-group"><label>Work Email</label><input type="email" placeholder="jane@company.com"></div>
+      <div class="form-group"><label>Company</label><input type="text" placeholder="Acme Manufacturing"></div>
+      <div class="form-group">
+        <label>Compliance Need</label>
+        <select>
+          <option value="">Select your situation</option>
+          <option>OSHA Inspection Scheduled / In Progress</option>
+          <option>Citation Received — Need Response Support</option>
+          <option>Compliance Gap Analysis / Program Audit</option>
+          <option>Written Program Development</option>
+          <option>Recordkeeping / 300 Log Review</option>
+          <option>VPP Application Support</option>
+          <option>General Compliance Program Development</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Tell Us More</label><textarea placeholder="Industry, number of facilities, specific OSHA standards of concern, timeline, or any active enforcement situation..."></textarea></div>
+      <button class="btn-submit">Connect Me with a Compliance Expert &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:36px;"></a>
+        <p>EHSCN connects organizations with vetted EHS consulting professionals for audits, training, compliance, and program development — nationwide.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#">Safety Audits</a></li><li><a href="#">OSHA Compliance</a></li><li><a href="#">Safety Training</a></li><li><a href="#">EHS Program Development</a></li><li><a href="#">Industrial Hygiene</a></li></ul></div>
+      <div><h4>Industries</h4><ul><li><a href="#">Construction</a></li><li><a href="#">Manufacturing</a></li><li><a href="#">Oil &amp; Gas</a></li><li><a href="#">Healthcare</a></li><li><a href="#">Logistics</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="06-about.html">About EHSCN</a></li><li><a href="08-become-consultant.html">Become a Consultant</a></li><li><a href="#">Resources</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2025 EHS Consulting Network. All rights reserved.</div>
+      <div style="display:flex; gap:1.5rem;"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

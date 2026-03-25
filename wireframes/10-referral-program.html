@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referral Program — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --navy-light: #132B4F;
+    --teal: #1A6B6A;
+    --teal-light: #2A8F8E;
+    --aqua: #3BBFBF;
+    --amber: #E8913A;
+    --amber-light: #F2A94B;
+    --amber-dark: #C87828;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --gray-100: #F5F5F7;
+    --gray-200: #E8E8EC;
+    --gray-300: #D1D1D6;
+    --gray-500: #8E8E93;
+    --gray-700: #48484A;
+    --gray-900: #1C1C1E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --max-width: 1240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--gray-900);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11, 29, 58, 0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-inner {
+    max-width: var(--max-width); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 72px;
+  }
+  .nav-logo {
+    font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;
+    color: var(--white); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--aqua); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.625rem 1.25rem; border-radius: 8px;
+    font-size: 0.875rem; font-weight: 600; text-decoration: none;
+    transition: all 0.25s ease;
+  }
+  .nav-cta-outline {
+    border: 1px solid rgba(255,255,255,0.25); color: var(--white);
+  }
+  .nav-cta-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+  .nav-cta-primary {
+    background: var(--amber); color: var(--white); border: 1px solid var(--amber);
+  }
+  .nav-cta-primary:hover { background: var(--amber-light); border-color: var(--amber-light); transform: translateY(-1px); }
+
+  /* ─── SHARED UTILITIES ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.875rem 1.75rem; border-radius: 10px;
+    font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--amber); color: var(--white);
+    box-shadow: 0 4px 24px rgba(232, 145, 58, 0.3);
+  }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(232, 145, 58, 0.4); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.08); color: var(--white);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); }
+  .btn-arrow { transition: transform 0.2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--teal); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 600; color: var(--navy); line-height: 1.15;
+    margin-bottom: 1rem; letter-spacing: -0.02em;
+  }
+  .section-sub {
+    font-size: 1.1rem; color: var(--gray-500); max-width: 560px;
+    line-height: 1.6; margin-bottom: 3rem;
+  }
+
+  /* ─── FORM SHARED ─── */
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block; font-size: 0.8rem; font-weight: 600;
+    color: var(--gray-700); margin-bottom: 0.5rem; letter-spacing: 0.02em;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 0.875rem 1rem; border-radius: 10px;
+    border: 1px solid var(--gray-200); background: var(--white);
+    font-family: var(--font-body); font-size: 0.9rem; color: var(--gray-900);
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline: none; border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(232,145,58,0.08);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; min-height: 72vh;
+    background: linear-gradient(155deg, var(--navy) 0%, #0E2547 50%, #0F2040 100%);
+    display: flex; align-items: center;
+    padding-top: 72px; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 75% 30%, rgba(232,145,58,0.12) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(232,145,58,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 50% 60%, rgba(26,107,106,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  /* Subtle dot grid */
+  .hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  /* Decorative amber ring */
+  .hero-ring {
+    position: absolute; right: -120px; top: 50%; transform: translateY(-55%);
+    width: 620px; height: 620px; border-radius: 50%;
+    border: 1px solid rgba(232,145,58,0.12);
+    pointer-events: none;
+  }
+  .hero-ring::before {
+    content: ''; position: absolute; inset: 60px; border-radius: 50%;
+    border: 1px solid rgba(232,145,58,0.09);
+  }
+  .hero-ring::after {
+    content: ''; position: absolute; inset: 120px; border-radius: 50%;
+    border: 1px solid rgba(232,145,58,0.06);
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem;
+    width: 100%; display: grid; grid-template-columns: 1fr 420px; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.375rem 1rem; border-radius: 100px;
+    background: rgba(232,145,58,0.12);
+    border: 1px solid rgba(232,145,58,0.25);
+    color: var(--amber-light); font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 2rem; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+  .hero-content h1 {
+    font-family: var(--font-display); font-size: clamp(2.8rem, 4.5vw, 4rem);
+    font-weight: 600; color: var(--white); line-height: 1.1;
+    max-width: 680px; margin-bottom: 1.5rem; letter-spacing: -0.02em;
+  }
+  .hero-content h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--amber), var(--amber-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.15rem; color: rgba(255,255,255,0.6); line-height: 1.65;
+    max-width: 500px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+
+  /* Hero social proof strip */
+  .hero-proof {
+    display: flex; gap: 2.5rem; align-items: center;
+    padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-proof-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .hero-proof-num {
+    font-family: var(--font-display); font-size: 1.8rem; font-weight: 700;
+    color: var(--amber);
+  }
+  .hero-proof-label { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.3; }
+
+  /* Hero quick-start card */
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 2.5rem;
+    backdrop-filter: blur(12px);
+  }
+  .hero-card h3 {
+    font-family: var(--font-display); font-size: 1.35rem; color: var(--white);
+    margin-bottom: 0.5rem; font-weight: 600;
+  }
+  .hero-card p { font-size: 0.9rem; color: rgba(255,255,255,0.5); margin-bottom: 2rem; line-height: 1.6; }
+  .hero-card .form-group label { color: rgba(255,255,255,0.6); }
+  .hero-card .form-group input {
+    background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12);
+    color: var(--white);
+  }
+  .hero-card .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+  .hero-card .form-group input:focus {
+    border-color: var(--amber); box-shadow: 0 0 0 3px rgba(232,145,58,0.12);
+  }
+  .hero-card-submit {
+    width: 100%; padding: 0.95rem; border-radius: 10px;
+    background: var(--amber); color: var(--white);
+    font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(232,145,58,0.3);
+  }
+  .hero-card-submit:hover { background: var(--amber-light); transform: translateY(-1px); box-shadow: 0 6px 28px rgba(232,145,58,0.4); }
+  .hero-card-note {
+    font-size: 0.75rem; color: rgba(255,255,255,0.3); text-align: center;
+    margin-top: 1rem;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-it-works { padding: 6rem 2rem; background: var(--white); }
+  .how-inner { max-width: var(--max-width); margin: 0 auto; }
+  .how-header { text-align: center; margin-bottom: 5rem; }
+  .how-header .section-sub { margin: 0 auto; }
+  .how-header .section-label { color: var(--amber); }
+
+  .how-steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; position: relative;
+  }
+  /* Connecting dashed line between steps */
+  .how-steps::before {
+    content: ''; position: absolute; top: 44px; left: calc(16.67% + 44px); right: calc(16.67% + 44px);
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--amber) 0, var(--amber) 8px, transparent 8px, transparent 18px);
+    opacity: 0.35; z-index: 0;
+  }
+
+  .how-step { text-align: center; position: relative; z-index: 1; padding: 0 2rem; }
+  .how-step-icon-wrap {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(232,145,58,0.1), rgba(232,145,58,0.04));
+    border: 2px solid rgba(232,145,58,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.75rem; position: relative;
+    transition: all 0.3s ease;
+  }
+  .how-step-icon-wrap:hover {
+    background: linear-gradient(135deg, rgba(232,145,58,0.18), rgba(232,145,58,0.08));
+    border-color: var(--amber); transform: scale(1.05);
+    box-shadow: 0 8px 32px rgba(232,145,58,0.2);
+  }
+  .how-step-num {
+    position: absolute; top: -8px; right: -8px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--amber); color: var(--white);
+    font-size: 0.75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(232,145,58,0.4);
+  }
+  .how-step-emoji { font-size: 2.2rem; }
+  .how-step h3 {
+    font-size: 1.15rem; font-weight: 600; color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+  .how-step p { font-size: 0.9rem; color: var(--gray-500); line-height: 1.65; max-width: 260px; margin: 0 auto; }
+  .how-step-reward {
+    display: inline-block; margin-top: 1.25rem;
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    background: rgba(232,145,58,0.1); border: 1px solid rgba(232,145,58,0.2);
+    font-size: 0.78rem; font-weight: 600; color: var(--amber);
+  }
+
+  /* ─── REWARDS TIERS ─── */
+  .rewards { padding: 6rem 2rem; background: var(--navy); position: relative; overflow: hidden; }
+  .rewards::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 60%, rgba(232,145,58,0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(26,107,106,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .rewards-inner { max-width: var(--max-width); margin: 0 auto; position: relative; z-index: 1; }
+  .rewards-header { text-align: center; margin-bottom: 4rem; }
+  .rewards-header .section-label { color: var(--amber); }
+  .rewards-header .section-title { color: var(--white); }
+  .rewards-header .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto 0; }
+
+  .tiers-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .tier-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 2.5rem 2rem;
+    position: relative; overflow: hidden; transition: all 0.3s ease;
+  }
+  .tier-card:hover {
+    background: rgba(255,255,255,0.07); border-color: rgba(232,145,58,0.25);
+    transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  }
+  .tier-card.featured {
+    border-color: rgba(232,145,58,0.4);
+    background: rgba(232,145,58,0.06);
+  }
+  .tier-card.featured::before {
+    content: 'MOST POPULAR'; position: absolute; top: 0; left: 0; right: 0;
+    text-align: center; padding: 0.45rem;
+    background: var(--amber); color: var(--white);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+  }
+  .tier-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.35rem 0.8rem; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: rgba(255,255,255,0.5);
+    margin-bottom: 1.5rem;
+  }
+  .tier-badge.bronze { border-color: rgba(180,120,60,0.3); color: #C8956A; }
+  .tier-badge.silver { border-color: rgba(180,180,200,0.3); color: #B0B8C8; }
+  .tier-badge.gold { border-color: rgba(232,145,58,0.4); color: var(--amber-light); }
+  .tier-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .tier-dot.bronze { background: #C8956A; }
+  .tier-dot.silver { background: #B0B8C8; }
+  .tier-dot.gold { background: var(--amber); }
+
+  .tier-amount {
+    font-family: var(--font-display); font-size: 3.2rem; font-weight: 700;
+    color: var(--white); line-height: 1; margin-bottom: 0.4rem;
+  }
+  .tier-amount span { font-size: 1.4rem; color: var(--amber); }
+  .tier-per { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; }
+  .tier-card h3 { font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .tier-card p { font-size: 0.875rem; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 1.75rem; }
+  .tier-perks { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .tier-perks li {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.85rem; color: rgba(255,255,255,0.65);
+  }
+  .tier-perks li::before {
+    content: '✓'; color: var(--amber); font-weight: 700; font-size: 0.8rem;
+    margin-top: 0.1rem; flex-shrink: 0;
+  }
+
+  /* Annual bonus callout */
+  .rewards-banner {
+    background: linear-gradient(135deg, rgba(232,145,58,0.15), rgba(232,145,58,0.06));
+    border: 1px solid rgba(232,145,58,0.25); border-radius: 16px;
+    padding: 2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  }
+  .rewards-banner-left { display: flex; align-items: center; gap: 1.5rem; }
+  .rewards-banner-icon { font-size: 2.5rem; }
+  .rewards-banner h4 {
+    font-family: var(--font-display); font-size: 1.3rem; color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .rewards-banner p { font-size: 0.875rem; color: rgba(255,255,255,0.5); }
+  .rewards-banner .btn-primary { white-space: nowrap; flex-shrink: 0; }
+
+  /* ─── WHO CAN REFER ─── */
+  .who { padding: 6rem 2rem; background: var(--cream); }
+  .who-inner { max-width: var(--max-width); margin: 0 auto; }
+  .who-header { text-align: center; margin-bottom: 4rem; }
+  .who-header .section-sub { margin: 0 auto; }
+
+  .who-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .who-card {
+    background: var(--white); border-radius: 18px; padding: 2.25rem 1.75rem;
+    border: 1px solid var(--gray-200); text-align: center;
+    transition: all 0.3s ease; cursor: default; position: relative; overflow: hidden;
+  }
+  .who-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--amber), var(--amber-light));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .who-card:hover {
+    border-color: transparent; box-shadow: 0 12px 40px rgba(11,29,58,0.09);
+    transform: translateY(-4px);
+  }
+  .who-card:hover::before { opacity: 1; }
+  .who-card-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(232,145,58,0.1), rgba(232,145,58,0.04));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin: 0 auto 1.5rem;
+  }
+  .who-card h3 {
+    font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem;
+  }
+  .who-card p {
+    font-size: 0.875rem; color: var(--gray-500); line-height: 1.6; margin-bottom: 1.25rem;
+  }
+  .who-tag {
+    display: inline-block; padding: 0.3rem 0.8rem; border-radius: 100px;
+    background: rgba(232,145,58,0.08); border: 1px solid rgba(232,145,58,0.15);
+    font-size: 0.75rem; font-weight: 600; color: var(--amber);
+  }
+
+  /* ─── REFERRAL FORM ─── */
+  .referral-form-section { padding: 6rem 2rem; background: var(--white); }
+  .referral-form-inner {
+    max-width: var(--max-width); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+  .form-info { position: sticky; top: 100px; }
+  .form-info .section-label { color: var(--amber); }
+  .form-info h2 {
+    font-family: var(--font-display); font-size: clamp(1.9rem, 3vw, 2.6rem);
+    color: var(--navy); margin-bottom: 1rem; letter-spacing: -0.02em; line-height: 1.2;
+  }
+  .form-info p { font-size: 1rem; color: var(--gray-500); line-height: 1.7; margin-bottom: 2.5rem; }
+
+  .form-guarantee {
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+  .form-guarantee-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .form-guarantee-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(232,145,58,0.1), rgba(232,145,58,0.04));
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .form-guarantee-text h4 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
+  .form-guarantee-text p { font-size: 0.825rem; color: var(--gray-500); line-height: 1.5; }
+
+  .referral-form-card {
+    background: var(--gray-100); border-radius: 24px; padding: 3rem;
+    border: 1px solid var(--gray-200);
+  }
+  .referral-form-card h3 {
+    font-family: var(--font-display); font-size: 1.4rem; color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+  .referral-form-card > p {
+    font-size: 0.875rem; color: var(--gray-500); margin-bottom: 2rem; line-height: 1.5;
+  }
+
+  .form-divider {
+    display: flex; align-items: center; gap: 1rem; margin: 1.75rem 0;
+  }
+  .form-divider-line { flex: 1; height: 1px; background: var(--gray-200); }
+  .form-divider-label {
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--gray-500);
+  }
+
+  .btn-submit {
+    width: 100%; padding: 1.05rem; border-radius: 10px;
+    background: var(--amber); color: var(--white);
+    font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(232,145,58,0.25);
+  }
+  .btn-submit:hover { background: var(--amber-light); transform: translateY(-1px); box-shadow: 0 6px 28px rgba(232,145,58,0.35); }
+  .form-fine-print {
+    font-size: 0.75rem; color: var(--gray-500); text-align: center;
+    margin-top: 1rem; line-height: 1.5;
+  }
+
+  /* ─── FAQ ─── */
+  .faq { padding: 6rem 2rem; background: var(--cream); }
+  .faq-inner { max-width: 800px; margin: 0 auto; }
+  .faq-header { text-align: center; margin-bottom: 4rem; }
+  .faq-header .section-label { color: var(--amber); }
+  .faq-header .section-sub { margin: 0 auto; }
+
+  .faq-list { display: flex; flex-direction: column; gap: 1rem; }
+  .faq-item {
+    background: var(--white); border-radius: 14px;
+    border: 1px solid var(--gray-200); overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .faq-item:hover { border-color: rgba(232,145,58,0.3); box-shadow: 0 4px 20px rgba(11,29,58,0.06); }
+  .faq-question {
+    padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; gap: 1rem;
+  }
+  .faq-question h4 { font-size: 1rem; font-weight: 600; color: var(--navy); line-height: 1.4; }
+  .faq-chevron {
+    width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(232,145,58,0.08); display: flex; align-items: center; justify-content: center;
+    color: var(--amber); font-size: 1rem; transition: transform 0.2s;
+  }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-answer {
+    padding: 0 2rem 1.5rem;
+    font-size: 0.9rem; color: var(--gray-700); line-height: 1.75;
+  }
+
+  /* ─── CTA BANNER ─── */
+  .cta-banner {
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, var(--amber-dark) 0%, var(--amber) 40%, #E8A050 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 50% 80% at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 80% 40%, rgba(11,29,58,0.1) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  /* Decorative coins/dots */
+  .cta-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1.5' fill='%23ffffff' fill-opacity='0.07'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .cta-banner-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta-banner-icon { font-size: 3rem; margin-bottom: 1.25rem; display: block; }
+  .cta-banner h2 {
+    font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--white); margin-bottom: 1rem; letter-spacing: -0.02em;
+  }
+  .cta-banner p { color: rgba(255,255,255,0.8); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; }
+  .cta-banner-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-white {
+    background: var(--white); color: var(--amber);
+    font-family: var(--font-body); font-size: 0.95rem; font-weight: 700;
+    padding: 0.875rem 1.75rem; border-radius: 10px; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;
+    transition: all 0.25s; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+  .btn-ghost-white {
+    background: transparent; color: var(--white);
+    border: 2px solid rgba(255,255,255,0.5);
+    font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+    padding: 0.875rem 1.75rem; border-radius: 10px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-ghost-white:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--navy); padding: 4rem 2rem 2rem; color: rgba(255,255,255,0.5);
+  }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.5rem; margin-bottom: 1rem; display: block; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 280px; }
+  .footer h4 {
+    font-family: var(--font-body); font-size: 0.8rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.3); margin-bottom: 1.25rem;
+  }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a {
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    font-size: 0.875rem; transition: color 0.2s;
+  }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge    { animation: fadeUp 0.6s ease both; animation-delay: 0.2s; }
+  .hero-content h1 { animation: fadeUp 0.6s ease both; animation-delay: 0.35s; }
+  .hero-sub      { animation: fadeUp 0.6s ease both; animation-delay: 0.5s; }
+  .hero-actions  { animation: fadeUp 0.6s ease both; animation-delay: 0.65s; }
+  .hero-proof    { animation: fadeUp 0.6s ease both; animation-delay: 0.8s; }
+  .hero-card     { animation: fadeUp 0.7s ease both; animation-delay: 0.45s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .who-grid { grid-template-columns: repeat(2, 1fr); }
+    .tiers-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto 3rem; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-card { max-width: 480px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .how-steps { grid-template-columns: 1fr; }
+    .how-steps::before { display: none; }
+    .who-grid { grid-template-columns: 1fr; }
+    .referral-form-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-info { position: static; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .rewards-banner { flex-direction: column; text-align: center; }
+    .rewards-banner-left { flex-direction: column; text-align: center; }
+    .hero-proof { flex-wrap: wrap; gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="#">Resources</a>
+      <a href="06-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <a href="#" class="nav-cta nav-cta-outline">Log In</a>
+      <a href="#refer" class="nav-cta nav-cta-primary">Refer &amp; Earn <span>&rarr;</span></a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ring"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Referral Program</div>
+      <h1>Earn by Sharing<br><em>EHSCN</em> with Your Network</h1>
+      <p class="hero-sub">Know a company that needs safety expertise? Or an EHS professional ready to consult? Refer them to EHSCN and earn real cash rewards &mdash; no cap, no gimmicks.</p>
+      <div class="hero-actions">
+        <a href="#refer" class="btn btn-primary">Start Referring <span class="btn-arrow">&rarr;</span></a>
+        <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+      </div>
+      <div class="hero-proof">
+        <div class="hero-proof-item">
+          <span class="hero-proof-num">$250</span>
+          <span class="hero-proof-label">Per successful<br>client referral</span>
+        </div>
+        <div class="hero-proof-item">
+          <span class="hero-proof-num">$100</span>
+          <span class="hero-proof-label">Per consultant<br>who joins &amp; works</span>
+        </div>
+        <div class="hero-proof-item">
+          <span class="hero-proof-num">$500+</span>
+          <span class="hero-proof-label">Bonus for 5+<br>referrals / year</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick-start form -->
+    <div class="hero-card" id="quick-refer">
+      <h3>Send a Quick Referral</h3>
+      <p>Drop their name and email &mdash; we'll do the rest. You'll earn your reward once they complete their first engagement.</p>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" placeholder="you@company.com">
+      </div>
+      <div class="form-group">
+        <label>Referral's Email</label>
+        <input type="email" placeholder="colleague@theircompany.com">
+      </div>
+      <div class="form-group">
+        <label>Are They a&hellip;</label>
+        <select style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-family:var(--font-body);font-size:0.9rem;padding:0.875rem 1rem;border-radius:10px;width:100%;">
+          <option value="">Select type&hellip;</option>
+          <option>Company needing EHS services</option>
+          <option>EHS professional / consultant</option>
+          <option>Insurance broker / partner</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <button class="hero-card-submit">Send Referral &rarr;</button>
+      <p class="hero-card-note">No account needed &middot; Takes 30 seconds &middot; We handle everything else</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+  <div class="how-inner">
+    <div class="how-header">
+      <div class="section-label">Three Easy Steps</div>
+      <div class="section-title">How the Referral Program Works</div>
+      <p class="section-sub">No complicated dashboards. No waiting. Just share, they sign up, you get paid.</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-icon-wrap">
+          <span class="how-step-num">1</span>
+          <span class="how-step-emoji">&#128172;</span>
+        </div>
+        <h3>You Refer Someone</h3>
+        <p>Share EHSCN with a company that needs EHS help, or an EHS professional looking for consulting work. Use our form, a unique link, or just send an email &mdash; your choice.</p>
+        <span class="how-step-reward">Takes &lt; 2 minutes</span>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon-wrap">
+          <span class="how-step-num">2</span>
+          <span class="how-step-emoji">&#9989;</span>
+        </div>
+        <h3>They Sign Up &amp; Engage</h3>
+        <p>Your referral creates an account. If they're a client, they complete their first engagement. If they're a consultant, they complete their first assignment.</p>
+        <span class="how-step-reward">We track it automatically</span>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon-wrap">
+          <span class="how-step-num">3</span>
+          <span class="how-step-emoji">&#128176;</span>
+        </div>
+        <h3>You Earn Your Reward</h3>
+        <p>Once the engagement is confirmed, we send your reward via check, ACH, or account credit &mdash; whichever you prefer. No minimum payout threshold.</p>
+        <span class="how-step-reward">Paid within 30 days</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- REWARDS TIERS -->
+<section class="rewards" id="rewards">
+  <div class="rewards-inner">
+    <div class="rewards-header">
+      <div class="section-label">Rewards Structure</div>
+      <div class="section-title">The More You Refer, the More You Earn</div>
+      <p class="section-sub">Rewards stack. Bonuses unlock automatically. There is no cap on what you can earn.</p>
+    </div>
+    <div class="tiers-grid">
+      <!-- Tier 1 -->
+      <div class="tier-card">
+        <div class="tier-badge bronze"><span class="tier-dot bronze"></span>Bronze</div>
+        <div class="tier-amount"><span>$</span>150</div>
+        <div class="tier-per">per qualified client referral &mdash; 1&ndash;2 per year</div>
+        <h3>Getting Started</h3>
+        <p>A great way to earn a little extra for connections you already have. No program signup required.</p>
+        <ul class="tier-perks">
+          <li>$150 per client who completes a paid engagement</li>
+          <li>$75 per consultant who completes first assignment</li>
+          <li>Paid by check or ACH within 30 days</li>
+          <li>No minimum payout</li>
+        </ul>
+      </div>
+      <!-- Tier 2 — featured -->
+      <div class="tier-card featured">
+        <div class="tier-badge silver"><span class="tier-dot silver"></span>Silver</div>
+        <div class="tier-amount"><span>$</span>250</div>
+        <div class="tier-per">per qualified client referral &mdash; 3&ndash;9 per year</div>
+        <h3>Active Referrer</h3>
+        <p>Once you hit 3 referrals in a calendar year, all new referrals earn at the higher rate &mdash; automatically.</p>
+        <ul class="tier-perks">
+          <li>$250 per client who completes a paid engagement</li>
+          <li>$100 per consultant who completes first assignment</li>
+          <li>Paid by check, ACH, or platform credit</li>
+          <li>Priority support for your referrals</li>
+          <li>Retroactive rate bump on existing referrals</li>
+        </ul>
+      </div>
+      <!-- Tier 3 -->
+      <div class="tier-card">
+        <div class="tier-badge gold"><span class="tier-dot gold"></span>Gold</div>
+        <div class="tier-amount"><span>$</span>400</div>
+        <div class="tier-per">per qualified client referral &mdash; 10+ per year</div>
+        <h3>Power Partner</h3>
+        <p>For our most active referrers. Plus an annual bonus and a dedicated account manager for your referral pipeline.</p>
+        <ul class="tier-perks">
+          <li>$400 per client who completes a paid engagement</li>
+          <li>$150 per consultant who completes first assignment</li>
+          <li>$500 annual bonus at year-end (10+ referrals)</li>
+          <li>Dedicated partner account manager</li>
+          <li>Co-branding &amp; marketing support available</li>
+          <li>Earliest access to new service offerings</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Annual bonus banner -->
+    <div class="rewards-banner">
+      <div class="rewards-banner-left">
+        <span class="rewards-banner-icon">&#127941;</span>
+        <div>
+          <h4>Annual Leaderboard Bonus</h4>
+          <p>The top 3 referrers each calendar year receive a surprise bonus of up to $2,500. We recognize and reward our champions.</p>
+        </div>
+      </div>
+      <a href="#refer" class="btn btn-primary">Claim Your Spot &rarr;</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHO CAN REFER -->
+<section class="who">
+  <div class="who-inner">
+    <div class="who-header">
+      <div class="section-label">Who Can Participate</div>
+      <div class="section-title">This Program is Open to Everyone</div>
+      <p class="section-sub">If you know someone who could benefit from EHSCN &mdash; on either side of the platform &mdash; you're eligible to earn.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-card-icon">&#129047;</div>
+        <h3>EHS Professionals</h3>
+        <p>Know a fellow safety pro looking for flexible consulting work? Refer them to our consultant network and earn when they land their first gig.</p>
+        <span class="who-tag">Earn up to $150/referral</span>
+      </div>
+      <div class="who-card">
+        <div class="who-card-icon">&#128202;</div>
+        <h3>Insurance Brokers</h3>
+        <p>Your clients need loss control and compliance support. Referring them to EHSCN strengthens their risk profile &mdash; and earns you a cash bonus.</p>
+        <span class="who-tag">Earn up to $400/referral</span>
+      </div>
+      <div class="who-card">
+        <div class="who-card-icon">&#127970;</div>
+        <h3>Business Owners</h3>
+        <p>Running a business yourself? Refer a peer who's dealing with OSHA pressure, safety audits, or training gaps. It helps them &mdash; and pays you.</p>
+        <span class="who-tag">Earn up to $400/referral</span>
+      </div>
+      <div class="who-card">
+        <div class="who-card-icon">&#128101;</div>
+        <h3>Anyone at All</h3>
+        <p>Friends, LinkedIn connections, former colleagues &mdash; if they can benefit from EHSCN, your referral counts. No industry affiliation required.</p>
+        <span class="who-tag">Open to all</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- REFERRAL FORM -->
+<section class="referral-form-section" id="refer">
+  <div class="referral-form-inner">
+    <!-- Info column -->
+    <div class="form-info">
+      <div class="section-label">Submit a Referral</div>
+      <h2>Send Us a Referral &amp; Start Earning</h2>
+      <p>Fill out the short form and we'll reach out to your contact on your behalf. You'll receive a confirmation email with a tracking link so you can see the status of your reward.</p>
+      <div class="form-guarantee">
+        <div class="form-guarantee-item">
+          <div class="form-guarantee-icon">&#128274;</div>
+          <div class="form-guarantee-text">
+            <h4>Your relationship is protected</h4>
+            <p>We'll mention your name with permission only. We'll never cold-pitch aggressively on your behalf.</p>
+          </div>
+        </div>
+        <div class="form-guarantee-item">
+          <div class="form-guarantee-icon">&#128337;</div>
+          <div class="form-guarantee-text">
+            <h4>90-day attribution window</h4>
+            <p>If your referral signs up anytime in the 90 days after you submit, you still get full credit.</p>
+          </div>
+        </div>
+        <div class="form-guarantee-item">
+          <div class="form-guarantee-icon">&#128176;</div>
+          <div class="form-guarantee-text">
+            <h4>No cap on earnings</h4>
+            <p>There's no limit to the number of referrals you can submit or the total rewards you can earn.</p>
+          </div>
+        </div>
+        <div class="form-guarantee-item">
+          <div class="form-guarantee-icon">&#128231;</div>
+          <div class="form-guarantee-text">
+            <h4>Status updates by email</h4>
+            <p>We'll keep you in the loop as your referral progresses from signup to first completed engagement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form card -->
+    <div class="referral-form-card">
+      <h3>Referral Submission Form</h3>
+      <p>All fields help us match your referral to the right team &mdash; but only your email and theirs are required.</p>
+
+      <div class="form-divider">
+        <div class="form-divider-line"></div>
+        <span class="form-divider-label">About You</span>
+        <div class="form-divider-line"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your First Name *</label>
+          <input type="text" placeholder="Jane">
+        </div>
+        <div class="form-group">
+          <label>Your Last Name *</label>
+          <input type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Email Address *</label>
+        <input type="email" placeholder="jane@yourcompany.com">
+      </div>
+      <div class="form-group">
+        <label>Your Company (Optional)</label>
+        <input type="text" placeholder="ABC Safety Corp">
+      </div>
+
+      <div class="form-divider">
+        <div class="form-divider-line"></div>
+        <span class="form-divider-label">About Your Referral</span>
+        <div class="form-divider-line"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Referral's Name *</label>
+          <input type="text" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Their Email *</label>
+          <input type="email" placeholder="john@theircompany.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Their Company</label>
+          <input type="text" placeholder="Their Company Name">
+        </div>
+        <div class="form-group">
+          <label>Referral Type *</label>
+          <select>
+            <option value="">Select&hellip;</option>
+            <option>Client (needs EHS services)</option>
+            <option>Consultant (wants to join network)</option>
+            <option>Insurance broker / partner</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Personal Message (Optional)</label>
+        <textarea placeholder="Share anything useful &mdash; what they're looking for, their industry, why you think EHSCN is a good fit..."></textarea>
+      </div>
+
+      <button class="btn-submit">Submit Referral &amp; Start Tracking &rarr;</button>
+      <p class="form-fine-print">By submitting, you agree to our <a href="#" style="color:var(--teal);">Referral Program Terms</a>. Rewards are paid after the referral's first completed engagement. See <a href="#faq" style="color:var(--teal);">FAQ</a> for details.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-label">Common Questions</div>
+      <div class="section-title">Referral Program FAQ</div>
+      <p class="section-sub">Everything you need to know before you start earning.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-question">
+          <h4>When exactly do I receive my referral reward?</h4>
+          <span class="faq-chevron">&#8964;</span>
+        </div>
+        <div class="faq-answer">
+          Your reward is triggered once your referral completes their first paid engagement on EHSCN &mdash; meaning a client completes a billed project, or a consultant completes their first paid assignment. We process payments within 30 days of confirmation. You'll receive an email notification the moment your reward is queued for payment. You can choose to receive it as a check, ACH direct deposit, or as platform credit.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>What counts as a "qualified referral"?</h4>
+          <span class="faq-chevron">&#8964;</span>
+        </div>
+        <div class="faq-answer">
+          A qualified referral is someone who (a) is new to EHSCN &mdash; meaning they don't already have an account, (b) was introduced through your submission or unique referral link, and (c) completes a first paid engagement within 12 months of signing up. If a referral creates a free account but never completes an engagement, you won't earn a reward for that referral. We'll notify you if a referral doesn't qualify so you're never left guessing.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Can I refer my own company or myself?</h4>
+          <span class="faq-chevron">&#8964;</span>
+        </div>
+        <div class="faq-answer">
+          Self-referrals are not eligible for rewards. Referrals must be for genuinely new contacts who are not associated with your own account, billing entity, or household. Referring a colleague at your same company is also not eligible. We run standard fraud checks and reserve the right to disqualify referrals that appear to be self-serving. Legitimate referrals of contacts at other organizations are always welcome and always rewarded.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4>Is there a limit to how many people I can refer?</h4>
+          <span class="faq-chevron">&#8964;</span>
+        </div>
+        <div class="faq-answer">
+          No. There is no cap on the number of referrals you can submit or the total dollar amount you can earn. Our Gold tier rewards our most active referrers with elevated per-referral rates ($400/client, $150/consultant) and an annual year-end bonus. We actually encourage high-volume referrers to reach out directly &mdash; we may have a custom partnership arrangement that benefits you even more.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <span class="cta-banner-icon">&#129297;</span>
+    <h2>Your Network Is Worth Something. Start Earning Today.</h2>
+    <p>Every intro you make could mean $250 in your pocket &mdash; or more. It costs nothing to refer and takes under two minutes.</p>
+    <div class="cta-banner-actions">
+      <a href="#refer" class="btn-white">Submit a Referral <span>&rarr;</span></a>
+      <a href="#rewards" class="btn-ghost-white">View Rewards &rarr;</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html" class="nav-logo">EHS<span>CN</span></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Safety Audits</a></li>
+          <li><a href="#">Training</a></li>
+          <li><a href="#">Policy Development</a></li>
+          <li><a href="#">Risk Management</a></li>
+          <li><a href="#">Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">How It Works</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+          <li><a href="10-referral-program.html">Referral Program</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

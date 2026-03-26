@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training & Certification — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+
+  :root {
+    --bg-primary: #09101a;
+    --bg-secondary: #0f1923;
+    --bg-card: #141e2b;
+    --bg-card-hover: #1a2736;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(54,198,170,0.3);
+    --glow: rgba(54,198,170,0.08);
+    --aqua: #36c6aa;
+    --aqua-bright: #4df0ce;
+    --blue: #2d80b9;
+    --blue-bright: #4da3e0;
+    --amber: #E8913A;
+    --amber-bright: #f5a554;
+    --text-primary: #e8ecf1;
+    --text-secondary: rgba(232,236,241,0.55);
+    --text-muted: rgba(232,236,241,0.35);
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --max-width: 1200px;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--text-primary); background: var(--bg-primary); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.3; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); }
+
+  /* NAV */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(9,16,26,0.85); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 64px; }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 36px; }
+  .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+  .nav-dropdown { position: relative; }
+  .nav-link { color: var(--text-secondary); text-decoration: none; font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; padding: 0.5rem 0.75rem; border-radius: 8px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.25rem; }
+  .nav-link:hover, .nav-link.active { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+  .nav-link.active { color: var(--aqua); }
+  .caret { font-size: 0.55rem; opacity: 0.5; }
+  .dropdown-menu { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px); min-width: 220px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.375rem; opacity: 0; visibility: hidden; transition: all 0.2s ease; box-shadow: 0 20px 60px rgba(0,0,0,0.5); z-index: 200; }
+  .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  .dropdown-menu a { display: block; padding: 0.5rem 0.75rem; color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; border-radius: 8px; transition: all 0.15s; font-family: var(--font-body); }
+  .dropdown-menu a:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+  .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-ghost { font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; transition: all 0.2s; border: 1px solid transparent; }
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--border); }
+  .btn-nav-primary { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: var(--bg-primary); background: var(--aqua); padding: 0.5rem 1.25rem; border-radius: 8px; text-decoration: none; transition: all 0.25s; }
+  .btn-nav-primary:hover { background: var(--aqua-bright); box-shadow: 0 0 20px rgba(54,198,170,0.3); }
+
+  /* HERO */
+  .hero { position: relative; padding: 120px 2rem 72px; overflow: hidden; background: var(--bg-secondary); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 75% 40%, rgba(45,128,185,0.09) 0%, transparent 70%), radial-gradient(ellipse 40% 50% at 15% 75%, rgba(54,198,170,0.06) 0%, transparent 60%); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 70% 70% at 50% 0%, black 0%, transparent 80%); }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; }
+  .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1.75rem; }
+  .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--aqua); }
+  .breadcrumb-sep { opacity: 0.3; }
+  .breadcrumb-current { color: var(--text-secondary); }
+  .hero-content { max-width: 720px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 1rem 0.35rem 0.5rem; border-radius: 100px; background: rgba(45,128,185,0.08); border: 1px solid rgba(45,128,185,0.2); font-family: var(--font-display); font-size: 0.72rem; font-weight: 500; color: var(--blue-bright); margin-bottom: 1.5rem; }
+  .hero-badge-dot { width: 18px; height: 18px; border-radius: 50%; background: rgba(45,128,185,0.15); display: flex; align-items: center; justify-content: center; }
+  .hero-badge-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-bright); }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 1.25rem; }
+  .hero h1 .gradient-text { background: linear-gradient(135deg, var(--blue-bright) 0%, var(--aqua) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7; max-width: 580px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; padding: 0.875rem 1.75rem; border-radius: var(--radius); text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; }
+  .btn-primary { background: var(--amber); color: var(--bg-primary); box-shadow: 0 0 30px rgba(232,145,58,0.2); }
+  .btn-primary:hover { background: var(--amber-bright); transform: translateY(-2px); box-shadow: 0 8px 40px rgba(232,145,58,0.3); }
+  .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid rgba(255,255,255,0.12); }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.03); }
+  .btn-blue { background: var(--blue); color: var(--text-primary); box-shadow: 0 0 24px rgba(45,128,185,0.2); }
+  .btn-blue:hover { background: var(--blue-bright); transform: translateY(-2px); }
+  .btn-arrow { transition: transform 0.2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+  .hero-trust { display: flex; gap: 2.5rem; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .hero-trust-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--text-muted); }
+  .hero-trust-icon { width: 28px; height: 28px; border-radius: 7px; background: rgba(45,128,185,0.08); border: 1px solid rgba(45,128,185,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+
+  /* SHARED */
+  .section { padding: 7rem 2rem; position: relative; z-index: 1; }
+  .section-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-eyebrow { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--aqua); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--aqua); }
+  .section-eyebrow.blue { color: var(--blue-bright); }
+  .section-eyebrow.blue::before { background: var(--blue-bright); }
+  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1rem; }
+  .section-sub { font-size: 1rem; color: var(--text-secondary); max-width: 520px; line-height: 1.7; margin-bottom: 3rem; }
+  .section-header-center { text-align: center; }
+  .section-header-center .section-eyebrow { justify-content: center; }
+  .section-header-center .section-eyebrow::before { display: none; }
+  .section-header-center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* TRAINING CARDS */
+  .training-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .training-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; transition: all 0.3s ease; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .training-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--blue), var(--aqua)); opacity: 0; transition: opacity 0.3s; }
+  .training-card:hover { border-color: rgba(45,128,185,0.3); box-shadow: 0 16px 48px rgba(0,0,0,0.4); transform: translateY(-4px); background: var(--bg-card-hover); }
+  .training-card:hover::before { opacity: 1; }
+  .training-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(45,128,185,0.08); border: 1px solid rgba(45,128,185,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem; }
+  .training-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.65rem; letter-spacing: -0.02em; }
+  .training-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; flex: 1; margin-bottom: 1.5rem; }
+  .training-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .training-meta-item { display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+  .training-meta-item::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-bright); flex-shrink: 0; }
+  .training-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .training-tag { font-size: 0.68rem; font-weight: 500; padding: 0.25rem 0.65rem; border-radius: 100px; background: rgba(45,128,185,0.08); color: var(--blue-bright); border: 1px solid rgba(45,128,185,0.15); }
+  .training-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: var(--aqua); text-decoration: none; transition: gap 0.2s; margin-top: auto; }
+  .training-link:hover { gap: 0.65rem; }
+
+  /* DELIVERY FORMATS */
+  .formats { background: var(--bg-card); }
+  .formats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .format-card { background: var(--bg-card); padding: 2.5rem 2rem; transition: background 0.3s; }
+  .format-card:hover { background: var(--bg-card-hover); }
+  .format-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(54,198,170,0.07); border: 1px solid rgba(54,198,170,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem; }
+  .format-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.65rem; letter-spacing: -0.02em; }
+  .format-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem; }
+  .format-pros { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .format-pros li { font-size: 0.8rem; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 0.5rem; }
+  .format-pros li::before { content: '✓'; color: var(--aqua); font-weight: 700; font-size: 0.75rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+  /* PROCESS TIMELINE */
+  .timeline { position: relative; max-width: 960px; margin: 0 auto; }
+  .timeline::before { content: ''; position: absolute; left: 39px; top: 32px; bottom: 32px; width: 2px; background: linear-gradient(180deg, var(--blue) 0%, var(--aqua) 50%, rgba(54,198,170,0.1) 100%); }
+  .timeline-step { display: grid; grid-template-columns: 80px 1fr; gap: 2rem; margin-bottom: 2rem; align-items: flex-start; }
+  .timeline-step:last-child { margin-bottom: 0; }
+  .timeline-num { width: 80px; height: 80px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; flex-shrink: 0; position: relative; z-index: 1; }
+  .timeline-step.active .timeline-num { background: linear-gradient(135deg, var(--blue), var(--aqua)); border-color: transparent; color: var(--bg-primary); box-shadow: 0 4px 24px rgba(45,128,185,0.25); }
+  .timeline-content { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 2rem; }
+  .timeline-step.active .timeline-content { border-color: rgba(45,128,185,0.2); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+  .timeline-content h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+  .timeline-content p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 0.75rem; }
+  .timeline-detail { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .timeline-detail-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--blue-bright); font-weight: 500; }
+  .timeline-detail-item::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--aqua); flex-shrink: 0; }
+
+  /* WHY */
+  .why { background: var(--bg-secondary); }
+  .why-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .why-intro p { font-size: 1rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 2rem; }
+  .why-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .why-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+  .why-stat-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: var(--aqua); line-height: 1; margin-bottom: 0.35rem; letter-spacing: -0.04em; }
+  .why-stat-label { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+  .why-props { display: flex; flex-direction: column; gap: 1.25rem; }
+  .why-prop { display: flex; gap: 1.25rem; align-items: flex-start; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; transition: all 0.3s ease; }
+  .why-prop:hover { background: var(--bg-card-hover); border-color: rgba(54,198,170,0.15); transform: translateX(4px); }
+  .why-prop-icon { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; background: rgba(54,198,170,0.07); border: 1px solid rgba(54,198,170,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .why-prop-text h4 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; letter-spacing: -0.01em; }
+  .why-prop-text p { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.6; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: stretch; }
+  .pricing-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.25rem; display: flex; flex-direction: column; transition: all 0.3s ease; position: relative; overflow: hidden; }
+  .pricing-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.4); transform: translateY(-4px); border-color: rgba(45,128,185,0.25); }
+  .pricing-card.featured { background: linear-gradient(135deg, rgba(45,128,185,0.1), rgba(54,198,170,0.05)); border-color: rgba(45,128,185,0.3); transform: scale(1.02); }
+  .pricing-card.featured:hover { transform: scale(1.02) translateY(-4px); }
+  .pricing-badge { position: absolute; top: 1.5rem; right: 1.5rem; font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.3rem 0.75rem; border-radius: 100px; background: var(--amber); color: var(--bg-primary); }
+  .pricing-tier { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue-bright); margin-bottom: 0.75rem; }
+  .pricing-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.03em; }
+  .pricing-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 1.75rem; }
+  .pricing-price { margin-bottom: 1.75rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--border); }
+  .pricing-amount { font-family: var(--font-display); font-size: 2.8rem; font-weight: 800; color: var(--text-primary); line-height: 1; display: flex; align-items: flex-start; gap: 0.2rem; letter-spacing: -0.04em; }
+  .pricing-amount .currency { font-size: 1.4rem; margin-top: 0.35rem; font-family: var(--font-body); font-weight: 600; }
+  .pricing-amount .suffix { font-size: 1rem; font-family: var(--font-body); font-weight: 400; color: var(--text-muted); margin-top: auto; margin-bottom: 0.25rem; }
+  .pricing-sub-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; }
+  .pricing-features { list-style: none; margin-bottom: 2rem; flex: 1; }
+  .pricing-features li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 0.85rem; }
+  .pricing-features li::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--aqua)); flex-shrink: 0; margin-top: 2px; background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 10px 8px; background-repeat: no-repeat; background-position: center; }
+  .btn-pricing { width: 100%; text-align: center; padding: 0.9rem 1.5rem; border-radius: var(--radius); font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.25s ease; display: block; }
+  .pricing-card:not(.featured) .btn-pricing { background: rgba(45,128,185,0.08); color: var(--blue-bright); border: 1px solid rgba(45,128,185,0.2); }
+  .pricing-card:not(.featured) .btn-pricing:hover { background: var(--blue); color: var(--text-primary); transform: translateY(-1px); }
+  .pricing-card.featured .btn-pricing { background: var(--amber); color: var(--bg-primary); box-shadow: 0 4px 20px rgba(232,145,58,0.25); }
+  .pricing-card.featured .btn-pricing:hover { background: var(--amber-bright); transform: translateY(-2px); }
+  .pricing-guarantee { text-align: center; margin-top: 2rem; font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .guarantee-icon { color: var(--aqua); }
+
+  /* RELATED */
+  .related { background: var(--bg-card); }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .related-card { background: var(--bg-card); padding: 2rem; transition: background 0.3s; }
+  .related-card:hover { background: var(--bg-card-hover); }
+  .related-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(54,198,170,0.08); border: 1px solid rgba(54,198,170,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1.25rem; }
+  .related-card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 0.65rem; letter-spacing: -0.02em; }
+  .related-card p { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.25rem; }
+  .card-link { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: var(--aqua); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; transition: gap 0.2s; }
+  .card-link:hover { gap: 0.6rem; }
+
+  /* CTA */
+  .cta-banner { padding: 7rem 2rem; text-align: center; position: relative; overflow: hidden; background: var(--bg-secondary); }
+  .cta-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(45,128,185,0.06) 0%, transparent 60%); }
+  .cta-banner-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta-icon { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 2rem; background: rgba(45,128,185,0.08); border: 1px solid rgba(45,128,185,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; }
+  .cta-banner h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.6rem); font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.03em; }
+  .cta-banner p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.65; margin-bottom: 2rem; }
+  .cta-actions { display: flex; gap: 0.75rem; justify-content: center; }
+
+  /* FOOTER */
+  .footer { border-top: 1px solid var(--border); padding: 4rem 2rem 2rem; background: var(--bg-primary); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; max-width: 260px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.6rem; }
+  .footer a { color: var(--text-secondary); text-decoration: none; font-size: 0.825rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); }
+  .footer-logo img { height: 28px; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .training-grid { grid-template-columns: 1fr; }
+    .formats-grid { grid-template-columns: 1fr; }
+    .why-layout { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card.featured { transform: none; }
+    .related-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link active">Services <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="#">All Services</a>
+          <a href="11-service-detail-audits.html">Safety Audits</a>
+          <a href="13-service-training.html">Training</a>
+          <a href="14-service-policy-development.html">Policy Development</a>
+          <a href="#">Consulting</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link">Industries <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="#">All Industries</a>
+          <a href="#">Construction</a>
+          <a href="#">Manufacturing</a>
+          <a href="#">Logistics</a>
+          <a href="#">Energy</a>
+        </div>
+      </div>
+      <a href="#" class="nav-link">How It Works</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link">Resources <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="09-case-studies.html">Case Studies</a>
+          <a href="#">Podcast</a>
+          <a href="#">Events</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+      <a href="#" class="nav-link">About</a>
+      <a href="#" class="nav-link">For Consultants</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn-ghost">Log In</a>
+      <a href="#" class="btn-nav-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="01-home.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="#">Services</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Training & Certification</span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Training & Certification
+      </div>
+      <h1>Build a Workforce That<br><span class="gradient-text">Knows Safety by Heart</span></h1>
+      <p class="hero-sub">From OSHA 10 for new hires to OSHA 30 for supervisors, forklift recertification to confined space entry — EHSCN trainers deliver on-site, on-demand safety education that sticks.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary">Schedule Training <span class="btn-arrow">&rarr;</span></a>
+        <a href="#pricing" class="btn btn-outline">View Pricing</a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon">&#127891;</span>
+          <span>OSHA-authorized trainers</span>
+        </div>
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon">&#128205;</span>
+          <span>On-site delivery nationwide</span>
+        </div>
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon">&#128203;</span>
+          <span>Cards issued same day</span>
+        </div>
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon">&#128104;&#8205;&#128747;</span>
+          <span>Spanish-language available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING TYPES -->
+<section class="section" style="background: var(--bg-secondary);">
+  <div class="section-inner">
+    <div class="section-eyebrow blue">Training Courses</div>
+    <h2 class="section-title">6 Core Training Programs</h2>
+    <p class="section-sub">Every course is delivered by industry-credentialed EHSCN trainers and tailored to your workforce — not a generic off-the-shelf presentation.</p>
+    <div class="training-grid">
+
+      <div class="training-card">
+        <div class="training-icon">&#127891;</div>
+        <h3>OSHA 10-Hour (General Industry)</h3>
+        <p>The foundational safety course for all workers. Covers OSHA standards, workers' rights, employer responsibilities, hazard recognition, and the most-cited general industry violations.</p>
+        <div class="training-meta">
+          <span class="training-meta-item">10 hours</span>
+          <span class="training-meta-item">OSHA card issued</span>
+          <span class="training-meta-item">Up to 30 participants</span>
+        </div>
+        <div class="training-tags">
+          <span class="training-tag">OSHA 1910</span>
+          <span class="training-tag">General Industry</span>
+          <span class="training-tag">All Workers</span>
+        </div>
+        <a href="#" class="training-link">Course Details <span>&rarr;</span></a>
+      </div>
+
+      <div class="training-card">
+        <div class="training-icon">&#127959;</div>
+        <h3>OSHA 30-Hour (Construction)</h3>
+        <p>The industry standard for construction supervisors and foremen. In-depth coverage of fall protection, excavation, scaffolding, electrical safety, PPE, and OSHA recordkeeping.</p>
+        <div class="training-meta">
+          <span class="training-meta-item">30 hours (3–4 days)</span>
+          <span class="training-meta-item">OSHA card issued</span>
+          <span class="training-meta-item">Up to 20 participants</span>
+        </div>
+        <div class="training-tags">
+          <span class="training-tag">OSHA 1926</span>
+          <span class="training-tag">Construction</span>
+          <span class="training-tag">Supervisors</span>
+        </div>
+        <a href="#" class="training-link">Course Details <span>&rarr;</span></a>
+      </div>
+
+      <div class="training-card">
+        <div class="training-icon">&#128666;</div>
+        <h3>Forklift Operator Certification</h3>
+        <p>OSHA-compliant powered industrial truck training combining formal instruction, practical demonstration, and operator evaluation. Satisfies 1910.178(l) requirements. Cards issued same day.</p>
+        <div class="training-meta">
+          <span class="training-meta-item">4–8 hours</span>
+          <span class="training-meta-item">PIT card issued</span>
+          <span class="training-meta-item">Practical eval included</span>
+        </div>
+        <div class="training-tags">
+          <span class="training-tag">1910.178(l)</span>
+          <span class="training-tag">Sit-down & Stand-up</span>
+          <span class="training-tag">Reach Trucks</span>
+        </div>
+        <a href="#" class="training-link">Course Details <span>&rarr;</span></a>
+      </div>
+
+      <div class="training-card">
+        <div class="training-icon">&#129354;</div>
+        <h3>Fall Protection & Prevention</h3>
+        <p>Hands-on training covering fall hazard recognition, proper use of PFAS, anchorage selection, harness inspection, and rescue planning. Meets 1926.503 training requirements.</p>
+        <div class="training-meta">
+          <span class="training-meta-item">Half or full day</span>
+          <span class="training-meta-item">Hands-on demo</span>
+          <span class="training-meta-item">Competent person focus</span>
+        </div>
+        <div class="training-tags">
+          <span class="training-tag">1926.503</span>
+          <span class="training-tag">PFAS</span>
+          <span class="training-tag">Competent Person</span>
+        </div>
+        <a href="#" class="training-link">Course Details <span>&rarr;</span></a>
+      </div>
+
+      <div class="training-card">
+        <div class="training-icon">&#128274;</div>
+        <h3>Confined Space Entry</h3>
+        <p>Training for authorized entrants, attendants, and entry supervisors on permit-required confined space procedures, atmospheric testing, emergency rescue, and program management.</p>
+        <div class="training-meta">
+          <span class="training-meta-item">Full day</span>
+          <span class="training-meta-item">All roles covered</span>
+          <span class="training-meta-item">Practical scenarios</span>
+        </div>
+        <div class="training-tags">
+          <span class="training-tag">1910.146</span>
+          <span class="training-tag">PRCS</span>
+          <span class="training-tag">Entry Supervisor</span>
+        </div>
+        <a href="#" class="training-link">Course Details <span>&rarr;</span></a>
+      </div>
+
+      <div class="training-card">
+        <div class="training-icon">&#9879;</div>
+        <h3>HazCom / GHS Training</h3>
+        <p>Comprehensive Hazard Communication training covering the GHS-aligned labeling system, SDS navigation, chemical inventory management, and right-to-know rights for all employees.</p>
+        <div class="training-meta">
+          <span class="training-meta-item">2–4 hours</span>
+          <span class="training-meta-item">All employees</span>
+          <span class="training-meta-item">Spanish available</span>
+        </div>
+        <div class="training-tags">
+          <span class="training-tag">1910.1200</span>
+          <span class="training-tag">GHS</span>
+          <span class="training-tag">SDS</span>
+        </div>
+        <a href="#" class="training-link">Course Details <span>&rarr;</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY FORMATS -->
+<section class="section formats">
+  <div class="section-inner">
+    <div class="section-header-center" style="margin-bottom: 3rem;">
+      <div class="section-eyebrow">Delivery Formats</div>
+      <h2 class="section-title">Training That Fits Your Schedule</h2>
+      <p class="section-sub">We adapt to how and where your team works — not the other way around.</p>
+    </div>
+    <div class="formats-grid">
+      <div class="format-card">
+        <div class="format-icon">&#127970;</div>
+        <h3>On-Site at Your Facility</h3>
+        <p>Our trainers come to you. On-site delivery minimizes employee downtime, allows for facility-specific scenarios, and can be scheduled around your production shifts.</p>
+        <ul class="format-pros">
+          <li>Zero employee travel time</li>
+          <li>Facility-specific examples and hazards</li>
+          <li>Practical field exercises in your environment</li>
+          <li>Available nights and weekends</li>
+          <li>Group discounts for 10+ participants</li>
+        </ul>
+      </div>
+      <div class="format-card">
+        <div class="format-icon">&#128187;</div>
+        <h3>Live Virtual Instructor-Led</h3>
+        <p>Remote delivery with a live EHSCN trainer via video conferencing. Ideal for geographically dispersed teams or when a physical site visit isn't feasible on short notice.</p>
+        <ul class="format-pros">
+          <li>Same trainer quality as in-person</li>
+          <li>Interactive Q&A and breakouts</li>
+          <li>No travel cost</li>
+          <li>Recorded for absent employees</li>
+          <li>Fastest scheduling — often same week</li>
+        </ul>
+      </div>
+      <div class="format-card">
+        <div class="format-icon">&#128230;</div>
+        <h3>Multi-Site & Blended Programs</h3>
+        <p>For enterprise clients with multiple locations, EHSCN designs blended programs that pair on-site competency evaluations with e-learning modules to maximize reach and consistency.</p>
+        <ul class="format-pros">
+          <li>Consistent training across all locations</li>
+          <li>Centralized completion tracking</li>
+          <li>Custom LMS integration available</li>
+          <li>Dedicated program manager assigned</li>
+          <li>Annual recertification scheduling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" style="background: var(--bg-primary);">
+  <div class="section-inner">
+    <div class="section-header-center" style="margin-bottom: 4.5rem;">
+      <div class="section-eyebrow">Our Process</div>
+      <h2 class="section-title">From Inquiry to Certified in 4 Steps</h2>
+      <p class="section-sub">We handle every detail so your team can focus on the work — not the logistics.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-step active">
+        <div class="timeline-num">1</div>
+        <div class="timeline-content">
+          <h3>Needs Assessment</h3>
+          <p>We discuss your workforce size, specific training requirements, regulatory drivers, and scheduling constraints to determine the right course and format.</p>
+          <div class="timeline-detail">
+            <span class="timeline-detail-item">15-minute call</span>
+            <span class="timeline-detail-item">Course recommendation included</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-step active">
+        <div class="timeline-num">2</div>
+        <div class="timeline-content">
+          <h3>Trainer Matching & Scheduling</h3>
+          <p>We match you with a credentialed trainer experienced in your industry and schedule delivery around your production calendar. Most programs can be delivered within 7–10 days.</p>
+          <div class="timeline-detail">
+            <span class="timeline-detail-item">Matched within 48 hours</span>
+            <span class="timeline-detail-item">Flexible scheduling</span>
+            <span class="timeline-detail-item">Spanish-language available</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-step active">
+        <div class="timeline-num">3</div>
+        <div class="timeline-content">
+          <h3>Customization & Materials Prep</h3>
+          <p>Your trainer reviews your specific hazards, equipment, and site before delivery and customizes examples and scenarios to maximize relevance for your employees.</p>
+          <div class="timeline-detail">
+            <span class="timeline-detail-item">Facility-specific content</span>
+            <span class="timeline-detail-item">Materials included</span>
+            <span class="timeline-detail-item">Pre-work optional</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-num">4</div>
+        <div class="timeline-content">
+          <h3>Training Delivery & Certification</h3>
+          <p>Course delivered as scheduled with written evaluations, hands-on demonstrations (where applicable), and cards or certificates issued same day for all participants who pass.</p>
+          <div class="timeline-detail">
+            <span class="timeline-detail-item">Cards issued same day</span>
+            <span class="timeline-detail-item">Attendance records provided</span>
+            <span class="timeline-detail-item">Retest for non-passers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section why">
+  <div class="section-inner">
+    <div class="why-layout">
+      <div class="why-intro">
+        <div class="section-eyebrow">Why EHSCN</div>
+        <h2 class="section-title">Trainers Who've Worked the Jobsite, Not Just the Classroom</h2>
+        <p>Every EHSCN trainer has real-world industry experience — not just credentials. That means your employees get training grounded in how work actually happens, not how it looks on a PowerPoint slide.</p>
+        <div class="why-stat-row">
+          <div class="why-stat">
+            <div class="why-stat-num">10k+</div>
+            <div class="why-stat-label">Workers trained annually</div>
+          </div>
+          <div class="why-stat">
+            <div class="why-stat-num">98%</div>
+            <div class="why-stat-label">First-time pass rate</div>
+          </div>
+          <div class="why-stat">
+            <div class="why-stat-num">7 days</div>
+            <div class="why-stat-label">Average scheduling lead time</div>
+          </div>
+          <div class="why-stat">
+            <div class="why-stat-num">4.9★</div>
+            <div class="why-stat-label">Trainer satisfaction score</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-props">
+        <div class="why-prop">
+          <div class="why-prop-icon">&#127891;</div>
+          <div class="why-prop-text">
+            <h4>OSHA-Authorized Trainers Only</h4>
+            <p>All OSHA 10/30 delivery is performed by OSHA-authorized outreach trainers — not general safety professionals running a downloaded slide deck.</p>
+          </div>
+        </div>
+        <div class="why-prop">
+          <div class="why-prop-icon">&#128104;&#8205;&#128747;</div>
+          <div class="why-prop-text">
+            <h4>Bilingual Training Available</h4>
+            <p>Spanish-language delivery is available for all core programs. We match bilingual trainers to your workforce without adding wait time or premium cost.</p>
+          </div>
+        </div>
+        <div class="why-prop">
+          <div class="why-prop-icon">&#128203;</div>
+          <div class="why-prop-text">
+            <h4>Complete Recordkeeping Provided</h4>
+            <p>We provide signed attendance sheets, evaluation scores, and digital certificates organized for your OSHA records — ready if an inspector shows up tomorrow.</p>
+          </div>
+        </div>
+        <div class="why-prop">
+          <div class="why-prop-icon">&#128201;</div>
+          <div class="why-prop-text">
+            <h4>Annual Recertification Tracking</h4>
+            <p>Our system tracks certification expiration dates and proactively alerts you when renewals are due — so no one ever operates a forklift on an expired card.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing" style="background: var(--bg-secondary);">
+  <div class="section-inner">
+    <div class="section-header-center" style="margin-bottom: 3.5rem;">
+      <div class="section-eyebrow">Pricing</div>
+      <h2 class="section-title">Training Pricing</h2>
+      <p class="section-sub">All pricing is per session, not per person — no surprise per-head fees as your group size grows. Volume discounts available for 10+ sessions per year.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Foundational</div>
+        <div class="pricing-name">OSHA 10-Hour</div>
+        <div class="pricing-desc">Entry-level safety certification for general industry workers. Covers OSHA standards, hazard recognition, and workers' rights.</div>
+        <div class="pricing-price">
+          <div class="pricing-amount"><span class="currency">$</span>1,400<span class="suffix">/session</span></div>
+          <div class="pricing-sub-note">Up to 30 participants · on-site or virtual</div>
+        </div>
+        <ul class="pricing-features">
+          <li>10 hours of instruction</li>
+          <li>OSHA 10-hour card for all passers</li>
+          <li>Written evaluation included</li>
+          <li>Attendance records provided</li>
+          <li>Spanish option available</li>
+        </ul>
+        <a href="#" class="btn-pricing">Schedule This Course</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <span class="pricing-badge">Most Requested</span>
+        <div class="pricing-tier">Supervisor</div>
+        <div class="pricing-name">OSHA 30-Hour</div>
+        <div class="pricing-desc">The gold standard for construction supervisors and foremen. Comprehensive coverage of all major construction hazards over 3–4 days.</div>
+        <div class="pricing-price">
+          <div class="pricing-amount"><span class="currency">$</span>2,800<span class="suffix">/session</span></div>
+          <div class="pricing-sub-note">Up to 20 participants · 3–4 day delivery</div>
+        </div>
+        <ul class="pricing-features">
+          <li>30 hours of instruction</li>
+          <li>OSHA 30-hour card for all passers</li>
+          <li>Facility-specific customization</li>
+          <li>Written and practical evaluations</li>
+          <li>Flexible scheduling (weekends ok)</li>
+          <li>Spanish option available</li>
+          <li>Digital certificates same day</li>
+        </ul>
+        <a href="#" class="btn-pricing">Schedule This Course</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-tier">Specialized</div>
+        <div class="pricing-name">Forklift / Fall / Confined Space</div>
+        <div class="pricing-desc">Specialized certification programs for specific high-hazard tasks. Includes both classroom and practical evaluation components.</div>
+        <div class="pricing-price">
+          <div class="pricing-amount"><span class="currency">$</span>950<span class="suffix">+</span></div>
+          <div class="pricing-sub-note">Per session · price varies by course type</div>
+        </div>
+        <ul class="pricing-features">
+          <li>OSHA-compliant course content</li>
+          <li>Practical evaluation included</li>
+          <li>Cards or certificates issued same day</li>
+          <li>Hands-on equipment exercises</li>
+          <li>Evaluation records for OSHA files</li>
+          <li>Annual recertification tracking</li>
+        </ul>
+        <a href="#" class="btn-pricing">Get a Quote</a>
+      </div>
+    </div>
+    <div class="pricing-guarantee">
+      <span class="guarantee-icon">&#128274;</span>
+      <span>If your group doesn't feel confident after training, we'll re-deliver at no charge. No questions asked.</span>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED SERVICES -->
+<section class="section related">
+  <div class="section-inner">
+    <div class="section-eyebrow">Also Consider</div>
+    <h2 class="section-title">Build a Complete Safety Program</h2>
+    <p class="section-sub" style="margin-bottom: 2.5rem;">Training is most effective when paired with proper audits and written policies.</p>
+    <div class="related-grid">
+      <div class="related-card">
+        <div class="related-icon">&#128269;</div>
+        <h3>Safety Audits & Inspections</h3>
+        <p>Know exactly which training gaps exist before you invest in a program. Our auditors identify your highest-priority certification needs.</p>
+        <a href="11-service-detail-audits.html" class="card-link">Explore Audits <span>&rarr;</span></a>
+      </div>
+      <div class="related-card">
+        <div class="related-icon">&#128203;</div>
+        <h3>Policy Development</h3>
+        <p>Reinforce your training with written policies. Employees trained on confined space entry need a written permit program to reference on the job.</p>
+        <a href="14-service-policy-development.html" class="card-link">Explore Policy Dev <span>&rarr;</span></a>
+      </div>
+      <div class="related-card">
+        <div class="related-icon">&#128736;</div>
+        <h3>Ongoing Consulting</h3>
+        <p>Need someone to manage your entire training calendar, track certifications, and respond to incidents? Our fractional safety consultants do exactly that.</p>
+        <a href="#" class="card-link">Explore Consulting <span>&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <div class="cta-icon">&#127891;</div>
+    <h2>Get Your Team Certified This Week</h2>
+    <p>Tell us what you need and we'll match you with an EHSCN trainer and have a schedule to you within 24 hours.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn btn-primary">Schedule Training <span class="btn-arrow">&rarr;</span></a>
+      <a href="#" class="btn btn-outline">Talk to an Expert</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html" class="footer-logo"><img src="assets/EHS Logo White.png" alt="EHSCN"></a>
+        <p>The premier network connecting companies with vetted EHS consulting professionals. Audits, training, policy, and compliance — on demand.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+          <li><a href="13-service-training.html">Training</a></li>
+          <li><a href="14-service-policy-development.html">Policy Development</a></li>
+          <li><a href="#">Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">For Consultants</a></li>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Podcast</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="10-referral-program.html">Referral Program</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <span>Privacy Policy &bull; Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

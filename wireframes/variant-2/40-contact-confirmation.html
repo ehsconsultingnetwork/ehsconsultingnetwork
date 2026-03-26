@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You — Message Received | EHSCN</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-Regular.ttf');font-weight:400}
+  @font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-SemiBold.ttf');font-weight:600}
+  :root{--bg-primary:#09101a;--bg-secondary:#0f1923;--bg-card:#141e2b;--border:rgba(255,255,255,0.06);--aqua:#36c6aa;--aqua-bright:#4df0ce;--blue:#2d80b9;--blue-bright:#4da3e0;--amber:#E8913A;--amber-bright:#f5a554;--text-primary:#e8ecf1;--text-secondary:rgba(232,236,241,0.55);--text-muted:rgba(232,236,241,0.35);--font-display:'Sora',sans-serif;--font-body:'Montserrat',sans-serif;--max-width:1200px;--radius:12px;--radius-lg:20px}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--text-primary);background:var(--bg-primary);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+  body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.3;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E")}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(9,16,26,0.85);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px}
+  .nav-logo img{height:36px}.nav-logo{display:flex;align-items:center;text-decoration:none}
+  /* MAIN */
+  .main{flex:1;display:flex;align-items:center;justify-content:center;padding:100px 2rem 5rem;position:relative;z-index:1}
+  .confirm-card{max-width:600px;width:100%;text-align:center}
+  /* CHECKMARK ANIMATION */
+  .check-wrap{display:flex;justify-content:center;margin-bottom:2.5rem}
+  .check-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,rgba(54,198,170,0.12),rgba(77,240,206,0.06));border:2px solid rgba(54,198,170,0.3);display:flex;align-items:center;justify-content:center;position:relative;animation:pop 0.6s cubic-bezier(0.175,0.885,0.32,1.275) both}
+  .check-circle::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(54,198,170,0.1)}
+  .check-circle svg{animation:draw 0.6s ease both 0.4s}
+  @keyframes pop{from{transform:scale(0.6);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes draw{from{stroke-dashoffset:50}to{stroke-dashoffset:0}}
+  .confirm-card h1{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin-bottom:1rem}
+  .gradient-text{background:linear-gradient(135deg,var(--aqua) 0%,var(--blue-bright) 50%,var(--aqua-bright) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .confirm-card .sub{font-size:1.05rem;color:var(--text-secondary);line-height:1.75;margin-bottom:3rem}
+  /* NEXT STEPS */
+  .next-steps{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:left;margin-bottom:2.5rem}
+  .next-steps-label{font-family:var(--font-display);font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;color:var(--aqua);margin-bottom:1.25rem}
+  .step{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.25rem}
+  .step:last-child{margin-bottom:0}
+  .step-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--aqua),var(--blue));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:0.8rem;font-weight:800;color:var(--bg-primary);flex-shrink:0}
+  .step-content h3{font-family:var(--font-display);font-size:0.9rem;font-weight:600;margin-bottom:0.25rem}
+  .step-content p{font-size:0.82rem;color:var(--text-secondary);line-height:1.6}
+  /* ACTIONS */
+  .confirm-actions{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-display);font-size:0.875rem;font-weight:600;padding:0.75rem 1.5rem;border-radius:var(--radius);text-decoration:none;transition:all 0.3s;cursor:pointer;border:none}
+  .btn-primary{background:var(--amber);color:var(--bg-primary);box-shadow:0 0 30px rgba(232,145,58,0.2)}
+  .btn-primary:hover{background:var(--amber-bright);transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--text-primary);border:1px solid rgba(255,255,255,0.12)}
+  .btn-outline:hover{border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.03)}
+  /* WHILE YOU WAIT */
+  .while-wait{padding:4rem 2rem;background:var(--bg-secondary);position:relative;z-index:1}
+  .while-inner{max-width:900px;margin:0 auto;text-align:center}
+  .while-inner h2{font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:0.75rem;letter-spacing:-0.02em}
+  .while-inner p{font-size:0.9rem;color:var(--text-secondary);margin-bottom:2.5rem}
+  .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:left}
+  .resource-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all 0.25s;text-decoration:none;display:block;color:var(--text-primary)}
+  .resource-card:hover{border-color:rgba(54,198,170,0.25);transform:translateY(-3px)}
+  .resource-icon{font-size:1.5rem;margin-bottom:0.75rem}
+  .resource-card h3{font-family:var(--font-display);font-size:0.9rem;font-weight:600;margin-bottom:0.4rem}
+  .resource-card p{font-size:0.8rem;color:var(--text-secondary);line-height:1.55}
+  .footer{border-top:1px solid var(--border);padding:2rem;background:var(--bg-primary);text-align:center;font-size:0.75rem;color:var(--text-muted)}
+  @media(max-width:768px){.resource-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="confirm-card">
+    <div class="check-wrap">
+      <div class="check-circle">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#36c6aa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50">
+          <polyline points="8 20 16 28 32 12"/>
+        </svg>
+      </div>
+    </div>
+    <h1>You're All Set.<br><span class="gradient-text">We Got It.</span></h1>
+    <p class="sub">Your message has been received by the EHSCN team. We review every inquiry personally — you'll hear from us within one business day, usually much sooner.</p>
+
+    <div class="next-steps">
+      <div class="next-steps-label">What Happens Next</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Intake Review</h3>
+          <p>Our placement team reviews your project details to understand scope, industry, regulatory requirements, and timeline.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Consultant Matching</h3>
+          <p>We identify the best-fit EHS professionals in our network based on your specific project requirements and geography.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Profiles Delivered</h3>
+          <p>You receive matched consultant profiles — with credentials, industry background, and relevant project examples — within 48 hours.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Select &amp; Start</h3>
+          <p>Choose your consultant, confirm scope and pricing, and get your project underway — typically within the same week.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="confirm-actions">
+      <a href="01-home.html" class="btn btn-primary">Return to Home</a>
+      <a href="09-case-studies.html" class="btn btn-outline">Read Case Studies</a>
+    </div>
+  </div>
+</main>
+
+<section class="while-wait">
+  <div class="while-inner">
+    <h2>While You Wait</h2>
+    <p>Explore resources that might be useful as you prepare for your EHS project.</p>
+    <div class="resource-grid">
+      <a href="06-faq.html" class="resource-card">
+        <div class="resource-icon">&#10067;</div>
+        <h3>FAQs</h3>
+        <p>Common questions about how EHSCN works, pricing, and what to expect from a consulting engagement.</p>
+      </a>
+      <a href="09-case-studies.html" class="resource-card">
+        <div class="resource-icon">&#128203;</div>
+        <h3>Case Studies</h3>
+        <p>Real project examples showing how EHSCN consultants have helped organizations solve safety and compliance challenges.</p>
+      </a>
+      <a href="03-how-it-works.html" class="resource-card">
+        <div class="resource-icon">&#128736;</div>
+        <h3>How It Works</h3>
+        <p>A full walkthrough of the EHSCN matching process — from project submission to consultant selection to delivery.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2025 EHS Consulting Network &mdash; <a href="43-privacy-policy.html" style="color:var(--text-muted);text-decoration:none">Privacy Policy</a> &mdash; <a href="42-terms-of-service.html" style="color:var(--text-muted);text-decoration:none">Terms</a></p>
+</footer>
+</body>
+</html>

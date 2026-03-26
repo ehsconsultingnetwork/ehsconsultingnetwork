@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service | EHS Consulting Network</title>
+<meta name="description" content="Terms of Service for EHS Consulting Network (EHSCN). Read the full terms governing use of the EHSCN platform and consulting network services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-Regular.ttf');font-weight:400}
+  @font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-SemiBold.ttf');font-weight:600}
+  :root{--bg-primary:#09101a;--bg-secondary:#0f1923;--bg-card:#141e2b;--border:rgba(255,255,255,0.06);--border-hover:rgba(54,198,170,0.25);--aqua:#36c6aa;--aqua-bright:#4df0ce;--blue:#2d80b9;--amber:#E8913A;--text-primary:#e8ecf1;--text-secondary:rgba(232,236,241,0.55);--text-muted:rgba(232,236,241,0.35);--font-display:'Sora',sans-serif;--font-body:'Montserrat',sans-serif;--max-width:1200px;--radius:12px}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--text-primary);background:var(--bg-primary);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.3;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E")}
+  /* NAV */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(9,16,26,0.85);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px}
+  .nav-logo img{height:36px}.nav-logo{display:flex;align-items:center;text-decoration:none}
+  .nav-links{display:flex;gap:0.25rem;align-items:center}
+  .nav-link{color:var(--text-secondary);text-decoration:none;font-family:var(--font-display);font-size:0.8rem;font-weight:500;padding:0.5rem 0.75rem;border-radius:8px;transition:all 0.2s}
+  .nav-link:hover{color:var(--text-primary);background:rgba(255,255,255,0.04)}
+  .nav-actions{display:flex;gap:0.5rem;align-items:center}
+  .btn-ghost{font-family:var(--font-display);font-size:0.8rem;color:var(--text-secondary);padding:0.5rem 1rem;border-radius:8px;text-decoration:none;border:1px solid transparent;transition:all 0.2s}
+  .btn-ghost:hover{color:var(--text-primary);border-color:var(--border)}
+  .btn-nav-primary{font-family:var(--font-display);font-size:0.8rem;font-weight:600;color:var(--bg-primary);background:var(--aqua);padding:0.5rem 1.25rem;border-radius:8px;text-decoration:none;transition:all 0.25s}
+  .btn-nav-primary:hover{background:var(--aqua-bright)}
+  /* LEGAL HEADER */
+  .legal-header{background:var(--bg-secondary);padding:110px 2rem 3rem;border-bottom:1px solid var(--border);position:relative;z-index:1}
+  .legal-header-inner{max-width:var(--max-width);margin:0 auto}
+  .breadcrumb{font-size:0.78rem;color:var(--text-muted);margin-bottom:1.5rem}
+  .breadcrumb a{color:var(--text-muted);text-decoration:none;transition:color 0.2s}
+  .breadcrumb a:hover{color:var(--aqua)}
+  .breadcrumb span{margin:0 0.5rem;opacity:0.5}
+  .legal-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-0.04em;margin-bottom:1rem}
+  .gradient-text{background:linear-gradient(135deg,var(--aqua) 0%,var(--blue) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .legal-meta{display:flex;gap:2rem;flex-wrap:wrap}
+  .legal-meta-item{font-size:0.8rem;color:var(--text-muted)}
+  .legal-meta-item strong{color:var(--text-secondary)}
+  /* LAYOUT */
+  .legal-layout{max-width:var(--max-width);margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:260px 1fr;gap:4rem;align-items:start;position:relative;z-index:1}
+  /* SIDEBAR */
+  .sidebar{position:sticky;top:84px}
+  .toc-label{font-family:var(--font-display);font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-muted);margin-bottom:1rem}
+  .toc-list{list-style:none}
+  .toc-item{margin-bottom:0.25rem}
+  .toc-link{display:block;font-size:0.82rem;color:var(--text-muted);text-decoration:none;padding:0.4rem 0.75rem;border-radius:6px;transition:all 0.2s;border-left:2px solid transparent}
+  .toc-link:hover{color:var(--text-primary);background:rgba(255,255,255,0.04)}
+  .toc-link.active{color:var(--aqua);border-left-color:var(--aqua);background:rgba(54,198,170,0.06)}
+  /* LEGAL CONTENT */
+  .legal-content section{margin-bottom:3rem;scroll-margin-top:90px}
+  .legal-content h2{font-family:var(--font-display);font-size:1.3rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)}
+  .legal-content h3{font-family:var(--font-display);font-size:1rem;font-weight:600;margin:1.75rem 0 0.6rem}
+  .legal-content p{font-size:0.9rem;color:var(--text-secondary);line-height:1.85;margin-bottom:1rem}
+  .legal-content ul,.legal-content ol{padding-left:1.5rem;margin-bottom:1rem}
+  .legal-content li{font-size:0.9rem;color:var(--text-secondary);line-height:1.75;margin-bottom:0.4rem}
+  .legal-content a{color:var(--aqua);text-decoration:none}
+  .legal-content a:hover{text-decoration:underline}
+  .notice-box{background:rgba(232,145,58,0.06);border:1px solid rgba(232,145,58,0.15);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2rem}
+  .notice-box p{color:rgba(232,145,58,0.9);font-size:0.875rem;margin-bottom:0;font-weight:500}
+  /* FOOTER */
+  .footer{border-top:1px solid var(--border);padding:3rem 2rem 2rem;background:var(--bg-primary);position:relative;z-index:1}
+  .footer-inner{max-width:var(--max-width);margin:0 auto}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;color:var(--text-muted);flex-wrap:wrap;gap:1rem}
+  .footer-legal-links{display:flex;gap:1.5rem}
+  .footer-legal-links a{color:var(--text-muted);text-decoration:none;font-size:0.75rem;transition:color 0.2s}
+  .footer-legal-links a:hover{color:var(--aqua)}
+  @media(max-width:900px){.legal-layout{grid-template-columns:1fr}.sidebar{position:static}}
+  @media(max-width:768px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <a href="01-home.html" class="nav-link">Home</a>
+      <a href="02-services.html" class="nav-link">Services</a>
+      <a href="05-about.html" class="nav-link">About</a>
+      <a href="07-contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn-ghost">Log In</a>
+      <a href="07-contact.html" class="btn-nav-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<div class="legal-header">
+  <div class="legal-header-inner">
+    <div class="breadcrumb"><a href="01-home.html">Home</a><span>/</span>Terms of Service</div>
+    <h1 class="legal-title"><span class="gradient-text">Terms of Service</span></h1>
+    <div class="legal-meta">
+      <div class="legal-meta-item">Effective: <strong>January 1, 2025</strong></div>
+      <div class="legal-meta-item">Last Updated: <strong>March 1, 2025</strong></div>
+      <div class="legal-meta-item">Version: <strong>2.1</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="legal-layout">
+  <aside class="sidebar">
+    <div class="toc-label">On This Page</div>
+    <ul class="toc-list">
+      <li class="toc-item"><a href="#acceptance" class="toc-link active">1. Acceptance of Terms</a></li>
+      <li class="toc-item"><a href="#services" class="toc-link">2. Platform Services</a></li>
+      <li class="toc-item"><a href="#accounts" class="toc-link">3. Accounts &amp; Registration</a></li>
+      <li class="toc-item"><a href="#consultants" class="toc-link">4. Consultant Network</a></li>
+      <li class="toc-item"><a href="#payments" class="toc-link">5. Payments &amp; Fees</a></li>
+      <li class="toc-item"><a href="#ip" class="toc-link">6. Intellectual Property</a></li>
+      <li class="toc-item"><a href="#confidentiality" class="toc-link">7. Confidentiality</a></li>
+      <li class="toc-item"><a href="#disclaimer" class="toc-link">8. Disclaimers</a></li>
+      <li class="toc-item"><a href="#liability" class="toc-link">9. Limitation of Liability</a></li>
+      <li class="toc-item"><a href="#indemnification" class="toc-link">10. Indemnification</a></li>
+      <li class="toc-item"><a href="#termination" class="toc-link">11. Termination</a></li>
+      <li class="toc-item"><a href="#disputes" class="toc-link">12. Dispute Resolution</a></li>
+      <li class="toc-item"><a href="#governing-law" class="toc-link">13. Governing Law</a></li>
+      <li class="toc-item"><a href="#changes" class="toc-link">14. Changes to Terms</a></li>
+      <li class="toc-item"><a href="#contact" class="toc-link">15. Contact</a></li>
+    </ul>
+  </aside>
+
+  <div class="legal-content">
+    <div class="notice-box"><p>Please read these Terms of Service carefully before using the EHSCN platform. By creating an account or using any EHSCN service, you agree to be bound by these terms.</p></div>
+
+    <section id="acceptance">
+      <h2>1. Acceptance of Terms</h2>
+      <p>These Terms of Service ("Terms") constitute a legally binding agreement between you ("User," "Client," or "Consultant") and EHS Consulting Network, LLC ("EHSCN," "we," "us," or "our"), governing your access to and use of the EHSCN platform, website, and related services (collectively, the "Platform").</p>
+      <p>By accessing or using the Platform, you confirm that you are at least 18 years of age, have the legal authority to enter into this agreement, and accept these Terms in full. If you are using the Platform on behalf of an organization, you represent that you have authority to bind that organization to these Terms.</p>
+    </section>
+
+    <section id="services">
+      <h2>2. Platform Services</h2>
+      <p>EHSCN provides an online platform that connects client organizations ("Clients") with independent environmental, health, and safety consulting professionals ("Consultants") for project-based and ongoing consulting engagements. EHSCN is not an employer or staffing agency. All Consultants are independent professionals, not employees or agents of EHSCN.</p>
+      <h3>2.1 Scope of Platform Services</h3>
+      <p>EHSCN's services include consultant network access, project intake and matching, engagement facilitation, and payment processing. EHSCN does not guarantee specific project outcomes and is not responsible for the quality, accuracy, or legality of any work product delivered by Consultants.</p>
+      <h3>2.2 No Staffing Services</h3>
+      <p>EHSCN does not provide staffing, temp-to-hire, or direct employment placement services. All engagements are consulting arrangements between Clients and independent Consultants.</p>
+    </section>
+
+    <section id="accounts">
+      <h2>3. Accounts &amp; Registration</h2>
+      <p>To access certain Platform features, you must create an account by providing accurate, current, and complete registration information. You are responsible for maintaining the confidentiality of your account credentials and for all activity that occurs under your account.</p>
+      <p>You agree to notify EHSCN immediately of any unauthorized access or use of your account at <a href="mailto:security@ehscn.com">security@ehscn.com</a>. EHSCN reserves the right to suspend or terminate accounts that violate these Terms or engage in prohibited conduct.</p>
+    </section>
+
+    <section id="consultants">
+      <h2>4. Consultant Network</h2>
+      <h3>4.1 Consultant Independent Status</h3>
+      <p>Consultants on the EHSCN platform are independent contractors. Nothing in these Terms or in any engagement arranged through the Platform creates an employment, partnership, joint venture, or agency relationship between EHSCN and any Consultant.</p>
+      <h3>4.2 Consultant Responsibilities</h3>
+      <p>Consultants represent and warrant that all credentials, certifications, and experience representations made on the Platform are accurate and current; they carry required professional liability and general liability insurance; and they will perform all engagements in accordance with applicable professional standards and regulations.</p>
+      <h3>4.3 Client Responsibilities</h3>
+      <p>Clients are responsible for evaluating Consultant profiles and credentials before engaging any Consultant, providing accurate project information during the intake process, and complying with all applicable laws in their use of consulting services.</p>
+    </section>
+
+    <section id="payments">
+      <h2>5. Payments &amp; Fees</h2>
+      <p>EHSCN charges a platform fee for facilitating consultant matches and engagements. Fee structures are disclosed during the engagement setup process. All payments are processed through EHSCN's secure payment processor. Clients authorize EHSCN to charge agreed project fees upon engagement confirmation.</p>
+      <p>Refund policies are engagement-specific and disclosed at project setup. Disputes regarding project deliverables must be raised within 14 days of deliverable receipt. See our <a href="44-subscription-terms.html">Subscription Terms</a> for subscription-specific payment terms.</p>
+    </section>
+
+    <section id="ip">
+      <h2>6. Intellectual Property</h2>
+      <p>Work product delivered by Consultants pursuant to an engagement is governed by the Statement of Work agreed upon at engagement setup. Unless otherwise specified in the Statement of Work, work product is delivered as-is and Client receives a non-exclusive license to use it for internal business purposes.</p>
+      <p>EHSCN retains all intellectual property rights in the Platform, including software, design, content, trademarks, and branding. Users may not reproduce, distribute, or create derivative works from Platform content without EHSCN's written consent.</p>
+    </section>
+
+    <section id="confidentiality">
+      <h2>7. Confidentiality</h2>
+      <p>Information exchanged between Clients and Consultants through the Platform may be confidential. Both parties agree to handle confidential information with reasonable care and not to disclose it to third parties without consent, except as required by law. EHSCN's handling of your personal data is governed by our <a href="43-privacy-policy.html">Privacy Policy</a>.</p>
+    </section>
+
+    <section id="disclaimer">
+      <h2>8. Disclaimers</h2>
+      <p>THE PLATFORM IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. EHSCN DOES NOT WARRANT THAT THE PLATFORM WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF HARMFUL COMPONENTS. EHSCN MAKES NO WARRANTIES REGARDING THE ACCURACY, COMPLETENESS, OR QUALITY OF CONSULTANT WORK PRODUCT.</p>
+    </section>
+
+    <section id="liability">
+      <h2>9. Limitation of Liability</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, EHSCN SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFITS, ARISING OUT OF OR RELATING TO YOUR USE OF THE PLATFORM OR ANY CONSULTING ENGAGEMENT FACILITATED THROUGH IT.</p>
+      <p>EHSCN's total aggregate liability for any claim arising under these Terms shall not exceed the greater of (a) the total fees paid by you to EHSCN in the 12 months preceding the claim, or (b) $1,000.</p>
+    </section>
+
+    <section id="indemnification">
+      <h2>10. Indemnification</h2>
+      <p>You agree to indemnify, defend, and hold harmless EHSCN and its officers, directors, employees, and agents from any claims, liabilities, damages, and expenses (including reasonable attorneys' fees) arising from: (a) your use of the Platform; (b) your violation of these Terms; (c) any consulting work you perform or receive through the Platform; or (d) your infringement of any third-party rights.</p>
+    </section>
+
+    <section id="termination">
+      <h2>11. Termination</h2>
+      <p>EHSCN may suspend or terminate your access to the Platform at any time, with or without notice, for conduct that violates these Terms, is harmful to other users or the Platform, or for any other reason at EHSCN's sole discretion. You may terminate your account at any time by contacting <a href="mailto:support@ehscn.com">support@ehscn.com</a>.</p>
+    </section>
+
+    <section id="disputes">
+      <h2>12. Dispute Resolution</h2>
+      <p>Any dispute arising out of or relating to these Terms or your use of the Platform shall first be addressed through good-faith negotiation. If not resolved within 30 days, disputes shall be submitted to binding arbitration in accordance with the rules of the American Arbitration Association, with proceedings conducted in Austin, Texas.</p>
+      <p>You waive any right to participate in class action lawsuits or class-wide arbitration against EHSCN.</p>
+    </section>
+
+    <section id="governing-law">
+      <h2>13. Governing Law</h2>
+      <p>These Terms are governed by and construed in accordance with the laws of the State of Texas, without regard to conflict of law principles. Subject to the arbitration agreement above, you consent to the exclusive jurisdiction of courts located in Travis County, Texas for any matters not subject to arbitration.</p>
+    </section>
+
+    <section id="changes">
+      <h2>14. Changes to Terms</h2>
+      <p>EHSCN reserves the right to modify these Terms at any time. We will provide notice of material changes by updating the "Last Updated" date at the top of this page and, for significant changes, via email to registered users. Your continued use of the Platform following notice of changes constitutes acceptance of the updated Terms.</p>
+    </section>
+
+    <section id="contact">
+      <h2>15. Contact</h2>
+      <p>Questions about these Terms should be directed to:</p>
+      <p><strong style="color:var(--text-primary)">EHS Consulting Network, LLC</strong><br>
+      Legal Department<br>
+      Email: <a href="mailto:legal@ehscn.com">legal@ehscn.com</a><br>
+      Austin, Texas</p>
+    </section>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-bottom">
+      <span>&copy; 2025 EHS Consulting Network, LLC. All rights reserved.</span>
+      <div class="footer-legal-links">
+        <a href="42-terms-of-service.html">Terms of Service</a>
+        <a href="43-privacy-policy.html">Privacy Policy</a>
+        <a href="44-subscription-terms.html">Subscription Terms</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

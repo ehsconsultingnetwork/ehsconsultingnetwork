@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industries — EHSCN EHS Consulting Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+
+  :root {
+    --bg-primary: #09101a;
+    --bg-secondary: #0f1923;
+    --bg-card: #141e2b;
+    --bg-card-hover: #1a2736;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(54,198,170,0.3);
+    --glow: rgba(54,198,170,0.08);
+    --aqua: #36c6aa;
+    --aqua-bright: #4df0ce;
+    --blue: #2d80b9;
+    --blue-bright: #4da3e0;
+    --amber: #E8913A;
+    --amber-bright: #f5a554;
+    --text-primary: #e8ecf1;
+    --text-secondary: rgba(232,236,241,0.55);
+    --text-muted: rgba(232,236,241,0.35);
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --max-width: 1200px;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.3;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(9,16,26,0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--max-width); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 36px; }
+  .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+  .nav-dropdown { position: relative; }
+  .nav-link {
+    color: var(--text-secondary); text-decoration: none;
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 500;
+    padding: 0.5rem 0.75rem; border-radius: 8px;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.25rem;
+  }
+  .nav-link:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+  .nav-link.active { color: var(--aqua); }
+  .caret { font-size: 0.55rem; opacity: 0.5; }
+  .dropdown-menu {
+    position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px);
+    min-width: 220px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 0.375rem; opacity: 0; visibility: hidden;
+    transition: all 0.2s ease; box-shadow: 0 20px 60px rgba(0,0,0,0.5); z-index: 200;
+  }
+  .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  .dropdown-menu a {
+    display: block; padding: 0.5rem 0.75rem; color: var(--text-secondary);
+    text-decoration: none; font-size: 0.8rem; font-weight: 500;
+    border-radius: 8px; transition: all 0.15s;
+    font-family: var(--font-body);
+  }
+  .dropdown-menu a:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+  .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-ghost {
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 500;
+    color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 8px;
+    text-decoration: none; transition: all 0.2s; border: 1px solid transparent;
+  }
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--border); }
+  .btn-nav-primary {
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 600;
+    color: var(--bg-primary); background: var(--aqua); padding: 0.5rem 1.25rem;
+    border-radius: 8px; text-decoration: none; transition: all 0.25s;
+  }
+  .btn-nav-primary:hover { background: var(--aqua-bright); box-shadow: 0 0 20px rgba(54,198,170,0.3); }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-display); font-size: 0.9rem; font-weight: 600;
+    padding: 0.875rem 1.75rem; border-radius: var(--radius);
+    text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--amber); color: var(--bg-primary);
+    box-shadow: 0 0 30px rgba(232,145,58,0.2);
+  }
+  .btn-primary:hover {
+    background: var(--amber-bright); transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(232,145,58,0.3);
+  }
+  .btn-outline {
+    background: transparent; color: var(--text-primary);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.03); }
+  .btn-arrow { transition: transform 0.2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 62vh; display: flex; align-items: center;
+    padding: 100px 2rem 60px; position: relative; overflow: hidden;
+    background: var(--bg-secondary);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 65% 55% at 75% 40%, rgba(45,128,185,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 15% 75%, rgba(54,198,170,0.07) 0%, transparent 55%);
+  }
+  .hero-grid-overlay {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, black 0%, transparent 70%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: var(--max-width); margin: 0 auto; width: 100%;
+  }
+  .hero-breadcrumb {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-display); font-size: 0.75rem;
+    color: var(--text-muted); margin-bottom: 1.75rem;
+  }
+  .hero-breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .hero-breadcrumb a:hover { color: var(--aqua); }
+  .hero-breadcrumb span { color: var(--border-hover); }
+  .hero-chip {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.35rem 1rem 0.35rem 0.5rem; border-radius: 100px;
+    background: rgba(54,198,170,0.06); border: 1px solid rgba(54,198,170,0.15);
+    font-family: var(--font-display); font-size: 0.75rem; font-weight: 500;
+    color: var(--aqua); margin-bottom: 1.75rem;
+  }
+  .hero-chip-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(54,198,170,0.15); display: flex;
+    align-items: center; justify-content: center;
+  }
+  .hero-chip-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.04em;
+    max-width: 680px; margin-bottom: 1.5rem;
+  }
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, var(--aqua) 0%, var(--blue-bright) 50%, var(--aqua-bright) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--text-secondary); line-height: 1.65;
+    max-width: 560px; margin-bottom: 2.5rem; font-weight: 400;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  .section { padding: 7rem 2rem; position: relative; z-index: 1; }
+  .section-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-eyebrow {
+    font-family: var(--font-display); font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--aqua); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--aqua);
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-secondary); max-width: 520px;
+    line-height: 1.7; margin-bottom: 3rem;
+  }
+
+  /* ─── INDUSTRIES GRID ─── */
+  .industries-grid-section { background: var(--bg-primary); }
+  .industries-grid-section .section-header { margin-bottom: 3.5rem; }
+
+  .ind-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border-radius: var(--radius-lg); overflow: hidden;
+  }
+
+  /* Rich industry card — dark V2 style */
+  .ind-card {
+    position: relative;
+    min-height: 280px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: var(--bg-card);
+  }
+  .ind-card:hover {
+    transform: scale(1.02);
+    z-index: 2;
+  }
+
+  /* Background gradient per card */
+  .ind-card-bg {
+    position: absolute; inset: 0;
+    background: var(--card-gradient);
+    transition: transform 0.4s ease;
+  }
+  .ind-card:hover .ind-card-bg { transform: scale(1.04); }
+
+  /* Overlay for text legibility */
+  .ind-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(5, 12, 25, 0.95) 0%,
+      rgba(5, 12, 25, 0.5) 45%,
+      rgba(5, 12, 25, 0.05) 100%
+    );
+    transition: background 0.35s ease;
+  }
+  .ind-card:hover .ind-card-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(5, 12, 25, 0.98) 0%,
+      rgba(5, 12, 25, 0.6) 45%,
+      rgba(5, 12, 25, 0.1) 100%
+    );
+  }
+
+  /* Bottom accent bar — animates in on hover */
+  .ind-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--card-accent, var(--aqua));
+    transform: scaleX(0); transition: transform 0.35s ease; transform-origin: left;
+    z-index: 4;
+  }
+  .ind-card:hover::after { transform: scaleX(1); }
+
+  /* Icon badge top-left */
+  .ind-card-icon {
+    position: absolute; top: 1.25rem; left: 1.25rem; z-index: 3;
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.35rem;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+  }
+  .ind-card:hover .ind-card-icon {
+    background: rgba(54, 198, 170, 0.15);
+    border-color: rgba(54, 198, 170, 0.35);
+    transform: scale(1.08);
+  }
+
+  /* Card content */
+  .ind-card-content {
+    position: relative; z-index: 3;
+    padding: 1.5rem;
+  }
+  .ind-card-tag {
+    display: inline-block;
+    font-family: var(--font-display); font-size: 0.62rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--card-accent, var(--aqua));
+    margin-bottom: 0.4rem; opacity: 0.8;
+  }
+  .ind-card h3 {
+    font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+    color: var(--text-primary); margin-bottom: 0.4rem; line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .ind-card p {
+    font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5;
+    margin-bottom: 0.75rem;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+  .ind-card:hover p { max-height: 80px; opacity: 1; }
+  .ind-card-link {
+    font-family: var(--font-display); font-size: 0.78rem; font-weight: 600;
+    color: var(--card-accent, var(--aqua));
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    opacity: 0.7; transition: opacity 0.2s, gap 0.2s;
+  }
+  .ind-card:hover .ind-card-link { opacity: 1; }
+  .lk-arrow { display: inline-block; transition: transform 0.2s; }
+  .ind-card:hover .lk-arrow { transform: translateX(3px); }
+
+  /* Individual card color themes */
+  .ind-construction {
+    --card-gradient: linear-gradient(145deg, #1a3a2a 0%, #0d2218 50%, #0a1620 100%);
+    --card-accent: #4ecb71;
+  }
+  .ind-manufacturing {
+    --card-gradient: linear-gradient(145deg, #1a2535 0%, #101820 50%, #090f18 100%);
+    --card-accent: #36c6aa;
+  }
+  .ind-logistics {
+    --card-gradient: linear-gradient(145deg, #2a2518 0%, #1a1a0e 50%, #0e0e06 100%);
+    --card-accent: #e8c53a;
+  }
+  .ind-energy {
+    --card-gradient: linear-gradient(145deg, #2a1a0d 0%, #1e120a 50%, #120a05 100%);
+    --card-accent: #E8913A;
+  }
+  .ind-facilities {
+    --card-gradient: linear-gradient(145deg, #1a1a2a 0%, #111120 50%, #0a0a16 100%);
+    --card-accent: #8b7ff5;
+  }
+  .ind-insurance {
+    --card-gradient: linear-gradient(145deg, #182828 0%, #101e1e 50%, #081414 100%);
+    --card-accent: #4da3e0;
+  }
+  .ind-automotive {
+    --card-gradient: linear-gradient(145deg, #2a1a1a 0%, #1e1010 50%, #120808 100%);
+    --card-accent: #e85a3a;
+  }
+  .ind-compliance {
+    --card-gradient: linear-gradient(145deg, #1a2418 0%, #101810 50%, #080d08 100%);
+    --card-accent: #60c060;
+  }
+
+  /* ─── WHY EXPERTISE MATTERS ─── */
+  .expertise-section { padding: 7rem 2rem; background: var(--bg-secondary); }
+  .expertise-inner {
+    max-width: var(--max-width); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .expertise-content .section-sub { margin-bottom: 0; }
+  .expertise-points { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .expertise-point { display: flex; gap: 1rem; align-items: flex-start; }
+  .expertise-point-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(54,198,170,0.08); border: 1px solid rgba(54,198,170,0.12);
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    margin-top: 2px;
+  }
+  .expertise-point-text h4 {
+    font-family: var(--font-display); font-size: 0.9rem; font-weight: 700;
+    color: var(--text-primary); margin-bottom: 0.3rem;
+  }
+  .expertise-point-text p {
+    font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;
+  }
+
+  /* Stats panel */
+  .expertise-stats { display: flex; flex-direction: column; gap: 1rem; }
+  .expertise-stat-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2rem 2rem 1.75rem;
+    position: relative; overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+  }
+  .expertise-stat-card:hover {
+    box-shadow: 0 0 30px rgba(54,198,170,0.08);
+    transform: translateY(-2px); border-color: var(--border-hover);
+  }
+  .expertise-stat-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(to bottom, var(--aqua), var(--blue));
+    border-radius: 4px 0 0 4px;
+  }
+  .stat-num {
+    font-family: var(--font-display); font-size: 2.8rem; font-weight: 800;
+    color: var(--text-primary); line-height: 1; margin-bottom: 0.35rem;
+    letter-spacing: -0.04em;
+  }
+  .stat-num span { color: var(--aqua); }
+  .stat-desc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; }
+  .stat-source { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.5rem; font-style: italic; }
+
+  /* ─── FEATURED DEEP-DIVE: CONSTRUCTION ─── */
+  .deepdive { padding: 7rem 2rem; background: var(--bg-primary); }
+  .deepdive-inner { max-width: var(--max-width); margin: 0 auto; }
+  .deepdive-header { margin-bottom: 4rem; }
+  .deepdive-header .section-sub { max-width: 680px; }
+
+  .deepdive-layout {
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start;
+  }
+
+  /* Visual card left */
+  .deepdive-visual { position: relative; }
+  .deepdive-card {
+    background: linear-gradient(155deg, #1a3a2a 0%, #0d2218 50%, #0a1620 100%);
+    border-radius: var(--radius-lg); padding: 2.5rem;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(78, 203, 113, 0.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .deepdive-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, #4ecb71, var(--aqua));
+  }
+  .deepdive-card-icon {
+    font-size: 3rem; margin-bottom: 1.5rem; display: block;
+  }
+  .deepdive-card h3 {
+    font-family: var(--font-display); font-size: 1.8rem; font-weight: 800;
+    color: var(--text-primary); margin-bottom: 0.5rem; letter-spacing: -0.03em;
+  }
+  .deepdive-card-sub {
+    font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2rem;
+  }
+  .deepdive-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .deepdive-tag {
+    font-family: var(--font-display); font-size: 0.68rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 0.3rem 0.75rem; border-radius: 100px;
+    background: rgba(78, 203, 113, 0.1); border: 1px solid rgba(78, 203, 113, 0.2);
+    color: #4ecb71;
+  }
+  .deepdive-metrics {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+  }
+  .deepdive-metric {
+    background: rgba(255,255,255,0.04); border-radius: 10px; padding: 1rem;
+    border: 1px solid var(--border); text-align: center;
+  }
+  .deepdive-metric-num {
+    font-family: var(--font-display); font-size: 1.5rem; font-weight: 800;
+    color: var(--text-primary); margin-bottom: 0.2rem; letter-spacing: -0.03em;
+  }
+  .deepdive-metric-num span { color: #4ecb71; }
+  .deepdive-metric-label { font-size: 0.68rem; color: var(--text-muted); line-height: 1.3; }
+
+  /* Services list right */
+  .deepdive-services-label {
+    font-family: var(--font-display); font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--aqua); margin-bottom: 1.5rem;
+  }
+  .deepdive-services { display: flex; flex-direction: column; gap: 1px; margin-bottom: 2.5rem;
+    background: var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .deepdive-service {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--bg-card);
+    transition: all 0.25s ease; cursor: pointer;
+  }
+  .deepdive-service:hover {
+    background: var(--bg-card-hover);
+    padding-left: 1.5rem;
+  }
+  .deepdive-service-icon {
+    width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(54,198,170,0.08); border: 1px solid rgba(54,198,170,0.1);
+    display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
+  }
+  .deepdive-service-text { flex: 1; }
+  .deepdive-service-text h4 {
+    font-family: var(--font-display); font-size: 0.875rem; font-weight: 700;
+    color: var(--text-primary); margin-bottom: 0.15rem;
+  }
+  .deepdive-service-text p { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
+  .deepdive-service-arrow {
+    font-size: 0.8rem; color: var(--text-muted);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .deepdive-service:hover .deepdive-service-arrow { color: var(--aqua); transform: translateX(3px); }
+
+  .deepdive-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 2.5rem; }
+  .deepdive-note { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ─── CTA BANNER ─── */
+  .cta-banner {
+    padding: 7rem 2rem; text-align: center; position: relative; overflow: hidden;
+    background: var(--bg-secondary);
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 25% 50%, rgba(54,198,170,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 75% 30%, rgba(232,145,58,0.04) 0%, transparent 50%);
+  }
+  .cta-banner-inner {
+    max-width: 640px; margin: 0 auto; position: relative; z-index: 1;
+  }
+  .cta-banner h2 {
+    font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.03em;
+  }
+  .cta-banner p {
+    color: var(--text-secondary); font-size: 1.05rem; line-height: 1.65;
+    margin-bottom: 2rem;
+  }
+  .cta-banner-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-note { margin-top: 1.5rem; font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    border-top: 1px solid var(--border); padding: 4rem 2rem 2rem;
+    background: var(--bg-primary);
+  }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; max-width: 260px; margin-top: 1rem; }
+  .footer h4 {
+    font-family: var(--font-display); font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-muted); margin-bottom: 1.25rem;
+  }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.6rem; }
+  .footer a { color: var(--text-secondary); text-decoration: none; font-size: 0.825rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: var(--text-muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes glow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  @keyframes cardAppear {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .hero-chip { animation: fadeUp 0.5s ease both 0.1s; }
+  .hero-breadcrumb { animation: fadeUp 0.5s ease both 0.05s; }
+  .hero h1 { animation: fadeUp 0.5s ease both 0.2s; }
+  .hero-sub { animation: fadeUp 0.5s ease both 0.35s; }
+  .hero-chip-dot::after { animation: glow 2s ease-in-out infinite; }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+  .reveal-delay-6 { transition-delay: 0.6s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .ind-grid { grid-template-columns: repeat(2, 1fr); }
+    .deepdive-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .expertise-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .ind-grid { grid-template-columns: 1fr 1fr; }
+    .ind-card { min-height: 220px; }
+    .deepdive-metrics { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cta-banner-actions { flex-direction: column; align-items: center; }
+  }
+  @media (max-width: 480px) {
+    .ind-grid { grid-template-columns: 1fr; }
+    .deepdive-metrics { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="02-services.html" class="nav-link">Services <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="02-services.html">All Services</a>
+          <a href="11-service-detail-audits.html">Safety Audits</a>
+          <a href="13-service-training.html">Training</a>
+          <a href="14-service-policy-development.html">Policy Development</a>
+          <a href="15-service-consulting.html">Consulting</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="04-industries.html" class="nav-link active">Industries <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="04-industries.html">All Industries</a>
+          <a href="12-industry-construction.html">Construction</a>
+          <a href="16-industry-manufacturing.html">Manufacturing</a>
+          <a href="17-industry-logistics.html">Logistics</a>
+          <a href="18-industry-energy.html">Energy</a>
+          <a href="19-industry-facilities.html">Facilities &amp; CRE</a>
+          <a href="20-industry-insurance.html">Insurance</a>
+          <a href="21-industry-automotive.html">Automotive</a>
+          <a href="22-industry-ehs-compliance.html">EHS Compliance</a>
+        </div>
+      </div>
+      <a href="03-how-it-works.html" class="nav-link">How It Works</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link">Resources <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="09-case-studies.html">Case Studies</a>
+          <a href="24-podcast.html">Podcast</a>
+          <a href="23-events.html">Events</a>
+          <a href="06-faq.html">FAQ</a>
+          <a href="25-new-features.html">New Features</a>
+        </div>
+      </div>
+      <a href="05-about.html" class="nav-link">About</a>
+      <a href="08-become-consultant.html" class="nav-link">For Consultants</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn-ghost">Log In</a>
+      <a href="07-contact.html" class="btn-nav-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-breadcrumb">
+      <a href="01-home.html">Home</a>
+      <span>/</span>
+      <span style="color:var(--text-secondary);">Industries</span>
+    </div>
+    <div class="hero-chip">
+      <span class="hero-chip-dot"></span>
+      Deep Domain Knowledge
+    </div>
+    <h1>Industry-Specific<br>Safety <span class="gradient-text">Expertise</span></h1>
+    <p class="hero-sub">
+      Generic EHS consulting misses industry-specific risks. Our network of specialists brings deep domain knowledge honed inside the industries you operate in — from high-rise construction sites to complex manufacturing floors.
+    </p>
+  </div>
+</section>
+
+<!-- INDUSTRIES GRID -->
+<section class="industries-grid-section section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Industries We Serve</div>
+      <div class="section-title">Every Sector. Every Hazard. Covered.</div>
+      <p class="section-sub">Our vetted EHS consultants hold specialized credentials and real-world experience in the industries that demand it most.</p>
+    </div>
+
+    <div class="ind-grid">
+
+      <!-- Construction -->
+      <div class="ind-card ind-construction">
+        <div class="ind-card-bg"></div>
+        <div class="ind-card-overlay"></div>
+        <div class="ind-card-icon">&#127959;</div>
+        <div class="ind-card-content">
+          <div class="ind-card-tag">Construction</div>
+          <h3>Construction</h3>
+          <p>Fall protection, scaffold safety, OSHA 29 CFR 1926 compliance, and site hazard management for projects of all scales.</p>
+          <a href="#construction-deepdive" class="ind-card-link">Explore <span class="lk-arrow">&rarr;</span></a>
+        </div>
+      </div>
+
+      <!-- Manufacturing -->
+      <div class="ind-card ind-manufacturing">
+        <div class="ind-card-bg"></div>
+        <div class="ind-card-overlay"></div>
+        <div class="ind-card-icon">&#9881;</div>
+        <div class="ind-card-content">
+          <div class="ind-card-tag">Manufacturing</div>
+          <h3>Manufacturing</h3>
+          <p>Machine guarding, lockout/tagout, process safety management, ergonomics, and General Industry OSHA compliance.</p>
+          <a href="16-industry-manufacturing.html" class="ind-card-link">Explore <span class="lk-arrow">&rarr;</span></a>
+        </div>
+      </div>
+
+      <!-- Logistics -->
+      <div class="ind-card ind-logistics">
+        <div class="ind-card-bg"></div>
+        <div class="ind-card-overlay"></div>
+        <div class="ind-card-icon">&#128230;</div>
+        <div class="ind-card-content">
+          <div class="ind-card-tag">Logistics &amp; Warehousing</div>
+          <h3>Logistics &amp; Warehousing</h3>
+          <p>Forklift safety, racking inspections, fleet DOT compliance, dock safety, and high-throughput warehouse programs.</p>
+          <a href="17-industry-logistics.html" class="ind-card-link">Explore <span class="lk-arrow">&rarr;</span></a>
+        </div>
+      </div>
+
+      <!-- Energy -->
+      <div class="ind-card ind-energy">
+        <div class="ind-card-bg"></div>
+        <div class="ind-card-overlay"></div>
+        <div class="ind-card-icon">&#9889;</div>
+        <div class="ind-card-content">
+          <div class="ind-card-tag">Energy</div>
+          <h3>Energy</h3>
+          <p>Oil &amp; gas, renewables, utilities, and power generation — permit-to-work systems, PSM, and OSHA 1910 compliance.</p>
+          <a href="18-industry-energy.html" class="ind-card-link">Explore <span class="lk-arrow">&rarr;</span></a>
+        </div>
+      </div>
+
+      <!-- Facilities & CRE -->
+      <div class="ind-card ind-facilities">
+        <div class="ind-card-bg"></div>
+        <div class="ind-card-overlay"></div>
+        <div class="ind-card-icon">&#127970;</div>
+        <div class="ind-card-content">
+          <div class="ind-card-tag">Facilities &amp; Real Estate</div>
+          <h3>Facilities &amp; Commercial Real Estate</h3>
+          <p>Life safety systems, hazmat management, building code compliance, emergency action plans, and contractor safety.</p>
+          <a href="19-industry-facilities.html" class="ind-card-link">Explore <span class="lk-arrow">&rarr;</span></a>
+        </div>
+      </div>
+
+      <!-- Insurance -->
+      <div class="ind-card ind-insurance">
+        <div class="ind-card-bg"></div>
+        <div class="ind-card-overlay"></div>
+        <div class="ind-card-icon">&#128203;</div>
+        <div class="ind-card-content">
+          <div class="ind-card-tag">Insurance</div>
+          <h3>Insurance</h3>
+          <p>Loss control audits, risk assessments, claims-driven site evaluations, and underwriting support for carriers and MGAs.</p>
+          <a href="20-industry-insurance.html" class="ind-card-link">Explore <span class="lk-arrow">&rarr;</span></a>
+        </div>
+      </div>
+
+      <!-- Automotive -->
+      <div class="ind-card ind-automotive">
+        <div class="ind-card-bg"></div>
+        <div class="ind-card-overlay"></div>
+        <div class="ind-card-icon">&#128663;</div>
+        <div class="ind-card-content">
+          <div class="ind-card-tag">Automotive</div>
+          <h3>Automotive</h3>
+          <p>Assembly line ergonomics, paint booth compliance, VPP programs, chemical exposure controls, and fleet safety.</p>
+          <a href="21-industry-automotive.html" class="ind-card-link">Explore <span class="lk-arrow">&rarr;</span></a>
+        </div>
+      </div>
+
+      <!-- EHS Compliance -->
+      <div class="ind-card ind-compliance">
+        <div class="ind-card-bg"></div>
+        <div class="ind-card-overlay"></div>
+        <div class="ind-card-icon">&#9878;</div>
+        <div class="ind-card-content">
+          <div class="ind-card-tag">EHS Compliance</div>
+          <h3>EHS Compliance</h3>
+          <p>Multi-site compliance programs, regulatory gap analysis, ISO 45001 support, and corporate EHS system design.</p>
+          <a href="22-industry-ehs-compliance.html" class="ind-card-link">Explore <span class="lk-arrow">&rarr;</span></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY INDUSTRY EXPERTISE MATTERS -->
+<section class="expertise-section">
+  <div class="expertise-inner">
+
+    <div class="expertise-content">
+      <div class="section-eyebrow">Why It Matters</div>
+      <div class="section-title">Generic Safety Consulting<br>Misses the Point</div>
+      <p class="section-sub">
+        A construction site fall hazard and a manufacturing machine guarding deficiency require completely different expertise. Our consultants don't just know OSHA — they know your industry inside out.
+      </p>
+      <div class="expertise-points">
+        <div class="expertise-point">
+          <div class="expertise-point-icon">&#127919;</div>
+          <div class="expertise-point-text">
+            <h4>Hazard Recognition That Goes Deeper</h4>
+            <p>Industry veterans recognize hazards that a generalist would overlook — because they've worked those environments firsthand.</p>
+          </div>
+        </div>
+        <div class="expertise-point">
+          <div class="expertise-point-icon">&#128220;</div>
+          <div class="expertise-point-text">
+            <h4>Regulatory Precision</h4>
+            <p>Each industry has a distinct regulatory framework. Our consultants know the applicable standards cold — not just the general duty clause.</p>
+          </div>
+        </div>
+        <div class="expertise-point">
+          <div class="expertise-point-icon">&#128200;</div>
+          <div class="expertise-point-text">
+            <h4>Credibility with Your Workforce</h4>
+            <p>Workers trust safety professionals who speak their language. A specialist commands respect that a generalist simply cannot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="expertise-stats">
+      <div class="expertise-stat-card reveal">
+        <div class="stat-num">40<span>%</span></div>
+        <div class="stat-desc">Reduction in recordable incidents when EHS programs are led by industry-specialist consultants vs. generalists.</div>
+        <div class="stat-source">Source: OSHA VPP Participant Studies, 2023</div>
+      </div>
+      <div class="expertise-stat-card reveal reveal-delay-1">
+        <div class="stat-num">$1.3<span>B</span></div>
+        <div class="stat-desc">Annual cost savings across EHSCN clients attributable to targeted, industry-specific safety interventions.</div>
+        <div class="stat-source">Source: EHSCN Client Impact Report, 2024</div>
+      </div>
+      <div class="expertise-stat-card reveal reveal-delay-2">
+        <div class="stat-num">3.8<span>&times;</span></div>
+        <div class="stat-desc">Higher likelihood of passing OSHA inspections when programs are designed by sector-specific EHS professionals.</div>
+        <div class="stat-source">Source: NSC Occupational Safety Report, 2024</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED DEEP-DIVE: CONSTRUCTION -->
+<section class="deepdive" id="construction-deepdive">
+  <div class="deepdive-inner">
+    <div class="deepdive-header reveal">
+      <div class="section-eyebrow">Featured Industry</div>
+      <div class="section-title">Construction Safety, Done Right</div>
+      <p class="section-sub">
+        Construction consistently ranks among the most hazardous industries in America. EHSCN's construction safety consultants bring site-level expertise, OSHA 30-hour credentials, and real project experience to keep your teams safe and your projects on schedule.
+      </p>
+    </div>
+
+    <div class="deepdive-layout">
+
+      <!-- Visual card left -->
+      <div class="deepdive-visual reveal">
+        <div class="deepdive-card">
+          <span class="deepdive-card-icon">&#127959;</span>
+          <h3>Construction</h3>
+          <p class="deepdive-card-sub">OSHA 29 CFR Part 1926 &bull; High-Risk Industry Specialist</p>
+          <div class="deepdive-tags">
+            <span class="deepdive-tag">Fall Protection</span>
+            <span class="deepdive-tag">Excavation</span>
+            <span class="deepdive-tag">Scaffold</span>
+            <span class="deepdive-tag">Electrical</span>
+            <span class="deepdive-tag">Struck-By</span>
+            <span class="deepdive-tag">Crane &amp; Rigging</span>
+          </div>
+          <div class="deepdive-metrics">
+            <div class="deepdive-metric">
+              <div class="deepdive-metric-num">1<span> in 5</span></div>
+              <div class="deepdive-metric-label">Worker deaths occur in construction</div>
+            </div>
+            <div class="deepdive-metric">
+              <div class="deepdive-metric-num">#<span>1</span></div>
+              <div class="deepdive-metric-label">Most OSHA-cited industry annually</div>
+            </div>
+            <div class="deepdive-metric">
+              <div class="deepdive-metric-num">150<span>+</span></div>
+              <div class="deepdive-metric-label">Construction specialists in network</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services list right -->
+      <div class="deepdive-services-panel reveal reveal-delay-2">
+        <div class="deepdive-services-label">What EHSCN Provides for Construction</div>
+        <div class="deepdive-services">
+
+          <div class="deepdive-service">
+            <div class="deepdive-service-icon">&#128269;</div>
+            <div class="deepdive-service-text">
+              <h4>OSHA Compliance Audits</h4>
+              <p>Mock OSHA inspections aligned to 29 CFR 1926 — identify violations before regulators do.</p>
+            </div>
+            <span class="deepdive-service-arrow">&rarr;</span>
+          </div>
+
+          <div class="deepdive-service">
+            <div class="deepdive-service-icon">&#127959;</div>
+            <div class="deepdive-service-text">
+              <h4>Site Safety Assessments</h4>
+              <p>Full walkthroughs of active construction sites with prioritized hazard abatement plans.</p>
+            </div>
+            <span class="deepdive-service-arrow">&rarr;</span>
+          </div>
+
+          <div class="deepdive-service">
+            <div class="deepdive-service-icon">&#127891;</div>
+            <div class="deepdive-service-text">
+              <h4>Fall Protection Training</h4>
+              <p>OSHA-aligned fall protection and prevention training for workers and supervisors on-site.</p>
+            </div>
+            <span class="deepdive-service-arrow">&rarr;</span>
+          </div>
+
+          <div class="deepdive-service">
+            <div class="deepdive-service-icon">&#128203;</div>
+            <div class="deepdive-service-text">
+              <h4>Safety Plan Development</h4>
+              <p>Project-specific safety plans, Emergency Action Plans, and JHA/JSA documentation.</p>
+            </div>
+            <span class="deepdive-service-arrow">&rarr;</span>
+          </div>
+
+          <div class="deepdive-service">
+            <div class="deepdive-service-icon">&#9878;</div>
+            <div class="deepdive-service-text">
+              <h4>Subcontractor Safety Programs</h4>
+              <p>Pre-qualification reviews, subcontractor compliance monitoring, and site safety orientations.</p>
+            </div>
+            <span class="deepdive-service-arrow">&rarr;</span>
+          </div>
+
+          <div class="deepdive-service">
+            <div class="deepdive-service-icon">&#128101;</div>
+            <div class="deepdive-service-text">
+              <h4>Fractional Safety Director</h4>
+              <p>On-demand senior EHS leadership for projects or GCs without full-time safety staff.</p>
+            </div>
+            <span class="deepdive-service-arrow">&rarr;</span>
+          </div>
+
+        </div>
+
+        <div class="deepdive-cta">
+          <a href="#" class="btn btn-primary">Find a Construction Specialist <span class="btn-arrow">&rarr;</span></a>
+          <span class="deepdive-note">Matched within 48 hours. No contracts required.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <div class="section-eyebrow" style="justify-content:center; margin-bottom:1rem;">Get Started Today</div>
+    <h2>Find Your Industry Specialist</h2>
+    <p>Post your project and get matched with a vetted EHS consultant who knows your industry inside and out — within 48 hours.</p>
+    <div class="cta-banner-actions">
+      <a href="#" class="btn btn-primary">Post a Job <span class="btn-arrow">&rarr;</span></a>
+      <a href="03-how-it-works.html" class="btn btn-outline">How It Works</a>
+    </div>
+    <p class="cta-note">Free to post. No placement fees. You only pay for work delivered.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:32px;"></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+          <li><a href="13-service-training.html">Training</a></li>
+          <li><a href="14-service-policy-development.html">Policy Development</a></li>
+          <li><a href="15-service-consulting.html">Risk Management</a></li>
+          <li><a href="15-service-consulting.html">Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="05-about.html">About Us</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="07-contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="06-faq.html">FAQ</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+          <li><a href="10-referral-program.html">Referral Program</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms of Service</a>
+        <a href="43-privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

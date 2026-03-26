@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save & Resume: Job Drafts — New Features — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+
+  :root {
+    --bg-primary: #09101a;
+    --bg-secondary: #0f1923;
+    --bg-card: #141e2b;
+    --bg-card-hover: #1a2736;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(167,139,250,0.35);
+    --accent: #a78bfa;
+    --accent-bright: #c4b5fd;
+    --accent-glow: rgba(167,139,250,0.1);
+    --aqua: #36c6aa;
+    --amber: #E8913A;
+    --amber-bright: #f5a554;
+    --text-primary: #e8ecf1;
+    --text-secondary: rgba(232,236,241,0.55);
+    --text-muted: rgba(232,236,241,0.35);
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --max-width: 1200px;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--text-primary); background: var(--bg-primary); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.3; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(9,16,26,0.9); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 64px; }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 36px; }
+  .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+  .nav-dropdown { position: relative; }
+  .nav-link { color: var(--text-secondary); text-decoration: none; font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; padding: 0.5rem 0.75rem; border-radius: 8px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.25rem; }
+  .nav-link:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+  .nav-link.active { color: var(--aqua); }
+  .caret { font-size: 0.55rem; opacity: 0.5; }
+  .dropdown-menu { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px); min-width: 220px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.375rem; opacity: 0; visibility: hidden; transition: all 0.2s ease; box-shadow: 0 20px 60px rgba(0,0,0,0.5); z-index: 200; }
+  .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  .dropdown-menu a { display: block; padding: 0.5rem 0.75rem; color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; border-radius: 8px; transition: all 0.15s; font-family: var(--font-body); }
+  .dropdown-menu a:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+  .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-ghost { font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; transition: all 0.2s; border: 1px solid transparent; }
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--border); }
+  .btn-nav-primary { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: var(--bg-primary); background: var(--amber); padding: 0.5rem 1.25rem; border-radius: 8px; text-decoration: none; transition: all 0.25s; }
+  .btn-nav-primary:hover { background: var(--amber-bright); box-shadow: 0 0 20px rgba(232,145,58,0.3); }
+
+  .hero { min-height: 58vh; display: flex; align-items: flex-end; padding: 100px 2rem 5rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 55% 50% at 65% 30%, rgba(167,139,250,0.09) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 20% 70%, rgba(54,198,170,0.05) 0%, transparent 55%); }
+  .hero-grid { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 0%, transparent 70%); }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; width: 100%; }
+  .breadcrumb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .breadcrumb a { color: var(--text-muted); font-family: var(--font-display); font-size: 0.75rem; text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--text-secondary); }
+  .breadcrumb-sep { color: var(--text-muted); font-size: 0.7rem; }
+  .breadcrumb-current { color: var(--text-secondary); font-family: var(--font-display); font-size: 0.75rem; }
+  .date-tag { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.85rem; border-radius: 100px; background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.2); color: var(--accent); font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+  .date-tag::before { content: '✦'; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; color: var(--text-primary); line-height: 1.08; max-width: 780px; margin-bottom: 1.5rem; letter-spacing: -0.035em; }
+  .hero h1 .gradient-text { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 60%, #e0d0ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; max-width: 600px; margin-bottom: 2rem; }
+  .hero-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .hero-tag { font-family: var(--font-display); font-size: 0.68rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 100px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); letter-spacing: 0.03em; }
+
+  .feature-overview { padding: 6rem 2rem; background: var(--bg-secondary); position: relative; z-index: 1; }
+  .feature-overview-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .overview-copy .eyebrow { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .overview-copy .eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+  .overview-copy h2 { font-family: var(--font-display); font-size: clamp(1.7rem, 2.8vw, 2.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 1.25rem; }
+  .overview-copy p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 1rem; }
+  .mockup-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); aspect-ratio: 16/10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; box-shadow: 0 24px 80px rgba(0,0,0,0.4); position: relative; overflow: hidden; padding: 1.5rem; }
+  .mockup-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 65%); }
+  .mockup-label { font-family: var(--font-display); font-size: 0.78rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.05em; position: relative; z-index: 1; }
+
+  /* Draft sim */
+  .draft-sim { width: 88%; position: relative; z-index: 1; }
+  .draft-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.75rem; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); margin-bottom: 0.4rem; }
+  .draft-icon { font-size: 0.9rem; flex-shrink: 0; }
+  .draft-info { flex: 1; }
+  .draft-name { font-family: var(--font-display); font-size: 0.73rem; font-weight: 600; color: var(--text-primary); }
+  .draft-meta { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.1rem; }
+  .draft-status { font-family: var(--font-display); font-size: 0.62rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 100px; }
+  .draft-status.draft { background: rgba(167,139,250,0.1); color: var(--accent); border: 1px solid rgba(167,139,250,0.2); }
+  .draft-status.pct { background: rgba(54,198,170,0.08); color: var(--aqua); border: 1px solid rgba(54,198,170,0.15); }
+
+  .how { padding: 6rem 2rem; background: var(--bg-primary); position: relative; z-index: 1; }
+  .how-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-header-center { text-align: center; margin-bottom: 4rem; }
+  .section-header-center .eyebrow { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-header-center h2 { font-family: var(--font-display); font-size: clamp(1.7rem, 2.8vw, 2.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .step-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.25rem; position: relative; overflow: hidden; transition: all 0.3s ease; }
+  .step-card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+  .step-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 60%); opacity: 0; transition: opacity 0.3s; }
+  .step-card:hover::before { opacity: 1; }
+  .step-num { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-bright)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--bg-primary); margin-bottom: 1.5rem; }
+  .step-card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+  .step-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; }
+
+  .benefits { padding: 6rem 2rem; background: var(--bg-secondary); position: relative; z-index: 1; }
+  .benefits-inner { max-width: var(--max-width); margin: 0 auto; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 3.5rem; }
+  .benefit-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; transition: all 0.3s ease; }
+  .benefit-card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+  .benefit-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.14); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1.25rem; }
+  .benefit-card h3 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+  .benefit-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+
+  .feature-cta { padding: 6rem 2rem; background: var(--bg-primary); position: relative; overflow: hidden; z-index: 1; }
+  .feature-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(167,139,250,0.07) 0%, transparent 65%); }
+  .feature-cta-inner { max-width: 680px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+  .feature-cta h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 1rem; }
+  .feature-cta h2 .gradient-text { background: linear-gradient(135deg, var(--accent), var(--accent-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .feature-cta p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 2.5rem; }
+  .cta-row { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; padding: 0.875rem 1.75rem; border-radius: var(--radius); text-decoration: none; transition: all 0.3s ease; }
+  .btn-primary { background: var(--amber); color: var(--bg-primary); box-shadow: 0 0 30px rgba(232,145,58,0.2); }
+  .btn-primary:hover { background: var(--amber-bright); transform: translateY(-2px); box-shadow: 0 8px 40px rgba(232,145,58,0.3); }
+  .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid rgba(255,255,255,0.12); }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.03); }
+
+  .related { padding: 4rem 2rem 6rem; background: var(--bg-secondary); position: relative; z-index: 1; }
+  .related-inner { max-width: var(--max-width); margin: 0 auto; }
+  .related-header { margin-bottom: 2rem; }
+  .related-header .eyebrow { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.5rem; }
+  .related-header h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .related-card { background: var(--bg-card); padding: 1.75rem; text-decoration: none; display: block; transition: all 0.3s ease; }
+  .related-card:hover { background: var(--bg-card-hover); }
+  .related-card-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 1rem; }
+  .related-card h3 { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--text-primary); line-height: 1.35; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+  .related-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+  .related-card .card-link { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.75rem; transition: gap 0.2s; }
+  .related-card:hover .card-link { gap: 0.55rem; }
+
+  .footer { background: var(--bg-primary); padding: 4rem 2rem 2rem; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; max-width: 260px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-display); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.7rem; }
+  .footer a { color: var(--text-secondary); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); }
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+
+  @media (max-width: 960px) { .feature-overview-inner { grid-template-columns: 1fr; gap: 3rem; } .steps-grid { grid-template-columns: 1fr; } .benefits-grid { grid-template-columns: 1fr; } .related-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .nav-links { display: none; } .related-grid { grid-template-columns: 1fr; } .cta-row { flex-direction: column; align-items: center; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="02-services.html" class="nav-link">Services <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="02-services.html">All Services</a>
+          <a href="11-service-detail-audits.html">Safety Audits</a>
+          <a href="13-service-training.html">Training</a>
+          <a href="14-service-policy-development.html">Policy Development</a>
+          <a href="15-service-consulting.html">Consulting</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="04-industries.html" class="nav-link">Industries <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="04-industries.html">All Industries</a>
+          <a href="12-industry-construction.html">Construction</a>
+          <a href="16-industry-manufacturing.html">Manufacturing</a>
+          <a href="17-industry-logistics.html">Logistics</a>
+          <a href="18-industry-energy.html">Energy</a>
+        </div>
+      </div>
+      <a href="03-how-it-works.html" class="nav-link">How It Works</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link active">Resources <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="09-case-studies.html">Case Studies</a>
+          <a href="24-podcast.html">Podcast</a>
+          <a href="23-events.html">Events</a>
+          <a href="06-faq.html">FAQ</a>
+          <a href="25-new-features.html">New Features</a>
+        </div>
+      </div>
+      <a href="05-about.html" class="nav-link">About</a>
+      <a href="08-become-consultant.html" class="nav-link">For Consultants</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn-ghost">Log In</a>
+      <a href="07-contact.html" class="btn-nav-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="01-home.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="25-new-features.html">New Features</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Save &amp; Resume: Job Drafts</span>
+    </div>
+    <div class="date-tag">Released March 2026</div>
+    <h1>Save &amp; Resume:<br><span class="gradient-text">Job Drafts</span></h1>
+    <p class="hero-sub">Complex EHS job posts shouldn't have to be written in one sitting. Draft, save, collaborate internally, and publish when you're ready — your work is always automatically preserved.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">New Feature</span>
+      <span class="hero-tag">For Organizations</span>
+      <span class="hero-tag">Quality of Life</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE OVERVIEW -->
+<section class="feature-overview">
+  <div class="feature-overview-inner">
+    <div class="overview-copy">
+      <div class="eyebrow">What's New</div>
+      <h2>Build Job Posts at Your Own Pace</h2>
+      <p>Posting a detailed EHS job — specifying certifications, site requirements, compliance standards, and project scope — takes thought and input from multiple people. Losing that work to a browser crash or tab close is needlessly frustrating.</p>
+      <p>Job Drafts saves every keystroke automatically. Start a post on Monday, loop in your safety manager for their requirements on Wednesday, and publish on Friday — all from the same draft. Unlimited drafts, no time pressure, full version history.</p>
+    </div>
+    <div class="mockup-card">
+      <div class="draft-sim">
+        <div style="font-family:var(--font-display);font-size:0.7rem;color:var(--text-muted);margin-bottom:0.75rem;letter-spacing:0.05em;text-transform:uppercase;">My Job Drafts</div>
+        <div class="draft-item">
+          <div class="draft-icon">📝</div>
+          <div class="draft-info">
+            <div class="draft-name">ISO 45001 Gap Analysis — Austin, TX</div>
+            <div class="draft-meta">Last edited 2 hours ago &bull; 80% complete</div>
+          </div>
+          <div class="draft-status pct">80%</div>
+        </div>
+        <div class="draft-item">
+          <div class="draft-icon">📝</div>
+          <div class="draft-info">
+            <div class="draft-name">OSHA 300 Log Audit — Manufacturing</div>
+            <div class="draft-meta">Last edited yesterday &bull; Draft</div>
+          </div>
+          <div class="draft-status draft">Draft</div>
+        </div>
+        <div class="draft-item">
+          <div class="draft-icon">📝</div>
+          <div class="draft-info">
+            <div class="draft-name">Ergonomics Assessment — 3 Sites</div>
+            <div class="draft-meta">Last edited 3 days ago &bull; 45% complete</div>
+          </div>
+          <div class="draft-status pct">45%</div>
+        </div>
+      </div>
+      <div class="mockup-label">[Job Drafts Interface]</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="how-inner">
+    <div class="section-header-center">
+      <div class="eyebrow">How It Works</div>
+      <h2>Start Now, Publish When You're Ready</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Start a New Post</h3>
+        <p>Begin your job post as usual. Every field is saved automatically as you type — no manual save required. Leave anytime and return to exactly where you left off.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Collaborate &amp; Refine</h3>
+        <p>Share a draft link with colleagues for input. Comments and suggested edits are tracked in context. The completeness indicator shows what's still missing before publishing.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Publish When Ready</h3>
+        <p>When your draft is complete, one click sends it live. The AI matching engine immediately begins surfacing qualified consultants. Previous draft versions are archived for reference.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="benefits-inner">
+    <div class="section-header-center">
+      <div class="eyebrow">Benefits</div>
+      <h2>Better Posts, Better Matches</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">💾</div>
+        <h3>Zero Work Lost</h3>
+        <p>Autosave captures every change as you type. Close the tab, lose your connection, or come back a week later — your draft is exactly as you left it.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">👥</div>
+        <h3>Internal Collaboration</h3>
+        <p>Loop in safety managers, procurement leads, and legal before publishing. Draft sharing ensures the right people contribute before the post goes live.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📋</div>
+        <h3>Reusable Templates</h3>
+        <p>Turn any completed draft into a template for future similar posts. Recurring audit cycles, annual training programs, and repeat engagements post in seconds.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📈</div>
+        <h3>Higher Match Quality</h3>
+        <p>More complete job posts produce better AI matches. The completeness indicator guides you to fill in detail that directly improves your consultant recommendations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="feature-cta">
+  <div class="feature-cta-inner">
+    <h2>Build Your Next Job Post<br><span class="gradient-text">Without the Rush</span></h2>
+    <p>Start a draft today — no pressure to publish until it's perfect. Your work is saved automatically every step of the way.</p>
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">Start a Draft &rarr;</a>
+      <a href="64-feature-faster-posting.html" class="btn btn-outline">See Faster Posting</a>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED FEATURES -->
+<section class="related">
+  <div class="related-inner">
+    <div class="related-header">
+      <div class="eyebrow">More New Features</div>
+      <h2>Explore What's New</h2>
+    </div>
+    <div class="related-grid">
+      <a href="59-feature-ai-matching.html" class="related-card">
+        <div class="related-card-icon">🤖</div>
+        <h3>Smarter Job Matching with AI</h3>
+        <p>Complete posts feed better signals to the AI engine</p>
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+      <a href="64-feature-faster-posting.html" class="related-card">
+        <div class="related-card-icon">🚀</div>
+        <h3>Faster Job Posting &amp; Real-Time Updates</h3>
+        <p>Publish in under 3 minutes with live status</p>
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+      <a href="65-feature-dashboards.html" class="related-card">
+        <div class="related-card-icon">📊</div>
+        <h3>Redesigned Dashboards</h3>
+        <p>Manage all drafts and posts from one view</p>
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:34px;">
+        <p>The EHS Consulting Network connects organizations with vetted environmental, health, and safety professionals across every industry.</p>
+      </div>
+      <div><h4>Services</h4><ul>
+        <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+        <li><a href="13-service-training.html">Training</a></li>
+        <li><a href="14-service-policy-development.html">Policy Development</a></li>
+        <li><a href="15-service-consulting.html">Risk Management</a></li>
+      </ul></div>
+      <div><h4>Resources</h4><ul>
+        <li><a href="09-case-studies.html">Case Studies</a></li>
+        <li><a href="06-faq.html">FAQ</a></li>
+        <li><a href="23-events.html">Events</a></li>
+        <li><a href="25-new-features.html">New Features</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="05-about.html">About Us</a></li>
+        <li><a href="03-how-it-works.html">How It Works</a></li>
+        <li><a href="08-become-consultant.html">For Consultants</a></li>
+        <li><a href="07-contact.html">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div class="footer-bottom-links"><a href="42-terms-of-service.html">Terms</a><a href="43-privacy-policy.html">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

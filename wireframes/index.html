@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHSCN — Design Variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=EB+Garamond:wght@400;500;600;700&family=Work+Sans:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: #09101a;
+    color: #e8ecf1;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Noise */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  /* ─── HEADER ─── */
+  .header {
+    text-align: center; padding: 5rem 2rem 3rem;
+    background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(54,198,170,0.06) 0%, transparent 60%);
+  }
+  .header-logo { margin-bottom: 2rem; }
+  .header-logo img { height: 56px; filter: brightness(1.1); }
+  .header h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800;
+    letter-spacing: -0.04em; margin-bottom: 0.75rem;
+  }
+  .header h1 span {
+    background: linear-gradient(135deg, #36c6aa, #2d80b9, #4df0ce);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header p {
+    font-size: 1.05rem; color: rgba(232,236,241,0.5); max-width: 560px;
+    margin: 0 auto; line-height: 1.7;
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    display: flex; justify-content: center; gap: 3rem;
+    padding: 2rem; margin-bottom: 1rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-size: 2rem; font-weight: 800; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #e8ecf1 30%, #36c6aa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.7rem; color: rgba(232,236,241,0.35); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; }
+
+  /* ─── VARIANT GRID ─── */
+  .variants {
+    max-width: 1200px; margin: 0 auto; padding: 2rem;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+  }
+
+  .variant-card {
+    background: #141e2b;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+  }
+  .variant-card:hover {
+    border-color: rgba(54,198,170,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 40px rgba(54,198,170,0.06);
+  }
+
+  /* Preview area */
+  .variant-preview {
+    height: 320px; position: relative; overflow: hidden;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .variant-preview iframe {
+    width: 1280px; height: 900px;
+    transform: scale(0.48); transform-origin: top left;
+    border: none; pointer-events: none;
+    position: absolute; top: 0; left: 0;
+  }
+  .variant-preview-overlay {
+    position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(180deg, transparent 60%, rgba(20,30,43,0.9) 100%);
+  }
+  .variant-number {
+    position: absolute; top: 1rem; left: 1rem; z-index: 3;
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.15em; padding: 0.3rem 0.75rem;
+    border-radius: 6px; background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* Card content */
+  .variant-body { padding: 1.75rem; }
+  .variant-title {
+    font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .variant-desc {
+    font-size: 0.85rem; color: rgba(232,236,241,0.5); line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Design tokens display */
+  .variant-tokens { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .variant-token {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; color: rgba(232,236,241,0.4);
+  }
+  .token-colors { display: flex; gap: 3px; }
+  .token-swatch {
+    width: 16px; height: 16px; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .token-font {
+    font-size: 0.8rem; font-weight: 600; color: rgba(232,236,241,0.55);
+  }
+
+  /* CTA */
+  .variant-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem; font-weight: 600;
+    color: #36c6aa; transition: gap 0.2s;
+  }
+  .variant-card:hover .variant-cta { gap: 0.75rem; }
+  .variant-cta-arrow { transition: transform 0.2s; }
+  .variant-card:hover .variant-cta-arrow { transform: translateX(4px); }
+
+  /* ─── V1 specific preview font ─── */
+  .v1-font { font-family: 'EB Garamond', serif; }
+  .v2-font { font-family: 'Sora', sans-serif; }
+  .v3-font { font-family: 'EB Garamond', serif; }
+  .v4-font { font-family: 'Work Sans', sans-serif; }
+
+  /* ─── PAGE LIST ─── */
+  .page-index {
+    max-width: 1200px; margin: 3rem auto 0; padding: 0 2rem 4rem;
+  }
+  .page-index h2 {
+    font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem;
+    color: rgba(232,236,241,0.4); letter-spacing: -0.01em;
+  }
+  .page-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
+  }
+  .page-link {
+    display: block; padding: 0.625rem 0.875rem;
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 8px; font-size: 0.75rem; color: rgba(232,236,241,0.45);
+    text-decoration: none; transition: all 0.2s;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .page-link:hover {
+    background: rgba(54,198,170,0.06); border-color: rgba(54,198,170,0.15);
+    color: #36c6aa;
+  }
+  .page-link .page-num { color: rgba(232,236,241,0.2); margin-right: 0.5rem; font-weight: 600; }
+
+  /* ─── FOOTER ─── */
+  .master-footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.75rem; color: rgba(232,236,241,0.2);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .variants { grid-template-columns: 1fr; }
+    .stats-bar { gap: 1.5rem; flex-wrap: wrap; }
+    .page-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .header { animation: fadeUp 0.5s ease both; }
+  .stats-bar { animation: fadeUp 0.5s ease both 0.15s; }
+  .variant-card:nth-child(1) { animation: fadeUp 0.5s ease both 0.2s; }
+  .variant-card:nth-child(2) { animation: fadeUp 0.5s ease both 0.3s; }
+  .variant-card:nth-child(3) { animation: fadeUp 0.5s ease both 0.4s; }
+  .variant-card:nth-child(4) { animation: fadeUp 0.5s ease both 0.5s; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo">
+      <img src="assets/EHS Logo White.png" alt="EHS Consulting Network">
+    </div>
+    <h1>EHSCN <span>Design Variants</span></h1>
+    <p>Four distinct design directions for the EHS Consulting Network platform. Click any variant to explore the full 65-page clickthrough prototype.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Variants</div></div>
+    <div class="stat"><div class="stat-num">260</div><div class="stat-label">Total Pages</div></div>
+    <div class="stat"><div class="stat-num">65</div><div class="stat-label">Pages Per Variant</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Page Categories</div></div>
+  </div>
+
+  <!-- VARIANT CARDS -->
+  <div class="variants">
+
+    <!-- V1: Editorial Warm -->
+    <a href="01-home.html" class="variant-card">
+      <div class="variant-preview">
+        <iframe src="01-home.html" loading="lazy" tabindex="-1"></iframe>
+        <div class="variant-preview-overlay"></div>
+        <div class="variant-number">Variant 1</div>
+      </div>
+      <div class="variant-body">
+        <div class="variant-title">Editorial Warm</div>
+        <div class="variant-desc">Navy heroes with warm cream sections. Playfair Display serif headlines give an editorial, magazine-like feel. Trustworthy consulting firm aesthetic with amber accents.</div>
+        <div class="variant-tokens">
+          <div class="variant-token">
+            <div class="token-colors">
+              <div class="token-swatch" style="background:#0d1a33;"></div>
+              <div class="token-swatch" style="background:#2d80b9;"></div>
+              <div class="token-swatch" style="background:#36c6aa;"></div>
+              <div class="token-swatch" style="background:#E8913A;"></div>
+              <div class="token-swatch" style="background:#FAF7F2;"></div>
+            </div>
+          </div>
+          <div class="variant-token">
+            <span class="token-font v1-font">Playfair Display</span> + Montserrat
+          </div>
+        </div>
+        <div class="variant-cta">Explore Variant 1 <span class="variant-cta-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <!-- V2: Dark Enterprise -->
+    <a href="variant-2/01-home.html" class="variant-card">
+      <div class="variant-preview">
+        <iframe src="variant-2/01-home.html" loading="lazy" tabindex="-1"></iframe>
+        <div class="variant-preview-overlay"></div>
+        <div class="variant-number">Variant 2</div>
+      </div>
+      <div class="variant-body">
+        <div class="variant-title">Dark Enterprise</div>
+        <div class="variant-desc">Full dark mode with glass-morphism cards and glow effects. Sora geometric headlines with grid overlays. Linear/Vercel-inspired enterprise SaaS platform feel.</div>
+        <div class="variant-tokens">
+          <div class="variant-token">
+            <div class="token-colors">
+              <div class="token-swatch" style="background:#09101a;"></div>
+              <div class="token-swatch" style="background:#141e2b;"></div>
+              <div class="token-swatch" style="background:#36c6aa;"></div>
+              <div class="token-swatch" style="background:#2d80b9;"></div>
+              <div class="token-swatch" style="background:#E8913A;"></div>
+            </div>
+          </div>
+          <div class="variant-token">
+            <span class="token-font v2-font">Sora</span> + Montserrat
+          </div>
+        </div>
+        <div class="variant-cta">Explore Variant 2 <span class="variant-cta-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <!-- V3: Clean Authority -->
+    <a href="variant-3/01-home.html" class="variant-card">
+      <div class="variant-preview">
+        <iframe src="variant-3/01-home.html" loading="lazy" tabindex="-1"></iframe>
+        <div class="variant-preview-overlay"></div>
+        <div class="variant-number">Variant 3</div>
+      </div>
+      <div class="variant-body">
+        <div class="variant-title">Clean Authority</div>
+        <div class="variant-desc">Light mode with maximum whitespace. EB Garamond serif headlines with emerald green accents and gold CTAs. Stripe-like clarity meets premium consulting firm.</div>
+        <div class="variant-tokens">
+          <div class="variant-token">
+            <div class="token-colors">
+              <div class="token-swatch" style="background:#FAFAF9; border-color: #ddd;"></div>
+              <div class="token-swatch" style="background:#1A1A1A;"></div>
+              <div class="token-swatch" style="background:#059669;"></div>
+              <div class="token-swatch" style="background:#B8860B;"></div>
+              <div class="token-swatch" style="background:#F3F2EE; border-color: #ddd;"></div>
+            </div>
+          </div>
+          <div class="variant-token">
+            <span class="token-font v3-font">EB Garamond</span> + Inter
+          </div>
+        </div>
+        <div class="variant-cta">Explore Variant 3 <span class="variant-cta-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <!-- V4: Bold Industrial -->
+    <a href="variant-4/01-home.html" class="variant-card">
+      <div class="variant-preview">
+        <iframe src="variant-4/01-home.html" loading="lazy" tabindex="-1"></iframe>
+        <div class="variant-preview-overlay"></div>
+        <div class="variant-number">Variant 4</div>
+      </div>
+      <div class="variant-body">
+        <div class="variant-title">Bold Industrial</div>
+        <div class="variant-desc">High-contrast black with safety orange and yellow. Work Sans ultra-bold ALL CAPS headlines. Diagonal section cuts, hazard-stripe accents. Construction-grade urgency.</div>
+        <div class="variant-tokens">
+          <div class="variant-token">
+            <div class="token-colors">
+              <div class="token-swatch" style="background:#0A0A0A;"></div>
+              <div class="token-swatch" style="background:#FF6B00;"></div>
+              <div class="token-swatch" style="background:#FFD600;"></div>
+              <div class="token-swatch" style="background:#F5F5F0; border-color: #ddd;"></div>
+              <div class="token-swatch" style="background:#1C1C1C;"></div>
+            </div>
+          </div>
+          <div class="variant-token">
+            <span class="token-font v4-font" style="font-weight:800; text-transform:uppercase; font-size:0.7rem;">WORK SANS</span> + IBM Plex Sans
+          </div>
+        </div>
+        <div class="variant-cta">Explore Variant 4 <span class="variant-cta-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- PAGE INDEX -->
+  <div class="page-index">
+    <h2>All 65 Pages Per Variant</h2>
+    <div class="page-grid">
+      <a href="01-home.html" class="page-link"><span class="page-num">01</span>Home</a>
+      <a href="02-services.html" class="page-link"><span class="page-num">02</span>Services</a>
+      <a href="03-how-it-works.html" class="page-link"><span class="page-num">03</span>How It Works</a>
+      <a href="04-industries.html" class="page-link"><span class="page-num">04</span>Industries</a>
+      <a href="05-about.html" class="page-link"><span class="page-num">05</span>About</a>
+      <a href="06-faq.html" class="page-link"><span class="page-num">06</span>FAQ</a>
+      <a href="07-contact.html" class="page-link"><span class="page-num">07</span>Contact</a>
+      <a href="08-become-consultant.html" class="page-link"><span class="page-num">08</span>For Consultants</a>
+      <a href="09-case-studies.html" class="page-link"><span class="page-num">09</span>Case Studies</a>
+      <a href="10-referral-program.html" class="page-link"><span class="page-num">10</span>Referral Program</a>
+      <a href="11-service-detail-audits.html" class="page-link"><span class="page-num">11</span>Safety Audits</a>
+      <a href="12-industry-construction.html" class="page-link"><span class="page-num">12</span>Construction</a>
+      <a href="13-service-training.html" class="page-link"><span class="page-num">13</span>Training</a>
+      <a href="14-service-policy-development.html" class="page-link"><span class="page-num">14</span>Policy Development</a>
+      <a href="15-service-consulting.html" class="page-link"><span class="page-num">15</span>Consulting</a>
+      <a href="16-industry-manufacturing.html" class="page-link"><span class="page-num">16</span>Manufacturing</a>
+      <a href="17-industry-logistics.html" class="page-link"><span class="page-num">17</span>Logistics</a>
+      <a href="18-industry-energy.html" class="page-link"><span class="page-num">18</span>Energy</a>
+      <a href="19-industry-facilities.html" class="page-link"><span class="page-num">19</span>Facilities & CRE</a>
+      <a href="20-industry-insurance.html" class="page-link"><span class="page-num">20</span>Insurance</a>
+      <a href="21-industry-automotive.html" class="page-link"><span class="page-num">21</span>Automotive</a>
+      <a href="22-industry-ehs-compliance.html" class="page-link"><span class="page-num">22</span>EHS Compliance</a>
+      <a href="23-events.html" class="page-link"><span class="page-num">23</span>Events</a>
+      <a href="24-podcast.html" class="page-link"><span class="page-num">24</span>Podcast</a>
+      <a href="25-new-features.html" class="page-link"><span class="page-num">25</span>New Features</a>
+      <a href="26-seo-safety-consultants.html" class="page-link"><span class="page-num">26</span>Safety Consultants</a>
+      <a href="27-seo-ehs-consulting.html" class="page-link"><span class="page-num">27</span>EHS Consulting</a>
+      <a href="28-seo-ehs-consulting-firms.html" class="page-link"><span class="page-num">28</span>EHS Consulting Firms</a>
+      <a href="29-seo-ehs-consulting-companies.html" class="page-link"><span class="page-num">29</span>EHS Consulting Companies</a>
+      <a href="30-seo-ehs-compliance-services.html" class="page-link"><span class="page-num">30</span>EHS Compliance Services</a>
+      <a href="31-seo-safety-consulting-services.html" class="page-link"><span class="page-num">31</span>Safety Consulting</a>
+      <a href="32-seo-safety-audit-companies.html" class="page-link"><span class="page-num">32</span>Safety Audit Companies</a>
+      <a href="33-seo-safety-training-providers.html" class="page-link"><span class="page-num">33</span>Safety Training</a>
+      <a href="34-seo-safety-consulting-companies.html" class="page-link"><span class="page-num">34</span>Safety Consulting Co.</a>
+      <a href="35-seo-osha-compliance-consulting.html" class="page-link"><span class="page-num">35</span>OSHA Compliance</a>
+      <a href="36-seo-ehs-outsourcing.html" class="page-link"><span class="page-num">36</span>EHS Outsourcing</a>
+      <a href="37-seo-environmental-health-safety.html" class="page-link"><span class="page-num">37</span>Environmental H&S</a>
+      <a href="38-careers.html" class="page-link"><span class="page-num">38</span>Careers</a>
+      <a href="39-media-kit.html" class="page-link"><span class="page-num">39</span>Media Kit</a>
+      <a href="40-contact-confirmation.html" class="page-link"><span class="page-num">40</span>Confirmation</a>
+      <a href="41-whitepaper.html" class="page-link"><span class="page-num">41</span>Whitepaper</a>
+      <a href="42-terms-of-service.html" class="page-link"><span class="page-num">42</span>Terms of Service</a>
+      <a href="43-privacy-policy.html" class="page-link"><span class="page-num">43</span>Privacy Policy</a>
+      <a href="44-subscription-terms.html" class="page-link"><span class="page-num">44</span>Subscription Terms</a>
+      <a href="45-event-leading-indicators.html" class="page-link"><span class="page-num">45</span>Event: Leading Indicators</a>
+      <a href="46-event-heat-protection.html" class="page-link"><span class="page-num">46</span>Event: Heat Protection</a>
+      <a href="47-event-women-in-safety.html" class="page-link"><span class="page-num">47</span>Event: Women in Safety</a>
+      <a href="48-event-giving-back.html" class="page-link"><span class="page-num">48</span>Event: Giving Back</a>
+      <a href="49-podcast-ep1-welcome.html" class="page-link"><span class="page-num">49</span>Podcast Ep 1</a>
+      <a href="50-podcast-ep2-ai-safety.html" class="page-link"><span class="page-num">50</span>Podcast Ep 2</a>
+      <a href="51-podcast-ep3-data-science.html" class="page-link"><span class="page-num">51</span>Podcast Ep 3</a>
+      <a href="52-podcast-ep4-safety-culture.html" class="page-link"><span class="page-num">52</span>Podcast Ep 4</a>
+      <a href="53-podcast-ep5-career-growth.html" class="page-link"><span class="page-num">53</span>Podcast Ep 5</a>
+      <a href="54-podcast-ep6-worker-blame.html" class="page-link"><span class="page-num">54</span>Podcast Ep 6</a>
+      <a href="55-podcast-ep7-future-of-safety.html" class="page-link"><span class="page-num">55</span>Podcast Ep 7</a>
+      <a href="56-podcast-ep8-nonprofit-safety.html" class="page-link"><span class="page-num">56</span>Podcast Ep 8</a>
+      <a href="57-podcast-ep9-consulting-tips.html" class="page-link"><span class="page-num">57</span>Podcast Ep 9</a>
+      <a href="58-podcast-ep10-construction-mental-health.html" class="page-link"><span class="page-num">58</span>Podcast Ep 10</a>
+      <a href="59-feature-ai-matching.html" class="page-link"><span class="page-num">59</span>Feature: AI Matching</a>
+      <a href="60-feature-scheduling.html" class="page-link"><span class="page-num">60</span>Feature: Scheduling</a>
+      <a href="61-feature-standby-list.html" class="page-link"><span class="page-num">61</span>Feature: Standby List</a>
+      <a href="62-feature-job-drafts.html" class="page-link"><span class="page-num">62</span>Feature: Job Drafts</a>
+      <a href="63-feature-payments.html" class="page-link"><span class="page-num">63</span>Feature: Payments</a>
+      <a href="64-feature-faster-posting.html" class="page-link"><span class="page-num">64</span>Feature: Faster Posting</a>
+      <a href="65-feature-dashboards.html" class="page-link"><span class="page-num">65</span>Feature: Dashboards</a>
+    </div>
+  </div>
+
+  <div class="master-footer">
+    <p>&copy; 2026 EHS Consulting Network &middot; 4 Variants &middot; 260 Pages &middot; Built with Claude</p>
+  </div>
+
+</div>
+</body>
+</html>

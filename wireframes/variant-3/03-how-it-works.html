@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — EHSCN | EHS Consultant Matching Process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg: #FAFAF9; --bg-alt: #F3F2EE; --surface: #FFFFFF;
+  --charcoal: #1A1A1A; --emerald: #059669; --emerald-light: #10B981; --emerald-dark: #047857;
+  --gold: #B8860B; --gold-light: #D4A017;
+  --text: #1A1A1A; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+  --border: #E5E5E3; --max-width: 1200px;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-label: 'Montserrat', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo img { height: 36px; width: auto; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+.nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.375rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-size: 0.875rem; font-weight: 600; font-family: var(--font-label); text-decoration: none; transition: background 0.2s; letter-spacing: 0.02em; }
+.nav-cta:hover { background: var(--gold-light); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 6px; font-size: 0.925rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; font-family: var(--font-sans); }
+.btn-primary { background: var(--gold); color: var(--surface); }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--charcoal); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+.section-eyebrow { font-family: var(--font-label); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--emerald); margin-bottom: 1rem; }
+.section-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; color: var(--charcoal); line-height: 1.2; margin-bottom: 1rem; }
+.section-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.75; max-width: 560px; }
+
+.page-hero { padding-top: 68px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.page-hero-inner { max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; }
+.page-hero h1 { font-family: var(--font-serif); font-size: clamp(2.5rem, 4.5vw, 3.75rem); font-weight: 500; color: var(--charcoal); line-height: 1.12; margin-bottom: 1.25rem; max-width: 760px; }
+.page-hero-sub { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.75; max-width: 600px; margin-bottom: 2.5rem; }
+.page-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* PROCESS STEPS */
+.process { padding: 8rem 2rem; background: var(--bg); }
+.process-inner { max-width: var(--max-width); margin: 0 auto; }
+.process-header { max-width: 600px; margin-bottom: 6rem; }
+.step-block { display: grid; grid-template-columns: 80px 1fr; gap: 3rem; margin-bottom: 5rem; padding-bottom: 5rem; border-bottom: 1px solid var(--border); }
+.step-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.step-number-col { }
+.step-number { font-family: var(--font-serif); font-size: 4rem; font-weight: 400; color: var(--border); line-height: 1; }
+.step-rule { width: 32px; height: 2px; background: var(--emerald); margin-top: 0.75rem; }
+.step-content h3 { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.75rem; }
+.step-content p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem; max-width: 600px; }
+.step-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.step-detail { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; }
+.step-detail h5 { font-size: 0.825rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.4rem; }
+.step-detail p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* FOR CONSULTANTS */
+.for-consultants { padding: 8rem 2rem; background: var(--surface); }
+.for-consultants-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.consultant-steps { }
+.consultant-step { display: flex; gap: 1.25rem; margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border); }
+.consultant-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.consultant-step-num { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; color: var(--emerald); line-height: 1; min-width: 40px; }
+.consultant-step-content h4 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.5rem; }
+.consultant-step-content p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.75; }
+.consultant-cta-card { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; position: sticky; top: 88px; }
+.consultant-cta-card h3 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.75rem; }
+.consultant-cta-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 1.75rem; }
+.cta-checklist { list-style: none; margin-bottom: 2rem; }
+.cta-checklist li { font-size: 0.875rem; color: var(--text-secondary); padding: 0.4rem 0; display: flex; gap: 0.6rem; align-items: flex-start; }
+.cta-checklist li::before { content: '✓'; color: var(--emerald); font-weight: 600; font-size: 0.8rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+/* VETTING */
+.vetting { padding: 8rem 2rem; background: var(--charcoal); }
+.vetting-inner { max-width: var(--max-width); margin: 0 auto; }
+.vetting-header { max-width: 600px; margin-bottom: 4rem; }
+.vetting-header .section-title { color: var(--surface); }
+.vetting-header .section-sub { color: rgba(255,255,255,0.55); max-width: 560px; }
+.vetting-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.vetting-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.75rem; }
+.vetting-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.vetting-card h4 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 400; color: var(--surface); margin-bottom: 0.5rem; }
+.vetting-card p { font-size: 0.825rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+/* CTA */
+.cta-section { padding: 8rem 2rem; background: var(--bg-alt); border-top: 1px solid var(--border); }
+.cta-section-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.cta-section .section-title { margin-bottom: 1.25rem; }
+.cta-section .section-sub { margin: 0 auto 2.5rem; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.footer { background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 5rem 2rem 2.5rem; }
+.footer-inner { max-width: var(--max-width); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 280px repeat(4, 1fr); gap: 3rem; margin-bottom: 4rem; }
+.footer-brand img { height: 32px; width: auto; filter: brightness(0) invert(1); margin-bottom: 1.25rem; }
+.footer-brand p { font-size: 0.875rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 220px; }
+.footer-col h5 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+.footer-col a { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--surface); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html" class="active">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="09-case-studies.html">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">Join as Consultant</a>
+      <a href="07-contact.html">Contact</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call →</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-eyebrow">How It Works</div>
+    <h1>A Simpler Way to Access EHS Expertise</h1>
+    <p class="page-hero-sub">Whether you're an organization seeking EHS support or a consultant looking for meaningful project work, EHSCN provides a structured, transparent process that gets you results fast.</p>
+    <div class="page-hero-actions">
+      <a href="07-contact.html" class="btn btn-primary">Start Your Project →</a>
+      <a href="08-become-consultant.html" class="btn btn-outline">Join as a Consultant</a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="process">
+  <div class="process-inner">
+    <div class="process-header">
+      <div class="section-eyebrow">For Organizations</div>
+      <h2 class="section-title">How we match you with the right expert</h2>
+      <p class="section-sub">Three clear steps from intake to engagement. No black box, no guesswork, no lengthy procurement cycles.</p>
+    </div>
+
+    <div class="step-block">
+      <div class="step-number-col">
+        <div class="step-number">01</div>
+        <div class="step-rule"></div>
+      </div>
+      <div class="step-content">
+        <h3>Submit Your Project Intake</h3>
+        <p>Complete a brief intake form or hop on a 15-minute call with our team. We ask about your industry, site type, specific EHS challenge, timeline, and any required credentials. Plain English — no EHS jargon required.</p>
+        <div class="step-details">
+          <div class="step-detail"><h5>Industry & Site Info</h5><p>Type of facility, operations, workforce size, and any known hazard categories.</p></div>
+          <div class="step-detail"><h5>Service Needed</h5><p>Audit, training, policy work, compliance program, or ongoing advisory — we scope it with you.</p></div>
+          <div class="step-detail"><h5>Timeline & Budget</h5><p>When you need it and what you're working with. We find the right fit within your constraints.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-number-col">
+        <div class="step-number">02</div>
+        <div class="step-rule"></div>
+      </div>
+      <div class="step-content">
+        <h3>We Match You Precisely</h3>
+        <p>Our team reviews your intake and identifies consultants from our vetted network whose credentials, industry experience, and availability align with your specific needs. We don't send you a list of options — we recommend the right fit.</p>
+        <div class="step-details">
+          <div class="step-detail"><h5>Credential Matching</h5><p>CSP, CIH, CHMM, CHST, or other certifications required for your scope and industry.</p></div>
+          <div class="step-detail"><h5>Industry Experience</h5><p>Consultants with direct experience in your sector — not general safety generalists.</p></div>
+          <div class="step-detail"><h5>Geographic Availability</h5><p>Local consultants preferred for on-site work; remote delivery available for many services.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-number-col">
+        <div class="step-number">03</div>
+        <div class="step-rule"></div>
+      </div>
+      <div class="step-content">
+        <h3>Work Begins, Results Delivered</h3>
+        <p>Your matched consultant engages directly with your team under a clear statement of work. EHSCN provides ongoing account support, quality checks, and is your single point of contact throughout the engagement.</p>
+        <div class="step-details">
+          <div class="step-detail"><h5>Clear Deliverables</h5><p>Every engagement includes a defined SOW with milestones, deliverables, and timelines.</p></div>
+          <div class="step-detail"><h5>EHSCN Account Support</h5><p>We stay involved. If anything isn't meeting your expectations, we address it immediately.</p></div>
+          <div class="step-detail"><h5>Post-Engagement Review</h5><p>We collect feedback on every engagement and use it to continuously improve our network.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="for-consultants">
+  <div class="for-consultants-inner">
+    <div>
+      <div class="section-eyebrow">For Consultants</div>
+      <h2 class="section-title">Join the EHSCN network</h2>
+      <p class="section-sub" style="margin-bottom: 3rem;">EHSCN connects experienced EHS professionals with meaningful project work — without the overhead of building and running your own practice.</p>
+      <div class="consultant-steps">
+        <div class="consultant-step">
+          <div class="consultant-step-num">1</div>
+          <div class="consultant-step-content">
+            <h4>Apply &amp; Get Vetted</h4>
+            <p>Submit your application with credentials, experience, and industries of expertise. Our team reviews every application and conducts a brief screening call.</p>
+          </div>
+        </div>
+        <div class="consultant-step">
+          <div class="consultant-step-num">2</div>
+          <div class="consultant-step-content">
+            <h4>Build Your Profile</h4>
+            <p>Create a comprehensive consultant profile highlighting your specializations, certifications, geographic availability, and preferred project types.</p>
+          </div>
+        </div>
+        <div class="consultant-step">
+          <div class="consultant-step-num">3</div>
+          <div class="consultant-step-content">
+            <h4>Get Matched to Projects</h4>
+            <p>We bring opportunities to you. When a client project matches your profile, EHSCN reaches out with project details before making any introduction.</p>
+          </div>
+        </div>
+        <div class="consultant-step">
+          <div class="consultant-step-num">4</div>
+          <div class="consultant-step-content">
+            <h4>Deliver &amp; Get Paid</h4>
+            <p>Focus on delivering great work. EHSCN handles billing, payments, and client management support so you can focus on your expertise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="consultant-cta-card">
+      <h3>Ready to Join Our Network?</h3>
+      <p>EHSCN is actively seeking experienced EHS professionals across all disciplines and industries. Application review takes 3–5 business days.</p>
+      <ul class="cta-checklist">
+        <li>Minimum 5 years EHS field experience</li>
+        <li>At least one recognized EHS certification</li>
+        <li>Ability to work independently on client projects</li>
+        <li>Professional liability insurance required</li>
+        <li>Background check consent required</li>
+      </ul>
+      <a href="08-become-consultant.html" class="btn btn-primary" style="width: 100%; justify-content: center;">Apply to Join →</a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="vetting">
+  <div class="vetting-inner">
+    <div class="vetting-header">
+      <div class="section-eyebrow" style="color: var(--emerald-light);">Our Standards</div>
+      <h2 class="section-title">How we vet every consultant</h2>
+      <p class="section-sub">Not every applicant makes it into our network. Our vetting process ensures the consultants we recommend are genuinely qualified.</p>
+    </div>
+    <div class="vetting-grid">
+      <div class="vetting-card">
+        <div class="vetting-card-icon">📜</div>
+        <h4>Credential Verification</h4>
+        <p>All certifications (CSP, CIH, CHST, etc.) verified directly with issuing organizations.</p>
+      </div>
+      <div class="vetting-card">
+        <div class="vetting-card-icon">🔎</div>
+        <h4>Background Check</h4>
+        <p>Criminal background and professional reference checks for every consultant admitted to the network.</p>
+      </div>
+      <div class="vetting-card">
+        <div class="vetting-card-icon">💼</div>
+        <h4>Experience Review</h4>
+        <p>Our team reviews work history and conducts a structured interview to validate stated industry expertise.</p>
+      </div>
+      <div class="vetting-card">
+        <div class="vetting-card-icon">⭐</div>
+        <h4>Ongoing Performance</h4>
+        <p>Every completed engagement is rated by clients. Consultants below our quality threshold are removed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="cta-section">
+  <div class="cta-section-inner">
+    <div class="section-eyebrow">Ready to Begin?</div>
+    <h2 class="section-title">Start your EHS project today</h2>
+    <p class="section-sub">Submit a brief intake and we'll have a consultant recommendation for you within 48 hours. No upfront commitment required.</p>
+    <div class="cta-actions">
+      <a href="07-contact.html" class="btn btn-primary">Request a Match →</a>
+      <a href="08-become-consultant.html" class="btn btn-outline">Join as Consultant</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo Color.png" alt="EHSCN">
+        <p>The EHS Consulting Network — connecting organizations with vetted safety professionals nationwide.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training Programs</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+        <a href="22-industry-ehs-compliance.html">Compliance</a>
+      </div>
+      <div class="footer-col">
+        <h5>Industries</h5>
+        <a href="12-industry-construction.html">Construction</a>
+        <a href="16-industry-manufacturing.html">Manufacturing</a>
+        <a href="17-industry-logistics.html">Logistics</a>
+        <a href="18-industry-energy.html">Energy</a>
+        <a href="04-industries.html">All Industries</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="05-about.html">About EHSCN</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="10-referral-program.html">Referral Program</a>
+        <a href="08-become-consultant.html">Become a Consultant</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="06-faq.html">FAQ</a>
+        <a href="03-how-it-works.html">How It Works</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EHSCN. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

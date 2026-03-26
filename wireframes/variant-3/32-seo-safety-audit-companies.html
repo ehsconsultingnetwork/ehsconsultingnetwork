@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Audit Companies | Independent Safety Audits | EHSCN</title>
+<meta name="description" content="Independent safety audits from credentialed EHS professionals. EHSCN connects you with expert safety auditors who deliver clear findings and actionable corrective action plans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg:#FAFAF9;--bg-alt:#F3F2EE;--surface:#FFFFFF;
+  --charcoal:#1A1A1A;--emerald:#059669;--emerald-light:#10B981;
+  --gold:#B8860B;--gold-light:#D4A017;
+  --text:#1A1A1A;--text-secondary:#6B7280;--border:#E5E5E3;
+  --font-serif:'EB Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-label:'Montserrat',-apple-system,sans-serif;
+  --max-width:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px}
+.nav-logo img{height:36px;display:block}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.875rem;font-weight:500;font-family:var(--font-label);letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:6px;font-size:.875rem;font-weight:600;font-family:var(--font-label);text-decoration:none;background:var(--gold);color:var(--surface);letter-spacing:.02em;transition:background .2s}
+.nav-cta:hover{background:var(--gold-light)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;border-radius:6px;font-family:var(--font-label);font-size:.875rem;font-weight:600;text-decoration:none;transition:all .2s;letter-spacing:.02em;border:none;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--surface)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:var(--charcoal);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--charcoal)}
+.section-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--emerald);margin-bottom:1rem}
+/* HERO */
+.hero{padding:120px 2rem 80px;background:var(--bg-alt);border-bottom:1px solid var(--border)}
+.hero-inner{max-width:860px;margin:0 auto}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:600;color:var(--charcoal);line-height:1.15;margin-bottom:1.25rem}
+.hero-sub{font-size:1.1rem;color:var(--text-secondary);line-height:1.7;max-width:580px;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+/* CONTENT */
+.content-section{padding:5rem 2rem}
+.content-section.alt{background:var(--bg-alt)}
+.content-inner{max-width:860px;margin:0 auto}
+.content-inner h2{font-family:var(--font-serif);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:600;color:var(--charcoal);margin-bottom:1.25rem;line-height:1.2}
+.content-inner h3{font-size:1.1rem;font-weight:600;color:var(--charcoal);margin:2.5rem 0 .75rem;font-family:var(--font-label)}
+.content-inner p{font-size:1rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem}
+.content-inner ul{padding-left:1.5rem;margin-bottom:1.25rem}
+.content-inner li{font-size:1rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem}
+.intro-lead{font-size:1.15rem;color:var(--text);line-height:1.85;margin-bottom:2rem;font-weight:400}
+.highlight-box{background:rgba(5,150,105,.04);border-left:3px solid var(--emerald);padding:1.5rem 2rem;margin:2rem 0;border-radius:0 4px 4px 0}
+.highlight-box p{margin-bottom:0;color:var(--charcoal);font-style:italic;font-family:var(--font-serif);font-size:1.1rem}
+/* BENEFITS */
+.benefits{padding:5rem 2rem;background:var(--surface)}
+.benefits-inner{max-width:var(--max-width);margin:0 auto}
+.benefits-header{margin-bottom:3rem}
+.section-title{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;color:var(--charcoal);margin-bottom:.75rem;line-height:1.2}
+.section-sub{font-size:1rem;color:var(--text-secondary);line-height:1.65;max-width:560px}
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.benefit-card{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:2rem;transition:all .2s}
+.benefit-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06);background:var(--surface)}
+.benefit-card h3{font-family:var(--font-label);font-size:.95rem;font-weight:600;color:var(--charcoal);margin-bottom:.6rem}
+.benefit-card p{font-size:.875rem;color:var(--text-secondary);line-height:1.65}
+/* STATS */
+.stats-strip{background:var(--charcoal);padding:4rem 2rem}
+.stats-inner{max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat-num{font-family:var(--font-serif);font-size:3rem;color:var(--surface);font-weight:600;line-height:1;margin-bottom:.5rem}
+.stat-label{font-family:var(--font-label);font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5)}
+/* FAQ */
+.faq{padding:5rem 2rem;background:var(--bg-alt)}
+.faq-inner{max-width:760px;margin:0 auto}
+.faq-header{margin-bottom:3rem}
+.faq-item{border-bottom:1px solid var(--border);padding:1.75rem 0}
+.faq-q{font-family:var(--font-label);font-size:.95rem;font-weight:600;color:var(--charcoal);margin-bottom:.75rem}
+.faq-a{font-size:.95rem;color:var(--text-secondary);line-height:1.75}
+/* CTA */
+.cta-section{padding:6rem 2rem;text-align:center;background:var(--surface)}
+.cta-inner{max-width:620px;margin:0 auto}
+.cta-inner h2{font-family:var(--font-serif);font-size:2.4rem;color:var(--charcoal);margin-bottom:1rem}
+.cta-inner p{color:var(--text-secondary);line-height:1.7;margin-bottom:2rem}
+/* FOOTER */
+footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand img{height:32px;margin-bottom:1rem}
+.footer-brand p{font-size:.875rem;line-height:1.65;max-width:280px}
+.footer-col h4{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:1.25rem}
+.footer-col a{display:block;font-size:.875rem;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:.6rem;transition:color .2s}
+.footer-col a:hover{color:var(--surface)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="05-about.html">About</a>
+      <a href="23-events.html">Events</a>
+      <a href="24-podcast.html">Podcast</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="section-label">EHS Consulting Network</div>
+    <h1>Safety Audit Companies</h1>
+    <p class="hero-sub">Independent safety audits from credentialed EHS professionals. EHSCN connects you with expert safety auditors who deliver clear findings and actionable corrective action plans.</p>
+    <div class="hero-actions">
+      <a href="07-contact.html" class="btn btn-gold">Book a Consultation &rarr;</a>
+      <a href="03-how-it-works.html" class="btn btn-outline">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="content-inner">
+    <h2>What to Expect from a Safety Audit</h2>
+    <p class="intro-lead">A safety audit is a systematic, documented evaluation of an organization's safety programs, physical hazards, and regulatory compliance posture. Done well, it reveals gaps that internal teams have normalized — the hazards that exist because 'we've always done it that way.'</p>
+    <p>Effective safety audits go beyond a checklist. They identify root causes, prioritize findings by severity and regulatory risk, and produce corrective action plans that are specific, measurable, and achievable.</p>
+    <div class="highlight-box">
+      <p>"EHSCN connects you with pre-vetted EHS professionals who match your industry, compliance environment, and project scope — not just whoever happens to be available."</p>
+    </div>
+    <h3>What sets EHSCN consultants apart</h3>
+    <ul>
+      <li>Credentials verified before network acceptance — CSP, CIH, CHMM, and other recognized designations</li>
+      <li>Industry-specific experience matched to your sector and hazard type</li>
+      <li>Independent advisors with no product-sales incentives</li>
+      <li>Available on a project basis — no retainer required for most engagements</li>
+      <li>Typically matched within 48 hours of posting a project</li>
+    </ul>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefits-inner">
+    <div class="benefits-header">
+      <div class="section-label">What You Get</div>
+      <div class="section-title">Core service areas</div>
+      <p class="section-sub">EHSCN consultants cover the full scope of EHS advisory work. Here's what a typical engagement looks like.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <h3>Compliance Audit</h3>
+        <p>A line-by-line review of applicable OSHA standards, EPA requirements, and industry-specific regulations to identify gaps before a regulatory inspector does.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Behavior-Based Safety Observation</h3>
+        <p>Structured observation of worker behaviors and management response to unsafe conditions — revealing safety culture as it actually operates.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Facility Walk-Through Assessment</h3>
+        <p>Physical inspection of buildings, equipment, storage areas, and work practices against regulatory requirements and industry best practices.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Safety Management System Audit</h3>
+        <p>Review of documentation, training records, incident reports, and safety program implementation against ISO 45001 or ANSI Z10 requirements.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Process Safety Management Audit</h3>
+        <p>For covered processes under OSHA's PSM standard — a comprehensive review of PHAs, MOC procedures, mechanical integrity programs, and emergency planning.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Corrective Action Verification</h3>
+        <p>Follow-up audit to verify that findings from previous inspections or incidents have been properly abated and sustained.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div><div class="stat-num">500+</div><div class="stat-label">Vetted Consultants</div></div>
+    <div><div class="stat-num">48 hrs</div><div class="stat-label">Avg Match Time</div></div>
+    <div><div class="stat-num">92%</div><div class="stat-label">Client Satisfaction</div></div>
+    <div><div class="stat-num">40+</div><div class="stat-label">Industries Served</div></div>
+  </div>
+</div>
+
+<section class="content-section alt">
+  <div class="content-inner">
+    <h2>Independent audits deliver better results</h2>
+    <p class="intro-lead">Internal audits are valuable, but they can't replicate the objectivity of an independent review. EHSCN auditors bring fresh eyes, regulatory expertise, and no organizational bias — seeing what familiarity conceals.</p>
+    <p>Most engagements begin with a scoping call — a free, no-obligation conversation to understand your needs and identify the right consultant profile. From there, EHSCN surfaces matched profiles and you choose who to move forward with.</p>
+    <h3>How the engagement model works</h3>
+    <ol style="padding-left:1.5rem;margin-bottom:1.25rem;">
+      <li style="font-size:1rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem;">Post your project or call us to scope it together</li>
+      <li style="font-size:1rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem;">Receive matched consultant profiles within 48 hours</li>
+      <li style="font-size:1rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem;">Review credentials, experience, and proposed approach</li>
+      <li style="font-size:1rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem;">Select your consultant and begin the engagement</li>
+      <li style="font-size:1rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem;">Manage deliverables and communication through the EHSCN platform</li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-label">FAQ</div>
+      <div class="section-title">Common questions</div>
+    </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does a safety audit take?</div>
+        <div class="faq-a">A typical compliance audit for a single facility takes 1-3 days on-site, plus report preparation. Multi-facility or complex process safety audits require more time.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's included in an audit report?</div>
+        <div class="faq-a">A well-structured audit report includes findings organized by standard, severity ratings, root cause analysis, regulatory citations, and a prioritized corrective action plan.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How often should we conduct safety audits?</div>
+        <div class="faq-a">Most organizations benefit from annual comprehensive audits, with more frequent targeted reviews for high-hazard areas or following regulatory changes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can an EHSCN auditor testify as an expert witness?</div>
+        <div class="faq-a">Some EHSCN consultants are qualified as expert witnesses. If this is a requirement, note it in your project description and we'll match accordingly.</div>
+      </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label">Get Started</div>
+    <h2>Find the right EHS consultant today</h2>
+    <p>Tell us about your project. We'll match you with qualified consultants in 48 hours — at no cost to browse.</p>
+    <a href="07-contact.html" class="btn btn-gold">Post a Project &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo White.png" alt="EHSCN">
+        <p>The professional network connecting organizations with expert EHS consultants — nationwide, on demand.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="05-about.html">About</a>
+        <a href="38-careers.html">Careers</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="23-events.html">Events</a>
+        <a href="24-podcast.html">Podcast</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="06-faq.html">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="42-terms-of-service.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Terms</a>
+        <a href="43-privacy-policy.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industries — EHSCN | EHS Consulting for High-Risk Industries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-Bold.ttf');font-weight:700;}
+:root{--black:#0A0A0A;--dark:#141414;--dark-card:#1C1C1C;--orange:#FF6B00;--orange-bright:#FF8A33;--yellow:#FFD600;--white:#FFFFFF;--off-white:#F5F5F0;--text:#FFFFFF;--text-dark:#0A0A0A;--muted:rgba(255,255,255,0.5);--border:rgba(255,255,255,0.08);--max-width:1240px;--font-head:'Work Sans',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-nav:'Montserrat',sans-serif;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--black);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--black);border-bottom:3px solid var(--orange);}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px;}
+.nav-logo img{height:42px;display:block;}
+.nav-links{display:flex;gap:2.5rem;align-items:center;}
+.nav-links a{font-family:var(--font-nav);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.75);text-decoration:none;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--orange);}
+.nav-cta{font-family:var(--font-nav);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.625rem 1.5rem;background:var(--orange);color:var(--white);text-decoration:none;border-radius:2px;transition:background .2s,transform .15s;}
+.nav-cta:hover{background:var(--orange-bright);transform:translateY(-1px);}
+.page-hero{padding:9rem 2rem 6rem;background:var(--dark);position:relative;overflow:hidden;}
+.page-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,107,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.page-hero-inner{max-width:var(--max-width);margin:0 auto;position:relative;z-index:1;}
+.eyebrow{font-family:var(--font-head);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--orange);margin-bottom:1rem;}
+.page-hero h1{font-family:var(--font-head);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:1.25rem;}
+.page-hero p{font-size:1.15rem;color:var(--muted);max-width:600px;line-height:1.65;}
+.hazard-stripe{width:100%;height:12px;background:repeating-linear-gradient(45deg,var(--yellow) 0,var(--yellow) 10px,var(--black) 10px,var(--black) 20px);}
+.section-eyebrow{font-family:var(--font-head);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--orange);margin-bottom:1rem;}
+.section-title{font-family:var(--font-head);font-size:clamp(2rem,3.5vw,3rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:1rem;}
+
+/* INDUSTRIES GRID */
+.industries-section{padding:7rem 2rem;background:var(--off-white);}
+.industries-inner{max-width:var(--max-width);margin:0 auto;}
+.industries-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem;}
+.industry-card{background:var(--white);border-left:4px solid transparent;padding:2.5rem 2rem;border-radius:2px;transition:all .2s;cursor:pointer;text-decoration:none;display:block;position:relative;}
+.industry-card:hover{border-left-color:var(--orange);transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,107,0,.12);}
+.industry-card:hover .industry-arrow{opacity:1;transform:translateX(4px);}
+.industry-icon{font-size:2.5rem;margin-bottom:1.25rem;display:block;}
+.industry-card h3{font-family:var(--font-head);font-size:1rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dark);margin-bottom:.5rem;}
+.industry-card p{font-size:.85rem;color:rgba(10,10,10,.5);line-height:1.6;margin-bottom:1.25rem;}
+.industry-card ul{list-style:none;margin-bottom:1.25rem;}
+.industry-card ul li{font-size:.8rem;color:rgba(10,10,10,.5);padding:.2rem 0;display:flex;align-items:center;gap:.4rem;}
+.industry-card ul li::before{content:'▸';color:var(--orange);font-size:.65rem;}
+.industry-arrow{font-family:var(--font-head);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);opacity:0;transition:all .2s;}
+
+/* STATS STRIP */
+.stats-strip{padding:5rem 2rem;background:var(--black);}
+.stats-strip-inner{max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.stat-item{text-align:center;padding:2rem;border-right:1px solid var(--border);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:var(--font-head);font-size:clamp(3rem,5vw,4.5rem);font-weight:900;color:var(--orange);line-height:1;margin-bottom:.5rem;}
+.stat-label{font-size:.85rem;color:var(--muted);line-height:1.4;}
+
+.bottom-cta{padding:7rem 2rem;background:var(--orange);text-align:center;position:relative;overflow:hidden;}
+.bottom-cta::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:60px 60px;}
+.bottom-cta-inner{max-width:720px;margin:0 auto;position:relative;z-index:1;}
+.bottom-cta h2{font-family:var(--font-head);font-size:clamp(2.5rem,4.5vw,4rem);font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:1rem;}
+.bottom-cta p{font-size:1.15rem;color:rgba(255,255,255,.85);margin-bottom:2.5rem;line-height:1.6;}
+.btn-white{display:inline-flex;align-items:center;gap:.5rem;padding:1.125rem 2.5rem;background:var(--black);color:var(--white);font-family:var(--font-head);font-size:1.05rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border-radius:2px;border:2px solid var(--black);transition:all .2s;}
+.btn-white:hover{background:var(--white);color:var(--black);}
+.footer{background:var(--black);padding:5rem 2rem 2rem;border-top:3px solid var(--orange);}
+.footer-inner{max-width:var(--max-width);margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:4rem;}
+.footer-logo img{height:36px;margin-bottom:1.25rem;display:block;}
+.footer-brand p{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:280px;}
+.footer h4{font-family:var(--font-head);font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.3);margin-bottom:1.25rem;}
+.footer ul{list-style:none;}
+.footer li{margin-bottom:.75rem;}
+.footer a{color:var(--muted);text-decoration:none;font-size:.875rem;transition:color .2s;}
+.footer a:hover{color:var(--orange);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:rgba(255,255,255,.25);}
+@media(max-width:768px){.nav-links{display:none;}.industries-grid{grid-template-columns:repeat(2,1fr);}.stats-strip-inner{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html" class="active">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="09-case-studies.html">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call &rarr;</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="eyebrow">// Industries We Serve</div>
+    <h1>Specialized EHS for<br>High-Risk Industries</h1>
+    <p>Not generalists. Specialists. EHSCN consultants have deep, industry-specific expertise — so you get experts who already know your hazards, regulations, and operational realities.</p>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<section class="industries-section">
+  <div class="industries-inner">
+    <div class="section-eyebrow">// Industries</div>
+    <h2 class="section-title" style="color:var(--text-dark)">Every High-Risk Sector<br>Covered</h2>
+    <div class="industries-grid">
+      <a href="12-industry-construction.html" class="industry-card">
+        <span class="industry-icon">🏗️</span>
+        <h3>Construction</h3>
+        <p>From ground-breaking to project close-out — safety expertise built for the jobsite.</p>
+        <ul>
+          <li>Fall protection programs</li>
+          <li>OSHA 30 & site safety plans</li>
+          <li>Excavation & trenching</li>
+          <li>Subcontractor management</li>
+        </ul>
+        <span class="industry-arrow">Explore &rarr;</span>
+      </a>
+      <a href="16-industry-manufacturing.html" class="industry-card">
+        <span class="industry-icon">🏭</span>
+        <h3>Manufacturing</h3>
+        <p>Process safety, machine guarding, chemical hazards — complex industrial environments require deep expertise.</p>
+        <ul>
+          <li>LOTO / machine guarding</li>
+          <li>Process hazard analysis</li>
+          <li>Ergonomics programs</li>
+          <li>ISO 45001 alignment</li>
+        </ul>
+        <span class="industry-arrow">Explore &rarr;</span>
+      </a>
+      <a href="17-industry-logistics.html" class="industry-card">
+        <span class="industry-icon">🚛</span>
+        <h3>Logistics & Warehousing</h3>
+        <p>DOT compliance, forklift safety, hazmat handling — keeping distribution operations moving safely.</p>
+        <ul>
+          <li>DOT compliance programs</li>
+          <li>Forklift safety & training</li>
+          <li>Hazmat handling</li>
+          <li>Dock safety programs</li>
+        </ul>
+        <span class="industry-arrow">Explore &rarr;</span>
+      </a>
+      <a href="18-industry-energy.html" class="industry-card">
+        <span class="industry-icon">⚡</span>
+        <h3>Energy & Utilities</h3>
+        <p>NFPA 70E, electrical safety, OSHA PSM — expert guidance for high-consequence energy environments.</p>
+        <ul>
+          <li>NFPA 70E / arc flash</li>
+          <li>OSHA PSM compliance</li>
+          <li>Pipeline safety</li>
+          <li>Contractor safety management</li>
+        </ul>
+        <span class="industry-arrow">Explore &rarr;</span>
+      </a>
+      <a href="19-industry-facilities.html" class="industry-card">
+        <span class="industry-icon">🏢</span>
+        <h3>Facilities & CRE</h3>
+        <p>Life safety, indoor air quality, contractor management — protecting people and property in commercial environments.</p>
+        <ul>
+          <li>Life safety assessments</li>
+          <li>Indoor air quality surveys</li>
+          <li>Contractor EHS management</li>
+          <li>Emergency action plans</li>
+        </ul>
+        <span class="industry-arrow">Explore &rarr;</span>
+      </a>
+      <a href="20-industry-insurance.html" class="industry-card">
+        <span class="industry-icon">🛡️</span>
+        <h3>Insurance</h3>
+        <p>Risk assessment, loss control, underwriting support — helping carriers and brokers quantify and manage EHS risk.</p>
+        <ul>
+          <li>Risk assessments</li>
+          <li>Loss control surveys</li>
+          <li>Underwriting support</li>
+          <li>Claims investigation</li>
+        </ul>
+        <span class="industry-arrow">Explore &rarr;</span>
+      </a>
+      <a href="21-industry-automotive.html" class="industry-card">
+        <span class="industry-icon">🔧</span>
+        <h3>Automotive</h3>
+        <p>Ergonomics, chemical handling, robotics safety — automotive manufacturing demands precision EHS management.</p>
+        <ul>
+          <li>Ergonomics programs</li>
+          <li>Chemical inventory & SDS</li>
+          <li>Robotics & automation safety</li>
+          <li>ISO 45001</li>
+        </ul>
+        <span class="industry-arrow">Explore &rarr;</span>
+      </a>
+      <a href="22-industry-ehs-compliance.html" class="industry-card">
+        <span class="industry-icon">📊</span>
+        <h3>EHS Compliance</h3>
+        <p>Multi-site compliance management, gap analysis, and regulatory recordkeeping for compliance-focused organizations.</p>
+        <ul>
+          <li>Multi-site program management</li>
+          <li>Regulatory gap analysis</li>
+          <li>OSHA 300 recordkeeping</li>
+          <li>Compliance auditing</li>
+        </ul>
+        <span class="industry-arrow">Explore &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div class="stats-strip-inner">
+    <div class="stat-item">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">High-Risk Industries Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Vetted Industry Specialists</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50</div>
+      <div class="stat-label">States with Coverage</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">48hr</div>
+      <div class="stat-label">Avg. Time to Expert Match</div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<section class="bottom-cta">
+  <div class="bottom-cta-inner">
+    <h2>Don't See Your Industry?</h2>
+    <p>Our network covers more than what's listed. Contact us to discuss your specific EHS challenge — we'll find the right expert.</p>
+    <a href="07-contact.html" class="btn-white">Talk to an EHS Expert &rarr;</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="assets/EHS Logo White.png" alt="EHSCN"></div>
+        <p>EHSCN connects organizations with elite, vetted EHS consultants nationwide. Fast matching, expert results, transparent pricing.</p>
+      </div>
+      <div><h4>Services</h4><ul>
+        <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+        <li><a href="13-service-training.html">Training</a></li>
+        <li><a href="14-service-policy-development.html">Policy Development</a></li>
+        <li><a href="15-service-consulting.html">EHS Consulting</a></li>
+      </ul></div>
+      <div><h4>Industries</h4><ul>
+        <li><a href="12-industry-construction.html">Construction</a></li>
+        <li><a href="16-industry-manufacturing.html">Manufacturing</a></li>
+        <li><a href="18-industry-energy.html">Energy</a></li>
+        <li><a href="04-industries.html">All Industries</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="05-about.html">About</a></li>
+        <li><a href="08-become-consultant.html">For Consultants</a></li>
+        <li><a href="09-case-studies.html">Case Studies</a></li>
+        <li><a href="07-contact.html">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <span>Connecting safety professionals with the organizations that need them most.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

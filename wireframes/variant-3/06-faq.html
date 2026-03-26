@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — EHSCN | Common Questions About EHS Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg: #FAFAF9; --bg-alt: #F3F2EE; --surface: #FFFFFF;
+  --charcoal: #1A1A1A; --emerald: #059669; --emerald-light: #10B981; --emerald-dark: #047857;
+  --gold: #B8860B; --gold-light: #D4A017;
+  --text: #1A1A1A; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+  --border: #E5E5E3; --max-width: 1200px;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-label: 'Montserrat', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo img { height: 36px; width: auto; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+.nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.375rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-size: 0.875rem; font-weight: 600; font-family: var(--font-label); text-decoration: none; transition: background 0.2s; letter-spacing: 0.02em; }
+.nav-cta:hover { background: var(--gold-light); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 6px; font-size: 0.925rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+.btn-primary { background: var(--gold); color: var(--surface); }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-outline { background: transparent; color: var(--charcoal); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+.section-eyebrow { font-family: var(--font-label); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--emerald); margin-bottom: 1rem; }
+.section-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; color: var(--charcoal); line-height: 1.2; margin-bottom: 1rem; }
+.section-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.75; max-width: 560px; }
+
+.page-hero { padding-top: 68px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.page-hero-inner { max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; }
+.page-hero h1 { font-family: var(--font-serif); font-size: clamp(2.5rem, 4.5vw, 3.75rem); font-weight: 500; color: var(--charcoal); line-height: 1.12; margin-bottom: 1.25rem; max-width: 760px; }
+.page-hero-sub { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.75; max-width: 600px; }
+
+/* FAQ LAYOUT */
+.faq-section { padding: 8rem 2rem; background: var(--bg); }
+.faq-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 5rem; }
+.faq-nav { position: sticky; top: 88px; height: fit-content; }
+.faq-nav h4 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1rem; }
+.faq-nav a { display: block; font-size: 0.875rem; color: var(--text-secondary); text-decoration: none; padding: 0.5rem 0; border-bottom: 1px solid var(--border); transition: color 0.2s; }
+.faq-nav a:hover { color: var(--emerald); }
+.faq-content { }
+.faq-category { margin-bottom: 4rem; }
+.faq-category:last-child { margin-bottom: 0; }
+.faq-category-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; color: var(--charcoal); margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.faq-item { border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-weight: 600; color: var(--charcoal); font-size: 0.95rem; margin-bottom: 0.875rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer; }
+.faq-q::after { content: '+'; color: var(--emerald); font-size: 1.25rem; font-weight: 400; flex-shrink: 0; }
+.faq-a { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8; }
+.faq-a a { color: var(--emerald); text-decoration: none; }
+.faq-a a:hover { text-decoration: underline; }
+
+/* STILL HAVE QUESTIONS */
+.still-questions { padding: 6rem 2rem; background: var(--surface); }
+.still-questions-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.contact-option { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; }
+.contact-option h3 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.75rem; }
+.contact-option p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 1.5rem; }
+
+.footer { background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 5rem 2rem 2.5rem; }
+.footer-inner { max-width: var(--max-width); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 280px repeat(4, 1fr); gap: 3rem; margin-bottom: 4rem; }
+.footer-brand img { height: 32px; width: auto; filter: brightness(0) invert(1); margin-bottom: 1.25rem; }
+.footer-brand p { font-size: 0.875rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 220px; }
+.footer-col h5 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+.footer-col a { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--surface); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="09-case-studies.html">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">Join as Consultant</a>
+      <a href="07-contact.html">Contact</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call →</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-eyebrow">FAQ</div>
+    <h1>Frequently Asked Questions</h1>
+    <p class="page-hero-sub">Straightforward answers to the most common questions about EHSCN, our process, our consultants, and what to expect from an engagement.</p>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-nav">
+      <h4>Jump to section</h4>
+      <a href="#working-with-us">Working with EHSCN</a>
+      <a href="#services">Services & Scope</a>
+      <a href="#consultants">About Our Consultants</a>
+      <a href="#pricing">Pricing & Contracts</a>
+      <a href="#for-consultants">For Consultants</a>
+    </div>
+    <div class="faq-content">
+
+      <div class="faq-category" id="working-with-us">
+        <div class="faq-category-title">Working with EHSCN</div>
+        <div class="faq-item">
+          <div class="faq-q">What exactly does EHSCN do?</div>
+          <div class="faq-a">EHSCN is a curated network of vetted EHS consultants. We match organizations that need EHS expertise with qualified consultants who have the specific credentials and industry experience required. We are not an EHS staffing agency — we don't place employees. We connect organizations with independent consultants for project-based or ongoing advisory engagements.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How quickly can you match us with a consultant?</div>
+          <div class="faq-a">Our average time from intake submission to consultant recommendation is 48 hours. For urgent needs (pre-inspection, incident response), we can often turn around a match same-day. Our on-call consultant pool maintains availability specifically for rapid-response situations.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do we work directly with the consultant or through EHSCN?</div>
+          <div class="faq-a">Both. Once matched, you work directly with your consultant day-to-day on the engagement. EHSCN stays involved as your account contact — we're available if issues arise, and we conduct quality reviews at engagement milestones. You have one EHSCN point of contact and direct access to your consultant.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What happens if the consultant isn't the right fit?</div>
+          <div class="faq-a">We take accountability for our matches. If a consultant isn't meeting your expectations, contact your EHSCN account manager immediately. We will address the issue directly and, if necessary, find a replacement consultant. Our goal is a successful engagement outcome — not just getting a consultant on-site.</div>
+        </div>
+      </div>
+
+      <div class="faq-category" id="services">
+        <div class="faq-category-title">Services &amp; Scope</div>
+        <div class="faq-item">
+          <div class="faq-q">What types of EHS services can EHSCN help with?</div>
+          <div class="faq-a">Our network covers the full EHS spectrum: safety audits and inspections, training program development and delivery, written safety programs and policy development, regulatory compliance support, EHS management system implementation, environmental compliance, incident investigation, and ongoing fractional EHS advisory. See our <a href="02-services.html">Services page</a> for the complete list.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can you support multi-site or national programs?</div>
+          <div class="faq-a">Yes. We have consultants in all 50 states and can coordinate multi-site programs with consistent methodology. For national accounts, we assign a dedicated program manager to ensure consistency across locations and consultants.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do your consultants do EHS staffing or direct hire placements?</div>
+          <div class="faq-a">No. EHSCN is strictly a consulting services network. We do not place employees, temps, or contractors for direct hire. Our consultants provide expertise for defined projects and advisory engagements — they remain independent professionals throughout the relationship.</div>
+        </div>
+      </div>
+
+      <div class="faq-category" id="consultants">
+        <div class="faq-category-title">About Our Consultants</div>
+        <div class="faq-item">
+          <div class="faq-q">How are EHSCN consultants vetted?</div>
+          <div class="faq-a">Every consultant in our network has passed: credential verification (certifications confirmed with issuing organizations), criminal background check, structured interview with our vetting team, professional reference review, and proof of professional liability insurance. We reject the majority of applicants. Active consultants are rated by clients after every engagement and removed from the network if quality standards slip.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What certifications do your consultants hold?</div>
+          <div class="faq-a">Our network includes consultants holding CSP (Certified Safety Professional), CIH (Certified Industrial Hygienist), CHMM (Certified Hazardous Materials Manager), CHST (Construction Health and Safety Technician), ASP, OHST, and many other discipline-specific certifications. We match the required credentials to your specific project scope.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Are consultants employees of EHSCN?</div>
+          <div class="faq-a">No. EHSCN consultants are independent professionals. EHSCN is the platform and quality assurance layer — we manage the match, the contract, the billing, and the quality review. Consultants maintain their own professional practices and insurance.</div>
+        </div>
+      </div>
+
+      <div class="faq-category" id="pricing">
+        <div class="faq-category-title">Pricing &amp; Contracts</div>
+        <div class="faq-item">
+          <div class="faq-q">How is pricing structured?</div>
+          <div class="faq-a">Pricing varies by service type, engagement complexity, and consultant credentials. Project-based engagements are typically fixed-price with a clear statement of work. Retainer arrangements are monthly. We provide transparent pricing in our engagement proposal — no surprises. Contact us for a project-specific quote.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Are there long-term contracts?</div>
+          <div class="faq-a">No long-term contracts are required. Project-based engagements have defined start and end dates. Monthly retainers typically have a 30-day cancellation clause. We earn your continued business through results, not contractual lock-in.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is there a minimum engagement size?</div>
+          <div class="faq-a">We accommodate projects of all sizes, from a single-day audit to year-long compliance programs. That said, EHSCN is most valuable for organizations that benefit from specialized expertise rather than routine, commodity EHS tasks.</div>
+        </div>
+      </div>
+
+      <div class="faq-category" id="for-consultants">
+        <div class="faq-category-title">For Consultants</div>
+        <div class="faq-item">
+          <div class="faq-q">How do I join the EHSCN network?</div>
+          <div class="faq-a">Visit our <a href="08-become-consultant.html">Become a Consultant</a> page to submit your application. The process includes an application form, document submission (credentials, insurance), and a brief screening call with our vetting team. Most applicants receive a decision within 3–5 business days.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What are the minimum requirements to join?</div>
+          <div class="faq-a">Minimum 5 years of EHS field experience, at least one recognized EHS certification (CSP, CIH, CHMM, etc.), active professional liability insurance, consent to background check, and demonstrated ability to deliver independent consulting engagements.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How does EHSCN handle billing and payment?</div>
+          <div class="faq-a">EHSCN handles all client billing. Consultants submit invoices to EHSCN and are paid on a NET-15 schedule. We take care of collections, so you focus on delivering great work rather than chasing payments.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="still-questions">
+  <div class="still-questions-inner">
+    <div class="contact-option">
+      <h3>Still have questions?</h3>
+      <p>Our team is happy to walk you through the process, discuss your specific project needs, or help you determine if EHSCN is the right fit for your organization.</p>
+      <a href="07-contact.html" class="btn btn-primary">Contact Us →</a>
+    </div>
+    <div class="contact-option">
+      <h3>Ready to get matched?</h3>
+      <p>Skip the back-and-forth. Submit a brief project intake and we'll come back with a consultant recommendation within 48 hours. No commitment required.</p>
+      <a href="07-contact.html" class="btn btn-outline">Request a Consultant Match →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo Color.png" alt="EHSCN">
+        <p>The EHS Consulting Network — connecting organizations with vetted safety professionals nationwide.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training Programs</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h5>Industries</h5>
+        <a href="12-industry-construction.html">Construction</a>
+        <a href="16-industry-manufacturing.html">Manufacturing</a>
+        <a href="17-industry-logistics.html">Logistics</a>
+        <a href="04-industries.html">All Industries</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="05-about.html">About EHSCN</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="08-become-consultant.html">Become a Consultant</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="06-faq.html">FAQ</a>
+        <a href="03-how-it-works.html">How It Works</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EHSCN. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

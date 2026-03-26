@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construction EHS Consulting — EHSCN | Safety for Commercial & Industrial Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg: #FAFAF9; --bg-alt: #F3F2EE; --surface: #FFFFFF;
+  --charcoal: #1A1A1A; --emerald: #059669; --emerald-light: #10B981; --emerald-dark: #047857;
+  --gold: #B8860B; --gold-light: #D4A017;
+  --text: #1A1A1A; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+  --border: #E5E5E3; --max-width: 1200px;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-label: 'Montserrat', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo img { height: 36px; width: auto; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+.nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.375rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-size: 0.875rem; font-weight: 600; font-family: var(--font-label); text-decoration: none; transition: background 0.2s; letter-spacing: 0.02em; }
+.nav-cta:hover { background: var(--gold-light); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 6px; font-size: 0.925rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+.btn-primary { background: var(--gold); color: var(--surface); }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-outline { background: transparent; color: var(--charcoal); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+.section-eyebrow { font-family: var(--font-label); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--emerald); margin-bottom: 1rem; }
+.section-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; color: var(--charcoal); line-height: 1.2; margin-bottom: 1rem; }
+.section-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.75; max-width: 560px; }
+.page-hero { padding-top: 68px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.page-hero-inner { max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; display: grid; grid-template-columns: 1fr 340px; gap: 5rem; align-items: start; }
+.page-hero h1 { font-family: var(--font-serif); font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 500; color: var(--charcoal); line-height: 1.12; margin-bottom: 1.25rem; }
+.page-hero-left > p { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; }
+.page-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.page-hero-sidebar { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; position: sticky; top: 88px; }
+.page-hero-sidebar h4 { font-family: var(--font-serif); font-size: 1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 1.25rem; }
+.sidebar-list { list-style: none; }
+.sidebar-list li { font-size: 0.875rem; color: var(--text-secondary); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; align-items: flex-start; }
+.sidebar-list li:last-child { border-bottom: none; }
+.sidebar-list li::before { content: '✓'; color: var(--emerald); font-weight: 600; font-size: 0.8rem; flex-shrink: 0; }
+.sidebar-cta-btn { display: block; margin-top: 1.5rem; width: 100%; padding: 0.875rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-family: var(--font-label); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; text-align: center; transition: background 0.2s; }
+.sidebar-cta-btn:hover { background: var(--gold-light); }
+.content-section { padding: 8rem 2rem; background: var(--bg); }
+.content-section-inner { max-width: var(--max-width); margin: 0 auto; }
+.content-section-header { max-width: 700px; margin-bottom: 4rem; }
+.cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; }
+.info-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.info-card h4 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.6rem; }
+.info-card p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; }
+.alt-bg { background: var(--surface); }
+.dark-section { background: var(--charcoal); padding: 6rem 2rem; }
+.dark-section-inner { max-width: var(--max-width); margin: 0 auto; }
+.dark-section .section-title { color: var(--surface); }
+.dark-section .section-sub { color: rgba(255,255,255,0.55); }
+.dark-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3rem; }
+.dark-stat { padding: 2rem; border-right: 1px solid rgba(255,255,255,0.08); text-align: center; }
+.dark-stat:last-child { border-right: none; }
+.dark-stat-num { font-family: var(--font-serif); font-size: 3.5rem; font-weight: 400; color: var(--surface); line-height: 1; margin-bottom: 0.5rem; }
+.dark-stat-num span { color: var(--emerald-light); }
+.dark-stat-label { font-size: 0.825rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+.cta-section { padding: 8rem 2rem; background: var(--bg-alt); border-top: 1px solid var(--border); }
+.cta-section-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.cta-section .section-title { margin-bottom: 1.25rem; }
+.cta-section .section-sub { margin: 0 auto 2.5rem; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.footer { background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 5rem 2rem 2.5rem; }
+.footer-inner { max-width: var(--max-width); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 280px repeat(4, 1fr); gap: 3rem; margin-bottom: 4rem; }
+.footer-brand img { height: 32px; width: auto; filter: brightness(0) invert(1); margin-bottom: 1.25rem; }
+.footer-brand p { font-size: 0.875rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 220px; }
+.footer-col h5 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+.footer-col a { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--surface); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="09-case-studies.html">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">Join as Consultant</a>
+      <a href="07-contact.html">Contact</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call →</a>
+  </div>
+</nav>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-left">
+      <div class="section-eyebrow">Construction Industry</div>
+      <h1>Construction EHS Consulting — Built for the Field</h1>
+      <p>Construction is among the most hazardous industries in America. Falls, struck-by incidents, electrical hazards, and excavation collapses kill workers every day. EHSCN connects construction firms, general contractors, and owners with EHS consultants who have spent careers on job sites — not just in conference rooms.</p>
+      <div class="page-hero-actions">
+        <a href="07-contact.html" class="btn btn-primary">Find a Construction Safety Expert →</a>
+        <a href="09-case-studies.html" class="btn btn-outline">See Case Studies</a>
+      </div>
+    </div>
+    <div class="page-hero-sidebar">
+      <h4>Common services for construction</h4>
+      <ul class="sidebar-list">
+        <li>OSHA 1926 compliance audits</li>
+        <li>Fall protection program review</li>
+        <li>Subcontractor safety pre-qualification</li>
+        <li>Site safety plan development</li>
+        <li>Superintendent safety training</li>
+        <li>Incident investigation</li>
+        <li>Pre-inspection readiness reviews</li>
+      </ul>
+      <a href="07-contact.html" class="sidebar-cta-btn">Request a Consultant →</a>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="content-section">
+  <div class="content-section-inner">
+    <div class="content-section-header">
+      <div class="section-eyebrow">Construction Hazards</div>
+      <h2 class="section-title">The EHS challenges unique to construction</h2>
+      <p class="section-sub">Construction EHS is fundamentally different from general industry. The work changes daily, the workforce is transient, hazards are dynamic, and multiple employers share the same worksite. Generic EHS advice doesn't work here.</p>
+    </div>
+    <div class="cards-grid-3">
+      <div class="info-card"><div class="info-card-icon">🪜</div><h4>Fall Protection</h4><p>The leading cause of construction fatalities. Our consultants evaluate and strengthen fall protection programs, guardrail systems, and worker training for all work at heights above 6 feet.</p></div>
+      <div class="info-card"><div class="info-card-icon">⚡</div><h4>Electrical Safety</h4><p>Temporary wiring, underground utilities, overhead lines, and ground fault protection. Electrocution is consistently among the Fatal Four in construction.</p></div>
+      <div class="info-card"><div class="info-card-icon">🏗️</div><h4>Crane &amp; Rigging</h4><p>Lift planning, operator qualifications, rigging inspection, and signal person competency. OSHA crane standards are complex — our consultants know them cold.</p></div>
+      <div class="info-card"><div class="info-card-icon">🕳️</div><h4>Excavation &amp; Trenching</h4><p>Competent person requirements, soil classification, protective systems, and confined space considerations in excavation and trenching operations.</p></div>
+      <div class="info-card"><div class="info-card-icon">👷</div><h4>Subcontractor Management</h4><p>Pre-qualification, on-site oversight protocols, and incident accountability frameworks for managing subcontractors on complex multi-employer worksites.</p></div>
+      <div class="info-card"><div class="info-card-icon">📋</div><h4>Site Safety Plans</h4><p>Project-specific safety plans, Activity Hazard Analyses (AHAs), and daily tailgate meeting programs tailored to your project scope and hazard profile.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="dark-section">
+  <div class="dark-section-inner">
+    <div class="section-eyebrow" style="color: var(--emerald-light);">Why It Matters</div>
+    <h2 class="section-title">Construction by the numbers</h2>
+    <p class="section-sub">These statistics represent real fatalities and injuries in your industry. The good news: most are preventable with the right expertise and systems.</p>
+    <div class="dark-stats-grid">
+      <div class="dark-stat"><div class="dark-stat-num">1<span> in 5</span></div><div class="dark-stat-label">US worker fatalities occur in construction</div></div>
+      <div class="dark-stat"><div class="dark-stat-num">4</div><div class="dark-stat-label">Leading causes: falls, struck-by, caught-in, electrocution</div></div>
+      <div class="dark-stat"><div class="dark-stat-num">36<span>%</span></div><div class="dark-stat-label">Of construction fatalities are fall-related</div></div>
+      <div class="dark-stat"><div class="dark-stat-num">$40k<span>+</span></div><div class="dark-stat-label">Average direct cost of a single OSHA citation</div></div>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="cta-section">
+  <div class="cta-section-inner">
+    <div class="section-eyebrow">Construction Safety</div>
+    <h2 class="section-title">Find a construction safety consultant with real field experience</h2>
+    <p class="section-sub">Our construction consultants have spent years on commercial, industrial, and infrastructure job sites. They understand the pressures of schedule and budget — and how to keep safety from becoming an afterthought.</p>
+    <div class="cta-actions">
+      <a href="07-contact.html" class="btn btn-primary">Request a Construction EHS Expert →</a>
+      <a href="02-services.html" class="btn btn-outline">Browse All Services</a>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo Color.png" alt="EHSCN">
+        <p>The EHS Consulting Network — connecting organizations with vetted safety professionals nationwide.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training Programs</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+        <a href="22-industry-ehs-compliance.html">Compliance</a>
+      </div>
+      <div class="footer-col">
+        <h5>Industries</h5>
+        <a href="12-industry-construction.html">Construction</a>
+        <a href="16-industry-manufacturing.html">Manufacturing</a>
+        <a href="17-industry-logistics.html">Logistics</a>
+        <a href="18-industry-energy.html">Energy</a>
+        <a href="04-industries.html">All Industries</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="05-about.html">About EHSCN</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="10-referral-program.html">Referral Program</a>
+        <a href="08-become-consultant.html">Become a Consultant</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="06-faq.html">FAQ</a>
+        <a href="03-how-it-works.html">How It Works</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EHSCN. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

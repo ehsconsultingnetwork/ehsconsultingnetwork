@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referral Program — EHSCN | Earn by Referring EHS Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg: #FAFAF9; --bg-alt: #F3F2EE; --surface: #FFFFFF;
+  --charcoal: #1A1A1A; --emerald: #059669; --emerald-light: #10B981; --emerald-dark: #047857;
+  --gold: #B8860B; --gold-light: #D4A017;
+  --text: #1A1A1A; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+  --border: #E5E5E3; --max-width: 1200px;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-label: 'Montserrat', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo img { height: 36px; width: auto; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+.nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.375rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-size: 0.875rem; font-weight: 600; font-family: var(--font-label); text-decoration: none; transition: background 0.2s; letter-spacing: 0.02em; }
+.nav-cta:hover { background: var(--gold-light); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 6px; font-size: 0.925rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+.btn-primary { background: var(--gold); color: var(--surface); }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-outline { background: transparent; color: var(--charcoal); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+.section-eyebrow { font-family: var(--font-label); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--emerald); margin-bottom: 1rem; }
+.section-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; color: var(--charcoal); line-height: 1.2; margin-bottom: 1rem; }
+.section-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.75; max-width: 560px; }
+
+.page-hero { padding-top: 68px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.page-hero-inner { max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; display: grid; grid-template-columns: 1fr 360px; gap: 5rem; align-items: center; }
+.page-hero h1 { font-family: var(--font-serif); font-size: clamp(2.5rem, 4.5vw, 3.5rem); font-weight: 500; color: var(--charcoal); line-height: 1.12; margin-bottom: 1.25rem; }
+.page-hero-sub { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; }
+.page-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.reward-card { background: var(--charcoal); border-radius: 8px; padding: 2.5rem; text-align: center; }
+.reward-amount { font-family: var(--font-serif); font-size: 4rem; font-weight: 400; color: var(--surface); line-height: 1; margin-bottom: 0.5rem; }
+.reward-amount span { color: var(--emerald-light); }
+.reward-desc { font-size: 0.875rem; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 1.5rem; }
+.reward-badge { display: inline-block; font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--emerald-light); border: 1px solid rgba(16,185,129,0.3); border-radius: 3px; padding: 0.3rem 0.75rem; }
+
+/* HOW REFERRAL WORKS */
+.referral-how { padding: 8rem 2rem; background: var(--bg); }
+.referral-how-inner { max-width: var(--max-width); margin: 0 auto; }
+.referral-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4rem; }
+.referral-step { }
+.referral-step-num { font-family: var(--font-serif); font-size: 3rem; font-weight: 400; color: var(--border); line-height: 1; margin-bottom: 1rem; }
+.referral-step-rule { width: 32px; height: 2px; background: var(--emerald); margin-bottom: 1rem; }
+.referral-step h4 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.6rem; }
+.referral-step p { font-size: 0.825rem; color: var(--text-secondary); line-height: 1.7; }
+
+/* WHO CAN REFER */
+.who-refers { padding: 8rem 2rem; background: var(--surface); }
+.who-refers-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.who-card { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; }
+.who-card h3 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.75rem; }
+.who-card p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.75; }
+.who-card-icon { font-size: 1.75rem; margin-bottom: 1.25rem; }
+
+/* TERMS */
+.terms-section { padding: 6rem 2rem; background: var(--bg-alt); }
+.terms-inner { max-width: var(--max-width); margin: 0 auto; }
+.terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+.terms-col h4 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 1rem; }
+.terms-list { list-style: none; }
+.terms-list li { font-size: 0.875rem; color: var(--text-secondary); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; align-items: flex-start; }
+.terms-list li::before { content: '—'; color: var(--text-muted); flex-shrink: 0; }
+
+/* FORM */
+.referral-form-section { padding: 8rem 2rem; background: var(--surface); }
+.referral-form-inner { max-width: 720px; margin: 0 auto; }
+.referral-form-inner h2 { font-family: var(--font-serif); font-size: 2rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.75rem; }
+.referral-form-inner > p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 2.5rem; }
+.form-group { margin-bottom: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.form-label { display: block; font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.5rem; }
+.form-input, .form-select, .form-textarea { width: 100%; padding: 0.75rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; font-family: var(--font-sans); font-size: 0.9rem; color: var(--text); transition: border-color 0.2s; }
+.form-input:focus, .form-select:focus { outline: none; border-color: var(--emerald); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-submit { padding: 1rem 2.5rem; background: var(--gold); color: var(--surface); border: none; border-radius: 6px; font-family: var(--font-label); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+.form-submit:hover { background: var(--gold-light); }
+
+.footer { background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 5rem 2rem 2.5rem; }
+.footer-inner { max-width: var(--max-width); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 280px repeat(4, 1fr); gap: 3rem; margin-bottom: 4rem; }
+.footer-brand img { height: 32px; width: auto; filter: brightness(0) invert(1); margin-bottom: 1.25rem; }
+.footer-brand p { font-size: 0.875rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 220px; }
+.footer-col h5 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+.footer-col a { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--surface); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="09-case-studies.html">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">Join as Consultant</a>
+      <a href="07-contact.html">Contact</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call →</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <div class="section-eyebrow">Referral Program</div>
+      <h1>Know an Organization That Needs EHS Help? Earn for the Introduction.</h1>
+      <p class="page-hero-sub">EHSCN's referral program rewards consultants, safety professionals, brokers, and other partners who introduce us to organizations we successfully serve. It's simple, transparent, and pays well.</p>
+      <div class="page-hero-actions">
+        <a href="#refer" class="btn btn-primary">Submit a Referral →</a>
+        <a href="#how" class="btn btn-outline">How it works</a>
+      </div>
+    </div>
+    <div class="reward-card">
+      <div class="reward-amount"><span>$</span>500</div>
+      <p class="reward-desc">Referral fee paid for every successfully completed project engagement you refer — no cap on referrals</p>
+      <span class="reward-badge">Per Completed Engagement</span>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="referral-how" id="how">
+  <div class="referral-how-inner">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">Four simple steps from referral to payment</h2>
+    <p class="section-sub">We've made this as easy as possible. A name, an email, and a brief description is all you need to submit a referral.</p>
+    <div class="referral-steps">
+      <div class="referral-step">
+        <div class="referral-step-num">01</div>
+        <div class="referral-step-rule"></div>
+        <h4>Submit Your Referral</h4>
+        <p>Use the form below to tell us about the organization you're referring — name, contact info, and what type of EHS support they need.</p>
+      </div>
+      <div class="referral-step">
+        <div class="referral-step-num">02</div>
+        <div class="referral-step-rule"></div>
+        <h4>We Make Contact</h4>
+        <p>EHSCN reaches out to your referred organization within one business day. We'll mention your name as the introduction source.</p>
+      </div>
+      <div class="referral-step">
+        <div class="referral-step-num">03</div>
+        <div class="referral-step-rule"></div>
+        <h4>Engagement Completes</h4>
+        <p>If the referred organization engages EHSCN and the project is completed, your referral fee is triggered. No minimum engagement size.</p>
+      </div>
+      <div class="referral-step">
+        <div class="referral-step-num">04</div>
+        <div class="referral-step-rule"></div>
+        <h4>You Get Paid</h4>
+        <p>EHSCN issues payment within 30 days of engagement completion. No paperwork hassle — we send you the check or ACH transfer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="who-refers">
+  <div class="who-refers-inner">
+    <div class="who-card">
+      <div class="who-card-icon">🧑‍💼</div>
+      <h3>EHS Consultants</h3>
+      <p>Know an organization with a need outside your specialty or capacity? Refer them to EHSCN and earn while we serve them well. Your reputation stays intact — we take full accountability for the engagement quality.</p>
+    </div>
+    <div class="who-card">
+      <div class="who-card-icon">🏦</div>
+      <h3>Insurance Brokers &amp; Agents</h3>
+      <p>Your clients need to reduce losses and improve their risk profiles. Referring them to EHSCN for EHS consulting helps them and earns you a referral fee when the engagement completes.</p>
+    </div>
+    <div class="who-card">
+      <div class="who-card-icon">🤝</div>
+      <h3>Industry Partners</h3>
+      <p>Attorneys, HR consultants, operations advisors, industry associations — anyone in a position to identify organizations with EHS challenges can participate in the EHSCN referral program.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="terms-section">
+  <div class="terms-inner">
+    <div class="section-eyebrow">Program Terms</div>
+    <h2 class="section-title">Simple, clear terms — no surprises</h2>
+    <div class="terms-grid">
+      <div class="terms-col">
+        <h4>What qualifies</h4>
+        <ul class="terms-list">
+          <li>Organization must be new to EHSCN (not an existing client)</li>
+          <li>Referral must be submitted before EHSCN makes independent contact</li>
+          <li>Organization must complete at least one paid engagement</li>
+          <li>No minimum engagement dollar amount required</li>
+          <li>Multiple engagements with same client each earn a separate fee</li>
+        </ul>
+      </div>
+      <div class="terms-col">
+        <h4>Payment details</h4>
+        <ul class="terms-list">
+          <li>$500 flat fee per completed project engagement</li>
+          <li>Payment issued within 30 days of engagement completion</li>
+          <li>Check or ACH transfer available</li>
+          <li>No cap on number of referrals</li>
+          <li>Referral fees are considered taxable income — 1099 issued if applicable</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="referral-form-section" id="refer">
+  <div class="referral-form-inner">
+    <div class="section-eyebrow">Submit a Referral</div>
+    <h2>Tell us who you're referring</h2>
+    <p>The more context you provide about the organization's EHS challenge, the better we can serve them. Even a rough description helps us prepare for the outreach.</p>
+    <form>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Email</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Referral Contact Name</label>
+          <input type="text" class="form-input" placeholder="Name of your contact">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Referral Contact Email</label>
+          <input type="email" class="form-input" placeholder="their@company.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Organization Name</label>
+        <input type="text" class="form-input" placeholder="Company or organization name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Industry</label>
+        <select class="form-select">
+          <option value="">Select industry</option>
+          <option>Construction</option>
+          <option>Manufacturing</option>
+          <option>Logistics / Transportation</option>
+          <option>Energy / Utilities</option>
+          <option>Facilities Management</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">EHS Challenge (Optional)</label>
+        <textarea class="form-textarea" placeholder="What EHS challenge does this organization have? Any context helps us have a better first conversation."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Submit Referral →</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo Color.png" alt="EHSCN">
+        <p>The EHS Consulting Network — connecting organizations with vetted safety professionals nationwide.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training Programs</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h5>Industries</h5>
+        <a href="12-industry-construction.html">Construction</a>
+        <a href="16-industry-manufacturing.html">Manufacturing</a>
+        <a href="17-industry-logistics.html">Logistics</a>
+        <a href="04-industries.html">All Industries</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="05-about.html">About EHSCN</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="10-referral-program.html">Referral Program</a>
+        <a href="08-become-consultant.html">Become a Consultant</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="06-faq.html">FAQ</a>
+        <a href="03-how-it-works.html">How It Works</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EHSCN. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

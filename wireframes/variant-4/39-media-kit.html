@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Kit — EHS Consulting Network | Bold Industrial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A; --dark: #141414; --dark-card: #1C1C1C;
+    --safety-orange: #FF6B00; --safety-yellow: #FFD600;
+    --white: #FFFFFF; --off-white: #F5F5F0; --border: rgba(255,255,255,0.08);
+    --font-display: 'Work Sans', sans-serif; --font-body: 'IBM Plex Sans', sans-serif;
+    --max-width: 1240px; --radius: 4px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--white); background: var(--black); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--black); border-bottom: 2px solid var(--safety-orange); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+  .nav-logo img { height: 38px; }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--safety-orange); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.4rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; transition: all 0.2s; border-radius: var(--radius); }
+  .nav-cta-ghost { border: 1.5px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-ghost:hover { border-color: var(--safety-orange); color: var(--safety-orange); }
+  .nav-cta-primary { background: var(--safety-orange); color: var(--black); }
+  .nav-cta-primary:hover { background: #FF8C00; }
+  .hazard-stripe { height: 6px; background: repeating-linear-gradient(45deg, var(--safety-yellow) 0px, var(--safety-yellow) 10px, var(--black) 10px, var(--black) 20px); }
+
+  .hero { background: var(--dark); padding: 110px 2rem 80px; text-align: center; position: relative; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,107,0,0.03) 0px, rgba(255,107,0,0.03) 1px, transparent 1px, transparent 80px); pointer-events: none; }
+  .hero-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .hero-eyebrow { font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--safety-orange); margin-bottom: 1.25rem; display: inline-flex; align-items: center; gap: 0.75rem; }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 32px; height: 2px; background: var(--safety-orange); }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 900; color: var(--white); line-height: 1.0; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+  .hero h1 span { color: var(--safety-orange); }
+  .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.6); line-height: 1.65; margin: 0 auto 2.5rem; }
+  .btn-orange { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.875rem; font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; border-radius: var(--radius); background: var(--safety-orange); color: var(--black); transition: all 0.2s; border: none; cursor: pointer; }
+  .btn-orange:hover { background: #FF8C00; transform: translateY(-2px); }
+
+  /* FAST FACTS */
+  .facts { padding: 6rem 2rem 5rem; background: var(--black); }
+  .facts-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-eyebrow { font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--safety-orange); margin-bottom: 0.6rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 900; color: var(--white); text-transform: uppercase; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 2.5rem; }
+  .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 3rem; }
+  .fact-card { background: var(--dark-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; }
+  .fact-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; color: var(--safety-orange); line-height: 1; margin-bottom: 0.4rem; }
+  .fact-label { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); }
+  .about-copy { max-width: 800px; }
+  .about-copy p { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 1rem; }
+
+  /* BRAND ASSETS */
+  .assets { padding: 5rem 2rem; background: var(--dark); clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%); margin: -40px 0; padding: 90px 2rem; }
+  .assets-inner { max-width: var(--max-width); margin: 0 auto; }
+  .assets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+  .asset-card { background: var(--dark-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color 0.2s; }
+  .asset-card:hover { border-color: var(--safety-orange); }
+  .asset-preview { height: 160px; display: flex; align-items: center; justify-content: center; }
+  .asset-preview.dark-bg { background: var(--black); }
+  .asset-preview.light-bg { background: var(--off-white); }
+  .asset-preview.orange-bg { background: var(--safety-orange); }
+  .asset-preview img { height: 48px; }
+  .asset-info { padding: 1.25rem; }
+  .asset-name { font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--white); margin-bottom: 0.35rem; }
+  .asset-desc { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 0.75rem; }
+  .asset-download { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--safety-orange); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; transition: gap 0.2s; }
+  .asset-download:hover { gap: 0.55rem; }
+
+  /* COLOR PALETTE */
+  .palette { padding: 5rem 2rem 6rem; background: var(--black); }
+  .palette-inner { max-width: var(--max-width); margin: 0 auto; }
+  .color-row { display: flex; gap: 1.25rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .color-chip { flex: 1; min-width: 140px; }
+  .color-swatch { height: 80px; border-radius: var(--radius) var(--radius) 0 0; }
+  .color-info { background: var(--dark-card); border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--radius) var(--radius); padding: 0.75rem 1rem; }
+  .color-name { font-family: var(--font-display); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--white); margin-bottom: 0.2rem; }
+  .color-hex { font-family: var(--font-body); font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+  /* BOILERPLATE */
+  .boilerplate { padding: 5rem 2rem; background: var(--off-white); }
+  .boilerplate-inner { max-width: var(--max-width); margin: 0 auto; }
+  .boilerplate-inner .section-eyebrow { color: var(--safety-orange); }
+  .boilerplate-inner .section-title { color: var(--black); }
+  .boilerplate-box { background: var(--white); border: 1px solid rgba(0,0,0,0.1); border-left: 4px solid var(--safety-orange); border-radius: var(--radius); padding: 2rem; margin-top: 2rem; }
+  .boilerplate-box p { font-size: 0.95rem; color: rgba(0,0,0,0.7); line-height: 1.8; }
+  .copy-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.25rem; background: var(--safety-orange); color: var(--black); font-family: var(--font-display); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; border-radius: var(--radius); cursor: pointer; border: none; margin-top: 1rem; transition: background 0.2s; }
+  .copy-btn:hover { background: #FF8C00; }
+
+  /* CONTACT */
+  .press-contact { padding: 4rem 2rem; background: var(--safety-orange); position: relative; overflow: hidden; }
+  .press-contact::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 10px, transparent 10px, transparent 20px); pointer-events: none; }
+  .press-contact-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+  .press-contact h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 900; color: var(--black); text-transform: uppercase; line-height: 1.05; margin-bottom: 0.75rem; }
+  .press-contact p { font-size: 1rem; color: rgba(0,0,0,0.65); }
+  .contact-detail { background: rgba(0,0,0,0.08); border-radius: var(--radius); padding: 1.5rem; }
+  .contact-detail-item { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+  .contact-detail-item:last-child { margin-bottom: 0; }
+  .contact-detail-label { font-family: var(--font-display); font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(0,0,0,0.5); }
+  .contact-detail-value { font-size: 0.95rem; color: var(--black); font-weight: 600; }
+  .contact-detail-value a { color: var(--black); text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.3); }
+
+  .footer { background: var(--dark); border-top: 2px solid var(--safety-orange); padding: 4rem 2rem 2rem; }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-display); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--safety-orange); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--safety-orange); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 960px) { .facts-grid { grid-template-columns: repeat(2, 1fr); } .assets-grid { grid-template-columns: repeat(2, 1fr); } .press-contact-inner { grid-template-columns: 1fr; gap: 2rem; } }
+  @media (max-width: 768px) { .nav-links { display: none; } .assets-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } .hero { clip-path: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="../assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="23-events.html">Resources</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <a href="#" class="nav-cta nav-cta-ghost">Log In</a>
+      <a href="07-contact.html" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+<div class="hazard-stripe"></div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Press Resources</div>
+    <h1><span>Media</span> Kit</h1>
+    <p class="hero-sub">Everything you need to cover EHSCN — brand assets, company facts, boilerplate copy, and press contact information. Download assets below or reach out directly.</p>
+    <a href="#assets" class="btn-orange">Download Brand Assets &darr;</a>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="facts-inner">
+    <div class="section-eyebrow">By the Numbers</div>
+    <div class="section-title">EHSCN at a Glance</div>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <div class="fact-num">500+</div>
+        <div class="fact-label">Vetted EHS Consultants</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">48h</div>
+        <div class="fact-label">Avg. Match Time</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">40+</div>
+        <div class="fact-label">Industries Served</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">98%</div>
+        <div class="fact-label">Client Satisfaction</div>
+      </div>
+    </div>
+    <div class="about-copy">
+      <p>EHS Consulting Network (EHSCN) is the leading marketplace for on-demand environmental, health, and safety consulting. Founded to close the gap between organizations that need EHS expertise and the credentialed professionals who have it, EHSCN operates a technology-driven matching platform that connects companies with verified EHS consultants in 48 hours or less.</p>
+      <p>EHSCN serves organizations across 40+ industry sectors — from construction and manufacturing to logistics, energy, and insurance. Every consultant on the platform has been background-checked, credential-verified, and reviewed by EHSCN&rsquo;s expert vetting team.</p>
+    </div>
+  </div>
+</section>
+
+<section class="assets" id="assets">
+  <div class="assets-inner">
+    <div class="section-eyebrow">Brand Assets</div>
+    <div class="section-title">Logos &amp; Visual Identity</div>
+    <div class="assets-grid">
+      <div class="asset-card">
+        <div class="asset-preview dark-bg"><img src="../assets/EHS Logo White.png" alt="EHSCN Logo White"></div>
+        <div class="asset-info">
+          <div class="asset-name">Logo — White on Dark</div>
+          <div class="asset-desc">Primary logo for use on dark or colored backgrounds. PNG with transparent background.</div>
+          <a href="#" class="asset-download">&#8681; Download PNG</a>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-preview light-bg"><img src="../assets/EHS Logo Color.png" alt="EHSCN Logo Color"></div>
+        <div class="asset-info">
+          <div class="asset-name">Logo — Color on Light</div>
+          <div class="asset-desc">Color logo for use on light or white backgrounds. PNG with transparent background.</div>
+          <a href="#" class="asset-download">&#8681; Download PNG</a>
+        </div>
+      </div>
+      <div class="asset-card">
+        <div class="asset-preview orange-bg"><img src="../assets/EHS Logo White.png" alt="EHSCN Logo Orange"></div>
+        <div class="asset-info">
+          <div class="asset-name">Logo — White on Safety Orange</div>
+          <div class="asset-desc">Reversed logo for branded orange backgrounds. PNG with transparent background.</div>
+          <a href="#" class="asset-download">&#8681; Download PNG</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.25rem; padding:1.25rem 1.5rem; background:var(--dark-card); border:1px solid var(--border); border-radius:var(--radius); font-size:0.85rem; color:rgba(255,255,255,0.4);">
+      <strong style="color:rgba(255,255,255,0.7); font-family:var(--font-display); text-transform:uppercase; font-size:0.72rem; letter-spacing:0.08em;">Usage Guidelines:</strong> Do not stretch, recolor, or add effects to the EHSCN logo. Maintain minimum clear space equal to the height of the &ldquo;E&rdquo; on all sides. For questions, contact press@ehscn.com.
+    </div>
+  </div>
+</section>
+
+<section class="palette">
+  <div class="palette-inner">
+    <div class="section-eyebrow">Brand Colors</div>
+    <div class="section-title">Color Palette</div>
+    <div class="color-row">
+      <div class="color-chip">
+        <div class="color-swatch" style="background:#FF6B00;"></div>
+        <div class="color-info">
+          <div class="color-name">Safety Orange</div>
+          <div class="color-hex">#FF6B00</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background:#FFD600;"></div>
+        <div class="color-info">
+          <div class="color-name">Safety Yellow</div>
+          <div class="color-hex">#FFD600</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background:#0A0A0A; border:1px solid rgba(255,255,255,0.1);"></div>
+        <div class="color-info">
+          <div class="color-name">Black</div>
+          <div class="color-hex">#0A0A0A</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background:#141414; border:1px solid rgba(255,255,255,0.08);"></div>
+        <div class="color-info">
+          <div class="color-name">Dark</div>
+          <div class="color-hex">#141414</div>
+        </div>
+      </div>
+      <div class="color-chip">
+        <div class="color-swatch" style="background:#F5F5F0; border:1px solid rgba(0,0,0,0.1);"></div>
+        <div class="color-info">
+          <div class="color-name">Off-White</div>
+          <div class="color-hex">#F5F5F0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="boilerplate">
+  <div class="boilerplate-inner">
+    <div class="section-eyebrow">Press Copy</div>
+    <div class="section-title" style="color:var(--black);">Company Boilerplate</div>
+    <div class="boilerplate-box">
+      <p>EHS Consulting Network (EHSCN) is the leading marketplace for on-demand environmental, health, and safety consulting. The company&rsquo;s technology-driven platform connects organizations across 40+ industries with pre-vetted, credentialed EHS professionals — delivering expert matches in 48 hours or less. EHSCN&rsquo;s network of 500+ consultants holds verified certifications including CSP, CIH, CHMM, and ARM, covering audits, compliance, training, policy development, and strategic EHS program management. EHSCN is headquartered in Austin, TX.</p>
+      <button class="copy-btn">&#128203; Copy to Clipboard</button>
+    </div>
+  </div>
+</section>
+
+<section class="press-contact">
+  <div class="press-contact-inner">
+    <div>
+      <h2>Press &amp; Media Inquiries</h2>
+      <p>For interview requests, press inquiries, speaking opportunities, or additional media resources, contact our communications team directly.</p>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">Press Contact</span>
+        <span class="contact-detail-value">Communications Team</span>
+      </div>
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">Email</span>
+        <span class="contact-detail-value"><a href="mailto:press@ehscn.com">press@ehscn.com</a></span>
+      </div>
+      <div class="contact-detail-item">
+        <span class="contact-detail-label">Response Time</span>
+        <span class="contact-detail-value">Within 1 business day</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/EHS Logo White.png" alt="EHSCN" style="height:36px;">
+        <p>The platform connecting organizations with vetted, on-demand EHS consultants nationwide.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="02-services.html">Services</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="04-industries.html">Industries</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="24-podcast.html">Podcast</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="39-media-kit.html">Media Kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="05-about.html">About</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="07-contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms</a>
+        <a href="43-privacy-policy.html">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The State of EHS Consulting 2026 — Whitepaper | EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg:#FAFAF9;--bg-alt:#F3F2EE;--surface:#FFFFFF;
+  --charcoal:#1A1A1A;--emerald:#059669;--emerald-light:#10B981;
+  --gold:#B8860B;--gold-light:#D4A017;
+  --text:#1A1A1A;--text-secondary:#6B7280;--border:#E5E5E3;
+  --font-serif:'EB Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-label:'Montserrat',-apple-system,sans-serif;
+  --max-width:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px}
+.nav-logo img{height:36px;display:block}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.875rem;font-weight:500;font-family:var(--font-label);letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:6px;font-size:.875rem;font-weight:600;font-family:var(--font-label);text-decoration:none;background:var(--gold);color:var(--surface);letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;border-radius:6px;font-family:var(--font-label);font-size:.875rem;font-weight:600;text-decoration:none;transition:all .2s;letter-spacing:.02em;border:none;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--surface)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:var(--charcoal);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--charcoal)}
+.section-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--emerald);margin-bottom:1rem}
+/* LAYOUT: two-column with sidebar gating */
+.page-layout{display:grid;grid-template-columns:1fr 380px;gap:5rem;max-width:var(--max-width);margin:0 auto;padding:5rem 2rem}
+/* HERO */
+.hero{padding:120px 2rem 80px;background:var(--bg-alt);border-bottom:1px solid var(--border)}
+.hero-inner{max-width:860px;margin:0 auto}
+.doc-meta{display:flex;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.doc-tag{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:.3rem .75rem;border-radius:3px}
+.tag-wp{background:rgba(184,134,11,.1);color:var(--gold)}
+.tag-yr{background:rgba(5,150,105,.08);color:var(--emerald)}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:600;color:var(--charcoal);line-height:1.15;margin-bottom:1.25rem}
+.hero-sub{font-size:1.05rem;color:var(--text-secondary);line-height:1.7;max-width:600px;margin-bottom:2rem}
+.author-row{display:flex;align-items:center;gap:1rem}
+.author-avatar{width:44px;height:44px;border-radius:50%;background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:.9rem;color:var(--text-secondary)}
+.author-name{font-family:var(--font-label);font-size:.82rem;font-weight:600;color:var(--charcoal)}
+.author-title{font-family:var(--font-label);font-size:.75rem;color:var(--text-secondary)}
+/* CONTENT */
+.content-col h2{font-family:var(--font-serif);font-size:1.9rem;font-weight:600;color:var(--charcoal);margin-bottom:1rem;line-height:1.25;margin-top:3rem}
+.content-col h2:first-child{margin-top:0}
+.content-col h3{font-family:var(--font-label);font-size:.95rem;font-weight:600;color:var(--charcoal);margin:2rem 0 .75rem}
+.content-col p{font-size:1rem;color:var(--text-secondary);line-height:1.85;margin-bottom:1.25rem}
+.content-col ul{padding-left:1.5rem;margin-bottom:1.25rem}
+.content-col li{font-size:.95rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem}
+.pullquote{border-left:3px solid var(--emerald);padding:1.5rem 2rem;margin:2.5rem 0;background:rgba(5,150,105,.03);border-radius:0 4px 4px 0}
+.pullquote p{font-family:var(--font-serif);font-size:1.25rem;color:var(--charcoal);line-height:1.6;margin-bottom:0;font-style:italic}
+.data-callout{background:var(--bg-alt);border:1px solid var(--border);border-radius:4px;padding:2rem;margin:2rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;text-align:center}
+.data-num{font-family:var(--font-serif);font-size:2.4rem;color:var(--charcoal);font-weight:600;line-height:1;margin-bottom:.35rem}
+.data-label{font-family:var(--font-label);font-size:.72rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em}
+/* SIDEBAR */
+.sidebar-col{}
+.sidebar-sticky{position:sticky;top:92px}
+.gate-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2.5rem}
+.gate-card h3{font-family:var(--font-serif);font-size:1.5rem;color:var(--charcoal);margin-bottom:.75rem;line-height:1.3}
+.gate-card p{font-size:.875rem;color:var(--text-secondary);line-height:1.65;margin-bottom:1.5rem}
+.gate-includes{margin-bottom:1.5rem}
+.gate-includes-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);margin-bottom:.75rem}
+.gate-item{font-size:.875rem;color:var(--text-secondary);padding:.35rem 0;display:flex;gap:.5rem;align-items:baseline}
+.gate-item::before{content:'✓';color:var(--emerald);font-size:.85rem;flex-shrink:0}
+.gate-form{display:flex;flex-direction:column;gap:1rem}
+.form-field input{width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:4px;font-family:var(--font-body);font-size:.875rem;color:var(--text);background:var(--bg);transition:border-color .2s}
+.form-field input:focus{outline:none;border-color:var(--emerald)}
+.form-field input::placeholder{color:var(--text-secondary)}
+.gate-disclaimer{font-size:.72rem;color:var(--text-secondary);line-height:1.5;margin-top:.5rem}
+.sidebar-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:4px;padding:1.75rem;margin-top:1.5rem}
+.sidebar-card h4{font-family:var(--font-label);font-size:.82rem;font-weight:600;color:var(--charcoal);margin-bottom:.5rem}
+.sidebar-card p{font-size:.8rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1rem}
+.sidebar-link{font-family:var(--font-label);font-size:.78rem;font-weight:600;color:var(--emerald);text-decoration:none}
+footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:4rem 2rem 2rem;margin-top:0}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand img{height:32px;margin-bottom:1rem}
+.footer-brand p{font-size:.875rem;line-height:1.65;max-width:280px}
+.footer-col h4{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:1.25rem}
+.footer-col a{display:block;font-size:.875rem;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:.6rem;transition:color .2s}
+.footer-col a:hover{color:var(--surface)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="05-about.html">About</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="doc-meta">
+      <span class="doc-tag tag-wp">Whitepaper</span>
+      <span class="doc-tag tag-yr">2026 Edition</span>
+    </div>
+    <h1>The State of EHS Consulting 2026</h1>
+    <p class="hero-sub">How organizations are sourcing EHS expertise, what the best programs have in common, and where the industry is headed over the next three years. Based on survey data from 400+ EHS professionals.</p>
+    <div class="author-row">
+      <div class="author-avatar">EH</div>
+      <div>
+        <div class="author-name">EHSCN Research Team</div>
+        <div class="author-title">Published March 2026 &nbsp;·&nbsp; 28 pages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-layout">
+  <div class="content-col">
+    <h2>Executive Summary</h2>
+    <p>The EHS consulting market is evolving rapidly. Organizations face increasing regulatory complexity, a widening EHS talent gap, and growing pressure to demonstrate ESG performance. At the same time, the rise of project-based consulting platforms is changing how organizations source and engage external EHS expertise.</p>
+    <p>This report synthesizes survey data from 400+ EHS professionals across North America — safety managers, EHS directors, independent consultants, and senior operations leaders — to provide an honest picture of the current state of the market and where it's headed.</p>
+
+    <div class="data-callout">
+      <div><div class="data-num">67%</div><div class="data-label">used outside EHS consultants in the past 12 months</div></div>
+      <div><div class="data-num">48 hrs</div><div class="data-label">avg. time organizations expect for consultant match</div></div>
+      <div><div class="data-num">3.2x</div><div class="data-label">growth in project-based EHS engagements vs. retainer model</div></div>
+    </div>
+
+    <h2>The Talent Gap Is Real</h2>
+    <p>The EHS profession is facing a demographic challenge. An estimated 40% of currently practicing safety professionals are within 10 years of retirement, and the pipeline of new graduates entering the field has not kept pace with demand driven by new regulations, expanding ESG requirements, and increased enforcement activity.</p>
+    <div class="pullquote">
+      <p>"Finding qualified EHS professionals — internal or external — is harder than it's ever been. The credentials exist but the supply of experienced practitioners is genuinely constrained."</p>
+    </div>
+    <p>This dynamic has two direct implications: organizations with in-house EHS teams are competing harder for experienced hires, and the market for skilled independent EHS consultants has strengthened considerably over the past three years.</p>
+
+    <h2>How Organizations Are Sourcing EHS Expertise</h2>
+    <p>Survey respondents indicated a clear shift away from traditional consulting firms and toward project-based arrangements with independent specialists. Key findings:</p>
+    <ul>
+      <li>57% of organizations that used external EHS consultants in 2025 engaged them on a project basis, up from 41% in 2023</li>
+      <li>Only 22% of respondents preferred a long-term retainer arrangement as their primary consulting model</li>
+      <li>Speed of engagement setup was cited as the #1 factor in consultant selection, ahead of price and credentials</li>
+      <li>84% of respondents reported that finding consultants through professional networks or referrals was more effective than cold outreach to consulting firms</li>
+    </ul>
+
+    <h2>The Compliance Burden Continues to Grow</h2>
+    <p>Regulatory activity at both OSHA and EPA remained high in 2025. OSHA finalized three significant rules and initiated rulemaking on two additional standards. State-level safety regulations, particularly in California and Washington, added complexity for multi-state operators.</p>
+    <p>ESG reporting requirements have added a new layer of EHS compliance complexity for publicly traded companies and their supply chains. 71% of respondents at companies with more than 500 employees reported that ESG reporting had increased their EHS team's workload in 2025.</p>
+
+    <h2>What High-Performing EHS Programs Have in Common</h2>
+    <p>Cross-tabulating survey responses with self-reported safety performance metrics (TRIR, lost workday rates, regulatory citations) revealed consistent differentiators in high-performing programs:</p>
+    <ul>
+      <li><strong>Leadership visibility:</strong> Senior leaders at high-performing organizations were more than twice as likely to participate in safety walkthroughs quarterly or more often</li>
+      <li><strong>Leading indicator focus:</strong> 78% of high performers tracked leading indicators alongside lagging metrics; only 34% of average performers did the same</li>
+      <li><strong>External expertise utilization:</strong> High performers were more likely to use external consultants for audits, incident investigations, and training — maintaining objectivity in their safety program assessments</li>
+      <li><strong>Workforce involvement:</strong> Hazard reporting rates were significantly higher in organizations with formal near-miss reporting incentives and non-punitive investigation processes</li>
+    </ul>
+
+    <h2>The 3-Year Outlook</h2>
+    <p>EHS professionals anticipate significant changes in the field over the next three years. The most frequently cited expectations include increased AI integration in hazard identification and incident prediction, continued growth in project-based consulting arrangements, and expanded regulatory activity in ergonomics and workplace mental health.</p>
+    <p>The organizations best positioned for this environment are investing now in consultant relationships, data infrastructure for EHS performance measurement, and safety culture programs that go beyond compliance checklists.</p>
+  </div>
+
+  <div class="sidebar-col">
+    <div class="sidebar-sticky">
+      <div class="gate-card">
+        <div class="section-label">Download</div>
+        <h3>Get the full 28-page report</h3>
+        <p>Includes full survey methodology, cross-tabulation data, regional breakdowns, and consultant sourcing benchmarks.</p>
+        <div class="gate-includes">
+          <div class="gate-includes-label">What's included</div>
+          <div class="gate-item">Full survey data (n=400+)</div>
+          <div class="gate-item">Industry-by-industry breakdown</div>
+          <div class="gate-item">Regulatory outlook section</div>
+          <div class="gate-item">Consultant sourcing benchmarks</div>
+          <div class="gate-item">EHS budget benchmarks</div>
+        </div>
+        <div class="gate-form">
+          <div class="form-field"><input type="text" placeholder="Your name"></div>
+          <div class="form-field"><input type="email" placeholder="Work email"></div>
+          <div class="form-field"><input type="text" placeholder="Company name"></div>
+          <a href="#" class="btn btn-gold" style="width:100%;justify-content:center;">Download PDF &rarr;</a>
+        </div>
+        <p class="gate-disclaimer">No spam. We'll email you the PDF and may follow up once about EHSCN services.</p>
+      </div>
+
+      <div class="sidebar-card">
+        <h4>Need an EHS consultant?</h4>
+        <p>Post a project and receive matched consultant profiles within 48 hours.</p>
+        <a href="07-contact.html" class="sidebar-link">Get Started &rarr;</a>
+      </div>
+
+      <div class="sidebar-card">
+        <h4>Upcoming Webinar</h4>
+        <p>Leading Indicators: Predicting Safety Failures Before They Happen — April 17, 2026</p>
+        <a href="45-event-leading-indicators.html" class="sidebar-link">Register Free &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo White.png" alt="EHSCN">
+        <p>The professional network connecting organizations with expert EHS consultants — nationwide, on demand.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="05-about.html">About</a>
+        <a href="38-careers.html">Careers</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="23-events.html">Events</a>
+        <a href="24-podcast.html">Podcast</a>
+        <a href="09-case-studies.html">Case Studies</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="42-terms-of-service.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Terms</a>
+        <a href="43-privacy-policy.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

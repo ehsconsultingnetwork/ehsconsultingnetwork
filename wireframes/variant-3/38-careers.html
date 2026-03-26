@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers — EHS Consulting Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg:#FAFAF9;--bg-alt:#F3F2EE;--surface:#FFFFFF;
+  --charcoal:#1A1A1A;--emerald:#059669;--emerald-light:#10B981;
+  --gold:#B8860B;--gold-light:#D4A017;
+  --text:#1A1A1A;--text-secondary:#6B7280;--border:#E5E5E3;
+  --font-serif:'EB Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-label:'Montserrat',-apple-system,sans-serif;
+  --max-width:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px}
+.nav-logo img{height:36px;display:block}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.875rem;font-weight:500;font-family:var(--font-label);letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--emerald)}
+.nav-cta{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:6px;font-size:.875rem;font-weight:600;font-family:var(--font-label);text-decoration:none;background:var(--gold);color:var(--surface);letter-spacing:.02em;transition:background .2s}
+.nav-cta:hover{background:var(--gold-light)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;border-radius:6px;font-family:var(--font-label);font-size:.875rem;font-weight:600;text-decoration:none;transition:all .2s;letter-spacing:.02em;border:none;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--surface)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:var(--charcoal);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--charcoal)}
+.section-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--emerald);margin-bottom:1rem}
+/* HERO */
+.hero{padding:120px 2rem 80px;background:var(--charcoal);text-align:center}
+.hero-inner{max-width:720px;margin:0 auto}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:600;color:var(--surface);line-height:1.15;margin-bottom:1.25rem}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+/* MISSION */
+.mission{padding:5rem 2rem;background:var(--surface);text-align:center}
+.mission-inner{max-width:760px;margin:0 auto}
+.mission-inner h2{font-family:var(--font-serif);font-size:2.2rem;color:var(--charcoal);margin-bottom:1.25rem;line-height:1.2}
+.mission-inner p{font-size:1.05rem;color:var(--text-secondary);line-height:1.8}
+/* VALUES */
+.values{padding:5rem 2rem;background:var(--bg-alt)}
+.values-inner{max-width:var(--max-width);margin:0 auto}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.value-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2rem}
+.value-card h3{font-family:var(--font-serif);font-size:1.25rem;color:var(--charcoal);margin-bottom:.75rem}
+.value-card p{font-size:.875rem;color:var(--text-secondary);line-height:1.65}
+/* OPEN ROLES */
+.roles{padding:5rem 2rem;background:var(--surface)}
+.roles-inner{max-width:var(--max-width);margin:0 auto}
+.roles-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem}
+.section-title{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;color:var(--charcoal);margin-bottom:.75rem;line-height:1.2}
+.role-list{border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.role-item{display:grid;grid-template-columns:1fr auto auto auto;gap:2rem;align-items:center;padding:1.75rem 2rem;border-bottom:1px solid var(--border);transition:background .15s}
+.role-item:last-child{border-bottom:none}
+.role-item:hover{background:var(--bg-alt)}
+.role-title{font-family:var(--font-label);font-size:.95rem;font-weight:600;color:var(--charcoal);margin-bottom:.25rem}
+.role-dept{font-size:.82rem;color:var(--text-secondary)}
+.role-tag{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:.25rem .75rem;border-radius:3px;border:1px solid var(--border);color:var(--text-secondary)}
+.role-location{font-family:var(--font-label);font-size:.82rem;color:var(--text-secondary)}
+.role-apply{font-family:var(--font-label);font-size:.8rem;font-weight:600;color:var(--emerald);text-decoration:none}
+/* PERKS */
+.perks{padding:5rem 2rem;background:var(--bg-alt)}
+.perks-inner{max-width:var(--max-width);margin:0 auto}
+.perks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}
+.perk-item{text-align:center;padding:2rem 1rem}
+.perk-icon{font-size:2rem;margin-bottom:1rem}
+.perk-item h4{font-family:var(--font-label);font-size:.9rem;font-weight:600;color:var(--charcoal);margin-bottom:.5rem}
+.perk-item p{font-size:.82rem;color:var(--text-secondary);line-height:1.6}
+/* CTA */
+.cta-section{padding:6rem 2rem;text-align:center;background:var(--surface)}
+.cta-inner{max-width:580px;margin:0 auto}
+.cta-inner h2{font-family:var(--font-serif);font-size:2.4rem;color:var(--charcoal);margin-bottom:1rem}
+.cta-inner p{color:var(--text-secondary);line-height:1.7;margin-bottom:2rem}
+footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand img{height:32px;margin-bottom:1rem}
+.footer-brand p{font-size:.875rem;line-height:1.65;max-width:280px}
+.footer-col h4{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:1.25rem}
+.footer-col a{display:block;font-size:.875rem;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:.6rem;transition:color .2s}
+.footer-col a:hover{color:var(--surface)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="05-about.html">About</a>
+      <a href="23-events.html">Events</a>
+      <a href="24-podcast.html">Podcast</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="section-label" style="color:var(--emerald-light);">Careers at EHSCN</div>
+    <h1>Build the future of EHS consulting</h1>
+    <p class="hero-sub">We're a small, focused team working to make expert EHS knowledge more accessible to every organization that needs it.</p>
+    <div class="hero-actions">
+      <a href="#open-roles" class="btn btn-gold">View Open Roles &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="mission">
+  <div class="mission-inner">
+    <div class="section-label">Our Mission</div>
+    <h2>Every organization deserves access to expert EHS guidance</h2>
+    <p>EHSCN exists to close the gap between organizations with complex safety needs and the expert consultants who can address them. It's a practical mission with real stakes — better EHS programs mean fewer injuries, healthier workplaces, and safer communities.</p>
+  </div>
+</section>
+
+<section class="values">
+  <div class="values-inner">
+    <div class="section-label">What We Believe</div>
+    <div class="section-title">Our values</div>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3>Expertise above credentials</h3>
+        <p>We value deep, practical knowledge over impressive-sounding titles. The best insight comes from people who've done the work, not just studied it.</p>
+      </div>
+      <div class="value-card">
+        <h3>Transparency in everything</h3>
+        <p>No hidden fees, no inflated qualifications, no vague timelines. We believe in clear communication with consultants, clients, and each other.</p>
+      </div>
+      <div class="value-card">
+        <h3>Outcomes over activity</h3>
+        <p>We measure success by whether clients and consultants have better experiences and better results — not by internal metrics that don't connect to real-world impact.</p>
+      </div>
+      <div class="value-card">
+        <h3>The mission is real</h3>
+        <p>Workplace injuries are preventable. We take seriously the fact that what we build has a direct effect on whether people go home safe.</p>
+      </div>
+      <div class="value-card">
+        <h3>Small team, high trust</h3>
+        <p>We work with a small group of people who hold each other to high standards and don't need to be managed. Autonomy is earned and expected.</p>
+      </div>
+      <div class="value-card">
+        <h3>Build, learn, iterate</h3>
+        <p>We ship, we measure, we improve. Nobody has perfect answers — but we move faster and learn better by building in the open.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="roles" id="open-roles">
+  <div class="roles-inner">
+    <div class="roles-header">
+      <div>
+        <div class="section-label">Open Positions</div>
+        <div class="section-title">Join the team</div>
+      </div>
+    </div>
+    <div class="role-list">
+      <div class="role-item">
+        <div>
+          <div class="role-title">Senior Product Designer</div>
+          <div class="role-dept">Product</div>
+        </div>
+        <span class="role-tag">Full-Time</span>
+        <span class="role-location">Remote</span>
+        <a href="07-contact.html" class="role-apply">Apply &rarr;</a>
+      </div>
+      <div class="role-item">
+        <div>
+          <div class="role-title">Full-Stack Engineer (React / Node)</div>
+          <div class="role-dept">Engineering</div>
+        </div>
+        <span class="role-tag">Full-Time</span>
+        <span class="role-location">Remote</span>
+        <a href="07-contact.html" class="role-apply">Apply &rarr;</a>
+      </div>
+      <div class="role-item">
+        <div>
+          <div class="role-title">EHS Content Strategist</div>
+          <div class="role-dept">Marketing</div>
+        </div>
+        <span class="role-tag">Full-Time</span>
+        <span class="role-location">Remote / Austin, TX</span>
+        <a href="07-contact.html" class="role-apply">Apply &rarr;</a>
+      </div>
+      <div class="role-item">
+        <div>
+          <div class="role-title">Consultant Partnerships Manager</div>
+          <div class="role-dept">Network Operations</div>
+        </div>
+        <span class="role-tag">Full-Time</span>
+        <span class="role-location">Remote</span>
+        <a href="07-contact.html" class="role-apply">Apply &rarr;</a>
+      </div>
+      <div class="role-item">
+        <div>
+          <div class="role-title">Customer Success Manager</div>
+          <div class="role-dept">Client Experience</div>
+        </div>
+        <span class="role-tag">Full-Time</span>
+        <span class="role-location">Remote</span>
+        <a href="07-contact.html" class="role-apply">Apply &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="perks">
+  <div class="perks-inner">
+    <div class="section-label">Benefits</div>
+    <div class="section-title">What we offer</div>
+    <div class="perks-grid">
+      <div class="perk-item">
+        <div class="perk-icon">&#127968;</div>
+        <h4>Fully Remote</h4>
+        <p>Work from anywhere in the U.S. We're async-first and results-focused.</p>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">&#127776;</div>
+        <h4>Flexible Hours</h4>
+        <p>Own your schedule. We trust you to get your work done and protect your time.</p>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">&#128218;</div>
+        <h4>Learning Budget</h4>
+        <p>$2,000/year for courses, conferences, books, and professional development.</p>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">&#9881;&#65039;</div>
+        <h4>Equipment Stipend</h4>
+        <p>$1,500 to set up your home office the way you need it to do your best work.</p>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">&#127973;</div>
+        <h4>Health Benefits</h4>
+        <p>Comprehensive medical, dental, and vision coverage for you and dependents.</p>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">&#128200;</div>
+        <h4>Equity</h4>
+        <p>Early-stage equity with meaningful upside. We're building something real.</p>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">&#127958;</div>
+        <h4>Unlimited PTO</h4>
+        <p>Real unlimited PTO — leadership models taking time off and we mean it.</p>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">&#128101;</div>
+        <h4>Team Offsites</h4>
+        <p>Twice-yearly in-person offsites for collaboration, planning, and connection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label">Don't See Your Role?</div>
+    <h2>We're always looking for exceptional people</h2>
+    <p>If you're passionate about workplace safety, platform building, or the consulting economy and don't see a fit above — send us a note anyway.</p>
+    <a href="07-contact.html" class="btn btn-gold">Get in Touch &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo White.png" alt="EHSCN">
+        <p>The professional network connecting organizations with expert EHS consultants — nationwide, on demand.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="05-about.html">About</a>
+        <a href="38-careers.html">Careers</a>
+        <a href="39-media-kit.html">Media Kit</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="23-events.html">Events</a>
+        <a href="24-podcast.html">Podcast</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="06-faq.html">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="42-terms-of-service.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Terms</a>
+        <a href="43-privacy-policy.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

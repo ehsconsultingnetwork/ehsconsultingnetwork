@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automotive EHS Consulting — EHSCN | Safety for Dealerships & Manufacturing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg: #FAFAF9; --bg-alt: #F3F2EE; --surface: #FFFFFF;
+  --charcoal: #1A1A1A; --emerald: #059669; --emerald-light: #10B981; --emerald-dark: #047857;
+  --gold: #B8860B; --gold-light: #D4A017;
+  --text: #1A1A1A; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+  --border: #E5E5E3; --max-width: 1200px;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-label: 'Montserrat', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo img { height: 36px; width: auto; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+.nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.375rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-size: 0.875rem; font-weight: 600; font-family: var(--font-label); text-decoration: none; transition: background 0.2s; letter-spacing: 0.02em; }
+.nav-cta:hover { background: var(--gold-light); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 6px; font-size: 0.925rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+.btn-primary { background: var(--gold); color: var(--surface); }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-outline { background: transparent; color: var(--charcoal); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+.section-eyebrow { font-family: var(--font-label); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--emerald); margin-bottom: 1rem; }
+.section-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; color: var(--charcoal); line-height: 1.2; margin-bottom: 1rem; }
+.section-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.75; max-width: 560px; }
+.page-hero { padding-top: 68px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.page-hero-inner { max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; display: grid; grid-template-columns: 1fr 340px; gap: 5rem; align-items: start; }
+.page-hero h1 { font-family: var(--font-serif); font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 500; color: var(--charcoal); line-height: 1.12; margin-bottom: 1.25rem; }
+.page-hero-left > p { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; }
+.page-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.page-hero-sidebar { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; position: sticky; top: 88px; }
+.page-hero-sidebar h4 { font-family: var(--font-serif); font-size: 1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 1.25rem; }
+.sidebar-list { list-style: none; }
+.sidebar-list li { font-size: 0.875rem; color: var(--text-secondary); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; align-items: flex-start; }
+.sidebar-list li:last-child { border-bottom: none; }
+.sidebar-list li::before { content: '✓'; color: var(--emerald); font-weight: 600; font-size: 0.8rem; flex-shrink: 0; }
+.sidebar-cta-btn { display: block; margin-top: 1.5rem; width: 100%; padding: 0.875rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-family: var(--font-label); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; text-align: center; transition: background 0.2s; }
+.sidebar-cta-btn:hover { background: var(--gold-light); }
+.content-section { padding: 8rem 2rem; background: var(--bg); }
+.content-section-inner { max-width: var(--max-width); margin: 0 auto; }
+.content-section-header { max-width: 700px; margin-bottom: 4rem; }
+.cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; }
+.info-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.info-card h4 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.6rem; }
+.info-card p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; }
+.alt-bg { background: var(--surface); }
+.dark-section { background: var(--charcoal); padding: 6rem 2rem; }
+.dark-section-inner { max-width: var(--max-width); margin: 0 auto; }
+.dark-section .section-title { color: var(--surface); }
+.dark-section .section-sub { color: rgba(255,255,255,0.55); }
+.dark-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3rem; }
+.dark-stat { padding: 2rem; border-right: 1px solid rgba(255,255,255,0.08); text-align: center; }
+.dark-stat:last-child { border-right: none; }
+.dark-stat-num { font-family: var(--font-serif); font-size: 3.5rem; font-weight: 400; color: var(--surface); line-height: 1; margin-bottom: 0.5rem; }
+.dark-stat-num span { color: var(--emerald-light); }
+.dark-stat-label { font-size: 0.825rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+.cta-section { padding: 8rem 2rem; background: var(--bg-alt); border-top: 1px solid var(--border); }
+.cta-section-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.cta-section .section-title { margin-bottom: 1.25rem; }
+.cta-section .section-sub { margin: 0 auto 2.5rem; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.footer { background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 5rem 2rem 2.5rem; }
+.footer-inner { max-width: var(--max-width); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 280px repeat(4, 1fr); gap: 3rem; margin-bottom: 4rem; }
+.footer-brand img { height: 32px; width: auto; filter: brightness(0) invert(1); margin-bottom: 1.25rem; }
+.footer-brand p { font-size: 0.875rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 220px; }
+.footer-col h5 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+.footer-col a { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--surface); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="09-case-studies.html">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">Join as Consultant</a>
+      <a href="07-contact.html">Contact</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call →</a>
+  </div>
+</nav>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-left">
+      <div class="section-eyebrow">Automotive Industry</div>
+      <h1>Automotive EHS — Compliance for the Shop Floor to the Service Bay</h1>
+      <p>Automotive operations span a diverse range of EHS hazards — from isocyanates in paint booths and solvent exposures in body shops, to ergonomic injuries in assembly lines and hazardous waste compliance for used motor oil and shop chemicals. EHSCN's automotive consultants combine industrial hygiene expertise with operational safety knowledge specific to the automotive sector.</p>
+      <div class="page-hero-actions">
+        <a href="07-contact.html" class="btn btn-primary">Find a Automotive Expert →</a>
+        <a href="09-case-studies.html" class="btn btn-outline">See Case Studies</a>
+      </div>
+    </div>
+    <div class="page-hero-sidebar">
+      <h4>Common services</h4>
+      <ul class="sidebar-list">
+        <li>Body shop safety assessments</li>
+        <li>Spray booth compliance review</li>
+        <li>Isocyanate exposure monitoring</li>
+        <li>Air quality permit compliance</li>
+        <li>Hazardous waste management programs</li>
+        <li>Ergonomics in assembly operations</li>
+        <li>OSHA 1910 compliance audits</li>
+        <li>Dealership multi-site safety programs</li>
+      </ul>
+      <a href="07-contact.html" class="sidebar-cta-btn">Request a Consultant →</a>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="content-section">
+  <div class="content-section-inner">
+    <div class="content-section-header">
+      <div class="section-eyebrow">Automotive EHS</div>
+      <h2 class="section-title">The key EHS disciplines in automotive operations</h2>
+      <p class="section-sub">Automotive EHS sits at the intersection of occupational safety, industrial hygiene, and environmental compliance. Spray booths, chemical handling, ergonomics, and hazardous waste each require distinct expertise that our automotive specialists provide.</p>
+    </div>
+    <div class="cards-grid-3">
+      <div class="info-card"><div class="info-card-icon">🎨</div><h4>Spray Booth Safety</h4><p>NFPA 33 and OSHA spray finishing standards compliance, booth ventilation assessments, fire protection verification, and painter respiratory protection programs.</p></div>
+      <div class="info-card"><div class="info-card-icon">🧪</div><h4>Isocyanate Safety</h4><p>Exposure monitoring for MDI, HDI, and other isocyanates in spray painting operations — including air sampling, biological monitoring, and medical surveillance programs.</p></div>
+      <div class="info-card"><div class="info-card-icon">♻️</div><h4>Hazardous Waste</h4><p>Used oil, solvents, antifreeze, and batteries — hazardous waste generator compliance under RCRA for automotive service operations of all sizes.</p></div>
+      <div class="info-card"><div class="info-card-icon">💪</div><h4>Ergonomics</h4><p>Assembly line ergonomic assessments, service technician job hazard analysis, and injury prevention programs for repetitive motion and awkward posture exposures.</p></div>
+      <div class="info-card"><div class="info-card-icon">🌬️</div><h4>Air Quality Compliance</h4><p>EPA and state air quality permit compliance for automotive spray finishing, body filler, and related coating operations with VOC emission requirements.</p></div>
+      <div class="info-card"><div class="info-card-icon">🔧</div><h4>Shop Safety Programs</h4><p>Comprehensive general industry safety programs for vehicle service operations: chemical safety, equipment guarding, fire prevention, and emergency response.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="dark-section">
+  <div class="dark-section-inner">
+    <div class="section-eyebrow" style="color: var(--emerald-light);">Industry Context</div>
+    <h2 class="section-title">Why Automotive EHS demands specialized expertise</h2>
+    <div class="dark-stats-grid">
+      <div class="dark-stat"><div class="dark-stat-num">3rd</div><div class="dark-stat-label">Most common occupational illness cause in automotive: solvent and chemical exposure</div></div>
+      <div class="dark-stat"><div class="dark-stat-num">10k+</div><div class="dark-stat-label">Automotive repair facilities face hazardous waste compliance requirements nationwide</div></div>
+      <div class="dark-stat"><div class="dark-stat-num">40%</div><div class="dark-stat-label">Of auto body workers exceed TLV for isocyanate exposure without proper controls</div></div>
+      <div class="dark-stat"><div class="dark-stat-num">97%</div><div class="dark-stat-label">EHSCN client satisfaction rate across automotive engagements</div></div>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="cta-section">
+  <div class="cta-section-inner">
+    <div class="section-eyebrow">Automotive Safety</div>
+    <h2 class="section-title">Find an automotive EHS consultant who knows your operations</h2>
+    <p class="section-sub">Body shops, dealerships, OEM assembly plants, and Tier 1 suppliers all operate in EHSCN's network. Our automotive consultants bring direct experience with the regulatory frameworks and hazard profiles unique to this sector.</p>
+    <div class="cta-actions">
+      <a href="07-contact.html" class="btn btn-primary">Request a Automotive EHS Expert →</a>
+      <a href="04-industries.html" class="btn btn-outline">All Industries</a>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo Color.png" alt="EHSCN">
+        <p>The EHS Consulting Network — connecting organizations with vetted safety professionals nationwide.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training Programs</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+        <a href="22-industry-ehs-compliance.html">Compliance</a>
+      </div>
+      <div class="footer-col">
+        <h5>Industries</h5>
+        <a href="12-industry-construction.html">Construction</a>
+        <a href="16-industry-manufacturing.html">Manufacturing</a>
+        <a href="17-industry-logistics.html">Logistics</a>
+        <a href="18-industry-energy.html">Energy</a>
+        <a href="04-industries.html">All Industries</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="05-about.html">About EHSCN</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="10-referral-program.html">Referral Program</a>
+        <a href="08-become-consultant.html">Become a Consultant</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="06-faq.html">FAQ</a>
+        <a href="03-how-it-works.html">How It Works</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EHSCN. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

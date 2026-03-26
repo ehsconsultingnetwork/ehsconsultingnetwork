@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message Received — EHS Consulting Network | Bold Industrial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A; --dark: #141414; --dark-card: #1C1C1C;
+    --safety-orange: #FF6B00; --safety-yellow: #FFD600;
+    --white: #FFFFFF; --off-white: #F5F5F0; --border: rgba(255,255,255,0.08);
+    --font-display: 'Work Sans', sans-serif; --font-body: 'IBM Plex Sans', sans-serif;
+    --max-width: 1240px; --radius: 4px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--white); background: var(--black); -webkit-font-smoothing: antialiased; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+
+  .nav { background: var(--black); border-bottom: 2px solid var(--safety-orange); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+  .nav-logo img { height: 38px; }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--safety-orange); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.4rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; transition: all 0.2s; border-radius: var(--radius); }
+  .nav-cta-ghost { border: 1.5px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-ghost:hover { border-color: var(--safety-orange); color: var(--safety-orange); }
+  .nav-cta-primary { background: var(--safety-orange); color: var(--black); }
+  .nav-cta-primary:hover { background: #FF8C00; }
+  .hazard-stripe { height: 6px; background: repeating-linear-gradient(45deg, var(--safety-yellow) 0px, var(--safety-yellow) 10px, var(--black) 10px, var(--black) 20px); }
+
+  /* CONFIRMATION MAIN */
+  .confirm-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 6rem 2rem; background: var(--dark); position: relative; overflow: hidden; }
+  .confirm-main::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,107,0,0.025) 0px, rgba(255,107,0,0.025) 1px, transparent 1px, transparent 80px); pointer-events: none; }
+  .confirm-card { position: relative; z-index: 2; background: var(--dark-card); border: 1px solid var(--border); border-top: 4px solid var(--safety-orange); border-radius: var(--radius); padding: 3.5rem; max-width: 600px; width: 100%; text-align: center; }
+  .confirm-icon { width: 80px; height: 80px; background: var(--safety-orange); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 2.5rem; }
+  .confirm-eyebrow { font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--safety-orange); margin-bottom: 0.75rem; }
+  .confirm-card h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; color: var(--white); text-transform: uppercase; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 1rem; }
+  .confirm-card p { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 2rem; }
+  .confirm-steps { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; text-align: left; }
+  .confirm-step { display: flex; gap: 1rem; align-items: flex-start; }
+  .step-num { width: 28px; height: 28px; background: rgba(255,107,0,0.15); border: 1px solid rgba(255,107,0,0.3); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 0.7rem; font-weight: 800; color: var(--safety-orange); flex-shrink: 0; margin-top: 1px; }
+  .step-text { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .step-text strong { color: rgba(255,255,255,0.85); font-weight: 600; }
+  .confirm-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-orange { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.875rem; font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; border-radius: var(--radius); background: var(--safety-orange); color: var(--black); transition: all 0.2s; }
+  .btn-orange:hover { background: #FF8C00; }
+  .btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.875rem; font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; border-radius: var(--radius); background: transparent; color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.15); transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--safety-orange); color: var(--safety-orange); }
+
+  /* SUGGESTED NEXT */
+  .next-steps { padding: 5rem 2rem; background: var(--black); }
+  .next-steps-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-eyebrow { font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--safety-orange); margin-bottom: 0.6rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; color: var(--white); text-transform: uppercase; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 2.5rem; }
+  .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .next-card { background: var(--dark-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.6rem; transition: border-color 0.2s; }
+  .next-card:hover { border-color: var(--safety-orange); }
+  .next-card-icon { font-size: 1.75rem; }
+  .next-card h3 { font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; text-transform: uppercase; color: var(--white); letter-spacing: -0.01em; }
+  .next-card p { font-size: 0.83rem; color: rgba(255,255,255,0.45); line-height: 1.6; flex: 1; }
+  .next-card-link { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--safety-orange); display: flex; align-items: center; gap: 0.35rem; margin-top: auto; }
+
+  .footer { background: var(--dark); border-top: 2px solid var(--safety-orange); padding: 4rem 2rem 2rem; }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-display); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--safety-orange); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--safety-orange); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 768px) { .nav-links { display: none; } .next-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } .confirm-card { padding: 2.5rem 1.5rem; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="../assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="23-events.html">Resources</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <a href="#" class="nav-cta nav-cta-ghost">Log In</a>
+      <a href="07-contact.html" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+<div class="hazard-stripe"></div>
+
+<main class="confirm-main">
+  <div class="confirm-card">
+    <div class="confirm-icon">&#9989;</div>
+    <div class="confirm-eyebrow">Message Received</div>
+    <h1>We&rsquo;ve Got<br>Your Request</h1>
+    <p>Your message has been received and routed to our team. Here&rsquo;s what happens next:</p>
+    <div class="confirm-steps">
+      <div class="confirm-step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Review (within 2 hours):</strong> Our team will review your project brief and match requirements during business hours.</div>
+      </div>
+      <div class="confirm-step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Discovery call (within 24 hours):</strong> A member of our team will reach out to confirm scope and clarify any questions before building your consultant shortlist.</div>
+      </div>
+      <div class="confirm-step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Consultant match (within 48 hours):</strong> You&rsquo;ll receive a curated shortlist of pre-vetted consultants matched to your project, industry, and requirements.</div>
+      </div>
+    </div>
+    <div class="confirm-actions">
+      <a href="03-how-it-works.html" class="btn-orange">How It Works &rarr;</a>
+      <a href="01-home.html" class="btn-outline">Return Home</a>
+    </div>
+  </div>
+</main>
+
+<section class="next-steps">
+  <div class="next-steps-inner">
+    <div class="section-eyebrow">While You Wait</div>
+    <div class="section-title">Explore EHSCN</div>
+    <div class="next-grid">
+      <a href="09-case-studies.html" class="next-card">
+        <div class="next-card-icon">&#128196;</div>
+        <h3>Case Studies</h3>
+        <p>See how organizations like yours have used EHSCN to close compliance gaps, reduce incidents, and build stronger safety programs.</p>
+        <span class="next-card-link">Read Case Studies &rarr;</span>
+      </a>
+      <a href="24-podcast.html" class="next-card">
+        <div class="next-card-icon">&#127897;</div>
+        <h3>The Safety Network Podcast</h3>
+        <p>58+ episodes with EHS leaders, safety professionals, and industry experts. New episodes every two weeks.</p>
+        <span class="next-card-link">Listen Now &rarr;</span>
+      </a>
+      <a href="23-events.html" class="next-card">
+        <div class="next-card-icon">&#128197;</div>
+        <h3>Upcoming Events</h3>
+        <p>Live webinars, workshops, and conferences on EHS topics. Most are free to attend.</p>
+        <span class="next-card-link">View Events &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/EHS Logo White.png" alt="EHSCN" style="height:36px;">
+        <p>The platform connecting organizations with vetted, on-demand EHS consultants nationwide.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="02-services.html">Services</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="04-industries.html">Industries</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="24-podcast.html">Podcast</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="41-whitepaper.html">Whitepaper</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="05-about.html">About</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="07-contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms</a>
+        <a href="43-privacy-policy.html">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

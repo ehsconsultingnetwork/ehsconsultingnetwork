@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ep 2: AI Is Coming for EHS. Here's What That Actually Means. — The Safety Network Podcast | EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg:#FAFAF9;--bg-alt:#F3F2EE;--surface:#FFFFFF;
+  --charcoal:#1A1A1A;--emerald:#059669;--emerald-light:#10B981;
+  --gold:#B8860B;--gold-light:#D4A017;
+  --text:#1A1A1A;--text-secondary:#6B7280;--border:#E5E5E3;
+  --font-serif:'EB Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-label:'Montserrat',-apple-system,sans-serif;
+  --max-width:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px}
+.nav-logo img{height:36px;display:block}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.875rem;font-weight:500;font-family:var(--font-label);letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--emerald)}
+.nav-cta{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:6px;font-size:.875rem;font-weight:600;font-family:var(--font-label);text-decoration:none;background:var(--gold);color:var(--surface);letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;border-radius:6px;font-family:var(--font-label);font-size:.875rem;font-weight:600;text-decoration:none;transition:all .2s;letter-spacing:.02em;border:none;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--surface)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:var(--charcoal);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--charcoal)}
+.section-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--emerald);margin-bottom:1rem}
+.section-title{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;color:var(--charcoal);margin-bottom:.75rem;line-height:1.2}
+/* HERO */
+.hero{padding:120px 2rem 60px;background:var(--charcoal)}
+.hero-inner{max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:5rem;align-items:center}
+.ep-breadcrumb{font-family:var(--font-label);font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:1.5rem}
+.ep-breadcrumb a{color:var(--emerald-light);text-decoration:none}
+.ep-num-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--emerald-light);margin-bottom:.75rem}
+.hero h1{font-family:var(--font-serif);font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:600;color:var(--surface);line-height:1.2;margin-bottom:1rem}
+.ep-desc{font-size:1rem;color:rgba(255,255,255,.65);line-height:1.75;margin-bottom:1.5rem}
+.ep-meta-row{display:flex;gap:1.5rem;margin-bottom:2rem}
+.ep-meta-item{font-family:var(--font-label);font-size:.78rem;color:rgba(255,255,255,.5)}
+.podcast-platforms{display:flex;gap:.75rem;flex-wrap:wrap}
+.platform-badge{font-family:var(--font-label);font-size:.72rem;font-weight:600;padding:.4rem .9rem;border:1px solid rgba(255,255,255,.15);border-radius:4px;color:rgba(255,255,255,.65);text-decoration:none;letter-spacing:.04em;transition:all .2s}
+.platform-badge:hover{border-color:rgba(255,255,255,.4);color:var(--surface)}
+.ep-artwork{background:var(--bg-alt);border-radius:4px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.06)}
+.ep-artwork span{font-family:var(--font-serif);font-size:1rem;color:var(--text-secondary);text-align:center;padding:2rem}
+/* PLAYER */
+.player-section{background:var(--charcoal);padding:0 2rem 4rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.player-inner{max-width:var(--max-width);margin:0 auto}
+.audio-player{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:1.5rem 2rem}
+.player-controls{display:flex;align-items:center;gap:1.25rem}
+.play-btn{width:48px;height:48px;background:var(--emerald);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--surface);font-size:1.1rem;cursor:pointer;border:none;flex-shrink:0}
+.progress-track{flex:1;height:4px;background:rgba(255,255,255,.12);border-radius:2px;cursor:pointer}
+.progress-fill{height:100%;width:0%;background:var(--emerald);border-radius:2px}
+.time-display{font-family:var(--font-label);font-size:.75rem;color:rgba(255,255,255,.5);white-space:nowrap}
+.player-title{font-family:var(--font-label);font-size:.82rem;color:rgba(255,255,255,.6);margin-top:.75rem}
+/* LAYOUT */
+.ep-layout{display:grid;grid-template-columns:1fr 300px;gap:4rem;max-width:var(--max-width);margin:0 auto;padding:5rem 2rem}
+/* CONTENT */
+.ep-content h2{font-family:var(--font-serif);font-size:1.7rem;font-weight:600;color:var(--charcoal);margin-bottom:1rem;margin-top:3rem;line-height:1.25}
+.ep-content h2:first-child{margin-top:0}
+.ep-content h3{font-family:var(--font-label);font-size:.9rem;font-weight:600;color:var(--charcoal);margin:2rem 0 .75rem}
+.ep-content p{font-size:.975rem;color:var(--text-secondary);line-height:1.85;margin-bottom:1.25rem}
+.ep-content ul{padding-left:1.5rem;margin-bottom:1.5rem}
+.ep-content li{font-size:.975rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem}
+.takeaways{background:var(--bg-alt);border:1px solid var(--border);border-radius:4px;padding:2rem;margin:2rem 0}
+.takeaways-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--emerald);margin-bottom:1.25rem}
+.takeaways li{font-size:.9rem;color:var(--text-secondary);line-height:1.7;margin-bottom:.5rem}
+.transcript-preview{margin-top:2.5rem}
+.transcript-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);margin-bottom:1.25rem}
+.transcript-excerpt{font-size:.9rem;color:var(--text-secondary);line-height:1.85;border-left:3px solid var(--border);padding-left:1.5rem}
+.transcript-expand{font-family:var(--font-label);font-size:.8rem;font-weight:600;color:var(--emerald);text-decoration:none;margin-top:1rem;display:inline-block}
+/* SIDEBAR */
+.ep-sidebar{}
+.ep-sidebar-sticky{position:sticky;top:92px;display:flex;flex-direction:column;gap:1.5rem}
+.guest-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1.75rem}
+.guest-card-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);margin-bottom:1.25rem}
+.guest-info{display:flex;gap:1rem;align-items:flex-start;margin-bottom:.75rem}
+.guest-avatar{width:48px;height:48px;border-radius:50%;background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:1rem;color:var(--text-secondary);flex-shrink:0}
+.guest-name{font-family:var(--font-label);font-size:.875rem;font-weight:600;color:var(--charcoal);margin-bottom:.2rem}
+.guest-title{font-size:.8rem;color:var(--text-secondary);line-height:1.5}
+.subscribe-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:4px;padding:1.75rem}
+.subscribe-card h4{font-family:var(--font-serif);font-size:1.15rem;color:var(--charcoal);margin-bottom:.5rem}
+.subscribe-card p{font-size:.82rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1.25rem}
+.platform-links{display:flex;flex-direction:column;gap:.5rem}
+.platform-link{font-family:var(--font-label);font-size:.78rem;font-weight:600;color:var(--emerald);text-decoration:none;padding:.4rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+.platform-link:last-child{border-bottom:none}
+/* MORE EPISODES */
+.more-episodes{padding:5rem 2rem;background:var(--bg-alt)}
+.more-inner{max-width:var(--max-width);margin:0 auto}
+.episodes-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.5rem}
+.ep-row{background:var(--surface);padding:1.5rem 2rem;display:grid;grid-template-columns:50px 1fr auto;gap:1.25rem;align-items:center;transition:background .15s}
+.ep-row:hover{background:var(--bg-alt)}
+.ep-row-num{font-family:var(--font-serif);font-size:1.75rem;color:var(--border);font-weight:600}
+.ep-row-title{font-family:var(--font-serif);font-size:1.05rem;color:var(--charcoal);margin-bottom:.25rem}
+.ep-row-meta{font-family:var(--font-label);font-size:.72rem;color:var(--text-secondary)}
+.ep-row-link{font-family:var(--font-label);font-size:.78rem;font-weight:600;color:var(--emerald);text-decoration:none;white-space:nowrap}
+/* CTA */
+.pod-cta{padding:5rem 2rem;background:var(--surface);text-align:center}
+.pod-cta-inner{max-width:560px;margin:0 auto}
+.pod-cta h2{font-family:var(--font-serif);font-size:2.2rem;color:var(--charcoal);margin-bottom:1rem}
+.pod-cta p{color:var(--text-secondary);line-height:1.7;margin-bottom:2rem}
+footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand img{height:32px;margin-bottom:1rem}
+.footer-brand p{font-size:.875rem;line-height:1.65;max-width:280px}
+.footer-col h4{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:1.25rem}
+.footer-col a{display:block;font-size:.875rem;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:.6rem;transition:color .2s}
+.footer-col a:hover{color:var(--surface)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="05-about.html">About</a>
+      <a href="23-events.html">Events</a>
+      <a href="24-podcast.html" class="active">Podcast</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="ep-breadcrumb"><a href="24-podcast.html">The Safety Network Podcast</a> &nbsp;/&nbsp; Episode 2</div>
+      <div class="ep-num-label">Episode 2</div>
+      <h1>AI Is Coming for EHS. Here's What That Actually Means.</h1>
+      <p class="ep-desc">Separating hype from reality in AI-driven safety technology. What's genuinely useful now, what's coming, and what safety professionals should be learning.</p>
+      <div class="ep-meta-row">
+        <span class="ep-meta-item">&#128337; 43 min</span>
+        <span class="ep-meta-item">&#128197; November 20, 2025</span>
+      </div>
+      <div class="podcast-platforms">
+        <a href="#" class="platform-badge">Apple Podcasts</a>
+        <a href="#" class="platform-badge">Spotify</a>
+        <a href="#" class="platform-badge">Google Podcasts</a>
+        <a href="#" class="platform-badge">RSS</a>
+      </div>
+    </div>
+    <div class="ep-artwork">
+      <span>Episode 2<br>Cover Art</span>
+    </div>
+  </div>
+</section>
+
+<div class="player-section">
+  <div class="player-inner">
+    <div class="audio-player">
+      <div class="player-controls">
+        <button class="play-btn">&#9654;</button>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <span class="time-display">0:00 / 43 min</span>
+      </div>
+      <div class="player-title">Ep 2: AI Is Coming for EHS. Here's What That Actually Means.</div>
+    </div>
+  </div>
+</div>
+
+<div class="ep-layout">
+  <div class="ep-content">
+    <h2>About This Episode</h2>
+    <p>AI in EHS is simultaneously overhyped and underappreciated. There are legitimate applications — computer vision for hazard detection, predictive modeling for incident risk, NLP for compliance document analysis — and there are a lot of vendor claims that don't hold up under scrutiny.</p>
+    <p>Dr. Rachel Kim researches how AI tools are actually being used in occupational safety, and she brings a researcher's eye to separating signal from noise.</p>
+    <h2>Key Discussion Points</h2>
+    <ul>
+      <li>The AI applications in EHS that are actually working in production today</li>
+      <li>Computer vision: what it can and can't detect, and what false positive rates look like in practice</li>
+      <li>Predictive risk modeling: the data requirements that most companies don't have</li>
+      <li>How AI changes the role of the safety professional — and what it doesn't replace</li>
+      <li>The vendors making real claims vs. the ones selling buzzwords</li>
+      <li>What safety professionals should be learning to stay relevant as AI adoption grows</li>
+    </ul>
+    <div class="takeaways">
+      <div class="takeaways-label">Key Takeaways</div>
+      <ul>
+        <li>Computer vision for PPE compliance and hazard detection is the most mature AI application in EHS</li><li>Predictive risk models require 3-5 years of high-quality incident data to produce reliable outputs</li><li>AI tools augment the safety professional's judgment — they don't replace domain expertise</li><li>The most important AI skill for EHS professionals is knowing how to evaluate vendor claims critically</li>
+      </ul>
+    </div>
+    <div class="transcript-preview">
+      <div class="transcript-label">Transcript Excerpt</div>
+      <div class="transcript-excerpt">
+        <p>"The thing that frustrates me about AI coverage in safety media is that it's almost always either doom or hype. The reality is more interesting and more nuanced. There are real tools doing real things — but they require real data, real expertise to implement, and real humans to interpret."</p>
+      </div>
+      <a href="#" class="transcript-expand">Read Full Transcript &darr;</a>
+    </div>
+  </div>
+  <aside class="ep-sidebar">
+    <div class="ep-sidebar-sticky">
+      <div class="guest-card">
+        <div class="guest-card-label">Guest</div>
+        <div class="guest-info">
+          <div class="guest-avatar">RK</div>
+          <div>
+            <div class="guest-name">Dr. Rachel Kim</div>
+            <div class="guest-title">Safety Technology Researcher, Stanford Human-Computer Interaction Lab</div>
+          </div>
+        </div>
+      </div>
+      <div class="subscribe-card">
+        <h4>Subscribe to the podcast</h4>
+        <p>New episodes every other week. Never miss one.</p>
+        <div class="platform-links">
+          <a href="#" class="platform-link">Apple Podcasts <span>&rarr;</span></a>
+          <a href="#" class="platform-link">Spotify <span>&rarr;</span></a>
+          <a href="#" class="platform-link">Google Podcasts <span>&rarr;</span></a>
+          <a href="#" class="platform-link">RSS Feed <span>&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="more-episodes">
+  <div class="more-inner">
+    <div class="section-label">More Episodes</div>
+    <div class="section-title">Keep listening</div>
+    <div class="episodes-list">
+      <div class="ep-row"><div class="ep-row-num">10</div><div><div class="ep-row-title">Construction, Mental Health, and the Hidden Crisis in EHS</div><div class="ep-row-meta">51 min &nbsp;·&nbsp; March 2026</div></div><a href="58-podcast-ep10-construction-mental-health.html" class="ep-row-link">Listen</a></div>
+      <div class="ep-row"><div class="ep-row-num">9</div><div><div class="ep-row-title">From Employee to Consultant: Making the Leap</div><div class="ep-row-meta">44 min &nbsp;·&nbsp; March 2026</div></div><a href="57-podcast-ep9-consulting-tips.html" class="ep-row-link">Listen</a></div>
+      <div class="ep-row"><div class="ep-row-num">8</div><div><div class="ep-row-title">Nonprofits, Tight Budgets, and Safety That Saves Lives</div><div class="ep-row-meta">39 min &nbsp;·&nbsp; February 2026</div></div><a href="56-podcast-ep8-nonprofit-safety.html" class="ep-row-link">Listen</a></div>
+      <div class="ep-row"><div class="ep-row-num">7</div><div><div class="ep-row-title">The Future of EHS: AI, Automation, and the Human Element</div><div class="ep-row-meta">47 min &nbsp;·&nbsp; February 2026</div></div><a href="55-podcast-ep7-future-of-safety.html" class="ep-row-link">Listen</a></div>
+      <div class="ep-row"><div class="ep-row-num">6</div><div><div class="ep-row-title">Stop Blaming Workers: A New Framework for Incident Investigation</div><div class="ep-row-meta">42 min &nbsp;·&nbsp; January 2026</div></div><a href="54-podcast-ep6-worker-blame.html" class="ep-row-link">Listen</a></div>
+      <div class="ep-row"><div class="ep-row-num">5</div><div><div class="ep-row-title">Growing Your EHS Career Without Leaving the Field</div><div class="ep-row-meta">38 min &nbsp;·&nbsp; January 2026</div></div><a href="53-podcast-ep5-career-growth.html" class="ep-row-link">Listen</a></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem"><a href="24-podcast.html" class="btn btn-outline">View All Episodes</a></div>
+  </div>
+</section>
+
+<section class="pod-cta">
+  <div class="pod-cta-inner">
+    <div class="section-label">On EHSCN</div>
+    <h2>Connect with an EHS expert</h2>
+    <p>Ready to put this episode's insights into practice? EHSCN matches you with pre-vetted EHS consultants in 48 hours.</p>
+    <a href="07-contact.html" class="btn btn-gold">Book a Consultation &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo White.png" alt="EHSCN">
+        <p>The professional network connecting organizations with expert EHS consultants — nationwide, on demand.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="05-about.html">About</a>
+        <a href="38-careers.html">Careers</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="23-events.html">Events</a>
+        <a href="24-podcast.html">Podcast</a>
+        <a href="09-case-studies.html">Case Studies</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="42-terms-of-service.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Terms</a>
+        <a href="43-privacy-policy.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

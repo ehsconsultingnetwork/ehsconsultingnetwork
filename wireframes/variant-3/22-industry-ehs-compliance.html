@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHS Compliance Services — EHSCN | OSHA, EPA & Regulatory Compliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg: #FAFAF9; --bg-alt: #F3F2EE; --surface: #FFFFFF;
+  --charcoal: #1A1A1A; --emerald: #059669; --emerald-light: #10B981; --emerald-dark: #047857;
+  --gold: #B8860B; --gold-light: #D4A017;
+  --text: #1A1A1A; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+  --border: #E5E5E3; --max-width: 1200px;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-label: 'Montserrat', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo img { height: 36px; width: auto; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+.nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.375rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-size: 0.875rem; font-weight: 600; font-family: var(--font-label); text-decoration: none; transition: background 0.2s; letter-spacing: 0.02em; }
+.nav-cta:hover { background: var(--gold-light); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 6px; font-size: 0.925rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+.btn-primary { background: var(--gold); color: var(--surface); }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-outline { background: transparent; color: var(--charcoal); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+.section-eyebrow { font-family: var(--font-label); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--emerald); margin-bottom: 1rem; }
+.section-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; color: var(--charcoal); line-height: 1.2; margin-bottom: 1rem; }
+.section-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.75; max-width: 560px; }
+.page-hero { padding-top: 68px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.page-hero-inner { max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; display: grid; grid-template-columns: 1fr 340px; gap: 5rem; align-items: start; }
+.page-hero h1 { font-family: var(--font-serif); font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 500; color: var(--charcoal); line-height: 1.12; margin-bottom: 1.25rem; }
+.page-hero-left > p { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem; }
+.page-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.page-hero-sidebar { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; position: sticky; top: 88px; }
+.page-hero-sidebar h4 { font-family: var(--font-serif); font-size: 1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 1.25rem; }
+.sidebar-list { list-style: none; }
+.sidebar-list li { font-size: 0.875rem; color: var(--text-secondary); padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.6rem; align-items: flex-start; }
+.sidebar-list li:last-child { border-bottom: none; }
+.sidebar-list li::before { content: '✓'; color: var(--emerald); font-weight: 600; font-size: 0.8rem; flex-shrink: 0; }
+.sidebar-cta-btn { display: block; margin-top: 1.5rem; width: 100%; padding: 0.875rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-family: var(--font-label); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; text-align: center; transition: background 0.2s; }
+.sidebar-cta-btn:hover { background: var(--gold-light); }
+.content-section { padding: 8rem 2rem; background: var(--bg); }
+.content-section-inner { max-width: var(--max-width); margin: 0 auto; }
+.content-section-header { max-width: 700px; margin-bottom: 4rem; }
+.cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; }
+.info-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.info-card h4 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.6rem; }
+.info-card p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; }
+.alt-bg { background: var(--surface); }
+.dark-section { background: var(--charcoal); padding: 6rem 2rem; }
+.dark-section-inner { max-width: var(--max-width); margin: 0 auto; }
+.dark-section .section-title { color: var(--surface); }
+.dark-section .section-sub { color: rgba(255,255,255,0.55); }
+.dark-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3rem; }
+.dark-stat { padding: 2rem; border-right: 1px solid rgba(255,255,255,0.08); text-align: center; }
+.dark-stat:last-child { border-right: none; }
+.dark-stat-num { font-family: var(--font-serif); font-size: 3.5rem; font-weight: 400; color: var(--surface); line-height: 1; margin-bottom: 0.5rem; }
+.dark-stat-num span { color: var(--emerald-light); }
+.dark-stat-label { font-size: 0.825rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+.cta-section { padding: 8rem 2rem; background: var(--bg-alt); border-top: 1px solid var(--border); }
+.cta-section-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.cta-section .section-title { margin-bottom: 1.25rem; }
+.cta-section .section-sub { margin: 0 auto 2.5rem; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.footer { background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 5rem 2rem 2.5rem; }
+.footer-inner { max-width: var(--max-width); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 280px repeat(4, 1fr); gap: 3rem; margin-bottom: 4rem; }
+.footer-brand img { height: 32px; width: auto; filter: brightness(0) invert(1); margin-bottom: 1.25rem; }
+.footer-brand p { font-size: 0.875rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 220px; }
+.footer-col h5 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+.footer-col a { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--surface); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="09-case-studies.html">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">Join as Consultant</a>
+      <a href="07-contact.html">Contact</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call →</a>
+  </div>
+</nav>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-left">
+      <div class="section-eyebrow">EHS Compliance Services</div>
+      <h1>Regulatory Compliance That Protects Your Organization and Your People</h1>
+      <p>OSHA, EPA, DOT, state agencies, and international standards — the regulatory landscape for EHS is complex, constantly changing, and unforgiving of mistakes. EHSCN's compliance consultants help organizations identify gaps, prepare for inspections, respond to violations, and build sustainable compliance programs that don't fall apart when someone leaves the company.</p>
+      <div class="page-hero-actions">
+        <a href="07-contact.html" class="btn btn-primary">Request a Compliance Consultant →</a>
+        <a href="02-services.html" class="btn btn-outline">Browse All Services</a>
+      </div>
+    </div>
+    <div class="page-hero-sidebar">
+      <h4>Compliance services</h4>
+      <ul class="sidebar-list">
+        <li>OSHA compliance gap assessments</li>
+        <li>OSHA inspection preparation</li>
+        <li>OSHA inspection escort &amp; support</li>
+        <li>Citation response &amp; informal conference support</li>
+        <li>EPA permit compliance management</li>
+        <li>DOT / FMCSA compliance programs</li>
+        <li>State regulatory compliance programs</li>
+        <li>ISO 45001 / ISO 14001 implementation</li>
+        <li>OSHA recordkeeping (300 log) review</li>
+      </ul>
+      <a href="07-contact.html" class="sidebar-cta-btn">Request a Consultant →</a>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="content-section">
+  <div class="content-section-inner">
+    <div class="content-section-header">
+      <div class="section-eyebrow">Regulatory Landscape</div>
+      <h2 class="section-title">The regulatory frameworks we navigate for you</h2>
+      <p class="section-sub">EHS compliance spans multiple federal agencies, state programs, and international standards. Most organizations have exposure across several of these frameworks simultaneously — and the requirements don't always align.</p>
+    </div>
+    <div class="cards-grid-3">
+      <div class="info-card"><div class="info-card-icon">⚖️</div><h4>OSHA Compliance</h4><p>General Industry (29 CFR 1910), Construction (29 CFR 1926), Maritime (29 CFR 1915-18), and Agriculture (29 CFR 1928) standards compliance programs, inspections, and violation response.</p></div>
+      <div class="info-card"><div class="info-card-icon">🌿</div><h4>EPA Programs</h4><p>Clean Air Act (Title V, CAM), Clean Water Act (NPDES, SPCC), RCRA hazardous waste management, CERCLA liability, and TRI/Form R reporting compliance support.</p></div>
+      <div class="info-card"><div class="info-card-icon">🚛</div><h4>DOT / FMCSA</h4><p>Federal Motor Carrier Safety Regulations (FMCSRs), Hazardous Materials Regulations (HMR), pipeline safety, and aviation safety regulatory compliance programs.</p></div>
+      <div class="info-card"><div class="info-card-icon">🏛️</div><h4>State Plan Programs</h4><p>28 states operate their own OSHA-approved programs with standards that may be stricter than federal OSHA. We support compliance with state-specific requirements in all 50 states.</p></div>
+      <div class="info-card"><div class="info-card-icon">🌍</div><h4>ISO 45001 / 14001</h4><p>International management system standards for occupational health and safety (ISO 45001) and environmental management (ISO 14001). Implementation, internal audit, and certification readiness.</p></div>
+      <div class="info-card"><div class="info-card-icon">📝</div><h4>OSHA Recordkeeping</h4><p>300 log audit and correction, 300A certification, first report of injury process, and OSHA electronic injury and illness data submission (ITA) compliance.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="content-section" style="background: var(--surface);">
+  <div class="content-section-inner">
+    <div class="content-section-header">
+      <div class="section-eyebrow">When to Call</div>
+      <h2 class="section-title">Situations that demand immediate compliance support</h2>
+      <p class="section-sub">Some compliance situations are planned. Others require rapid response. EHSCN has consultants available for both.</p>
+    </div>
+    <div class="cards-grid-2">
+      <div class="info-card"><div class="info-card-icon">🚨</div><h4>OSHA Inspection Notice</h4><p>When OSHA arrives — planned or unannounced — you need an experienced consultant who knows the inspection process, can advise you on your rights, and helps you present your program professionally.</p></div>
+      <div class="info-card"><div class="info-card-icon">⚠️</div><h4>Citation Response</h4><p>After receiving citations, you have 15 working days to contest. Experienced compliance consultants can evaluate citation merits, develop abatement plans, and support informal conference negotiations.</p></div>
+      <div class="info-card"><div class="info-card-icon">📅</div><h4>Pre-Inspection Preparation</h4><p>Planned inspections give you time to remediate. Rapid gap assessments, corrective action prioritization, and documentation preparation before the inspector arrives.</p></div>
+      <div class="info-card"><div class="info-card-icon">🔄</div><h4>Ongoing Compliance Management</h4><p>Regulatory calendars, compliance monitoring, permit reporting, recordkeeping management, and annual compliance audits to stay ahead of changes before they create violations.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="dark-section">
+  <div class="dark-section-inner">
+    <div class="section-eyebrow" style="color: var(--emerald-light);">The Cost of Non-Compliance</div>
+    <h2 class="section-title">EHS violations are expensive — in every sense</h2>
+    <div class="dark-stats-grid">
+      <div class="dark-stat"><div class="dark-stat-num">$16k<span>+</span></div><div class="dark-stat-label">Maximum penalty per OSHA serious violation (2025)</div></div>
+      <div class="dark-stat"><div class="dark-stat-num">$161k<span>+</span></div><div class="dark-stat-label">Maximum penalty per OSHA willful or repeated violation</div></div>
+      <div class="dark-stat"><div class="dark-stat-num">3–5<span>x</span></div><div class="dark-stat-label">Cost multiplier — litigation and indirect costs vs. direct penalty</div></div>
+      <div class="dark-stat"><div class="dark-stat-num">48<span>hr</span></div><div class="dark-stat-label">EHSCN average time to place a compliance specialist</div></div>
+    </div>
+  </div>
+</section>
+<hr class="section-rule">
+<section class="cta-section">
+  <div class="cta-section-inner">
+    <div class="section-eyebrow">Compliance Support</div>
+    <h2 class="section-title">Get ahead of compliance before regulators find you</h2>
+    <p class="section-sub">Whether you need pre-inspection preparation, citation response support, or a comprehensive compliance program — EHSCN matches you with the right regulatory specialist within 48 hours.</p>
+    <div class="cta-actions">
+      <a href="07-contact.html" class="btn btn-primary">Request a Compliance Consultant →</a>
+      <a href="06-faq.html" class="btn btn-outline">Read FAQs</a>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo Color.png" alt="EHSCN">
+        <p>The EHS Consulting Network — connecting organizations with vetted safety professionals nationwide.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training Programs</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+        <a href="22-industry-ehs-compliance.html">Compliance</a>
+      </div>
+      <div class="footer-col">
+        <h5>Industries</h5>
+        <a href="12-industry-construction.html">Construction</a>
+        <a href="16-industry-manufacturing.html">Manufacturing</a>
+        <a href="17-industry-logistics.html">Logistics</a>
+        <a href="18-industry-energy.html">Energy</a>
+        <a href="04-industries.html">All Industries</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="05-about.html">About EHSCN</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="10-referral-program.html">Referral Program</a>
+        <a href="08-become-consultant.html">Become a Consultant</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="06-faq.html">FAQ</a>
+        <a href="03-how-it-works.html">How It Works</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EHSCN. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

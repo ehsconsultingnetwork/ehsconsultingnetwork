@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Complete Guide to EHS Consulting — EHSCN | Bold Industrial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A; --dark: #141414; --dark-card: #1C1C1C;
+    --safety-orange: #FF6B00; --safety-yellow: #FFD600;
+    --white: #FFFFFF; --off-white: #F5F5F0; --border: rgba(255,255,255,0.08);
+    --font-display: 'Work Sans', sans-serif; --font-body: 'IBM Plex Sans', sans-serif;
+    --max-width: 1240px; --radius: 4px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--white); background: var(--black); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--black); border-bottom: 2px solid var(--safety-orange); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+  .nav-logo img { height: 38px; }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--safety-orange); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.4rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; transition: all 0.2s; border-radius: var(--radius); }
+  .nav-cta-ghost { border: 1.5px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-ghost:hover { border-color: var(--safety-orange); color: var(--safety-orange); }
+  .nav-cta-primary { background: var(--safety-orange); color: var(--black); }
+  .nav-cta-primary:hover { background: #FF8C00; }
+  .hazard-stripe { height: 6px; background: repeating-linear-gradient(45deg, var(--safety-yellow) 0px, var(--safety-yellow) 10px, var(--black) 10px, var(--black) 20px); }
+
+  /* HERO */
+  .hero { background: var(--dark); padding: 110px 2rem 80px; position: relative; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,107,0,0.03) 0px, rgba(255,107,0,0.03) 1px, transparent 1px, transparent 80px); pointer-events: none; }
+  .hero-inner { max-width: var(--max-width); margin: 0 auto; position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 380px; gap: 4rem; align-items: center; }
+  .hero-eyebrow { font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--safety-orange); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 2px; background: var(--safety-orange); }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 900; color: var(--white); line-height: 1.0; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+  .hero h1 span { color: var(--safety-orange); }
+  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.6); line-height: 1.65; margin-bottom: 1.75rem; }
+  .hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .hero-meta-item { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.4); }
+  .hero-meta-icon { color: var(--safety-orange); }
+  .btn-orange { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.875rem; font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; border-radius: var(--radius); background: var(--safety-orange); color: var(--black); transition: all 0.2s; border: none; cursor: pointer; }
+  .btn-orange:hover { background: #FF8C00; transform: translateY(-2px); }
+
+  /* WHITEPAPER MOCKUP */
+  .wp-mockup { background: var(--dark-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .wp-cover { background: var(--safety-orange); padding: 2.5rem 2rem; position: relative; overflow: hidden; }
+  .wp-cover::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 8px, transparent 8px, transparent 16px); }
+  .wp-cover-inner { position: relative; z-index: 1; }
+  .wp-cover-tag { font-family: var(--font-display); font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(0,0,0,0.5); margin-bottom: 0.5rem; }
+  .wp-cover h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 900; color: var(--black); text-transform: uppercase; line-height: 1.15; letter-spacing: -0.01em; }
+  .wp-cover-sub { font-size: 0.8rem; color: rgba(0,0,0,0.6); margin-top: 0.5rem; }
+  .wp-preview { padding: 1.5rem; }
+  .wp-toc-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+  .wp-toc-item:last-child { border-bottom: none; }
+  .wp-toc-num { font-family: var(--font-display); font-size: 0.65rem; font-weight: 800; color: var(--safety-orange); min-width: 20px; }
+  .wp-pages { font-family: var(--font-display); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.25); text-align: center; padding-top: 1rem; }
+
+  /* CONTENT SECTIONS */
+  .content { padding: 6rem 2rem 5rem; background: var(--black); }
+  .content-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 340px; gap: 4rem; align-items: start; }
+  .section-eyebrow { font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--safety-orange); margin-bottom: 0.6rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 900; color: var(--white); text-transform: uppercase; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
+  .content-body h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 800; text-transform: uppercase; color: var(--white); letter-spacing: -0.01em; margin: 2rem 0 0.75rem; }
+  .content-body p { font-size: 0.95rem; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 1rem; }
+  .content-body ul { padding-left: 0; list-style: none; margin-bottom: 1.25rem; }
+  .content-body li { font-size: 0.95rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 0.5rem; padding-left: 1.25rem; position: relative; }
+  .content-body li::before { content: '&#9646;'; position: absolute; left: 0; color: var(--safety-orange); font-size: 0.6rem; top: 0.4em; }
+  .highlight-box { background: var(--dark-card); border-left: 4px solid var(--safety-yellow); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.5rem 2rem; margin: 2rem 0; }
+  .highlight-box p { color: rgba(255,255,255,0.8); font-weight: 500; font-style: italic; margin-bottom: 0 !important; }
+
+  /* SIDEBAR */
+  .sidebar { position: sticky; top: 88px; }
+  .sidebar-download { background: var(--dark-card); border: 1px solid var(--border); border-top: 4px solid var(--safety-orange); border-radius: var(--radius); padding: 2rem; margin-bottom: 1.25rem; }
+  .sidebar-download h3 { font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; text-transform: uppercase; color: var(--white); letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+  .sidebar-download p { font-size: 0.83rem; color: rgba(255,255,255,0.45); margin-bottom: 1.25rem; }
+  .sidebar-form { display: flex; flex-direction: column; gap: 0.75rem; }
+  .sidebar-form input { padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius); background: rgba(255,255,255,0.04); color: var(--white); font-family: var(--font-body); font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+  .sidebar-form input:focus { border-color: var(--safety-orange); }
+  .sidebar-form input::placeholder { color: rgba(255,255,255,0.25); }
+  .sidebar-cta { background: var(--dark-card); border: 1px solid var(--border); border-left: 3px solid var(--safety-yellow); border-radius: var(--radius); padding: 1.5rem; }
+  .sidebar-cta h4 { font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--white); margin-bottom: 0.5rem; }
+  .sidebar-cta p { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-bottom: 1rem; }
+  .btn-yellow { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-family: var(--font-display); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; border-radius: var(--radius); background: var(--safety-yellow); color: var(--black); transition: all 0.2s; width: 100%; justify-content: center; border: none; cursor: pointer; }
+  .btn-yellow:hover { background: #FFE033; }
+
+  .footer { background: var(--dark); border-top: 2px solid var(--safety-orange); padding: 4rem 2rem 2rem; }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.6; max-width: 280px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-display); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--safety-orange); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.75rem; }
+  .footer a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--safety-orange); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 1024px) { .hero-inner { grid-template-columns: 1fr; } .wp-mockup { display: none; } .content-inner { grid-template-columns: 1fr; } .sidebar { position: static; } }
+  @media (max-width: 768px) { .nav-links { display: none; } .footer-grid { grid-template-columns: 1fr 1fr; } .hero { clip-path: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="../assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="23-events.html">Resources</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <a href="#" class="nav-cta nav-cta-ghost">Log In</a>
+      <a href="07-contact.html" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+<div class="hazard-stripe"></div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Free Whitepaper</div>
+      <h1>The Complete<br>Guide to <span>EHS</span><br>Consulting</h1>
+      <p class="hero-sub">Everything organizations need to know about engaging EHS consultants: when to hire, how to evaluate, what to expect, and how to maximize ROI from every engagement.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><span class="hero-meta-icon">&#128196;</span> 42 Pages</div>
+        <div class="hero-meta-item"><span class="hero-meta-icon">&#128336;</span> 25 min read</div>
+        <div class="hero-meta-item"><span class="hero-meta-icon">&#9989;</span> Free Download</div>
+      </div>
+      <a href="#download" class="btn-orange">Download Free Whitepaper &rarr;</a>
+    </div>
+    <div class="wp-mockup">
+      <div class="wp-cover">
+        <div class="wp-cover-inner">
+          <div class="wp-cover-tag">EHSCN Whitepaper &bull; 2026 Edition</div>
+          <h2>The Complete Guide to EHS Consulting</h2>
+          <div class="wp-cover-sub">42 pages &bull; 2026 Edition</div>
+        </div>
+      </div>
+      <div class="wp-preview">
+        <div class="wp-toc-item"><span class="wp-toc-num">01</span> The EHS Consultant Landscape</div>
+        <div class="wp-toc-item"><span class="wp-toc-num">02</span> When to Engage a Consultant</div>
+        <div class="wp-toc-item"><span class="wp-toc-num">03</span> How to Evaluate &amp; Select</div>
+        <div class="wp-toc-item"><span class="wp-toc-num">04</span> Scoping Your Engagement</div>
+        <div class="wp-toc-item"><span class="wp-toc-num">05</span> Measuring ROI</div>
+        <div class="wp-toc-item"><span class="wp-toc-num">06</span> Building Long-Term Partnerships</div>
+        <div class="wp-pages">42 pages &bull; Free PDF</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="download">
+  <div class="content-inner">
+    <div class="content-body">
+      <div class="section-eyebrow">What&rsquo;s Inside</div>
+      <div class="section-title">Inside the Guide</div>
+
+      <h3>Chapter 1: The EHS Consultant Landscape</h3>
+      <p>The EHS consulting market has evolved significantly over the past decade. Organizations no longer need to choose between costly full-time hires or expensive retainer relationships with large consulting firms. The emergence of specialized consultant marketplaces has created a new model — direct access to vetted, credentialed EHS professionals on demand.</p>
+      <p>This chapter provides a clear-eyed view of the market: who the players are, what the credential landscape looks like, and how organizations of different sizes and maturity levels should think about external EHS support.</p>
+
+      <h3>Chapter 2: When to Engage a Consultant</h3>
+      <p>Not every EHS challenge requires a consultant — but many organizations wait too long before seeking outside expertise. This chapter covers the key trigger events that signal it&rsquo;s time to bring in external support:</p>
+      <ul>
+        <li>OSHA citation or enforcement action</li>
+        <li>Upcoming regulatory inspection or audit</li>
+        <li>Post-incident investigation and corrective action</li>
+        <li>New facility, process, or regulatory jurisdiction</li>
+        <li>EHS staff transition or capacity gap</li>
+        <li>Safety culture or incident rate concerns</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p>"Organizations that engage EHS consultants proactively — before an incident or citation — consistently achieve better outcomes at lower total cost than those that engage reactively."</p>
+      </div>
+
+      <h3>Chapter 3: How to Evaluate &amp; Select Consultants</h3>
+      <p>Credential verification, industry experience depth, communication standards, and deliverable clarity are the four factors that separate effective EHS consultants from ineffective ones. This chapter walks through a practical evaluation framework including questions to ask, red flags to avoid, and how to interpret credentials.</p>
+
+      <h3>Chapter 4: Scoping Your Engagement</h3>
+      <p>Poorly scoped engagements are the leading cause of EHS consulting disappointment — on both sides. This chapter provides templates and frameworks for building clear project briefs covering objectives, deliverables, timeline, access requirements, and success criteria.</p>
+
+      <h3>Chapter 5: Measuring ROI</h3>
+      <p>EHS consulting ROI is measurable — but requires the right metrics framework. This chapter covers how to quantify the value of audits, training, compliance work, and program development using both leading and lagging indicators of safety performance.</p>
+
+      <h3>Chapter 6: Building Long-Term Partnerships</h3>
+      <p>The most successful organizations treat their EHS consultants as long-term partners, not one-time vendors. This final chapter covers how to structure ongoing relationships, maintain institutional knowledge, and build a consultant network that grows with your organization.</p>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-download">
+        <h3>Get Your Free Copy</h3>
+        <p>42 pages of practical EHS consulting guidance. No fluff, no filler.</p>
+        <div class="sidebar-form">
+          <input type="text" placeholder="First Name">
+          <input type="text" placeholder="Last Name">
+          <input type="email" placeholder="Work Email">
+          <input type="text" placeholder="Organization">
+          <button class="btn-orange" style="width:100%; justify-content:center;">Download PDF &rarr;</button>
+        </div>
+        <div style="font-size:0.75rem; color:rgba(255,255,255,0.25); margin-top:0.75rem; text-align:center;">No spam. Unsubscribe anytime.</div>
+      </div>
+      <div class="sidebar-cta">
+        <h4>Ready to Get Matched?</h4>
+        <p>Skip the reading and go straight to the solution. Tell us about your project and we&rsquo;ll match you with the right consultant in 48 hours.</p>
+        <a href="07-contact.html" class="btn-yellow">Book a Discovery Call &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/EHS Logo White.png" alt="EHSCN" style="height:36px;">
+        <p>The platform connecting organizations with vetted, on-demand EHS consultants nationwide.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="02-services.html">Services</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="04-industries.html">Industries</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="24-podcast.html">Podcast</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="41-whitepaper.html">Whitepaper</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="05-about.html">About</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="07-contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms</a>
+        <a href="43-privacy-policy.html">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

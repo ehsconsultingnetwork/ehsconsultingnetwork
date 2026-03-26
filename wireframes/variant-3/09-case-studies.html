@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Studies — EHSCN | EHS Consulting Results in the Field</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg: #FAFAF9; --bg-alt: #F3F2EE; --surface: #FFFFFF;
+  --charcoal: #1A1A1A; --emerald: #059669; --emerald-light: #10B981; --emerald-dark: #047857;
+  --gold: #B8860B; --gold-light: #D4A017;
+  --text: #1A1A1A; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+  --border: #E5E5E3; --max-width: 1200px;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-label: 'Montserrat', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo img { height: 36px; width: auto; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+.nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.375rem; background: var(--gold); color: var(--surface); border-radius: 6px; font-size: 0.875rem; font-weight: 600; font-family: var(--font-label); text-decoration: none; transition: background 0.2s; letter-spacing: 0.02em; }
+.nav-cta:hover { background: var(--gold-light); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 6px; font-size: 0.925rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+.btn-primary { background: var(--gold); color: var(--surface); }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-outline { background: transparent; color: var(--charcoal); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--emerald); color: var(--emerald); }
+hr.section-rule { border: none; border-top: 1px solid var(--border); margin: 0; }
+.section-eyebrow { font-family: var(--font-label); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--emerald); margin-bottom: 1rem; }
+.section-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; color: var(--charcoal); line-height: 1.2; margin-bottom: 1rem; }
+.section-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.75; max-width: 560px; }
+
+.page-hero { padding-top: 68px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.page-hero-inner { max-width: var(--max-width); margin: 0 auto; padding: 5rem 2rem 4rem; }
+.page-hero h1 { font-family: var(--font-serif); font-size: clamp(2.5rem, 4.5vw, 3.75rem); font-weight: 500; color: var(--charcoal); line-height: 1.12; margin-bottom: 1.25rem; max-width: 760px; }
+.page-hero-sub { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.75; max-width: 600px; }
+
+/* CASE STUDIES */
+.case-studies { padding: 8rem 2rem; background: var(--bg); }
+.case-studies-inner { max-width: var(--max-width); margin: 0 auto; }
+.case-study { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-bottom: 6rem; padding-bottom: 6rem; border-bottom: 1px solid var(--border); align-items: start; }
+.case-study:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.case-study.reverse { direction: rtl; }
+.case-study.reverse > * { direction: ltr; }
+.case-study-meta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.case-study-tag { font-family: var(--font-label); font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--emerald); background: rgba(5,150,105,0.08); border: 1px solid rgba(5,150,105,0.15); border-radius: 3px; padding: 0.25rem 0.6rem; }
+.case-study-content h2 { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; color: var(--charcoal); margin-bottom: 1rem; line-height: 1.2; }
+.case-study-content p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem; }
+.case-study-results { }
+.results-label { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1rem; }
+.results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.result-stat { border-top: 2px solid var(--emerald); padding-top: 0.75rem; }
+.result-num { font-family: var(--font-serif); font-size: 2.25rem; font-weight: 400; color: var(--charcoal); line-height: 1; margin-bottom: 0.25rem; }
+.result-num span { color: var(--emerald); }
+.result-label { font-size: 0.775rem; color: var(--text-secondary); line-height: 1.4; }
+.case-study-visual { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 2.5rem; }
+.case-study-visual h4 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1.5rem; }
+.case-detail { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.case-detail:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.case-detail-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.3rem; }
+.case-detail-value { font-size: 0.9rem; color: var(--charcoal); }
+.case-quote { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--emerald); padding: 1.5rem; border-radius: 0 6px 6px 0; margin-top: 1.5rem; }
+.case-quote p { font-family: var(--font-serif); font-size: 0.95rem; font-style: italic; color: var(--charcoal); line-height: 1.7; margin-bottom: 0.75rem; }
+.case-quote cite { font-size: 0.775rem; color: var(--text-muted); font-style: normal; }
+
+/* CTA */
+.cta-section { padding: 8rem 2rem; background: var(--bg-alt); border-top: 1px solid var(--border); }
+.cta-section-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.cta-section .section-title { margin-bottom: 1.25rem; }
+.cta-section .section-sub { margin: 0 auto 2.5rem; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.footer { background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 5rem 2rem 2.5rem; }
+.footer-inner { max-width: var(--max-width); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 280px repeat(4, 1fr); gap: 3rem; margin-bottom: 4rem; }
+.footer-brand img { height: 32px; width: auto; filter: brightness(0) invert(1); margin-bottom: 1.25rem; }
+.footer-brand p { font-size: 0.875rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 220px; }
+.footer-col h5 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+.footer-col a { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--surface); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="09-case-studies.html" class="active">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">Join as Consultant</a>
+      <a href="07-contact.html">Contact</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call →</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-eyebrow">Case Studies</div>
+    <h1>Real Organizations. Real Results.</h1>
+    <p class="page-hero-sub">These aren't success metrics we invented. They're documented outcomes from real engagements — organizations that brought EHSCN in to solve a specific EHS challenge and achieved measurable improvements.</p>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="case-studies">
+  <div class="case-studies-inner">
+
+    <div class="case-study">
+      <div class="case-study-content">
+        <div class="case-study-meta">
+          <span class="case-study-tag">Construction</span>
+          <span class="case-study-tag">Safety Audit</span>
+          <span class="case-study-tag">Training</span>
+        </div>
+        <h2>Commercial Contractor Reduces Recordable Rate by 58% in 12 Months</h2>
+        <p>A mid-sized commercial general contractor in the Southeast was averaging 4.2 recordable incidents per 100 workers — well above the industry average. Subcontractor management was inconsistent and no formal safety training program existed for field supervisors.</p>
+        <p>EHSCN matched them with a construction safety specialist with 15 years of commercial and industrial construction experience. The consultant conducted a comprehensive site and program audit, developed a supervisory safety leadership training program, and redesigned subcontractor pre-qualification protocols.</p>
+        <div class="case-study-results">
+          <div class="results-label">12-Month Results</div>
+          <div class="results-grid">
+            <div class="result-stat"><div class="result-num">58<span>%</span></div><div class="result-label">Reduction in TRIR</div></div>
+            <div class="result-stat"><div class="result-num">4.2<span>→1.8</span></div><div class="result-label">TRIR improvement</div></div>
+            <div class="result-stat"><div class="result-num">0</div><div class="result-label">OSHA citations in follow-up inspection</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case-study-visual">
+        <h4>Engagement Details</h4>
+        <div class="case-detail"><div class="case-detail-label">Client</div><div class="case-detail-value">Commercial GC, Southeast US</div></div>
+        <div class="case-detail"><div class="case-detail-label">Duration</div><div class="case-detail-value">12-month retainer engagement</div></div>
+        <div class="case-detail"><div class="case-detail-label">Consultant</div><div class="case-detail-value">CSP with 15 years construction safety</div></div>
+        <div class="case-detail"><div class="case-detail-label">Services</div><div class="case-detail-value">Audit, training program development, subcontractor program redesign</div></div>
+        <div class="case-quote">
+          <p>"We had been trying to fix this ourselves for two years. EHSCN found us someone who had seen this exact problem before and knew exactly what to do."</p>
+          <cite>— VP of Operations, Commercial GC</cite>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-study reverse">
+      <div class="case-study-content">
+        <div class="case-study-meta">
+          <span class="case-study-tag">Manufacturing</span>
+          <span class="case-study-tag">Compliance</span>
+          <span class="case-study-tag">Policy Development</span>
+        </div>
+        <h2>Manufacturer Passes OSHA Inspection with Zero Citations After Near-Miss</h2>
+        <p>A precision parts manufacturer received an OSHA complaint inspection following a near-miss incident involving an unguarded piece of machinery. The inspection was scheduled for six weeks out. Their internal EHS team of one needed immediate support.</p>
+        <p>EHSCN deployed a manufacturing safety specialist within 48 hours. The consultant conducted a rapid gap assessment against OSHA 1910 General Industry standards, prioritized remediation by risk level, coordinated with maintenance and operations teams, and prepared the EHS manager for the inspection process.</p>
+        <div class="case-study-results">
+          <div class="results-label">Outcome</div>
+          <div class="results-grid">
+            <div class="result-stat"><div class="result-num">0</div><div class="result-label">OSHA citations issued</div></div>
+            <div class="result-stat"><div class="result-num">48<span>hr</span></div><div class="result-label">Time to consultant deployment</div></div>
+            <div class="result-stat"><div class="result-num">6<span>wk</span></div><div class="result-label">Preparation timeline</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case-study-visual">
+        <h4>Engagement Details</h4>
+        <div class="case-detail"><div class="case-detail-label">Client</div><div class="case-detail-value">Precision parts manufacturer, Midwest</div></div>
+        <div class="case-detail"><div class="case-detail-label">Duration</div><div class="case-detail-value">6-week project engagement</div></div>
+        <div class="case-detail"><div class="case-detail-label">Consultant</div><div class="case-detail-value">CSP, 18 years manufacturing EHS</div></div>
+        <div class="case-detail"><div class="case-detail-label">Services</div><div class="case-detail-value">Gap assessment, remediation coordination, inspection preparation, LOTO and machine guarding programs</div></div>
+        <div class="case-quote">
+          <p>"The inspector commented that our preparation was among the most thorough he'd seen at a facility of our size. That was entirely due to the consultant EHSCN found for us."</p>
+          <cite>— EHS Manager, Precision Manufacturer</cite>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-study">
+      <div class="case-study-content">
+        <div class="case-study-meta">
+          <span class="case-study-tag">Logistics</span>
+          <span class="case-study-tag">Training</span>
+          <span class="case-study-tag">DOT Compliance</span>
+        </div>
+        <h2>Regional Carrier Builds DOT Compliance Program From the Ground Up</h2>
+        <p>A rapidly growing regional logistics company had outpaced their safety infrastructure. Driver safety incidents were rising and a DOT audit revealed significant compliance gaps in their hours-of-service documentation and drug and alcohol testing program.</p>
+        <p>EHSCN matched them with a transportation safety specialist who redesigned their DOT compliance program, implemented a proper driver qualification file system, rebuilt their drug and alcohol testing protocols, and delivered training to dispatchers and terminal managers.</p>
+        <div class="case-study-results">
+          <div class="results-label">Results</div>
+          <div class="results-grid">
+            <div class="result-stat"><div class="result-num">72<span>%</span></div><div class="result-label">Reduction in driver preventable accidents</div></div>
+            <div class="result-stat"><div class="result-num">100<span>%</span></div><div class="result-label">DOT audit compliance score</div></div>
+            <div class="result-stat"><div class="result-num">3</div><div class="result-label">Month implementation timeline</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="case-study-visual">
+        <h4>Engagement Details</h4>
+        <div class="case-detail"><div class="case-detail-label">Client</div><div class="case-detail-value">Regional carrier, 200+ drivers</div></div>
+        <div class="case-detail"><div class="case-detail-label">Duration</div><div class="case-detail-value">3-month project + retainer</div></div>
+        <div class="case-detail"><div class="case-detail-label">Consultant</div><div class="case-detail-value">Transportation safety specialist, 12 years</div></div>
+        <div class="case-detail"><div class="case-detail-label">Services</div><div class="case-detail-value">DOT compliance audit, program rebuild, driver qualification, training</div></div>
+        <div class="case-quote">
+          <p>"We were growing faster than our safety program could keep up. EHSCN got us a consultant who built what we needed and trained our team to sustain it."</p>
+          <cite>— Director of Safety, Regional Logistics Co.</cite>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="cta-section">
+  <div class="cta-section-inner">
+    <div class="section-eyebrow">Your Results Are Next</div>
+    <h2 class="section-title">Tell us about your EHS challenge</h2>
+    <p class="section-sub">Every engagement in our case studies started with a simple intake conversation. We listened, matched, and delivered. Let's do the same for your organization.</p>
+    <div class="cta-actions">
+      <a href="07-contact.html" class="btn btn-primary">Start Your Project →</a>
+      <a href="02-services.html" class="btn btn-outline">Browse Our Services</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo Color.png" alt="EHSCN">
+        <p>The EHS Consulting Network — connecting organizations with vetted safety professionals nationwide.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training Programs</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">EHS Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h5>Industries</h5>
+        <a href="12-industry-construction.html">Construction</a>
+        <a href="16-industry-manufacturing.html">Manufacturing</a>
+        <a href="17-industry-logistics.html">Logistics</a>
+        <a href="04-industries.html">All Industries</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="05-about.html">About EHSCN</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="10-referral-program.html">Referral Program</a>
+        <a href="08-become-consultant.html">Become a Consultant</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="06-faq.html">FAQ</a>
+        <a href="03-how-it-works.html">How It Works</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EHSCN. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

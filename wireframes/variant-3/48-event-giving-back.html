@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHS Professionals Giving Back: Safety in Underserved Communities — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg:#FAFAF9;--bg-alt:#F3F2EE;--surface:#FFFFFF;
+  --charcoal:#1A1A1A;--emerald:#059669;--emerald-light:#10B981;
+  --gold:#B8860B;--gold-light:#D4A017;
+  --text:#1A1A1A;--text-secondary:#6B7280;--border:#E5E5E3;
+  --font-serif:'EB Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-label:'Montserrat',-apple-system,sans-serif;
+  --max-width:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px}
+.nav-logo img{height:36px;display:block}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.875rem;font-weight:500;font-family:var(--font-label);letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:6px;font-size:.875rem;font-weight:600;font-family:var(--font-label);text-decoration:none;background:var(--gold);color:var(--surface);letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;border-radius:6px;font-family:var(--font-label);font-size:.875rem;font-weight:600;text-decoration:none;transition:all .2s;letter-spacing:.02em;border:none;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--surface)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:var(--charcoal);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--charcoal)}
+.section-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--emerald);margin-bottom:1rem}
+.section-title{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;color:var(--charcoal);margin-bottom:.75rem;line-height:1.2}
+/* HERO */
+.hero{padding:120px 2rem 0;background:var(--bg-alt);border-bottom:1px solid var(--border)}
+.hero-inner{max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:5rem;align-items:start;padding-bottom:5rem}
+.event-breadcrumb{font-family:var(--font-label);font-size:.78rem;color:var(--text-secondary);margin-bottom:1.5rem}
+.event-breadcrumb a{color:var(--emerald);text-decoration:none}
+.event-type-badge{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:.3rem .75rem;border-radius:3px;display:inline-block;margin-bottom:1.25rem}
+.badge-webinar{background:rgba(5,150,105,.1);color:var(--emerald)}
+.badge-workshop{background:rgba(184,134,11,.1);color:var(--gold)}
+.badge-panel{background:rgba(107,114,128,.1);color:var(--text-secondary)}
+.badge-community{background:rgba(5,150,105,.06);color:var(--emerald)}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3rem);font-weight:600;color:var(--charcoal);line-height:1.2;margin-bottom:1.25rem}
+.hero-desc{font-size:1rem;color:var(--text-secondary);line-height:1.75;margin-bottom:2rem}
+.event-meta-list{display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem}
+.meta-row{display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--text-secondary);font-family:var(--font-label)}
+.meta-icon{width:18px;color:var(--emerald)}
+.register-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2.5rem;position:sticky;top:92px}
+.register-card-date{font-family:var(--font-serif);font-size:1.75rem;color:var(--charcoal);margin-bottom:.5rem}
+.register-card-time{font-family:var(--font-label);font-size:.82rem;color:var(--text-secondary);margin-bottom:1.5rem}
+.register-spots{font-family:var(--font-label);font-size:.78rem;color:var(--gold);font-weight:600;margin-bottom:1.5rem}
+.register-form{display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem}
+.form-field input{width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:4px;font-family:var(--font-body);font-size:.875rem;background:var(--bg);transition:border-color .2s}
+.form-field input:focus{outline:none;border-color:var(--emerald)}
+.form-field input::placeholder{color:var(--text-secondary)}
+.register-note{font-size:.75rem;color:var(--text-secondary);line-height:1.5;text-align:center}
+/* CONTENT */
+.event-body{padding:5rem 2rem;background:var(--surface)}
+.event-body-inner{max-width:760px;margin:0 auto}
+.event-body h2{font-family:var(--font-serif);font-size:1.8rem;font-weight:600;color:var(--charcoal);margin-bottom:1rem;margin-top:3rem;line-height:1.25}
+.event-body h2:first-child{margin-top:0}
+.event-body p{font-size:.975rem;color:var(--text-secondary);line-height:1.85;margin-bottom:1.25rem}
+.event-body ul{padding-left:1.5rem;margin-bottom:1.5rem}
+.event-body li{font-size:.975rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem}
+/* SPEAKERS */
+.speakers{padding:5rem 2rem;background:var(--bg-alt)}
+.speakers-inner{max-width:var(--max-width);margin:0 auto}
+.speakers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.speaker-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2rem;text-align:center}
+.speaker-avatar{width:72px;height:72px;border-radius:50%;background:var(--bg-alt);border:1px solid var(--border);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:1.25rem;color:var(--text-secondary)}
+.speaker-name{font-family:var(--font-label);font-size:.9rem;font-weight:600;color:var(--charcoal);margin-bottom:.25rem}
+.speaker-title{font-size:.82rem;color:var(--text-secondary);line-height:1.5}
+/* AGENDA */
+.agenda{padding:5rem 2rem;background:var(--surface)}
+.agenda-inner{max-width:760px;margin:0 auto}
+.agenda-list{margin-top:2rem;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.agenda-item{display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border)}
+.agenda-item:last-child{border-bottom:none}
+.agenda-time{font-family:var(--font-label);font-size:.78rem;font-weight:600;color:var(--text-secondary);padding-top:.15rem}
+.agenda-topic{font-family:var(--font-label);font-size:.875rem;font-weight:600;color:var(--charcoal);margin-bottom:.25rem}
+.agenda-desc{font-size:.82rem;color:var(--text-secondary);line-height:1.55}
+/* CTA */
+.event-cta{padding:5rem 2rem;background:var(--charcoal);text-align:center}
+.event-cta-inner{max-width:580px;margin:0 auto}
+.event-cta h2{font-family:var(--font-serif);font-size:2.2rem;color:var(--surface);margin-bottom:1rem}
+.event-cta p{color:rgba(255,255,255,.65);margin-bottom:2rem;line-height:1.7}
+/* MORE EVENTS */
+.more-events{padding:5rem 2rem;background:var(--bg-alt)}
+.more-events-inner{max-width:var(--max-width);margin:0 auto}
+.events-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.mini-event-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1.75rem;transition:box-shadow .2s}
+.mini-event-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.mini-event-type{font-family:var(--font-label);font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--emerald);margin-bottom:.75rem}
+.mini-event-card h4{font-family:var(--font-serif);font-size:1.1rem;color:var(--charcoal);margin-bottom:.5rem;line-height:1.3}
+.mini-event-date{font-family:var(--font-label);font-size:.78rem;color:var(--text-secondary);margin-bottom:1rem}
+.mini-event-link{font-family:var(--font-label);font-size:.78rem;font-weight:600;color:var(--emerald);text-decoration:none}
+footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand img{height:32px;margin-bottom:1rem}
+.footer-brand p{font-size:.875rem;line-height:1.65;max-width:280px}
+.footer-col h4{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:1.25rem}
+.footer-col a{display:block;font-size:.875rem;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:.6rem;transition:color .2s}
+.footer-col a:hover{color:var(--surface)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="05-about.html">About</a>
+      <a href="23-events.html" class="active">Events</a>
+      <a href="24-podcast.html">Podcast</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="event-breadcrumb"><a href="23-events.html">Events</a> &nbsp;/&nbsp; Community Event</div>
+      <div class="event-type-badge badge-community">Community Event</div>
+      <h1>EHS Professionals Giving Back: Safety in Underserved Communities</h1>
+      <p class="hero-desc">How EHS professionals can volunteer their expertise with nonprofits, schools, and community organizations that lack access to safety guidance — and why it matters for the profession.</p>
+      <div class="event-meta-list">
+        <div class="meta-row"><span class="meta-icon">&#128197;</span>June 5, 2026</div>
+        <div class="meta-row"><span class="meta-icon">&#8987;</span>12:00 PM – 1:30 PM CT</div>
+        <div class="meta-row"><span class="meta-icon">&#127760;</span>Austin, TX + Virtual (Hybrid)</div>
+        <div class="meta-row"><span class="meta-icon">&#9201;</span>90 min</div>
+        <div class="meta-row"><span class="meta-icon">&#128100;</span>98 registered</div>
+      </div>
+    </div>
+    <div class="register-card">
+      <div class="register-card-date">June 5, 2026</div>
+      <div class="register-card-time">12:00 PM – 1:30 PM CT &nbsp;·&nbsp; 90 min</div>
+      <div class="register-spots">&#128198; Limited spots remaining</div>
+      <div class="register-form">
+        <div class="form-field"><input type="text" placeholder="Your name"></div>
+        <div class="form-field"><input type="email" placeholder="Work email"></div>
+        <div class="form-field"><input type="text" placeholder="Company (optional)"></div>
+        <a href="40-contact-confirmation.html" class="btn btn-gold" style="justify-content:center;">Reserve My Spot &rarr;</a>
+      </div>
+      <p class="register-note">Free to attend. You'll receive a calendar invite and Zoom link by email.</p>
+    </div>
+  </div>
+</section>
+
+<section class="event-body">
+  <div class="event-body-inner">
+    <h2>About This Event</h2>
+    <p>EHS expertise has tremendous value outside the corporate context. Nonprofits, community organizations, food banks, schools, and faith communities manage real workplace hazards — and most have no access to the safety knowledge that manufacturing companies take for granted.</p>
+    <p>This hybrid event brings together safety professionals who are giving back, and organizations who need their help, to explore how the EHS community can do more for the communities it's part of.</p>
+    <h2>What We'll Cover</h2>
+    <ul>
+      <li>The safety needs of underserved organizations — what the gap looks like in practice</li>
+      <li>How to structure a volunteer safety consultation (time, scope, deliverables)</li>
+      <li>Liability considerations for pro bono safety work</li>
+      <li>Organizations actively seeking EHS volunteer support</li>
+      <li>How EHSCN is building a matching program for pro bono engagements</li>
+      <li>Stories from safety professionals who've done this work</li>
+    </ul>
+    <h2>In-Person Component</h2>
+    <p>The Austin in-person component includes a volunteer safety walk-through at a local community organization (details provided upon registration). Virtual attendees will participate in the panel and Q&A portion live.</p>
+  </div>
+</section>
+
+<section class="speakers">
+  <div class="speakers-inner">
+    <div class="section-label">Speakers</div>
+    <div class="section-title">Who you'll hear from</div>
+    <div class="speakers-grid">
+      <div class="speaker-card">
+        <div class="speaker-avatar">BJ</div>
+        <div class="speaker-name">Brandon James, CSP</div>
+        <div class="speaker-title">Founder, Safe Communities Initiative; 20 years corporate EHS</div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">LM</div>
+        <div class="speaker-name">Laura Martinez</div>
+        <div class="speaker-title">Executive Director, Austin Nonprofit Safety Coalition</div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">PK</div>
+        <div class="speaker-name">Peter Kim, CHMM</div>
+        <div class="speaker-title">Senior Consultant, EHSCN Network; pro bono safety advocate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="agenda">
+  <div class="agenda-inner">
+    <div class="section-label">Agenda</div>
+    <div class="section-title">What to expect</div>
+    <div class="agenda-list">
+      <div class="agenda-item">
+        <div class="agenda-time">12:00 PM</div>
+        <div><div class="agenda-topic">Welcome & Context</div><div class="agenda-desc">The safety gap in nonprofit and community organizations</div></div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-time">12:15 PM</div>
+        <div><div class="agenda-topic">Panel: Giving Back</div><div class="agenda-desc">Stories from EHS professionals doing pro bono work</div></div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-time">12:40 PM</div>
+        <div><div class="agenda-topic">How to Get Started</div><div class="agenda-desc">Practical guide to structuring pro bono safety consulting</div></div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-time">12:55 PM</div>
+        <div><div class="agenda-topic">EHSCN Pro Bono Program Preview</div><div class="agenda-desc">How EHSCN is building matching infrastructure for volunteer work</div></div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-time">1:10 PM</div>
+        <div><div class="agenda-topic">Q&A & Networking</div><div class="agenda-desc">Live questions and connection</div></div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-time">1:30 PM</div>
+        <div><div class="agenda-topic">Close</div><div class="agenda-desc">Resources and sign-up for matching program</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="event-cta">
+  <div class="event-cta-inner">
+    <div class="section-label" style="color:var(--emerald-light)">Register Now</div>
+    <h2>Save your spot — it's free</h2>
+    <p>All EHSCN events are free to attend. Recordings are made available after the event for registered participants.</p>
+    <a href="40-contact-confirmation.html" class="btn btn-gold">Register Free &rarr;</a>
+  </div>
+</div>
+
+<section class="more-events">
+  <div class="more-events-inner">
+    <div class="section-label">Also Coming Up</div>
+    <div class="section-title">More EHSCN events</div>
+    <div class="events-row">
+      <div class="mini-event-card">
+        <div class="mini-event-type">Webinar</div>
+        <h4>Leading Indicators: Predicting Safety Failures</h4>
+        <div class="mini-event-date">April 17, 2026</div>
+        <a href="45-event-leading-indicators.html" class="mini-event-link">Register &rarr;</a>
+      </div>
+      <div class="mini-event-card">
+        <div class="mini-event-type">Workshop</div>
+        <h4>Heat Illness Prevention for Outdoor Workers</h4>
+        <div class="mini-event-date">May 8, 2026</div>
+        <a href="46-event-heat-protection.html" class="mini-event-link">Register &rarr;</a>
+      </div>
+      <div class="mini-event-card">
+        <div class="mini-event-type">Panel</div>
+        <h4>Women Shaping the Future of EHS Leadership</h4>
+        <div class="mini-event-date">May 22, 2026</div>
+        <a href="47-event-women-in-safety.html" class="mini-event-link">Register &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo White.png" alt="EHSCN">
+        <p>The professional network connecting organizations with expert EHS consultants — nationwide, on demand.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="05-about.html">About</a>
+        <a href="38-careers.html">Careers</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="23-events.html">Events</a>
+        <a href="24-podcast.html">Podcast</a>
+        <a href="09-case-studies.html">Case Studies</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="42-terms-of-service.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Terms</a>
+        <a href="43-privacy-policy.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

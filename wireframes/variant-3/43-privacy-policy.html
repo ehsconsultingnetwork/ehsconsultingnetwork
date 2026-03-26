@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+:root {
+  --bg:#FAFAF9;--bg-alt:#F3F2EE;--surface:#FFFFFF;
+  --charcoal:#1A1A1A;--emerald:#059669;--emerald-light:#10B981;
+  --gold:#B8860B;--gold-light:#D4A017;
+  --text:#1A1A1A;--text-secondary:#6B7280;--border:#E5E5E3;
+  --font-serif:'EB Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-label:'Montserrat',-apple-system,sans-serif;
+  --max-width:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px}
+.nav-logo img{height:36px;display:block}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.875rem;font-weight:500;font-family:var(--font-label);letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:6px;font-size:.875rem;font-weight:600;font-family:var(--font-label);text-decoration:none;background:var(--gold);color:var(--surface);letter-spacing:.02em}
+/* LEGAL HEADER */
+.legal-header{padding:120px 2rem 60px;background:var(--bg-alt);border-bottom:1px solid var(--border)}
+.legal-header-inner{max-width:var(--max-width);margin:0 auto}
+.doc-type{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--emerald);margin-bottom:1rem}
+.legal-header h1{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--charcoal);margin-bottom:.75rem;line-height:1.2}
+.legal-date{font-family:var(--font-label);font-size:.82rem;color:var(--text-secondary)}
+/* LAYOUT */
+.legal-layout{display:grid;grid-template-columns:260px 1fr;gap:5rem;max-width:var(--max-width);margin:0 auto;padding:5rem 2rem}
+/* SIDEBAR TOC */
+.toc-sidebar{}
+.toc-sticky{position:sticky;top:92px}
+.toc-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-secondary);margin-bottom:1.25rem}
+.toc-list{list-style:none}
+.toc-list li{margin-bottom:.1rem}
+.toc-list a{font-family:var(--font-label);font-size:.82rem;color:var(--text-secondary);text-decoration:none;padding:.5rem .75rem;border-radius:4px;display:block;transition:all .15s;border-left:2px solid transparent}
+.toc-list a:hover{color:var(--charcoal);background:var(--bg-alt);border-left-color:var(--border)}
+.toc-list a.active{color:var(--emerald);border-left-color:var(--emerald);background:rgba(5,150,105,.04)}
+.toc-footer{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.toc-footer p{font-size:.78rem;color:var(--text-secondary);line-height:1.6;margin-bottom:.75rem}
+.toc-contact{font-family:var(--font-label);font-size:.78rem;font-weight:600;color:var(--emerald);text-decoration:none}
+/* LEGAL CONTENT */
+.legal-content h2{font-family:var(--font-serif);font-size:1.6rem;font-weight:600;color:var(--charcoal);margin:3.5rem 0 1rem;line-height:1.25;padding-top:1rem}
+.legal-content h2:first-child{margin-top:0}
+.legal-content h3{font-family:var(--font-label);font-size:.9rem;font-weight:600;color:var(--charcoal);margin:2rem 0 .75rem}
+.legal-content p{font-size:.95rem;color:var(--text-secondary);line-height:1.85;margin-bottom:1.25rem}
+.legal-content ul,.legal-content ol{padding-left:1.5rem;margin-bottom:1.25rem}
+.legal-content li{font-size:.95rem;color:var(--text-secondary);line-height:1.75;margin-bottom:.5rem}
+.legal-content strong{color:var(--text);font-weight:600}
+.legal-content a{color:var(--emerald);text-decoration:none}
+.legal-content a:hover{text-decoration:underline}
+.intro-box{background:var(--bg-alt);border:1px solid var(--border);border-radius:4px;padding:1.5rem 2rem;margin-bottom:2.5rem}
+.intro-box p{font-size:.9rem;color:var(--text-secondary);line-height:1.75;margin-bottom:0}
+footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:4rem 2rem 2rem}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand img{height:32px;margin-bottom:1rem}
+.footer-brand p{font-size:.875rem;line-height:1.65;max-width:280px}
+.footer-col h4{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:1.25rem}
+.footer-col a{display:block;font-size:.875rem;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:.6rem;transition:color .2s}
+.footer-col a:hover{color:var(--surface)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="05-about.html">About</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<section class="legal-header">
+  <div class="legal-header-inner">
+    <div class="doc-type">Legal Document</div>
+    <h1>Privacy Policy</h1>
+    <div class="legal-date">Last updated: March 1, 2026</div>
+  </div>
+</section>
+
+<div class="legal-layout">
+  <aside class="toc-sidebar">
+    <div class="toc-sticky">
+      <div class="toc-label">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#information">Information We Collect</a></li>
+        <li><a href="#use">How We Use Information</a></li>
+        <li><a href="#sharing">Information Sharing</a></li>
+        <li><a href="#cookies">Cookies & Tracking</a></li>
+        <li><a href="#retention">Data Retention</a></li>
+        <li><a href="#security">Data Security</a></li>
+        <li><a href="#rights">Your Rights</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#changes">Changes to This Policy</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+      <div class="toc-footer">
+        <p>Questions about this document?</p>
+        <a href="07-contact.html" class="toc-contact">Contact us &rarr;</a>
+      </div>
+    </div>
+  </aside>
+  <article class="legal-content">
+    <div class="intro-box">
+      <p>This Privacy Policy explains how EHS Consulting Network collects, uses, and protects information about you. We are committed to transparency about our data practices.</p>
+    </div>
+
+    <h2 id="information">1. Information We Collect</h2>
+    <h3>Information You Provide</h3>
+    <p>We collect information you provide directly to us, including:</p>
+    <ul>
+      <li>Account registration information (name, email address, company, job title)</li>
+      <li>Profile information for Consultants (credentials, certifications, work history, specializations)</li>
+      <li>Project descriptions, proposals, and messages</li>
+      <li>Payment information (processed through our payment provider; we do not store full card numbers)</li>
+      <li>Communications with our support team</li>
+    </ul>
+    <h3>Information Collected Automatically</h3>
+    <p>When you use our platform, we automatically collect certain information, including:</p>
+    <ul>
+      <li>Log data (IP address, browser type, pages visited, timestamps)</li>
+      <li>Device information (device type, operating system)</li>
+      <li>Usage data (features used, searches performed, clicks)</li>
+      <li>Cookie and similar tracking data (see Cookies section)</li>
+    </ul>
+
+    <h2 id="use">2. How We Use Information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li>Operate, maintain, and improve the EHSCN platform</li>
+      <li>Match Clients with appropriate Consultants based on project requirements</li>
+      <li>Facilitate communication and transactions between Clients and Consultants</li>
+      <li>Verify Consultant credentials and professional backgrounds</li>
+      <li>Process payments and prevent fraud</li>
+      <li>Send transactional communications (confirmations, receipts, platform updates)</li>
+      <li>Send marketing communications (with your consent where required)</li>
+      <li>Analyze platform usage to improve features and user experience</li>
+      <li>Comply with legal obligations</li>
+    </ul>
+
+    <h2 id="sharing">3. Information Sharing</h2>
+    <p>We share your information in the following circumstances:</p>
+    <ul>
+      <li><strong>Between Clients and Consultants:</strong> Profile information, credentials, and project-related communications are shared as necessary to facilitate engagements</li>
+      <li><strong>Service providers:</strong> We share information with third-party vendors who help us operate the platform (payment processing, cloud hosting, analytics, email delivery)</li>
+      <li><strong>Legal requirements:</strong> We may disclose information if required by law, court order, or to protect the rights, property, or safety of EHSCN, our users, or others</li>
+      <li><strong>Business transfers:</strong> In connection with a merger, acquisition, or sale of assets, your information may be transferred to the acquiring entity</li>
+    </ul>
+    <p>We do not sell your personal information to third parties.</p>
+
+    <h2 id="cookies">4. Cookies & Tracking</h2>
+    <p>We use cookies and similar tracking technologies to operate and improve the platform. Types of cookies we use include:</p>
+    <ul>
+      <li><strong>Essential cookies:</strong> Required for basic platform functionality (session management, authentication)</li>
+      <li><strong>Analytics cookies:</strong> Help us understand how users interact with the platform (we use privacy-respecting analytics)</li>
+      <li><strong>Preference cookies:</strong> Remember your settings and preferences</li>
+    </ul>
+    <p>You can control cookies through your browser settings. Disabling essential cookies may impact platform functionality.</p>
+
+    <h2 id="retention">5. Data Retention</h2>
+    <p>We retain your information for as long as your account is active and for a reasonable period after account closure to comply with legal obligations, resolve disputes, and enforce our agreements. Specific retention periods vary by data type and applicable legal requirements.</p>
+
+    <h2 id="security">6. Data Security</h2>
+    <p>We implement reasonable technical and organizational security measures to protect your information from unauthorized access, disclosure, alteration, or destruction. These measures include encryption in transit and at rest, access controls, and regular security reviews.</p>
+    <p>No security measure is perfect. We cannot guarantee the absolute security of your information. In the event of a data breach that affects your rights, we will notify you as required by applicable law.</p>
+
+    <h2 id="rights">7. Your Rights</h2>
+    <p>Depending on your location, you may have certain rights regarding your personal information, including:</p>
+    <ul>
+      <li>The right to access the personal information we hold about you</li>
+      <li>The right to correct inaccurate information</li>
+      <li>The right to request deletion of your information (subject to legal obligations)</li>
+      <li>The right to opt out of marketing communications</li>
+      <li>The right to data portability in certain circumstances</li>
+    </ul>
+    <p>To exercise these rights, contact us at privacy@ehscn.com.</p>
+
+    <h2 id="children">8. Children's Privacy</h2>
+    <p>The EHSCN platform is intended for professional use by adults. We do not knowingly collect personal information from individuals under 18 years of age. If we become aware that we have collected information from a minor, we will take steps to delete it promptly.</p>
+
+    <h2 id="changes">9. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. We will notify you of material changes by posting the updated Policy with a revised date and, for significant changes, by email notification to registered users.</p>
+
+    <h2 id="contact">10. Contact Us</h2>
+    <p>For privacy-related questions, data requests, or concerns, contact us at:</p>
+    <p>privacy@ehscn.com<br>EHS Consulting Network<br>Austin, Texas</p>
+  </article>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo White.png" alt="EHSCN">
+        <p>The professional network connecting organizations with expert EHS consultants — nationwide, on demand.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="05-about.html">About</a>
+        <a href="38-careers.html">Careers</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="42-terms-of-service.html">Terms of Service</a>
+        <a href="43-privacy-policy.html">Privacy Policy</a>
+        <a href="44-subscription-terms.html">Subscription Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="42-terms-of-service.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Terms</a>
+        <a href="43-privacy-policy.html" style="color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Terms — EHS Consulting Network | Bold Industrial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A; --dark: #141414; --dark-card: #1C1C1C;
+    --safety-orange: #FF6B00; --safety-yellow: #FFD600;
+    --white: #FFFFFF; --off-white: #F5F5F0; --border: rgba(255,255,255,0.08);
+    --font-display: 'Work Sans', sans-serif; --font-body: 'IBM Plex Sans', sans-serif;
+    --max-width: 1240px; --radius: 4px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--white); background: var(--black); -webkit-font-smoothing: antialiased; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--black); border-bottom: 2px solid var(--safety-orange); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 68px; }
+  .nav-logo img { height: 38px; }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--safety-orange); }
+  .nav-cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.4rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; transition: all 0.2s; border-radius: var(--radius); }
+  .nav-cta-ghost { border: 1.5px solid rgba(255,255,255,0.25); color: var(--white); }
+  .nav-cta-ghost:hover { border-color: var(--safety-orange); color: var(--safety-orange); }
+  .nav-cta-primary { background: var(--safety-orange); color: var(--black); }
+  .nav-cta-primary:hover { background: #FF8C00; }
+  .hazard-stripe { height: 6px; background: repeating-linear-gradient(45deg, var(--safety-yellow) 0px, var(--safety-yellow) 10px, var(--black) 10px, var(--black) 20px); }
+
+  .legal-header { background: var(--dark); padding: 110px 2rem 60px; border-bottom: 1px solid var(--border); }
+  .legal-header-inner { max-width: var(--max-width); margin: 0 auto; }
+  .breadcrumb { font-family: var(--font-display); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); margin-bottom: 1.5rem; }
+  .breadcrumb a { color: rgba(255,255,255,0.35); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--safety-orange); }
+  .breadcrumb span { margin: 0 0.5rem; }
+  .legal-title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--white); text-transform: uppercase; line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .legal-title span { color: var(--safety-orange); }
+  .legal-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+  .legal-meta-item { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); display: flex; align-items: center; gap: 0.4rem; }
+  .legal-meta-item strong { color: rgba(255,255,255,0.6); }
+
+  .legal-layout { max-width: var(--max-width); margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 260px 1fr; gap: 4rem; align-items: start; }
+  .toc { position: sticky; top: 88px; background: var(--dark-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+  .toc-title { font-family: var(--font-display); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--safety-orange); margin-bottom: 1.25rem; }
+  .toc ul { list-style: none; }
+  .toc li { margin-bottom: 0.6rem; }
+  .toc a { font-size: 0.82rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; display: block; padding: 0.2rem 0.6rem; border-left: 2px solid transparent; }
+  .toc a:hover { color: var(--safety-orange); border-left-color: var(--safety-orange); }
+  .toc-legal-links { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.5rem; }
+  .toc-legal-links a { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+  .toc-legal-links a:hover { color: var(--safety-orange); }
+  .toc-legal-links a.active { color: var(--safety-orange); }
+
+  .legal-content h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; text-transform: uppercase; color: var(--white); letter-spacing: -0.01em; margin: 2.5rem 0 0.75rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+  .legal-content h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+  .legal-content h3 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; color: rgba(255,255,255,0.8); margin: 1.5rem 0 0.5rem; }
+  .legal-content p { font-size: 0.93rem; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 1rem; }
+  .legal-content ul, .legal-content ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  .legal-content li { font-size: 0.93rem; color: rgba(255,255,255,0.55); line-height: 1.75; margin-bottom: 0.5rem; }
+  .legal-content strong { color: rgba(255,255,255,0.8); font-weight: 600; }
+  .legal-content a { color: var(--safety-orange); }
+  .legal-highlight { background: var(--dark-card); border-left: 4px solid var(--safety-orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+  .legal-highlight p { color: rgba(255,255,255,0.7); margin-bottom: 0; font-weight: 500; }
+  .pricing-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+  .pricing-table th { font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--safety-orange); padding: 0.75rem 1rem; border-bottom: 2px solid var(--safety-orange); text-align: left; }
+  .pricing-table td { font-size: 0.88rem; color: rgba(255,255,255,0.55); padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+  .pricing-table tr:last-child td { border-bottom: none; }
+  .pricing-table tr:hover td { background: rgba(255,107,0,0.04); }
+
+  .footer { background: var(--dark); border-top: 2px solid var(--safety-orange); padding: 2rem; }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+  .footer-bottom a:hover { color: var(--safety-orange); }
+
+  @media (max-width: 960px) { .legal-layout { grid-template-columns: 1fr; } .toc { position: static; } }
+  @media (max-width: 768px) { .nav-links { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="../assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="23-events.html">Resources</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <a href="#" class="nav-cta nav-cta-ghost">Log In</a>
+      <a href="07-contact.html" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+<div class="hazard-stripe"></div>
+
+<div class="legal-header">
+  <div class="legal-header-inner">
+    <div class="breadcrumb"><a href="01-home.html">Home</a><span>/</span>Legal<span>/</span>Subscription Terms</div>
+    <div class="legal-title"><span>Subscription</span> Terms</div>
+    <div class="legal-meta">
+      <div class="legal-meta-item">Effective: <strong>January 1, 2026</strong></div>
+      <div class="legal-meta-item">Last Updated: <strong>January 1, 2026</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="legal-layout">
+  <aside>
+    <div class="toc">
+      <div class="toc-title">Contents</div>
+      <ul>
+        <li><a href="#overview">1. Overview</a></li>
+        <li><a href="#plans">2. Subscription Plans</a></li>
+        <li><a href="#platform-fees">3. Platform Fees</a></li>
+        <li><a href="#billing">4. Billing &amp; Payment</a></li>
+        <li><a href="#auto-renewal">5. Auto-Renewal</a></li>
+        <li><a href="#cancellation">6. Cancellation</a></li>
+        <li><a href="#refunds">7. Refund Policy</a></li>
+        <li><a href="#price-changes">8. Price Changes</a></li>
+        <li><a href="#consultant-payouts">9. Consultant Payouts</a></li>
+        <li><a href="#taxes">10. Taxes</a></li>
+        <li><a href="#disputes">11. Billing Disputes</a></li>
+        <li><a href="#contact">12. Contact</a></li>
+      </ul>
+      <div class="toc-legal-links">
+        <a href="42-terms-of-service.html">Terms of Service</a>
+        <a href="43-privacy-policy.html">Privacy Policy</a>
+        <a href="44-subscription-terms.html" class="active">Subscription Terms</a>
+      </div>
+    </div>
+  </aside>
+
+  <article class="legal-content">
+    <div class="legal-highlight">
+      <p>These Subscription Terms govern all payments, fees, and billing for use of the EHSCN platform. They supplement our Terms of Service and Privacy Policy.</p>
+    </div>
+
+    <h2 id="overview">1. Overview</h2>
+    <p>EHS Consulting Network ("EHSCN") offers access to the Platform under the subscription and fee arrangements described in these Subscription Terms. These terms apply to all users who access paid features of the Platform, including Organizations that post projects and Consultants who accept engagements.</p>
+    <p>These Subscription Terms are incorporated by reference into the EHSCN Terms of Service. Capitalized terms not defined here have the meanings given in the Terms of Service.</p>
+
+    <h2 id="plans">2. Subscription Plans</h2>
+    <h3>2.1 Organization Plans</h3>
+    <p>Organizations may access the Platform under the following arrangements:</p>
+    <ul>
+      <li><strong>Pay-per-Project:</strong> No subscription fee. Organizations pay a platform fee on each engagement completed through the Platform.</li>
+      <li><strong>Organization Pro (Monthly):</strong> Monthly subscription providing reduced platform fees, priority matching, and dedicated account support.</li>
+      <li><strong>Enterprise:</strong> Custom pricing for organizations with high-volume or multi-site consulting needs. Contact sales@ehscn.com for details.</li>
+    </ul>
+    <h3>2.2 Consultant Plans</h3>
+    <p>Consultants access the Platform under the following arrangements:</p>
+    <ul>
+      <li><strong>Standard:</strong> No subscription fee. Consultants pay a platform fee on earnings from engagements facilitated through the Platform.</li>
+      <li><strong>Consultant Pro (Monthly):</strong> Monthly subscription providing enhanced profile visibility, early access to new job postings, and reduced platform fees on earnings.</li>
+    </ul>
+
+    <h2 id="platform-fees">3. Platform Fees</h2>
+    <p>EHSCN charges platform fees on consulting engagements as follows:</p>
+    <table class="pricing-table">
+      <thead>
+        <tr>
+          <th>User Type</th>
+          <th>Plan</th>
+          <th>Platform Fee</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Organization</td>
+          <td>Pay-per-Project</td>
+          <td>8% of total engagement value</td>
+        </tr>
+        <tr>
+          <td>Organization</td>
+          <td>Pro (Monthly)</td>
+          <td>5% of total engagement value</td>
+        </tr>
+        <tr>
+          <td>Consultant</td>
+          <td>Standard</td>
+          <td>10% of consultant earnings</td>
+        </tr>
+        <tr>
+          <td>Consultant</td>
+          <td>Pro (Monthly)</td>
+          <td>7% of consultant earnings</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Platform fees are calculated on the gross engagement value agreed between the Organization and Consultant through the Platform. Current fee rates are displayed in your account dashboard. EHSCN reserves the right to modify fee rates with 30 days advance notice.</p>
+
+    <h2 id="billing">4. Billing &amp; Payment</h2>
+    <p>All payments are processed through EHSCN's third-party payment processor. By providing payment information, you authorize EHSCN to charge your payment method for all amounts owed under these Subscription Terms. You represent and warrant that you have the right to use the payment method provided.</p>
+    <p>Subscription fees are billed in advance on a monthly or annual basis, depending on the plan selected. Engagement platform fees are billed upon completion of an engagement milestone or upon full completion, as configured in your project settings.</p>
+
+    <h2 id="auto-renewal">5. Auto-Renewal</h2>
+    <p>Monthly and annual subscriptions automatically renew at the end of each billing period unless cancelled before the renewal date. You will receive a renewal reminder email at least 7 days before your subscription renews. You can disable auto-renewal at any time through your account settings.</p>
+
+    <h2 id="cancellation">6. Cancellation</h2>
+    <p>You may cancel your subscription at any time through your account settings or by contacting billing@ehscn.com. Upon cancellation, your subscription will remain active through the end of the current paid billing period. You will not receive a refund for the unused portion of your current billing period except as provided in Section 7.</p>
+    <p>Cancellation does not affect your obligation to pay platform fees on engagements that are in progress or were completed during your subscription period.</p>
+
+    <h2 id="refunds">7. Refund Policy</h2>
+    <p>Subscription fees are generally non-refundable. Exceptions may be made at EHSCN's sole discretion in cases of: (a) billing errors on our part; (b) service outages of more than 24 continuous hours during your billing period; or (c) a request made within 7 days of initial subscription purchase, for first-time subscribers only.</p>
+    <p>Platform fees on completed engagements are non-refundable. If an engagement is cancelled before completion, platform fees will be assessed proportionally based on work completed, as determined by EHSCN in its reasonable discretion.</p>
+
+    <h2 id="price-changes">8. Price Changes</h2>
+    <p>EHSCN reserves the right to change subscription prices and platform fee rates. We will provide at least 30 days advance notice of any price changes by email and through in-app notifications. Your continued use of the Platform after a price change takes effect constitutes acceptance of the new pricing.</p>
+
+    <h2 id="consultant-payouts">9. Consultant Payouts</h2>
+    <p>Consultants receive payment for completed engagements net of applicable platform fees. Payouts are processed within 5–7 business days following milestone completion or full project completion, depending on the payout schedule configured for your account. Consultants must maintain valid payout information (bank account or other supported method) to receive payments. EHSCN is not responsible for delays caused by incorrect payout information.</p>
+
+    <h2 id="taxes">10. Taxes</h2>
+    <p>You are responsible for all taxes applicable to your use of the Platform, including income taxes on payments received as a Consultant and sales or use taxes on services purchased as an Organization, where applicable. EHSCN may collect and remit applicable taxes in jurisdictions where required by law. Where EHSCN collects taxes, they will be shown separately on your invoice.</p>
+
+    <h2 id="disputes">11. Billing Disputes</h2>
+    <p>If you believe you have been charged in error, contact billing@ehscn.com within 60 days of the charge. We will investigate and respond within 10 business days. Initiating a chargeback through your payment provider before contacting EHSCN may result in account suspension. EHSCN will work in good faith to resolve legitimate billing disputes.</p>
+
+    <h2 id="contact">12. Contact</h2>
+    <p>For billing questions or to manage your subscription, contact our billing team at <a href="mailto:billing@ehscn.com">billing@ehscn.com</a>. For immediate assistance, log in to your account and use the in-app support chat.</p>
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms of Service</a>
+        <a href="43-privacy-policy.html">Privacy Policy</a>
+        <a href="44-subscription-terms.html">Subscription Terms</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

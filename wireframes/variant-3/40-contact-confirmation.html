@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message Sent — EHS Consulting Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+:root {
+  --bg:#FAFAF9;--bg-alt:#F3F2EE;--surface:#FFFFFF;
+  --charcoal:#1A1A1A;--emerald:#059669;--emerald-light:#10B981;
+  --gold:#B8860B;--gold-light:#D4A017;
+  --text:#1A1A1A;--text-secondary:#6B7280;--border:#E5E5E3;
+  --font-serif:'EB Garamond',Georgia,serif;
+  --font-body:'Inter',-apple-system,sans-serif;
+  --font-label:'Montserrat',-apple-system,sans-serif;
+  --max-width:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+.nav{background:var(--surface);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px}
+.nav-logo img{height:36px;display:block}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.875rem;font-weight:500;font-family:var(--font-label);letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:6px;font-size:.875rem;font-weight:600;font-family:var(--font-label);text-decoration:none;background:var(--gold);color:var(--surface);letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;border-radius:6px;font-family:var(--font-label);font-size:.875rem;font-weight:600;text-decoration:none;transition:all .2s;letter-spacing:.02em;border:none;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--surface)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:var(--charcoal);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--charcoal)}
+/* CONFIRMATION */
+.confirm-page{flex:1;display:flex;align-items:center;justify-content:center;padding:4rem 2rem}
+.confirm-card{max-width:540px;width:100%;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:4rem 3rem}
+.check-circle{width:64px;height:64px;background:rgba(5,150,105,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;font-size:1.75rem;color:var(--emerald)}
+.confirm-card h1{font-family:var(--font-serif);font-size:2.2rem;color:var(--charcoal);margin-bottom:1rem;line-height:1.2}
+.confirm-card p{font-size:.95rem;color:var(--text-secondary);line-height:1.75;margin-bottom:1.5rem}
+.what-next{background:var(--bg-alt);border-radius:4px;padding:1.5rem;text-align:left;margin-bottom:2rem}
+.what-next-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--emerald);margin-bottom:1rem}
+.next-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:.75rem}
+.next-item:last-child{margin-bottom:0}
+.next-num{font-family:var(--font-serif);font-size:1.25rem;color:var(--emerald);font-weight:600;min-width:24px;line-height:1.3}
+.next-text{font-size:.875rem;color:var(--text-secondary);line-height:1.65}
+.confirm-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+/* RELATED */
+.related{padding:5rem 2rem;background:var(--bg-alt);border-top:1px solid var(--border)}
+.related-inner{max-width:900px;margin:0 auto}
+.related-label{font-family:var(--font-label);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--emerald);margin-bottom:1rem;text-align:center}
+.related-title{font-family:var(--font-serif);font-size:2rem;color:var(--charcoal);margin-bottom:2.5rem;text-align:center;line-height:1.2}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.related-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1.75rem;transition:box-shadow .2s}
+.related-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.related-card h3{font-family:var(--font-serif);font-size:1.15rem;color:var(--charcoal);margin-bottom:.5rem;line-height:1.3}
+.related-card p{font-size:.82rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1rem}
+.related-link{font-family:var(--font-label);font-size:.78rem;font-weight:600;color:var(--emerald);text-decoration:none}
+footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:3rem 2rem 2rem}
+.footer-inner{max-width:var(--max-width);margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.footer-brand img{height:28px}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;font-family:var(--font-label)}
+.footer-links a:hover{color:rgba(255,255,255,.7)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="05-about.html">About</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<main class="confirm-page">
+  <div class="confirm-card">
+    <div class="check-circle">&#10003;</div>
+    <h1>Message received</h1>
+    <p>Thank you for reaching out to EHSCN. A member of our team will follow up within one business day.</p>
+    <div class="what-next">
+      <div class="what-next-label">What happens next</div>
+      <div class="next-item">
+        <div class="next-num">1</div>
+        <div class="next-text">We review your inquiry and identify the best point of contact on our team.</div>
+      </div>
+      <div class="next-item">
+        <div class="next-num">2</div>
+        <div class="next-text">You'll hear from us within one business day — usually sooner.</div>
+      </div>
+      <div class="next-item">
+        <div class="next-num">3</div>
+        <div class="next-text">If you're looking for a consultant, we'll schedule a brief scoping call to understand your needs and begin the matching process.</div>
+      </div>
+    </div>
+    <div class="confirm-actions">
+      <a href="01-home.html" class="btn btn-gold">Back to Home &rarr;</a>
+      <a href="03-how-it-works.html" class="btn btn-outline">How It Works</a>
+    </div>
+  </div>
+</main>
+
+<section class="related">
+  <div class="related-inner">
+    <div class="related-label">Explore EHSCN</div>
+    <div class="related-title">While you wait</div>
+    <div class="related-grid">
+      <div class="related-card">
+        <h3>How EHSCN Works</h3>
+        <p>Learn how the matching process works — from posting a project to receiving matched consultant profiles.</p>
+        <a href="03-how-it-works.html" class="related-link">Learn More &rarr;</a>
+      </div>
+      <div class="related-card">
+        <h3>Upcoming Events</h3>
+        <p>Free live webinars and workshops on EHS compliance, safety culture, and industry best practices.</p>
+        <a href="23-events.html" class="related-link">View Events &rarr;</a>
+      </div>
+      <div class="related-card">
+        <h3>The Safety Network Podcast</h3>
+        <p>Conversations with EHS professionals on safety culture, regulations, and the future of the field.</p>
+        <a href="24-podcast.html" class="related-link">Listen Now &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <img src="assets/EHS Logo White.png" alt="EHSCN">
+    <div class="footer-links">
+      <a href="42-terms-of-service.html">Terms</a>
+      <a href="43-privacy-policy.html">Privacy</a>
+      <a href="07-contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

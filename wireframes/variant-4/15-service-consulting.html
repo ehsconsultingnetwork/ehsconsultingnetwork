@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHS Consulting Services — EHSCN | Fractional & Strategic EHS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-Bold.ttf');font-weight:700;}
+:root{--black:#0A0A0A;--dark:#141414;--dark-card:#1C1C1C;--orange:#FF6B00;--orange-bright:#FF8A33;--yellow:#FFD600;--white:#FFFFFF;--off-white:#F5F5F0;--text:#FFFFFF;--text-dark:#0A0A0A;--muted:rgba(255,255,255,0.5);--border:rgba(255,255,255,0.08);--max-width:1240px;--font-head:'Work Sans',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-nav:'Montserrat',sans-serif;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--black);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--black);border-bottom:3px solid var(--orange);}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px;}
+.nav-logo img{height:42px;display:block;}
+.nav-links{display:flex;gap:2.5rem;align-items:center;}
+.nav-links a{font-family:var(--font-nav);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.75);text-decoration:none;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--orange);}
+.nav-cta{font-family:var(--font-nav);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.625rem 1.5rem;background:var(--orange);color:var(--white);text-decoration:none;border-radius:2px;transition:background .2s,transform .15s;}
+.nav-cta:hover{background:var(--orange-bright);transform:translateY(-1px);}
+.page-hero{padding:9rem 2rem 6rem;background:var(--dark);position:relative;overflow:hidden;}
+.page-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,107,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.page-hero-inner{max-width:var(--max-width);margin:0 auto;position:relative;z-index:1;}
+.eyebrow{font-family:var(--font-head);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--orange);margin-bottom:1rem;}
+.page-hero h1{font-family:var(--font-head);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:1.25rem;}
+.page-hero p{font-size:1.15rem;color:var(--muted);max-width:640px;line-height:1.65;margin-bottom:2rem;}
+.hazard-stripe{width:100%;height:12px;background:repeating-linear-gradient(45deg,var(--yellow) 0,var(--yellow) 10px,var(--black) 10px,var(--black) 20px);}
+.section-eyebrow{font-family:var(--font-head);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--orange);margin-bottom:1rem;}
+.section-title{font-family:var(--font-head);font-size:clamp(2rem,3.5vw,3rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:1rem;}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 2rem;background:var(--orange);color:var(--white);font-family:var(--font-head);font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border-radius:2px;border:2px solid var(--orange);transition:all .2s;}
+.btn-primary:hover{background:var(--orange-bright);transform:translateY(-2px);}
+.btn-white{display:inline-flex;align-items:center;gap:.5rem;padding:1.125rem 2.5rem;background:var(--black);color:var(--white);font-family:var(--font-head);font-size:1.05rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border-radius:2px;border:2px solid var(--black);transition:all .2s;}
+.btn-white:hover{background:var(--white);color:var(--black);}
+/* CONSULTING OFFERINGS */
+.offerings{padding:7rem 2rem;background:var(--off-white);}
+.offerings-inner{max-width:var(--max-width);margin:0 auto;}
+.offerings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.offering-card{background:var(--white);border-left:4px solid var(--orange);padding:2.5rem;border-radius:2px;transition:all .2s;}
+.offering-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,107,0,.12);}
+.offering-icon{font-size:2.5rem;margin-bottom:1.25rem;display:block;}
+.offering-card h3{font-family:var(--font-head);font-size:1rem;font-weight:900;text-transform:uppercase;color:var(--text-dark);margin-bottom:.75rem;}
+.offering-badge{font-family:var(--font-head);font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;padding:.2rem .6rem;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);color:var(--orange);border-radius:2px;display:inline-block;margin-bottom:.75rem;}
+.offering-card p{font-size:.85rem;color:rgba(10,10,10,.55);line-height:1.7;}
+/* FRACTIONAL */
+.fractional{padding:7rem 2rem;background:var(--black);}
+.fractional-inner{max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.fractional-text .section-title{color:var(--white);}
+.fractional-text p{font-size:1rem;color:var(--muted);line-height:1.75;margin-bottom:1.25rem;}
+.fractional-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.frac-stat{background:var(--dark-card);border-left:4px solid var(--orange);padding:1.75rem;border-radius:2px;}
+.frac-num{font-family:var(--font-head);font-size:3.5rem;font-weight:900;color:var(--orange);line-height:1;margin-bottom:.35rem;}
+.frac-label{font-size:.8rem;color:var(--muted);}
+.bottom-cta{padding:7rem 2rem;background:var(--orange);text-align:center;position:relative;overflow:hidden;}
+.bottom-cta::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:60px 60px;}
+.bottom-cta-inner{max-width:720px;margin:0 auto;position:relative;z-index:1;}
+.bottom-cta h2{font-family:var(--font-head);font-size:clamp(2.5rem,4.5vw,4rem);font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:1rem;}
+.bottom-cta p{font-size:1.15rem;color:rgba(255,255,255,.85);margin-bottom:2.5rem;line-height:1.6;}
+.footer{background:var(--black);padding:5rem 2rem 2rem;border-top:3px solid var(--orange);}
+.footer-inner{max-width:var(--max-width);margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:4rem;}
+.footer-logo img{height:36px;margin-bottom:1.25rem;display:block;}
+.footer-brand p{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:280px;}
+.footer h4{font-family:var(--font-head);font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.3);margin-bottom:1.25rem;}
+.footer ul{list-style:none;}
+.footer li{margin-bottom:.75rem;}
+.footer a{color:var(--muted);text-decoration:none;font-size:.875rem;transition:color .2s;}
+.footer a:hover{color:var(--orange);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:rgba(255,255,255,.25);}
+@media(max-width:768px){.nav-links{display:none;}.offerings-grid{grid-template-columns:1fr;}.fractional-inner{grid-template-columns:1fr;}.fractional-stat-grid{grid-template-columns:1fr 1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html" class="active">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="09-case-studies.html">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call &rarr;</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-inner">
+    <div class="eyebrow">// EHS Consulting</div>
+    <h1>Strategic EHS<br>Expertise Without<br>the Overhead</h1>
+    <p>Fractional EHS Director support, incident investigation, regulatory liaison, OSHA inspection prep, and executive safety strategy — all without the cost of a full-time hire or the overhead of a national consulting firm.</p>
+    <a href="07-contact.html" class="btn-primary">Schedule a Consultation &rarr;</a>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<section class="offerings">
+  <div class="offerings-inner">
+    <div class="section-eyebrow">// Consulting Services</div>
+    <h2 class="section-title" style="color:var(--text-dark)">Every Consulting<br>Engagement You Need</h2>
+    <div class="offerings-grid">
+      <div class="offering-card">
+        <span class="offering-icon">👔</span>
+        <h3>Fractional EHS Director</h3>
+        <span class="offering-badge">Most Popular</span>
+        <p>Senior EHS leadership on a fractional basis — 10 to 40 hours per month. Perfect for growing organizations that need strategic EHS oversight without a full-time executive salary.</p>
+      </div>
+      <div class="offering-card">
+        <span class="offering-icon">🔬</span>
+        <h3>Incident Investigation</h3>
+        <span class="offering-badge">Time-Sensitive</span>
+        <p>Independent root cause analysis following workplace incidents — OSHA recordkeeping support, corrective action development, and legally defensible investigation reports.</p>
+      </div>
+      <div class="offering-card">
+        <span class="offering-icon">⚖️</span>
+        <h3>OSHA Inspection Support</h3>
+        <span class="offering-badge">High Stakes</span>
+        <p>Prepare for and navigate OSHA inspections — pre-inspection audits, employee coaching, inspector liaison support, and citation response strategy.</p>
+      </div>
+      <div class="offering-card">
+        <span class="offering-icon">📈</span>
+        <h3>Safety Culture Development</h3>
+        <span class="offering-badge">Long-Term Impact</span>
+        <p>Assessment and transformation of safety culture — from compliance-focused to genuinely engaged. Leadership coaching, leading indicator programs, and behavioral safety frameworks.</p>
+      </div>
+      <div class="offering-card">
+        <span class="offering-icon">🏆</span>
+        <h3>VPP / Star Application Support</h3>
+        <span class="offering-badge">Recognition</span>
+        <p>Guide your organization through OSHA's Voluntary Protection Program — application preparation, pre-assessment audits, and program development to meet Star or Merit criteria.</p>
+      </div>
+      <div class="offering-card">
+        <span class="offering-icon">🌐</span>
+        <h3>Multi-Site EHS Program Management</h3>
+        <span class="offering-badge">Enterprise</span>
+        <p>Standardize and oversee EHS programs across multiple locations — consistent methodology, unified reporting, and centralized compliance management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fractional">
+  <div class="fractional-inner">
+    <div class="fractional-text">
+      <div class="section-eyebrow">// The Case for Fractional</div>
+      <h2 class="section-title" style="color:var(--white)">Expert EHS Leadership at<br>a Fraction of the Cost</h2>
+      <p>A full-time Director of EHS commands $120,000–$180,000+ in total compensation. For many organizations, that's not justifiable — but the regulatory exposure of operating without EHS leadership absolutely is.</p>
+      <p>EHSCN's fractional EHS Director model gives you senior-level expertise — CSP and CIH-certified professionals with 15+ years of experience — on a flexible, affordable monthly retainer. You get the leadership without the headcount.</p>
+      <p>Fractional engagements scale up and down based on need — from routine oversight to full-intensity support during regulatory audits, incidents, or expansion phases.</p>
+      <a href="07-contact.html" class="btn-primary" style="margin-top:1rem;">Explore Fractional Support &rarr;</a>
+    </div>
+    <div class="fractional-stat-grid">
+      <div class="frac-stat"><div class="frac-num">60%</div><div class="frac-label">Average savings vs. full-time EHS Director</div></div>
+      <div class="frac-stat"><div class="frac-num">48hr</div><div class="frac-label">Time from posting to consultant match</div></div>
+      <div class="frac-stat"><div class="frac-num">15+</div><div class="frac-label">Average years of experience in our network</div></div>
+      <div class="frac-stat"><div class="frac-num">100%</div><div class="frac-label">Quality guarantee on every engagement</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<section class="bottom-cta">
+  <div class="bottom-cta-inner">
+    <h2>Get Expert EHS Leadership<br>Without the Overhead.</h2>
+    <p>Talk to us about fractional EHS Director support or any strategic consulting need. We'll match you with the right expert within 48 hours.</p>
+    <a href="07-contact.html" class="btn-white">Schedule Now &rarr;</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="assets/EHS Logo White.png" alt="EHSCN"></div>
+        <p>EHSCN connects organizations with elite, vetted EHS consultants nationwide.</p>
+      </div>
+      <div><h4>Services</h4><ul>
+        <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+        <li><a href="13-service-training.html">Training</a></li>
+        <li><a href="14-service-policy-development.html">Policy Development</a></li>
+        <li><a href="15-service-consulting.html">EHS Consulting</a></li>
+      </ul></div>
+      <div><h4>Industries</h4><ul>
+        <li><a href="12-industry-construction.html">Construction</a></li>
+        <li><a href="16-industry-manufacturing.html">Manufacturing</a></li>
+        <li><a href="18-industry-energy.html">Energy</a></li>
+        <li><a href="04-industries.html">All Industries</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="05-about.html">About</a></li>
+        <li><a href="08-become-consultant.html">For Consultants</a></li>
+        <li><a href="09-case-studies.html">Case Studies</a></li>
+        <li><a href="07-contact.html">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <span>Connecting safety professionals with the organizations that need them most.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

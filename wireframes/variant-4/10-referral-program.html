@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referral Program — EHSCN | Earn by Referring EHS Clients</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Montserrat';src:url('assets/montserrat/Montserrat-Bold.ttf');font-weight:700;}
+:root{--black:#0A0A0A;--dark:#141414;--dark-card:#1C1C1C;--orange:#FF6B00;--orange-bright:#FF8A33;--yellow:#FFD600;--white:#FFFFFF;--off-white:#F5F5F0;--text:#FFFFFF;--text-dark:#0A0A0A;--muted:rgba(255,255,255,0.5);--border:rgba(255,255,255,0.08);--max-width:1240px;--font-head:'Work Sans',sans-serif;--font-body:'IBM Plex Sans',sans-serif;--font-nav:'Montserrat',sans-serif;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--black);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--black);border-bottom:3px solid var(--orange);}
+.nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px;}
+.nav-logo img{height:42px;display:block;}
+.nav-links{display:flex;gap:2.5rem;align-items:center;}
+.nav-links a{font-family:var(--font-nav);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.75);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-cta{font-family:var(--font-nav);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.625rem 1.5rem;background:var(--orange);color:var(--white);text-decoration:none;border-radius:2px;transition:background .2s,transform .15s;}
+.nav-cta:hover{background:var(--orange-bright);transform:translateY(-1px);}
+.hazard-stripe{width:100%;height:12px;background:repeating-linear-gradient(45deg,var(--yellow) 0,var(--yellow) 10px,var(--black) 10px,var(--black) 20px);}
+.section-eyebrow{font-family:var(--font-head);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--orange);margin-bottom:1rem;}
+.section-title{font-family:var(--font-head);font-size:clamp(2rem,3.5vw,3rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:1rem;}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 2rem;background:var(--orange);color:var(--white);font-family:var(--font-head);font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border-radius:2px;border:2px solid var(--orange);transition:all .2s;}
+.btn-primary:hover{background:var(--orange-bright);transform:translateY(-2px);}
+.btn-white{display:inline-flex;align-items:center;gap:.5rem;padding:1.125rem 2.5rem;background:var(--black);color:var(--white);font-family:var(--font-head);font-size:1.05rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border-radius:2px;border:2px solid var(--black);transition:all .2s;}
+.btn-white:hover{background:var(--white);color:var(--black);}
+
+/* REFERRAL HERO */
+.referral-hero{padding:9rem 2rem 7rem;background:var(--orange);position:relative;overflow:hidden;}
+.referral-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:60px 60px;}
+.referral-hero-inner{max-width:var(--max-width);margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.hero-text .eyebrow{font-family:var(--font-head);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,.75);margin-bottom:1rem;}
+.hero-text h1{font-family:var(--font-head);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:1.25rem;}
+.hero-text p{font-size:1.1rem;color:rgba(255,255,255,.85);line-height:1.65;margin-bottom:2rem;}
+.payout-box{background:var(--black);padding:3rem;border-radius:2px;text-align:center;}
+.payout-num{font-family:var(--font-head);font-size:6rem;font-weight:900;color:var(--orange);line-height:1;margin-bottom:.5rem;}
+.payout-label{font-family:var(--font-head);font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.6);}
+
+/* HOW IT WORKS */
+.how{padding:7rem 2rem;background:var(--off-white);}
+.how-inner{max-width:var(--max-width);margin:0 auto;}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3.5rem;}
+.how-card{background:var(--white);border-left:4px solid var(--orange);padding:2.5rem;border-radius:2px;}
+.how-num{font-family:var(--font-head);font-size:4rem;font-weight:900;color:var(--orange);opacity:.2;line-height:1;margin-bottom:1rem;}
+.how-card h3{font-family:var(--font-head);font-size:1rem;font-weight:900;text-transform:uppercase;color:var(--text-dark);margin-bottom:.75rem;}
+.how-card p{font-size:.9rem;color:rgba(10,10,10,.55);line-height:1.7;}
+
+/* TIERS */
+.tiers{padding:7rem 2rem;background:var(--black);}
+.tiers-inner{max-width:var(--max-width);margin:0 auto;}
+.tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.tier-card{background:var(--dark-card);border-top:4px solid var(--border);padding:2.5rem;border-radius:2px;text-align:center;}
+.tier-card.featured{border-top-color:var(--orange);}
+.tier-name{font-family:var(--font-head);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:1rem;}
+.tier-card.featured .tier-name{color:var(--orange);}
+.tier-payout{font-family:var(--font-head);font-size:3.5rem;font-weight:900;color:var(--white);line-height:1;margin-bottom:.5rem;}
+.tier-desc{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;}
+.tier-req{font-family:var(--font-head);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.3);}
+
+/* FORM */
+.refer-form{padding:7rem 2rem;background:var(--dark);}
+.refer-form-inner{max-width:760px;margin:0 auto;}
+.refer-form h2{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:900;text-transform:uppercase;color:var(--white);margin-bottom:1rem;}
+.refer-form p{font-size:1rem;color:var(--muted);margin-bottom:3rem;}
+.form-box{background:var(--dark-card);border:1px solid var(--border);padding:2.5rem;border-radius:2px;}
+.form-group{margin-bottom:1.25rem;}
+.form-group label{display:block;font-family:var(--font-head);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.4);margin-bottom:.5rem;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:.875rem 1rem;background:var(--black);border:1px solid var(--border);color:var(--white);font-family:var(--font-body);font-size:.9rem;border-radius:2px;transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--orange);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn-submit{width:100%;padding:1.1rem;background:var(--orange);color:var(--white);font-family:var(--font-head);font-size:1rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;border:2px solid var(--orange);cursor:pointer;border-radius:2px;transition:all .2s;}
+.btn-submit:hover{background:var(--orange-bright);}
+.footer{background:var(--black);padding:5rem 2rem 2rem;border-top:3px solid var(--orange);}
+.footer-inner{max-width:var(--max-width);margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:4rem;}
+.footer-logo img{height:36px;margin-bottom:1.25rem;display:block;}
+.footer-brand p{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:280px;}
+.footer h4{font-family:var(--font-head);font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.3);margin-bottom:1.25rem;}
+.footer ul{list-style:none;}
+.footer li{margin-bottom:.75rem;}
+.footer a{color:var(--muted);text-decoration:none;font-size:.875rem;transition:color .2s;}
+.footer a:hover{color:var(--orange);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:rgba(255,255,255,.25);}
+@media(max-width:768px){.nav-links{display:none;}.referral-hero-inner{grid-template-columns:1fr;}.how-grid,.tiers-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHSCN"></a>
+    <div class="nav-links">
+      <a href="02-services.html">Services</a>
+      <a href="04-industries.html">Industries</a>
+      <a href="03-how-it-works.html">How It Works</a>
+      <a href="09-case-studies.html">Case Studies</a>
+      <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+    </div>
+    <a href="07-contact.html" class="nav-cta">Book a Call &rarr;</a>
+  </div>
+</nav>
+
+<section class="referral-hero">
+  <div class="referral-hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">// Referral Program</div>
+      <h1>Refer a Client.<br>Earn Real Money.</h1>
+      <p>Know an organization that needs EHS expertise? Refer them to EHSCN and earn a commission on every completed engagement — no caps, no expiration.</p>
+      <a href="#refer" class="btn-white">Submit a Referral &rarr;</a>
+    </div>
+    <div class="payout-box">
+      <div class="payout-num">10%</div>
+      <div class="payout-label">Commission on Every<br>Completed Engagement</div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<section class="how">
+  <div class="how-inner">
+    <div class="section-eyebrow">// How It Works</div>
+    <h2 class="section-title" style="color:var(--text-dark)">3 Steps to<br>Your First Commission</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">01</div>
+        <h3>Submit the Referral</h3>
+        <p>Fill out the form below with your contact info and the details of the organization you're referring. Takes under 2 minutes.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">02</div>
+        <h3>We Handle Everything</h3>
+        <p>Our team reaches out to your referral, conducts the consultation, matches them with a consultant, and manages the engagement end to end.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">03</div>
+        <h3>You Get Paid</h3>
+        <p>When the engagement completes, you receive your commission. No chasing payments — EHSCN pays automatically within 30 days of project completion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tiers">
+  <div class="tiers-inner">
+    <div class="section-eyebrow">// Commission Tiers</div>
+    <h2 class="section-title" style="color:var(--white)">Earn More as<br>You Refer More</h2>
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <div class="tier-name">Standard</div>
+        <div class="tier-payout">10%</div>
+        <div class="tier-desc">Commission on every completed engagement from your referrals</div>
+        <div class="tier-req">1–4 Referrals / Year</div>
+      </div>
+      <div class="tier-card featured">
+        <div class="tier-name">Silver — Most Popular</div>
+        <div class="tier-payout">12%</div>
+        <div class="tier-desc">Elevated commission rate for consistent referral partners</div>
+        <div class="tier-req">5–12 Referrals / Year</div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-name">Gold</div>
+        <div class="tier-payout">15%</div>
+        <div class="tier-desc">Our highest commission tier for top referral partners</div>
+        <div class="tier-req">13+ Referrals / Year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<section class="refer-form" id="refer">
+  <div class="refer-form-inner">
+    <h2>Submit a Referral</h2>
+    <p>Complete the form below to submit your referral. We'll take it from there.</p>
+    <div class="form-box">
+      <div class="form-row">
+        <div class="form-group"><label>Your First Name</label><input type="text" placeholder="Your First Name"></div>
+        <div class="form-group"><label>Your Last Name</label><input type="text" placeholder="Your Last Name"></div>
+      </div>
+      <div class="form-group"><label>Your Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Referral Contact Name</label><input type="text" placeholder="Organization Contact Name"></div>
+      <div class="form-group"><label>Referral Organization</label><input type="text" placeholder="Company Name"></div>
+      <div class="form-group"><label>Referral Email or Phone</label><input type="text" placeholder="Contact info for the referred organization"></div>
+      <div class="form-group"><label>EHS Need (If Known)</label>
+        <select><option value="">Unknown / Not Sure</option><option>Safety Audit</option><option>EHS Compliance</option><option>Training</option><option>Policy Development</option><option>EHS Consulting</option></select>
+      </div>
+      <button class="btn-submit">Submit Referral &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="assets/EHS Logo White.png" alt="EHSCN"></div>
+        <p>EHSCN connects organizations with elite, vetted EHS consultants nationwide.</p>
+      </div>
+      <div><h4>Services</h4><ul>
+        <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+        <li><a href="13-service-training.html">Training</a></li>
+        <li><a href="14-service-policy-development.html">Policy Development</a></li>
+        <li><a href="15-service-consulting.html">EHS Consulting</a></li>
+      </ul></div>
+      <div><h4>Industries</h4><ul>
+        <li><a href="12-industry-construction.html">Construction</a></li>
+        <li><a href="16-industry-manufacturing.html">Manufacturing</a></li>
+        <li><a href="18-industry-energy.html">Energy</a></li>
+        <li><a href="04-industries.html">All Industries</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="05-about.html">About</a></li>
+        <li><a href="08-become-consultant.html">For Consultants</a></li>
+        <li><a href="09-case-studies.html">Case Studies</a></li>
+        <li><a href="07-contact.html">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <span>Connecting safety professionals with the organizations that need them most.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

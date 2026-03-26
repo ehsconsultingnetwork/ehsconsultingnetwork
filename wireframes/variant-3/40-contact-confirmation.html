@@ -57,12 +57,36 @@ body{font-family:var(--font-body);color:var(--text);background:var(--bg);-webkit
 .related-card h3{font-family:var(--font-serif);font-size:1.15rem;color:var(--charcoal);margin-bottom:.5rem;line-height:1.3}
 .related-card p{font-size:.82rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1rem}
 .related-link{font-family:var(--font-label);font-size:.78rem;font-weight:600;color:var(--emerald);text-decoration:none}
-footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:3rem 2rem 2rem}
-.footer-inner{max-width:var(--max-width);margin:0 auto;display:flex;justify-content:space-between;align-items:center}
-.footer-brand img{height:28px}
 .footer-links{display:flex;gap:1.5rem}
 .footer-links a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.8rem;font-family:var(--font-label)}
 .footer-links a:hover{color:rgba(255,255,255,.7)}
+/* ─── NAV DROPDOWNS ─── */
+.nav-dropdown { position: relative; }
+.nav-dropdown > a { display: flex; align-items: center; gap: 0.3rem; }
+.nav-dropdown > a::after { content: ''; display: inline-block; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 4px solid currentColor; opacity: 0.5; margin-top: 1px; flex-shrink: 0; }
+.dropdown-menu { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px); min-width: 200px; background: #FFFFFF; border: 1px solid #E5E5E3; border-radius: 8px; padding: 0.375rem; opacity: 0; visibility: hidden; transition: all 0.2s; box-shadow: 0 12px 40px rgba(0,0,0,0.12); z-index: 200; }
+.nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.dropdown-menu a { display: block; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.8rem; color: #6B7280; text-decoration: none; transition: all 0.15s; white-space: nowrap; font-weight: 500; }
+.dropdown-menu a:hover { background: rgba(5,150,105,0.06); color: #059669; }
+.dropdown-menu a.dropdown-header { font-weight: 600; color: #1A1A1A; border-bottom: 1px solid #E5E5E3; margin-bottom: 0.25rem; padding-bottom: 0.625rem; }
+.nav-login { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+.nav-login:hover { color: var(--emerald); }
+
+/* ─── FOOTER ─── */
+.footer { background: var(--charcoal); color: rgba(255,255,255,0.65); padding: 5rem 2rem 2.5rem; }
+.footer-inner { max-width: var(--max-width); margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 280px repeat(3, 1fr); gap: 3rem; margin-bottom: 4rem; }
+.footer-brand img { height: 32px; width: auto; filter: brightness(0) invert(1); margin-bottom: 1.25rem; }
+.footer-brand p { font-size: 0.875rem; line-height: 1.75; color: rgba(255,255,255,0.45); max-width: 220px; }
+.footer-col h5 { font-family: var(--font-label); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+.footer-col a { display: block; font-size: 0.875rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--surface); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
 </style>
 </head>
 <body>
@@ -70,12 +94,47 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:3rem 2rem 2
   <div class="nav-inner">
     <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo Color.png" alt="EHSCN"></a>
     <div class="nav-links">
-      <a href="02-services.html">Services</a>
+      <div class="nav-dropdown">
+        <a href="02-services.html">Services</a>
+        <div class="dropdown-menu">
+          <a href="02-services.html" class="dropdown-header">All Services</a>
+          <a href="11-service-detail-audits.html">Safety Audits</a>
+          <a href="13-service-training.html">Training</a>
+          <a href="14-service-policy-development.html">Policy Development</a>
+          <a href="15-service-consulting.html">Consulting</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="04-industries.html">Industries</a>
+        <div class="dropdown-menu">
+          <a href="04-industries.html" class="dropdown-header">All Industries</a>
+          <a href="12-industry-construction.html">Construction</a>
+          <a href="16-industry-manufacturing.html">Manufacturing</a>
+          <a href="17-industry-logistics.html">Logistics</a>
+          <a href="18-industry-energy.html">Energy</a>
+          <a href="19-industry-facilities.html">Facilities &amp; CRE</a>
+          <a href="20-industry-insurance.html">Insurance</a>
+          <a href="21-industry-automotive.html">Automotive</a>
+          <a href="22-industry-ehs-compliance.html">EHS Compliance</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#">Resources</a>
+        <div class="dropdown-menu">
+          <a href="09-case-studies.html">Case Studies</a>
+          <a href="24-podcast.html">Podcast</a>
+          <a href="23-events.html">Events</a>
+          <a href="06-faq.html">FAQ</a>
+          <a href="25-new-features.html">New Features</a>
+          <a href="41-whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
       <a href="03-how-it-works.html">How It Works</a>
-      <a href="04-industries.html">Industries</a>
       <a href="05-about.html">About</a>
+      <a href="08-become-consultant.html">For Consultants</a>
+      <a href="#" class="nav-login">Log In</a>
     </div>
-    <a href="07-contact.html" class="nav-cta">Book a Call</a>
+    <a href="07-contact.html" class="nav-cta">Book a Call →</a>
   </div>
 </nav>
 
@@ -130,13 +189,42 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.6);padding:3rem 2rem 2
   </div>
 </section>
 
-<footer>
+<footer class="footer">
   <div class="footer-inner">
-    <img src="assets/EHS Logo White.png" alt="EHSCN">
-    <div class="footer-links">
-      <a href="42-terms-of-service.html">Terms</a>
-      <a href="43-privacy-policy.html">Privacy</a>
-      <a href="07-contact.html">Contact</a>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/EHS Logo Color.png" alt="EHSCN">
+        <p>The EHS Consulting Network — connecting organizations with vetted safety professionals nationwide.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="11-service-detail-audits.html">Safety Audits</a>
+        <a href="13-service-training.html">Training</a>
+        <a href="14-service-policy-development.html">Policy Development</a>
+        <a href="15-service-consulting.html">Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="05-about.html">About Us</a>
+        <a href="03-how-it-works.html">How It Works</a>
+        <a href="09-case-studies.html">Case Studies</a>
+        <a href="38-careers.html">Careers</a>
+        <a href="07-contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="06-faq.html">FAQ</a>
+        <a href="23-events.html">Events</a>
+        <a href="08-become-consultant.html">For Consultants</a>
+        <a href="10-referral-program.html">Referral Program</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 EHSCN. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="42-terms-of-service.html">Terms</a>
+        <a href="43-privacy-policy.html">Privacy</a>
+      </div>
     </div>
   </div>
 </footer>

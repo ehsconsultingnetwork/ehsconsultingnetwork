@@ -116,24 +116,64 @@
 
   @media (max-width: 960px) { .facts-grid { grid-template-columns: repeat(2, 1fr); } .assets-grid { grid-template-columns: repeat(2, 1fr); } .press-contact-inner { grid-template-columns: 1fr; gap: 2rem; } }
   @media (max-width: 768px) { .nav-links { display: none; } .assets-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } .hero { clip-path: none; } }
+.nav-dropdown { position: relative; }
+.nav-link { font-family: var(--font-nav, 'Montserrat', sans-serif); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.3rem; }
+.nav-link:hover { color: #FF6B00; }
+.caret { font-size: 0.55rem; opacity: 0.7; }
+.dropdown-menu { position: absolute; top: calc(100% + 4px); left: 0; min-width: 220px; background: #141414; border: 1px solid rgba(255,255,255,0.08); border-top: 2px solid #FF6B00; padding: 0.375rem; opacity: 0; visibility: hidden; transition: all 0.2s; box-shadow: 0 12px 40px rgba(0,0,0,0.6); z-index: 200; }
+.nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; }
+.dropdown-menu a { display: block; padding: 0.5rem 0.75rem; color: rgba(255,255,255,0.6); font-size: 0.8rem; font-family: var(--font-nav, 'Montserrat', sans-serif); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; transition: all 0.15s; }
+.dropdown-menu a:hover { color: #FF6B00; background: rgba(255,107,0,0.05); }
 </style>
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="01-home.html" class="nav-logo"><img src="../assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
     <div class="nav-links">
-      <a href="02-services.html">Services</a>
-      <a href="04-industries.html">Industries</a>
-      <a href="03-how-it-works.html">How It Works</a>
-      <a href="23-events.html">Resources</a>
-      <a href="05-about.html">About</a>
-      <a href="08-become-consultant.html">For Consultants</a>
+      <div class="nav-dropdown">
+        <a href="02-services.html" class="nav-link">Services <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="02-services.html">All Services</a>
+          <a href="11-service-detail-audits.html">Safety Audits</a>
+          <a href="13-service-training.html">Training</a>
+          <a href="14-service-policy-development.html">Policy Development</a>
+          <a href="15-service-consulting.html">Consulting</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="04-industries.html" class="nav-link">Industries <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="04-industries.html">All Industries</a>
+          <a href="12-industry-construction.html">Construction</a>
+          <a href="16-industry-manufacturing.html">Manufacturing</a>
+          <a href="17-industry-logistics.html">Logistics</a>
+          <a href="18-industry-energy.html">Energy</a>
+          <a href="19-industry-facilities.html">Facilities &amp; CRE</a>
+          <a href="20-industry-insurance.html">Insurance</a>
+          <a href="21-industry-automotive.html">Automotive</a>
+          <a href="22-industry-ehs-compliance.html">EHS Compliance</a>
+        </div>
+      </div>
+      <a href="03-how-it-works.html" class="nav-link">How It Works</a>
+      <div class="nav-dropdown">
+        <a href="#" class="nav-link">Resources <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="09-case-studies.html">Case Studies</a>
+          <a href="24-podcast.html">Podcast</a>
+          <a href="23-events.html">Events</a>
+          <a href="06-faq.html">FAQ</a>
+          <a href="25-new-features.html">New Features</a>
+          <a href="41-whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <a href="05-about.html" class="nav-link">About</a>
+      <a href="08-become-consultant.html" class="nav-link">For Consultants</a>
     </div>
-    <div style="display:flex; gap:0.75rem; align-items:center;">
-      <a href="#" class="nav-cta nav-cta-ghost">Log In</a>
-      <a href="07-contact.html" class="nav-cta nav-cta-primary">Book a Call &rarr;</a>
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <a href="#" class="nav-cta" style="background:transparent;border:1.5px solid rgba(255,255,255,0.25);color:#fff;">Log In</a>
+      <a href="07-contact.html" class="nav-cta">Book a Call &rarr;</a>
     </div>
   </div>
 </nav>
@@ -183,7 +223,7 @@
     <div class="section-title">Logos &amp; Visual Identity</div>
     <div class="assets-grid">
       <div class="asset-card">
-        <div class="asset-preview dark-bg"><img src="../assets/EHS Logo White.png" alt="EHSCN Logo White"></div>
+        <div class="asset-preview dark-bg"><img src="assets/EHS Logo White.png" alt="EHSCN Logo White"></div>
         <div class="asset-info">
           <div class="asset-name">Logo — White on Dark</div>
           <div class="asset-desc">Primary logo for use on dark or colored backgrounds. PNG with transparent background.</div>
@@ -191,7 +231,7 @@
         </div>
       </div>
       <div class="asset-card">
-        <div class="asset-preview light-bg"><img src="../assets/EHS Logo Color.png" alt="EHSCN Logo Color"></div>
+        <div class="asset-preview light-bg"><img src="assets/EHS Logo Color.png" alt="EHSCN Logo Color"></div>
         <div class="asset-info">
           <div class="asset-name">Logo — Color on Light</div>
           <div class="asset-desc">Color logo for use on light or white backgrounds. PNG with transparent background.</div>
@@ -199,7 +239,7 @@
         </div>
       </div>
       <div class="asset-card">
-        <div class="asset-preview orange-bg"><img src="../assets/EHS Logo White.png" alt="EHSCN Logo Orange"></div>
+        <div class="asset-preview orange-bg"><img src="assets/EHS Logo White.png" alt="EHSCN Logo Orange"></div>
         <div class="asset-info">
           <div class="asset-name">Logo — White on Safety Orange</div>
           <div class="asset-desc">Reversed logo for branded orange backgrounds. PNG with transparent background.</div>
@@ -295,39 +335,41 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="../assets/EHS Logo White.png" alt="EHSCN" style="height:36px;">
-        <p>The platform connecting organizations with vetted, on-demand EHS consultants nationwide.</p>
+        <div class="footer-logo"><img src="assets/EHS Logo White.png" alt="EHSCN" style="height:36px;display:block;"></div>
+        <p>EHSCN connects organizations with elite, vetted EHS consultants nationwide. Fast matching, expert results, transparent pricing.</p>
       </div>
       <div>
-        <h4>Platform</h4>
+        <h4>Services</h4>
         <ul>
-          <li><a href="02-services.html">Services</a></li>
-          <li><a href="03-how-it-works.html">How It Works</a></li>
-          <li><a href="04-industries.html">Industries</a></li>
-          <li><a href="08-become-consultant.html">For Consultants</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="09-case-studies.html">Case Studies</a></li>
-          <li><a href="24-podcast.html">Podcast</a></li>
-          <li><a href="23-events.html">Events</a></li>
-          <li><a href="39-media-kit.html">Media Kit</a></li>
+          <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+          <li><a href="13-service-training.html">Training</a></li>
+          <li><a href="14-service-policy-development.html">Policy Development</a></li>
+          <li><a href="15-service-consulting.html">Consulting</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
           <li><a href="05-about.html">About</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
           <li><a href="38-careers.html">Careers</a></li>
           <li><a href="07-contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="06-faq.html">FAQ</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+          <li><a href="10-referral-program.html">Referral Program</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
-      <div style="display:flex; gap:1.5rem;">
+      <div style="display:flex;gap:1.5rem;">
         <a href="42-terms-of-service.html">Terms</a>
         <a href="43-privacy-policy.html">Privacy</a>
       </div>

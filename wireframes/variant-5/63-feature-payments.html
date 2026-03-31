@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrated Payment Processing — New Features — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f4f6f9;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0f2f5;
+    --border: rgba(0,0,0,0.08);
+    --border-hover: rgba(52,211,153,0.35);
+    --accent: #34d399;
+    --accent-bright: #6ee7b7;
+    --accent-glow: rgba(52,211,153,0.1);
+    --aqua: #2ba88e;
+    --amber: #d47f2e;
+    --amber-bright: #E8913A;
+    --text-primary: #111827;
+    --text-secondary: rgba(17,24,39,0.6);
+    --text-muted: rgba(17,24,39,0.4);
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --max-width: 1200px;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--text-primary); background: var(--bg-primary); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.15; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); }
+
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 64px; }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 36px; }
+  .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+  .nav-dropdown { position: relative; }
+  .nav-link { color: var(--text-secondary); text-decoration: none; font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; padding: 0.5rem 0.75rem; border-radius: 8px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.25rem; }
+  .nav-link:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); }
+  .nav-link.active { color: var(--aqua); }
+  .caret { font-size: 0.55rem; opacity: 0.5; }
+  .dropdown-menu { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px); min-width: 220px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.375rem; opacity: 0; visibility: hidden; transition: all 0.2s ease; box-shadow: 0 20px 60px rgba(0,0,0,0.08); z-index: 200; }
+  .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  .dropdown-menu a { display: block; padding: 0.5rem 0.75rem; color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; border-radius: 8px; transition: all 0.15s; font-family: var(--font-body); }
+  .dropdown-menu a:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); }
+  .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-ghost { font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; transition: all 0.2s; border: 1px solid transparent; }
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--border); }
+  .btn-nav-primary { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: #ffffff; background: var(--amber); padding: 0.5rem 1.25rem; border-radius: 8px; text-decoration: none; transition: all 0.25s; }
+  .btn-nav-primary:hover { background: var(--amber-bright); box-shadow: 0 0 20px rgba(232,145,58,0.3); }
+
+  .hero { min-height: 58vh; display: flex; align-items: flex-end; padding: 100px 2rem 5rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 55% 50% at 65% 30%, rgba(52,211,153,0.09) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 20% 70%, rgba(45,128,185,0.06) 0%, transparent 55%); }
+  .hero-grid { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 0%, transparent 70%); }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; width: 100%; }
+  .breadcrumb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .breadcrumb a { color: var(--text-muted); font-family: var(--font-display); font-size: 0.75rem; text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--text-secondary); }
+  .breadcrumb-sep { color: var(--text-muted); font-size: 0.7rem; }
+  .breadcrumb-current { color: var(--text-secondary); font-family: var(--font-display); font-size: 0.75rem; }
+  .date-tag { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.85rem; border-radius: 100px; background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2); color: var(--accent); font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+  .date-tag::before { content: '✦'; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; color: var(--text-primary); line-height: 1.08; max-width: 780px; margin-bottom: 1.5rem; letter-spacing: -0.035em; }
+  .hero h1 .gradient-text { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 60%, #a7f3d0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; max-width: 600px; margin-bottom: 2rem; }
+  .hero-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .hero-tag { font-family: var(--font-display); font-size: 0.68rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 100px; background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.06); color: var(--text-muted); letter-spacing: 0.03em; }
+
+  .feature-overview { padding: 6rem 2rem; background: var(--bg-secondary); position: relative; z-index: 1; }
+  .feature-overview-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .overview-copy .eyebrow { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .overview-copy .eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+  .overview-copy h2 { font-family: var(--font-display); font-size: clamp(1.7rem, 2.8vw, 2.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 1.25rem; }
+  .overview-copy p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.75; margin-bottom: 1rem; }
+  .mockup-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); aspect-ratio: 16/10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; box-shadow: 0 24px 80px rgba(0,0,0,0.06); position: relative; overflow: hidden; padding: 1.5rem; }
+  .mockup-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 65%); }
+  .mockup-label { font-family: var(--font-display); font-size: 0.78rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.05em; position: relative; z-index: 1; }
+
+  /* Payment sim */
+  .pay-sim { width: 88%; position: relative; z-index: 1; }
+  .pay-header { display: flex; justify-content: space-between; margin-bottom: 0.75rem; align-items: center; }
+  .pay-title { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; color: var(--text-primary); }
+  .pay-status { font-family: var(--font-display); font-size: 0.62rem; font-weight: 600; color: var(--accent); background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.18); padding: 0.15rem 0.55rem; border-radius: 100px; }
+  .pay-item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.65rem; border-radius: 8px; background: rgba(0,0,0,0.04); margin-bottom: 0.4rem; }
+  .pay-desc { font-size: 0.72rem; color: var(--text-secondary); }
+  .pay-amount { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--text-primary); }
+  .pay-divider { border: none; border-top: 1px solid var(--border); margin: 0.5rem 0; }
+  .pay-total { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0.65rem; }
+  .pay-total-label { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; color: var(--text-primary); }
+  .pay-total-amt { font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; color: var(--accent); }
+
+  .how { padding: 6rem 2rem; background: var(--bg-primary); position: relative; z-index: 1; }
+  .how-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-header-center { text-align: center; margin-bottom: 4rem; }
+  .section-header-center .eyebrow { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-header-center h2 { font-family: var(--font-display); font-size: clamp(1.7rem, 2.8vw, 2.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .step-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s ease; }
+  .step-card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); box-shadow: 0 12px 40px rgba(0,0,0,0.05); }
+  .step-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 60%); opacity: 0; transition: opacity 0.3s; }
+  .step-card:hover::before { opacity: 1; }
+  .step-num { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-bright)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: #ffffff; margin-bottom: 1.25rem; }
+  .step-card h3 { font-family: var(--font-display); font-size: 0.93rem; font-weight: 700; margin-bottom: 0.65rem; letter-spacing: -0.01em; }
+  .step-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7; }
+
+  .benefits { padding: 6rem 2rem; background: var(--bg-secondary); position: relative; z-index: 1; }
+  .benefits-inner { max-width: var(--max-width); margin: 0 auto; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 3.5rem; }
+  .benefit-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; transition: all 0.3s ease; }
+  .benefit-card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.05); }
+  .benefit-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.14); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1.25rem; }
+  .benefit-card h3 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+  .benefit-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+
+  .feature-cta { padding: 6rem 2rem; background: var(--bg-primary); position: relative; overflow: hidden; z-index: 1; }
+  .feature-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(52,211,153,0.07) 0%, transparent 65%); }
+  .feature-cta-inner { max-width: 680px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+  .feature-cta h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 1rem; }
+  .feature-cta h2 .gradient-text { background: linear-gradient(135deg, var(--accent), var(--accent-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .feature-cta p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 2.5rem; }
+  .cta-row { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; padding: 0.875rem 1.75rem; border-radius: var(--radius); text-decoration: none; transition: all 0.3s ease; }
+  .btn-primary { background: var(--amber); color: #ffffff; box-shadow: 0 0 30px rgba(232,145,58,0.2); }
+  .btn-primary:hover { background: var(--amber-bright); transform: translateY(-2px); box-shadow: 0 8px 40px rgba(232,145,58,0.3); }
+  .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid rgba(0,0,0,0.1); }
+  .btn-outline:hover { border-color: rgba(0,0,0,0.15); background: rgba(0,0,0,0.04); }
+
+  .related { padding: 4rem 2rem 6rem; background: var(--bg-secondary); position: relative; z-index: 1; }
+  .related-inner { max-width: var(--max-width); margin: 0 auto; }
+  .related-header { margin-bottom: 2rem; }
+  .related-header .eyebrow { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.5rem; }
+  .related-header h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .related-card { background: var(--bg-card); padding: 1.75rem; text-decoration: none; display: block; transition: all 0.3s ease; }
+  .related-card:hover { background: var(--bg-card-hover); }
+  .related-card-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 1rem; }
+  .related-card h3 { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--text-primary); line-height: 1.35; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+  .related-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+  .related-card .card-link { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.75rem; transition: gap 0.2s; }
+  .related-card:hover .card-link { gap: 0.55rem; }
+
+  .footer { background: var(--bg-primary); padding: 4rem 2rem 2rem; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.65; max-width: 260px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-display); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.7rem; }
+  .footer a { color: var(--text-secondary); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); }
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+
+  @media (max-width: 960px) { .feature-overview-inner { grid-template-columns: 1fr; gap: 3rem; } .steps-grid { grid-template-columns: repeat(2, 1fr); } .benefits-grid { grid-template-columns: 1fr; } .related-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .nav-links { display: none; } .steps-grid { grid-template-columns: 1fr; } .related-grid { grid-template-columns: 1fr; } .cta-row { flex-direction: column; align-items: center; } }
+
+/* ── Sticky CTA + Chat Widget ── */
+.ehscn-sticky-cta {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
+}
+.ehscn-sticky-cta .cta-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #36c6aa, #2d80b9);
+  color: #111827; text-decoration: none;
+  font-family: 'Sora', sans-serif; font-size: 0.85rem; font-weight: 600;
+  border-radius: 50px; border: none; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease; white-space: nowrap;
+}
+.ehscn-sticky-cta .cta-btn:hover {
+  background: linear-gradient(135deg, #2db896, #2670a3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(0,0,0,0.06);
+}
+.ehscn-sticky-cta .cta-btn .cta-icon {
+  font-size: 1rem; line-height: 1;
+}
+.ehscn-sticky-cta .chat-bubble {
+  width: 48px; height: 48px; border-radius: 50%;
+  background-color: #36c6aa; color: #111827;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; text-decoration: none; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+}
+.ehscn-sticky-cta .chat-bubble:hover {
+  background-color: #2db896;
+  transform: scale(1.08);
+}
+@media (max-width: 480px) {
+  .ehscn-sticky-cta .cta-btn { padding: 0.6rem 1rem; font-size: 0.78rem; }
+  .ehscn-sticky-cta .chat-bubble { width: 42px; height: 42px; font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="02-services.html" class="nav-link">Services <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="02-services.html">All Services</a>
+          <a href="11-service-detail-audits.html">Safety Audits</a>
+          <a href="13-service-training.html">Training</a>
+          <a href="14-service-policy-development.html">Policy Development</a>
+          <a href="15-service-consulting.html">Consulting</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="04-industries.html" class="nav-link">Industries <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="04-industries.html">All Industries</a>
+          <a href="12-industry-construction.html">Construction</a>
+          <a href="16-industry-manufacturing.html">Manufacturing</a>
+          <a href="17-industry-logistics.html">Logistics</a>
+          <a href="18-industry-energy.html">Energy</a>
+        </div>
+      </div>
+      <a href="03-how-it-works.html" class="nav-link">How It Works</a>
+      <div class="nav-dropdown">
+        <a href="javascript:void(0)" class="nav-link active">Resources <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="09-case-studies.html">Case Studies</a>
+          <a href="24-podcast.html">Podcast</a>
+          <a href="23-events.html">Events</a>
+          <a href="06-faq.html">FAQ</a>
+          <a href="25-new-features.html">New Features</a>
+          <a href="25-new-features.html">Blog</a>
+          <a href="41-whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <a href="05-about.html" class="nav-link">About</a>
+      <a href="08-become-consultant.html" class="nav-link">For Consultants</a>
+    </div>
+    <div class="nav-actions">
+      <a href="07-contact.html" class="btn-ghost">Log In</a>
+      <a href="07-contact.html" class="btn-nav-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="01-home.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="25-new-features.html">New Features</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Integrated Payment Processing</span>
+    </div>
+    <div class="date-tag">Released March 2026</div>
+    <h1>Integrated<br><span class="gradient-text">Payment Processing</span></h1>
+    <p class="hero-sub">End the invoice chase. EHSCN's built-in payment layer handles the entire financial lifecycle — from upfront deposits to milestone releases to final payout — with zero external tools required.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Major Feature</span>
+      <span class="hero-tag">For Organizations</span>
+      <span class="hero-tag">For Consultants</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE OVERVIEW -->
+<section class="feature-overview">
+  <div class="feature-overview-inner">
+    <div class="overview-copy">
+      <div class="eyebrow">What's New</div>
+      <h2>Get Paid Faster. Pay Smarter.</h2>
+      <p>EHS engagements historically involved separate invoicing systems, manual payment tracking, and payment disputes that dragged for weeks. Consultants waited on checks; organizations lost track of outstanding invoices across multiple engagements.</p>
+      <p>EHSCN Payments — powered by Stripe — puts the full financial layer inside the platform. Organizations pay securely; consultants receive funds directly to their bank. Milestone-based escrow protects both parties, and every transaction is auditable from the dashboard.</p>
+    </div>
+    <div class="mockup-card">
+      <div class="pay-sim">
+        <div class="pay-header">
+          <span class="pay-title">Invoice #INV-2026-0412</span>
+          <span class="pay-status">Paid</span>
+        </div>
+        <div class="pay-item">
+          <span class="pay-desc">ISO 45001 Gap Analysis — Phase 1</span>
+          <span class="pay-amount">$3,200</span>
+        </div>
+        <div class="pay-item">
+          <span class="pay-desc">Site Visits &times; 3 (Austin, TX)</span>
+          <span class="pay-amount">$1,050</span>
+        </div>
+        <div class="pay-item">
+          <span class="pay-desc">Final Report &amp; Deliverables</span>
+          <span class="pay-amount">$800</span>
+        </div>
+        <hr class="pay-divider">
+        <div class="pay-total">
+          <span class="pay-total-label">Total Released</span>
+          <span class="pay-total-amt">$5,050</span>
+        </div>
+      </div>
+      <div class="mockup-label">[Payment Interface]</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="how-inner">
+    <div class="section-header-center">
+      <div class="eyebrow">How It Works</div>
+      <h2>Secure Payments, End to End</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Agree on Terms</h3>
+        <p>Set payment structure during job acceptance — flat fee, hourly, or milestone-based. Both parties sign off digitally inside the platform.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Funds Held in Escrow</h3>
+        <p>Organizations deposit funds upfront into secure escrow via Stripe. Consultants can see the deposit is confirmed — work begins with confidence on both sides.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Milestone Releases</h3>
+        <p>As deliverables are approved, funds release automatically to the consultant's account. Each milestone generates an auditable receipt for both parties.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Final Payout &amp; Review</h3>
+        <p>On engagement close, remaining balance releases, a tax-ready summary exports automatically, and both parties are prompted to leave a verified review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="benefits-inner">
+    <div class="section-header-center">
+      <div class="eyebrow">Benefits</div>
+      <h2>Financial Clarity for Both Sides</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🔒</div>
+        <h3>Escrow Protects Everyone</h3>
+        <p>Funds are secured before work begins, eliminating non-payment risk for consultants and ensuring organizations only release funds when satisfied with deliverables.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>Faster Payouts</h3>
+        <p>Direct bank transfers via Stripe mean consultants receive funds within 2 business days of milestone approval — no check waiting, no invoice chasing.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📄</div>
+        <h3>Automatic Tax Records</h3>
+        <p>Every engagement generates a complete financial summary. Year-end tax exports, 1099 generation, and audit-ready records are available in one click.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📊</div>
+        <h3>Full Payment Dashboard</h3>
+        <p>Track every invoice, milestone, and payout across all active engagements from a single dashboard view — no spreadsheets, no external accounting tools required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="feature-cta">
+  <div class="feature-cta-inner">
+    <h2>Stop Chasing Invoices.<br><span class="gradient-text">Start Getting Paid.</span></h2>
+    <p>Connect your payment account today and make your next EHSCN engagement fully financial-ready from day one.</p>
+    <div class="cta-row">
+      <a href="63-feature-payments.html" class="btn btn-primary">Set Up Payments &rarr;</a>
+      <a href="65-feature-dashboards.html" class="btn btn-outline">See the Dashboard</a>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED FEATURES -->
+<section class="related">
+  <div class="related-inner">
+    <div class="related-header">
+      <div class="eyebrow">More New Features</div>
+      <h2>Explore What's New</h2>
+    </div>
+    <div class="related-grid">
+      <a href="60-feature-scheduling.html" class="related-card">
+        <div class="related-card-icon">📅</div>
+        <h3>Seamless EHS Service Scheduling</h3>
+        <p>Book consultants with real-time availability</p>
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+      <a href="65-feature-dashboards.html" class="related-card">
+        <div class="related-card-icon">📊</div>
+        <h3>Redesigned Dashboards</h3>
+        <p>Track payments, jobs, and activity in one place</p>
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+      <a href="59-feature-ai-matching.html" class="related-card">
+        <div class="related-card-icon">🤖</div>
+        <h3>Smarter Job Matching with AI</h3>
+        <p>Find the right consultant before you pay</p>
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section style="padding:5rem 2rem;background: #f4f6f9;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+    <div>
+      <div style="font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:#36c6aa;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;"><span style="width:24px;height:1px;background:#36c6aa;"></span>Get in Touch</div>
+      <h2 style="font-family:'Sora',sans-serif;font-size:2rem;font-weight:700;color: #111827;margin-bottom:1rem;letter-spacing:-0.02em;">Let's Talk About Your Safety Needs</h2>
+      <p style="color:rgba(17,24,39,0.6);line-height:1.7;margin-bottom:2rem;">Share your details and a member of our team will reach out within 24 hours.</p>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;font-size:0.875rem;color:rgba(17,24,39,0.6);">
+        <span style="width:40px;height:40px;border-radius:10px;background: #ffffff;border:1px solid rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;">&#128222;</span>
+        (888) 555-EHSCN
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;font-size:0.875rem;color:rgba(17,24,39,0.6);">
+        <span style="width:40px;height:40px;border-radius:10px;background: #ffffff;border:1px solid rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;">&#128231;</span>
+        hello@ehsconsultingnetwork.com
+      </div>
+    </div>
+    <div style="background: #ffffff;border:1px solid rgba(0,0,0,0.08);border-radius:20px;padding:2rem;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;">
+        <div><label style="display:block;font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(17,24,39,0.4);margin-bottom:0.5rem;">First Name</label><input type="text" placeholder="Jane" style="width:100%;padding:0.75rem 1rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background: #f4f6f9;color: #111827;font-size:0.875rem;"></div>
+        <div><label style="display:block;font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(17,24,39,0.4);margin-bottom:0.5rem;">Last Name</label><input type="text" placeholder="Smith" style="width:100%;padding:0.75rem 1rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background: #f4f6f9;color: #111827;font-size:0.875rem;"></div>
+      </div>
+      <div style="margin-bottom:1rem;"><label style="display:block;font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(17,24,39,0.4);margin-bottom:0.5rem;">Work Email</label><input type="email" placeholder="jane@company.com" style="width:100%;padding:0.75rem 1rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background: #f4f6f9;color: #111827;font-size:0.875rem;"></div>
+      <div style="margin-bottom:1rem;"><label style="display:block;font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(17,24,39,0.4);margin-bottom:0.5rem;">How Can We Help?</label><textarea placeholder="Tell us about your safety needs..." style="width:100%;padding:0.75rem 1rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background: #f4f6f9;color: #111827;font-size:0.875rem;min-height:80px;resize:vertical;"></textarea></div>
+      <button style="width:100%;padding:0.875rem;border-radius:10px;background:#E8913A;color:#111827;font-family:'Sora',sans-serif;font-size:0.875rem;font-weight:700;border:none;cursor:pointer;">Send Message &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="../assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:36px;"></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+          <li><a href="13-service-training.html">Training</a></li>
+          <li><a href="14-service-policy-development.html">Policy Development</a></li>
+          <li><a href="15-service-consulting.html">Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="05-about.html">About Us</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="07-contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="25-new-features.html">Blog</a></li>
+          <li><a href="06-faq.html">FAQ</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+          <li><a href="10-referral-program.html">Referral Program</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms of Service</a>
+        <a href="43-privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- EHSCN-STICKY-CTA -->
+<div class="ehscn-sticky-cta">
+  <a href="07-contact.html" class="chat-bubble" title="Chat with us">&#128172;</a>
+  <a href="07-contact.html" class="cta-btn"><span class="cta-icon">&#128197;</span> Book a Discovery Call</a>
+</div>
+
+</body>
+</html>

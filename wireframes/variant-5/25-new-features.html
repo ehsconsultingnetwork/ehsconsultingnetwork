@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform Updates &amp; New Features — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('../assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('../assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('../assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f4f6f9;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0f2f5;
+    --border: rgba(0,0,0,0.08);
+    --border-hover: rgba(54,198,170,0.3);
+    --glow: rgba(54,198,170,0.06);
+    --aqua: #2ba88e;
+    --aqua-bright: #36c6aa;
+    --blue: #2570a3;
+    --blue-bright: #2d80b9;
+    --amber: #d47f2e;
+    --amber-bright: #E8913A;
+    --text-primary: #111827;
+    --text-secondary: rgba(17,24,39,0.6);
+    --text-muted: rgba(17,24,39,0.4);
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --max-width: 1200px;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--text-primary); background: var(--bg-primary); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.15; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); }
+
+  /* NAV */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(0,0,0,0.6); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 64px; }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 36px; }
+  .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+  .nav-dropdown { position: relative; }
+  .nav-link { color: var(--text-secondary); text-decoration: none; font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; padding: 0.5rem 0.75rem; border-radius: 8px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.25rem; }
+  .nav-link:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); }
+  .caret { font-size: 0.55rem; opacity: 0.5; }
+  .dropdown-menu { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px); min-width: 220px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.375rem; opacity: 0; visibility: hidden; transition: all 0.2s ease; box-shadow: 0 20px 60px rgba(0,0,0,0.08); z-index: 200; }
+  .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  .dropdown-menu a { display: block; padding: 0.5rem 0.75rem; color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; border-radius: 8px; transition: all 0.15s; }
+  .dropdown-menu a:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); }
+  .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-ghost { font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; transition: all 0.2s; border: 1px solid transparent; }
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--border); }
+  .btn-nav-primary { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: #ffffff; background: var(--aqua); padding: 0.5rem 1.25rem; border-radius: 8px; text-decoration: none; transition: all 0.25s; }
+  .btn-nav-primary:hover { background: var(--aqua-bright); box-shadow: 0 0 20px rgba(54,198,170,0.3); }
+
+  /* HERO */
+  .hero { position: relative; min-height: 50vh; display: flex; align-items: flex-end; padding-top: 64px; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 60% 50% at 65% 35%, rgba(54,198,170,0.08) 0%, transparent 65%), radial-gradient(ellipse 40% 40% at 20% 70%, rgba(45,128,185,0.06) 0%, transparent 60%); }
+  .hero-grid-overlay { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 0%, transparent 70%); }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+
+  .hero-chip { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 1rem 0.35rem 0.5rem; border-radius: 100px; background: rgba(54,198,170,0.06); border: 1px solid rgba(54,198,170,0.15); font-family: var(--font-display); font-size: 0.75rem; font-weight: 500; color: var(--aqua); margin-bottom: 1.5rem; }
+  .hero-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); animation: blink 1.5s infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 800; color: var(--text-primary); line-height: 1.05; max-width: 680px; margin-bottom: 1.25rem; letter-spacing: -0.04em; }
+  .hero h1 .gradient-text { background: linear-gradient(135deg, var(--aqua) 0%, var(--blue-bright) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.65; max-width: 600px; }
+
+  /* FILTER BAR */
+  .filter-bar { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 0 2rem; position: sticky; top: 64px; z-index: 50; }
+  .filter-bar-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; }
+  .filter-tab { padding: 1rem 1.25rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; text-decoration: none; }
+  .filter-tab:hover { color: var(--text-primary); }
+  .filter-tab.active { color: var(--aqua); border-bottom-color: var(--aqua); }
+
+  /* LATEST */
+  .latest { padding: 5rem 2rem; background: var(--bg-primary); position: relative; z-index: 1; }
+  .latest-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-label { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--aqua); margin-bottom: 1rem; }
+
+  .latest-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 3rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; border: 1px solid var(--border); position: relative; overflow: hidden; }
+  .latest-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(54,198,170,0.06) 0%, transparent 70%); pointer-events: none; }
+  .latest-flag { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.75rem; border-radius: 100px; background: rgba(54,198,170,0.1); border: 1px solid rgba(54,198,170,0.2); color: var(--aqua); font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; }
+  .latest-card h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 700; color: var(--text-primary); line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+  .latest-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; max-width: 520px; margin-bottom: 1.5rem; }
+  .latest-meta { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 1.75rem; }
+  .latest-meta-item { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; }
+  .latest-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .update-tag { font-family: var(--font-display); font-size: 0.68rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 100px; background: rgba(0,0,0,0.06); border: 1px solid var(--border); color: var(--text-secondary); }
+  .latest-cta { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; min-width: 200px; position: relative; z-index: 1; }
+  .latest-cta .btn { width: 100%; justify-content: center; }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; padding: 0.875rem 1.75rem; border-radius: var(--radius); text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; }
+  .btn-primary { background: var(--amber); color: #ffffff; }
+  .btn-primary:hover { background: var(--amber-bright); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid rgba(0,0,0,0.1); }
+  .btn-outline:hover { border-color: rgba(0,0,0,0.15); background: rgba(0,0,0,0.04); }
+  .btn-arrow { transition: transform 0.2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* TIMELINE */
+  .timeline-section { padding: 2rem 2rem 5rem; background: var(--bg-primary); position: relative; z-index: 1; }
+  .timeline-inner { max-width: var(--max-width); margin: 0 auto; }
+
+  .year-divider { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2.5rem; margin-top: 3rem; }
+  .year-divider:first-child { margin-top: 0; }
+  .year-label { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.04em; white-space: nowrap; opacity: 0.5; }
+  .year-line { flex: 1; height: 1px; background: var(--border); }
+
+  .timeline-list { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .timeline-list::before { content: ''; position: absolute; left: 11px; top: 12px; bottom: 12px; width: 2px; background: var(--border); }
+  .timeline-item { display: grid; grid-template-columns: 24px 1fr; gap: 1.5rem; padding-bottom: 2rem; position: relative; }
+  .timeline-dot { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.2rem; position: relative; z-index: 1; }
+  .timeline-dot.major { background: var(--aqua); box-shadow: 0 0 0 4px rgba(54,198,170,0.12); }
+  .timeline-dot.minor { background: var(--bg-secondary); border: 2px solid var(--border); }
+  .timeline-dot.major::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--bg-primary); }
+  .timeline-dot.minor::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+
+  .timeline-card { background: var(--bg-card); border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--border); transition: all 0.3s ease; }
+  .timeline-card:hover { border-color: var(--border-hover); box-shadow: 0 8px 30px rgba(0,0,0,0.04); }
+  .timeline-card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+  .timeline-date { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+  .release-badge { font-family: var(--font-display); font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 100px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .release-badge.feature { background: rgba(54,198,170,0.1); color: var(--aqua); border: 1px solid rgba(54,198,170,0.15); }
+  .release-badge.improvement { background: rgba(45,128,185,0.1); color: var(--blue-bright); border: 1px solid rgba(45,128,185,0.15); }
+  .release-badge.fix { background: rgba(0,0,0,0.06); color: var(--text-muted); border: 1px solid var(--border); }
+  .release-badge.major { background: rgba(232,145,58,0.1); color: var(--amber); border: 1px solid rgba(232,145,58,0.15); }
+  .timeline-card h3 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--text-primary); line-height: 1.35; margin-bottom: 0.5rem; }
+  .timeline-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1rem; }
+  .timeline-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.875rem; }
+  .timeline-tag { font-size: 0.68rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 100px; background: rgba(0,0,0,0.05); color: var(--text-muted); border: 1px solid var(--border); }
+  .timeline-read-more { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: var(--aqua); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; transition: gap 0.2s; }
+  .timeline-read-more:hover { gap: 0.6rem; }
+
+  /* STAY UPDATED */
+  .stay-updated { padding: 5rem 2rem; background: var(--bg-secondary); position: relative; overflow: hidden; z-index: 1; }
+  .stay-updated::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 50%, rgba(54,198,170,0.06) 0%, transparent 60%); }
+  .stay-updated-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+  .stay-updated h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: var(--text-primary); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 1rem; }
+  .stay-updated h2 .gradient-text { background: linear-gradient(135deg, var(--aqua), var(--blue-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stay-updated > .stay-updated-inner > div > p { font-size: 1rem; color: var(--text-secondary); line-height: 1.7; }
+  .changelog-form { display: flex; flex-direction: column; gap: 0.75rem; }
+  .changelog-form input { padding: 0.875rem 1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary); font-family: var(--font-body); font-size: 0.875rem; transition: border-color 0.2s; }
+  .changelog-form input::placeholder { color: var(--text-muted); }
+  .changelog-form input:focus { outline: none; border-color: var(--aqua); box-shadow: 0 0 0 3px rgba(54,198,170,0.08); }
+  .btn-full { width: 100%; justify-content: center; }
+  .changelog-privacy { font-size: 0.72rem; color: var(--text-muted); text-align: center; }
+
+  /* FOOTER */
+  .footer { border-top: 1px solid var(--border); padding: 4rem 2rem 2rem; background: var(--bg-primary); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; max-width: 260px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.6rem; }
+  .footer a { color: var(--text-secondary); text-decoration: none; font-size: 0.825rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-chip { animation: fadeUp 0.5s ease both 0.1s; }
+  .hero h1 { animation: fadeUp 0.5s ease both 0.25s; }
+  .hero-sub { animation: fadeUp 0.5s ease both 0.4s; }
+
+  @media (max-width: 960px) {
+    .latest-card { grid-template-columns: 1fr; gap: 1.5rem; }
+    .stay-updated-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .timeline-item { grid-template-columns: 20px 1fr; gap: 1rem; }
+    .timeline-list::before { left: 9px; }
+  }
+
+/* ── Sticky CTA + Chat Widget ── */
+.ehscn-sticky-cta {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
+}
+.ehscn-sticky-cta .cta-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #36c6aa, #2d80b9);
+  color: #111827; text-decoration: none;
+  font-family: 'Sora', sans-serif; font-size: 0.85rem; font-weight: 600;
+  border-radius: 50px; border: none; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease; white-space: nowrap;
+}
+.ehscn-sticky-cta .cta-btn:hover {
+  background: linear-gradient(135deg, #2db896, #2670a3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(0,0,0,0.06);
+}
+.ehscn-sticky-cta .cta-btn .cta-icon {
+  font-size: 1rem; line-height: 1;
+}
+.ehscn-sticky-cta .chat-bubble {
+  width: 48px; height: 48px; border-radius: 50%;
+  background-color: #36c6aa; color: #111827;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; text-decoration: none; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+}
+.ehscn-sticky-cta .chat-bubble:hover {
+  background-color: #2db896;
+  transform: scale(1.08);
+}
+@media (max-width: 480px) {
+  .ehscn-sticky-cta .cta-btn { padding: 0.6rem 1rem; font-size: 0.78rem; }
+  .ehscn-sticky-cta .chat-bubble { width: 42px; height: 42px; font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="02-services.html" class="nav-link">Services <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu"><a href="02-services.html">All Services</a><a href="11-service-detail-audits.html">Safety Audits</a><a href="13-service-training.html">Training</a><a href="14-service-policy-development.html">Policy Development</a><a href="15-service-consulting.html">Consulting</a></div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="04-industries.html" class="nav-link">Industries <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu"><a href="04-industries.html">All Industries</a><a href="12-industry-construction.html">Construction</a><a href="16-industry-manufacturing.html">Manufacturing</a><a href="22-industry-ehs-compliance.html">EHS Compliance</a></div>
+      </div>
+      <a href="03-how-it-works.html" class="nav-link">How It Works</a>
+      <div class="nav-dropdown">
+        <a href="javascript:void(0)" class="nav-link">Resources <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu"><a href="09-case-studies.html">Case Studies</a><a href="24-podcast.html">Podcast</a><a href="23-events.html">Events</a><a href="06-faq.html">FAQ</a><a href="25-new-features.html">New Features</a>
+          <a href="25-new-features.html">Blog</a>
+          <a href="41-whitepaper.html">Whitepaper</a></div>
+      </div>
+      <a href="05-about.html" class="nav-link">About</a>
+      <a href="08-become-consultant.html" class="nav-link">For Consultants</a>
+    </div>
+    <div class="nav-actions">
+      <a href="07-contact.html" class="btn-ghost">Log In</a>
+      <a href="07-contact.html" class="btn-nav-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-chip"><span class="hero-chip-dot"></span> Product Updates</div>
+    <h1>Platform Updates &amp;<br><span class="gradient-text">New Features</span></h1>
+    <p class="hero-sub">We're committed to building the fastest, most reliable EHS platform in the industry. See what's new, what's improved, and what's coming next — informed by feedback from organizations and consultants across the network.</p>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-bar-inner">
+    <a href="25-new-features.html" class="filter-tab active">All Updates</a>
+    <a href="25-new-features.html" class="filter-tab">New Features</a>
+    <a href="25-new-features.html" class="filter-tab">Improvements</a>
+    <a href="02-services.html" class="filter-tab">For Organizations</a>
+    <a href="08-become-consultant.html" class="filter-tab">For Consultants</a>
+  </div>
+</div>
+
+<!-- LATEST FEATURE -->
+<section class="latest">
+  <div class="latest-inner">
+    <div class="section-label">Latest Update</div>
+    <div class="latest-card">
+      <div style="position:relative; z-index:1;">
+        <div class="latest-flag">&#11088; New Feature</div>
+        <h2>AI-Powered Job Matching: Smarter, Faster, More Accurate</h2>
+        <p>Our latest platform update uses AI to deliver better job matches for both organizations and consultants. The new matching engine analyzes job requirements, consultant certifications, location, industry experience, and past performance to surface the right professional in minutes — not days.</p>
+        <div class="latest-meta">
+          <div class="latest-meta-item">&#128197; October 30, 2025</div>
+          <div class="latest-meta-item">&#128100; Organizations &amp; Consultants</div>
+        </div>
+        <div class="latest-tags">
+          <span class="update-tag">AI Matching</span>
+          <span class="update-tag">Job Posting</span>
+          <span class="update-tag">Consultant Discovery</span>
+          <span class="update-tag">Speed</span>
+        </div>
+      </div>
+      <div class="latest-cta">
+        <a href="25-new-features.html" class="btn btn-primary">Read Full Update <span class="btn-arrow">&rarr;</span></a>
+        <a href="07-contact.html" class="btn btn-outline">Try It Now <span class="btn-arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="timeline-inner">
+
+    <!-- 2025 -->
+    <div class="year-divider">
+      <div class="year-label">2025</div>
+      <div class="year-line"></div>
+    </div>
+    <div class="timeline-list">
+
+      <div class="timeline-item">
+        <div class="timeline-dot major"></div>
+        <div class="timeline-content">
+          <div class="timeline-card">
+            <div class="timeline-card-top">
+              <div class="timeline-date">September 24, 2025</div>
+              <div class="release-badge major">Major Update</div>
+            </div>
+            <h3>Smarter Service Pages &amp; Custom Request Builder</h3>
+            <p>Organizations can now build custom job requests using an intelligent form that asks the right questions based on service type and industry — reducing back-and-forth with consultants and improving initial match quality by 34%.</p>
+            <div class="timeline-card-tags"><span class="timeline-tag">Job Posting</span><span class="timeline-tag">Organizations</span><span class="timeline-tag">UX</span></div>
+            <a href="25-new-features.html" class="timeline-read-more">Read More &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot minor"></div>
+        <div class="timeline-content">
+          <div class="timeline-card">
+            <div class="timeline-card-top">
+              <div class="timeline-date">August 12, 2025</div>
+              <div class="release-badge feature">New Feature</div>
+            </div>
+            <h3>Integrated Scheduling &amp; Calendar Sync</h3>
+            <p>Consultants and organizations can now coordinate engagement dates directly in the platform. Automatic calendar sync with Google Calendar and Outlook eliminates scheduling back-and-forth and reduces no-shows by 28%.</p>
+            <div class="timeline-card-tags"><span class="timeline-tag">Scheduling</span><span class="timeline-tag">Calendar</span><span class="timeline-tag">Consultants</span></div>
+            <a href="25-new-features.html" class="timeline-read-more">Read More &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot minor"></div>
+        <div class="timeline-content">
+          <div class="timeline-card">
+            <div class="timeline-card-top">
+              <div class="timeline-date">July 3, 2025</div>
+              <div class="release-badge feature">New Feature</div>
+            </div>
+            <h3>Standby List: Immediate Availability Signaling for Consultants</h3>
+            <p>Consultants can now flag themselves as immediately available for urgent engagements. Organizations posting time-sensitive jobs are matched with standby consultants first — cutting deployment time from 48 hrs to under 12 hrs for qualified standby members.</p>
+            <div class="timeline-card-tags"><span class="timeline-tag">Standby List</span><span class="timeline-tag">Urgent Jobs</span><span class="timeline-tag">Consultants</span></div>
+            <a href="25-new-features.html" class="timeline-read-more">Read More &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot minor"></div>
+        <div class="timeline-content">
+          <div class="timeline-card">
+            <div class="timeline-card-top">
+              <div class="timeline-date">May 29, 2025</div>
+              <div class="release-badge improvement">Improvement</div>
+            </div>
+            <h3>Job Draft Saving &amp; Multi-Step Post Flow</h3>
+            <p>Organizations can now save job posts as drafts, return to complete them later, and share drafts internally for review before publishing. The updated multi-step posting flow includes inline validation and field completion tips.</p>
+            <div class="timeline-card-tags"><span class="timeline-tag">Job Drafts</span><span class="timeline-tag">Organizations</span><span class="timeline-tag">UX</span></div>
+            <a href="25-new-features.html" class="timeline-read-more">Read More &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot minor"></div>
+        <div class="timeline-content">
+          <div class="timeline-card">
+            <div class="timeline-card-top">
+              <div class="timeline-date">April 14, 2025</div>
+              <div class="release-badge feature">New Feature</div>
+            </div>
+            <h3>Integrated Payments &amp; Invoice Management</h3>
+            <p>Secure payment processing, automated invoicing, and tax form generation are now fully integrated into the EHSCN platform. Organizations pay through the platform; consultants receive funds directly to their bank account via ACH.</p>
+            <div class="timeline-card-tags"><span class="timeline-tag">Payments</span><span class="timeline-tag">Invoicing</span><span class="timeline-tag">Consultants</span><span class="timeline-tag">Organizations</span></div>
+            <a href="25-new-features.html" class="timeline-read-more">Read More &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 2024 -->
+    <div class="year-divider">
+      <div class="year-label">2024</div>
+      <div class="year-line"></div>
+    </div>
+    <div class="timeline-list">
+
+      <div class="timeline-item">
+        <div class="timeline-dot minor"></div>
+        <div class="timeline-content">
+          <div class="timeline-card">
+            <div class="timeline-card-top">
+              <div class="timeline-date">November 18, 2024</div>
+              <div class="release-badge improvement">Improvement</div>
+            </div>
+            <h3>Faster Job Posting: 3-Minute Post Flow</h3>
+            <p>Redesigned job posting experience reduces average time to post from 12 minutes to under 3 minutes. Smart field defaults, pre-built job templates by service type, and AI-assisted descriptions help organizations post complete, match-ready jobs quickly.</p>
+            <div class="timeline-card-tags"><span class="timeline-tag">Job Posting</span><span class="timeline-tag">Speed</span><span class="timeline-tag">Organizations</span></div>
+            <a href="25-new-features.html" class="timeline-read-more">Read More &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot major"></div>
+        <div class="timeline-content">
+          <div class="timeline-card">
+            <div class="timeline-card-top">
+              <div class="timeline-date">September 5, 2024</div>
+              <div class="release-badge major">Major Update</div>
+            </div>
+            <h3>Performance Dashboards for Organizations &amp; Consultants</h3>
+            <p>Both organizations and consultants now have dedicated analytics dashboards. Organizations track open jobs, match rates, engagement history, and spending. Consultants see proposal win rates, earnings, reviews, and utilization trends.</p>
+            <div class="timeline-card-tags"><span class="timeline-tag">Analytics</span><span class="timeline-tag">Dashboard</span><span class="timeline-tag">Organizations</span><span class="timeline-tag">Consultants</span></div>
+            <a href="25-new-features.html" class="timeline-read-more">Read More &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot minor"></div>
+        <div class="timeline-content">
+          <div class="timeline-card">
+            <div class="timeline-card-top">
+              <div class="timeline-date">June 20, 2024</div>
+              <div class="release-badge fix">Bug Fix</div>
+            </div>
+            <h3>Credential Verification Flow Improvements</h3>
+            <p>Resolved issues with CSP and CIH credential verification timeouts that were causing delays in consultant profile approvals. Verification now completes within 24 hours for all major EHS certifications.</p>
+            <div class="timeline-card-tags"><span class="timeline-tag">Credentials</span><span class="timeline-tag">Consultant Onboarding</span></div>
+            <a href="25-new-features.html" class="timeline-read-more">Read More &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STAY UPDATED -->
+<section class="stay-updated">
+  <div class="stay-updated-inner">
+    <div>
+      <h2>Stay Ahead of<br><span class="gradient-text">Every Update</span></h2>
+      <p style="font-size:1rem; color:var(--text-secondary); line-height:1.7; margin-top:0.5rem;">Get the EHSCN changelog delivered to your inbox. New features, improvements, and platform news — no spam, just the updates that affect how you use the platform.</p>
+    </div>
+    <div class="changelog-form">
+      <input type="email" placeholder="Work email address">
+      <button class="btn btn-primary btn-full">Subscribe to Updates <span class="btn-arrow">&rarr;</span></button>
+      <div class="changelog-privacy">No spam. Unsubscribe any time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="../assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:36px;"></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+          <li><a href="13-service-training.html">Training</a></li>
+          <li><a href="14-service-policy-development.html">Policy Development</a></li>
+          <li><a href="15-service-consulting.html">Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="05-about.html">About Us</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="07-contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="25-new-features.html">Blog</a></li>
+          <li><a href="06-faq.html">FAQ</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+          <li><a href="10-referral-program.html">Referral Program</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms of Service</a>
+        <a href="43-privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- EHSCN-STICKY-CTA -->
+<div class="ehscn-sticky-cta">
+  <a href="07-contact.html" class="chat-bubble" title="Chat with us">&#128172;</a>
+  <a href="07-contact.html" class="cta-btn"><span class="cta-icon">&#128197;</span> Book a Discovery Call</a>
+</div>
+
+</body>
+</html>

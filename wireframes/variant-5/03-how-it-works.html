@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/montserrat/Montserrat-Light.ttf'); font-weight: 300; }
+
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f4f6f9;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0f2f5;
+    --border: rgba(0,0,0,0.08);
+    --border-hover: rgba(54,198,170,0.3);
+    --glow: rgba(54,198,170,0.06);
+    --aqua: #2ba88e;
+    --aqua-bright: #36c6aa;
+    --blue: #2570a3;
+    --blue-bright: #2d80b9;
+    --amber: #d47f2e;
+    --amber-bright: #E8913A;
+    --text-primary: #111827;
+    --text-secondary: rgba(17,24,39,0.6);
+    --text-muted: rgba(17,24,39,0.4);
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --max-width: 1200px;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.15;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--max-width); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 36px; }
+  .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+  .nav-dropdown { position: relative; }
+  .nav-link {
+    color: var(--text-secondary); text-decoration: none;
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 500;
+    padding: 0.5rem 0.75rem; border-radius: 8px;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.25rem;
+  }
+  .nav-link:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); }
+  .nav-link.active { color: var(--aqua); }
+  .caret { font-size: 0.55rem; opacity: 0.5; }
+  .dropdown-menu {
+    position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px);
+    min-width: 220px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 0.375rem; opacity: 0; visibility: hidden;
+    transition: all 0.2s ease; box-shadow: 0 20px 60px rgba(0,0,0,0.08); z-index: 200;
+  }
+  .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  .dropdown-menu a {
+    display: block; padding: 0.5rem 0.75rem; color: var(--text-secondary);
+    text-decoration: none; font-size: 0.8rem; font-weight: 500;
+    border-radius: 8px; transition: all 0.15s;
+    font-family: var(--font-body);
+  }
+  .dropdown-menu a:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); }
+  .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-ghost {
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 500;
+    color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 8px;
+    text-decoration: none; transition: all 0.2s; border: 1px solid transparent;
+  }
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--border); }
+  .btn-nav-primary {
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 600;
+    color: #ffffff; background: var(--aqua); padding: 0.5rem 1.25rem;
+    border-radius: 8px; text-decoration: none; transition: all 0.25s;
+  }
+  .btn-nav-primary:hover { background: var(--aqua-bright); box-shadow: 0 0 20px rgba(54,198,170,0.3); }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-display); font-size: 0.9rem; font-weight: 600;
+    padding: 0.875rem 1.75rem; border-radius: var(--radius);
+    text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--amber); color: #ffffff;
+    box-shadow: 0 0 30px rgba(232,145,58,0.2);
+  }
+  .btn-primary:hover {
+    background: var(--amber-bright); transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(232,145,58,0.3);
+  }
+  .btn-outline {
+    background: transparent; color: var(--text-primary);
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  .btn-outline:hover { border-color: rgba(0,0,0,0.15); background: rgba(0,0,0,0.04); }
+  .btn-arrow { transition: transform 0.2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 70vh; display: flex; align-items: center;
+    padding: 100px 2rem 80px; position: relative; overflow: hidden;
+    background: var(--bg-secondary);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 30%, rgba(45,128,185,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 15% 75%, rgba(54,198,170,0.07) 0%, transparent 50%);
+  }
+  .hero-grid-overlay {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 0%, transparent 70%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: var(--max-width); margin: 0 auto; width: 100%;
+    text-align: center;
+  }
+  .hero-chip {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.35rem 1rem 0.35rem 0.5rem; border-radius: 100px;
+    background: rgba(54,198,170,0.06); border: 1px solid rgba(54,198,170,0.15);
+    font-family: var(--font-display); font-size: 0.75rem; font-weight: 500;
+    color: var(--aqua); margin-bottom: 2rem;
+  }
+  .hero-chip-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(54,198,170,0.15); display: flex;
+    align-items: center; justify-content: center;
+  }
+  .hero-chip-dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.04em;
+    margin-bottom: 1.5rem; max-width: 800px; margin-left: auto; margin-right: auto;
+  }
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, var(--aqua) 0%, var(--blue-bright) 50%, var(--aqua-bright) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7;
+    max-width: 600px; margin: 0 auto 2.5rem; font-weight: 400;
+  }
+  .hero-actions { display: flex; gap: 0.75rem; justify-content: center; margin-bottom: 4rem; }
+
+  /* ─── HERO STEPS PREVIEW ─── */
+  .hero-steps-preview {
+    display: flex; align-items: center; justify-content: center; gap: 0;
+    animation: fadeUp 0.6s ease both 0.75s;
+  }
+  .hero-step-pill {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 0.6rem 1.25rem; border-radius: 100px;
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 500;
+    color: var(--text-secondary); transition: all 0.2s;
+  }
+  .hero-step-pill:hover { background: var(--bg-card-hover); color: var(--text-primary); border-color: var(--border-hover); }
+  .hero-step-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(54,198,170,0.15); border: 1px solid var(--aqua);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+    color: var(--aqua); flex-shrink: 0;
+  }
+  .hero-step-arrow {
+    width: 48px; height: 1px; background: var(--border);
+    position: relative; flex-shrink: 0;
+  }
+  .hero-step-arrow::after {
+    content: '›'; position: absolute; right: -4px; top: -9px;
+    font-size: 0.9rem; color: var(--text-muted);
+  }
+
+  /* ─── SECTION SHARED ─── */
+  .section { padding: 7rem 2rem; position: relative; z-index: 1; }
+  .section-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-eyebrow {
+    font-family: var(--font-display); font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: var(--aqua); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--aqua);
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-secondary); max-width: 520px;
+    line-height: 1.7; margin-bottom: 3.5rem;
+  }
+  .section-center { text-align: center; }
+  .section-center .section-eyebrow { justify-content: center; }
+  .section-center .section-eyebrow::before { display: none; }
+  .section-center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* ─── 3-STEP PROCESS ─── */
+  .process { background: var(--bg-primary); }
+  .process-inner { max-width: var(--max-width); margin: 0 auto; }
+  .process-header { text-align: center; margin-bottom: 6rem; }
+  .process-header .section-sub { margin: 0 auto; }
+
+  .process-step {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; margin-bottom: 7rem; position: relative;
+  }
+  .process-step:last-child { margin-bottom: 0; }
+  .process-step.reverse { direction: rtl; }
+  .process-step.reverse > * { direction: ltr; }
+
+  /* Connector between steps */
+  .step-connector {
+    display: flex; justify-content: center;
+    margin: 0 auto 5rem;
+    width: 2px; height: 80px;
+    background: linear-gradient(to bottom, rgba(54,198,170,0.3), rgba(54,198,170,0.05));
+    position: relative;
+  }
+  .step-connector::before {
+    content: '↓'; position: absolute; bottom: -14px;
+    font-size: 1.1rem; color: rgba(54,198,170,0.4);
+  }
+
+  /* Step visual panel */
+  .step-visual { position: relative; }
+  .step-visual-card {
+    border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--bg-card); border: 1px solid var(--border);
+    aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .step-visual-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.06);
+    border-color: var(--border-hover);
+  }
+
+  /* Step 1 Visual — dark form mockup */
+  .visual-step1 {
+    background: var(--bg-secondary);
+    padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 0; align-items: stretch;
+  }
+  .mock-form {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.75rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column; gap: 1rem; width: 100%;
+  }
+  .mock-form-title {
+    font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+    color: var(--text-primary); margin-bottom: 0.25rem; letter-spacing: -0.01em;
+  }
+  .mock-input {
+    height: 36px; border-radius: 8px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    width: 100%;
+  }
+  .mock-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .mock-textarea {
+    height: 60px; border-radius: 8px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+  }
+  .mock-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .mock-chip {
+    padding: 0.3rem 0.75rem; border-radius: 100px; font-size: 0.7rem; font-weight: 600;
+    font-family: var(--font-display);
+  }
+  .mock-chip-active {
+    background: rgba(54,198,170,0.12); color: var(--aqua); border: 1px solid rgba(54,198,170,0.25);
+  }
+  .mock-chip-inactive {
+    background: var(--bg-secondary); color: var(--text-muted); border: 1px solid var(--border);
+  }
+  .mock-btn {
+    height: 38px; border-radius: 8px;
+    background: var(--amber); width: 100%;
+    box-shadow: 0 4px 12px rgba(232,145,58,0.2);
+  }
+
+  /* Step 2 Visual — Matching dashboard */
+  .visual-step2 {
+    background: var(--bg-secondary);
+    padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .mock-match-header {
+    font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--aqua); margin-bottom: 0.25rem;
+  }
+  .mock-profile {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: all 0.2s;
+  }
+  .mock-profile:first-of-type {
+    background: rgba(54,198,170,0.06); border-color: rgba(54,198,170,0.25);
+  }
+  .mock-avatar {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .mock-avatar-secondary { background: linear-gradient(135deg, #3A5A8A, #5A7AB0); }
+  .mock-avatar-tertiary { background: linear-gradient(135deg, #6A4A8A, #8A6AB0); }
+  .mock-profile-info { flex: 1; }
+  .mock-profile-name {
+    font-family: var(--font-display); font-size: 0.82rem; font-weight: 600;
+    color: var(--text-primary); margin-bottom: 0.2rem;
+  }
+  .mock-profile-meta { font-size: 0.7rem; color: var(--text-muted); }
+  .mock-match-score {
+    font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; color: var(--aqua);
+    background: rgba(54,198,170,0.1); border: 1px solid rgba(54,198,170,0.15);
+    border-radius: 6px; padding: 0.2rem 0.5rem;
+  }
+  .mock-match-score-gray { color: var(--text-muted); background: rgba(0,0,0,0.04); border-color: var(--border); }
+
+  /* Step 3 Visual — Deliverables */
+  .visual-step3 {
+    background: var(--bg-secondary);
+    padding: 2.5rem; gap: 1rem;
+    display: flex; flex-direction: column;
+  }
+  .mock-deliverable {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 1rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .mock-deliverable-icon {
+    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+  }
+  .icon-green { background: rgba(34,197,94,0.1); }
+  .icon-teal { background: rgba(54,198,170,0.1); }
+  .icon-amber { background: rgba(232,145,58,0.1); }
+  .mock-deliverable-info { flex: 1; }
+  .mock-deliverable-title {
+    font-family: var(--font-display); font-size: 0.82rem; font-weight: 600;
+    color: var(--text-primary); margin-bottom: 0.15rem;
+  }
+  .mock-deliverable-sub { font-size: 0.7rem; color: var(--text-muted); }
+  .mock-check {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #22C55E; display: flex; align-items: center; justify-content: center;
+    color: #111827; font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+  }
+  .mock-check-pending { background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-muted); }
+
+  /* Step content (text side) */
+  .step-content { position: relative; }
+  .step-number-badge {
+    display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem;
+  }
+  .step-num-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--aqua), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1.4rem; font-weight: 800;
+    color: #ffffff;
+    box-shadow: 0 0 30px rgba(54,198,170,0.2), 0 0 0 8px rgba(54,198,170,0.06);
+    flex-shrink: 0;
+  }
+  .step-num-label {
+    font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--aqua);
+  }
+  .step-title {
+    font-family: var(--font-display); font-size: clamp(1.75rem, 2.5vw, 2.4rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 1.25rem; letter-spacing: -0.03em;
+  }
+  .step-desc {
+    font-size: 1rem; color: var(--text-secondary); line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .step-features { display: flex; flex-direction: column; gap: 0.85rem; }
+  .step-feature { display: flex; align-items: flex-start; gap: 0.85rem; }
+  .step-feature-icon {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(54,198,170,0.08); border: 1px solid rgba(54,198,170,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; margin-top: 0.05rem;
+  }
+  .step-feature-text { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.55; }
+  .step-feature-text strong { color: var(--text-primary); }
+
+  /* ─── VALUE PROPS ─── */
+  .why-ehscn { padding: 7rem 2rem; background: var(--bg-secondary); position: relative; overflow: hidden; }
+  .why-ehscn::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(54,198,170,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .why-inner { max-width: var(--max-width); margin: 0 auto; position: relative; z-index: 1; }
+  .why-header { text-align: center; margin-bottom: 4rem; }
+  .why-header .section-sub { margin: 0 auto; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border-radius: var(--radius-lg); overflow: hidden;
+  }
+  .why-card {
+    background: var(--bg-card); padding: 2rem;
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .why-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 0%, var(--glow), transparent 70%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .why-card:hover { background: var(--bg-card-hover); }
+  .why-card:hover::before { opacity: 1; }
+  .why-card-icon {
+    width: 44px; height: 44px; border-radius: 10px; margin-bottom: 1.25rem;
+    background: rgba(54,198,170,0.08); border: 1px solid rgba(54,198,170,0.12);
+    display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+  }
+  .why-card h3 {
+    font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+    margin-bottom: 0.6rem; letter-spacing: -0.01em;
+  }
+  .why-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ─── COMPARISON TABLE ─── */
+  .comparison { padding: 7rem 2rem; background: var(--bg-primary); }
+  .comparison-inner { max-width: 960px; margin: 0 auto; }
+  .comparison-header { text-align: center; margin-bottom: 4rem; }
+  .comparison-header .section-sub { margin: 0 auto; }
+  .comparison-table {
+    border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.05);
+  }
+  .table-head {
+    display: grid; grid-template-columns: 2fr 1.5fr 1.5fr;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+  }
+  .table-head-cell {
+    padding: 1.25rem 1.75rem;
+    font-family: var(--font-display); font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .table-head-cell:first-child { color: var(--text-muted); }
+  .table-head-cell.highlight {
+    background: rgba(54,198,170,0.08); border-left: 1px solid var(--border);
+    color: var(--aqua); display: flex; align-items: center; gap: 0.5rem;
+  }
+  .table-head-cell.highlight::before { content: '★'; font-size: 0.7rem; }
+  .table-head-cell.dim { color: var(--text-muted); border-left: 1px solid var(--border); }
+  .table-row {
+    display: grid; grid-template-columns: 2fr 1.5fr 1.5fr;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .table-row:last-child { border-bottom: none; }
+  .table-row:hover { background: rgba(0,0,0,0.03); }
+  .table-cell {
+    padding: 1.1rem 1.75rem;
+    font-size: 0.875rem; display: flex; align-items: center;
+  }
+  .table-cell:first-child { color: var(--text-secondary); font-weight: 600; font-size: 0.85rem; }
+  .table-cell.ehscn-cell {
+    background: rgba(54,198,170,0.03);
+    border-left: 1px solid var(--border);
+    color: var(--aqua); font-weight: 600;
+  }
+  .table-cell.trad-cell { color: var(--text-muted); border-left: 1px solid var(--border); }
+  .check-yes {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .check-yes::before {
+    content: '✓'; width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(34,197,94,0.12); color: #22C55E;
+    font-size: 0.7rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .check-no {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: var(--text-muted);
+  }
+  .check-no::before {
+    content: '✕'; width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(239,68,68,0.08); color: #EF4444;
+    font-size: 0.65rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* ─── TESTIMONIAL ─── */
+  .testimonial-feature {
+    padding: 8rem 2rem; background: var(--bg-secondary);
+    position: relative; overflow: hidden;
+  }
+  .testimonial-feature::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 15% 50%, rgba(54,198,170,0.05) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 85% 20%, rgba(45,128,185,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .testimonial-inner {
+    max-width: 800px; margin: 0 auto;
+    text-align: center; position: relative; z-index: 1;
+  }
+  .testimonial-quote-mark {
+    font-family: var(--font-display); font-size: 7rem; line-height: 0.7;
+    color: rgba(54,198,170,0.12); margin-bottom: 1.5rem; display: block;
+    font-style: italic;
+  }
+  .testimonial-stars-lg {
+    font-size: 1.2rem; color: var(--amber); letter-spacing: 3px; margin-bottom: 2rem;
+  }
+  .testimonial-quote {
+    font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+    font-style: italic; color: var(--text-primary); line-height: 1.6;
+    margin-bottom: 2.5rem; font-weight: 400; letter-spacing: -0.01em;
+  }
+  .testimonial-divider {
+    width: 60px; height: 1px; background: rgba(54,198,170,0.3);
+    margin: 0 auto 2rem; border-radius: 2px;
+  }
+  .testimonial-person { display: flex; align-items: center; justify-content: center; gap: 1.25rem; }
+  .testimonial-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--aqua));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; border: 1px solid rgba(54,198,170,0.2);
+  }
+  .testimonial-author-block { text-align: left; }
+  .testimonial-author-name {
+    font-family: var(--font-display); font-weight: 700;
+    color: var(--text-primary); font-size: 0.95rem; margin-bottom: 0.2rem;
+  }
+  .testimonial-author-title { font-size: 0.8rem; color: var(--text-muted); }
+  .testimonial-company-logo {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 0.5rem 1rem; border-radius: 8px;
+    font-family: var(--font-display); font-size: 0.75rem; font-weight: 600;
+    color: var(--text-muted); margin-left: 1.5rem;
+  }
+
+  /* ─── CTA BANNER ─── */
+  .cta-banner {
+    padding: 7rem 2rem; text-align: center; position: relative; overflow: hidden;
+    background: var(--bg-primary);
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 50% 50% at 50% 50%, rgba(54,198,170,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 30% 40%, rgba(45,128,185,0.04) 0%, transparent 50%);
+  }
+  .cta-banner-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta-banner h2 {
+    font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.03em;
+  }
+  .cta-banner p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.65; margin-bottom: 2rem; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 1.25rem; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    border-top: 1px solid var(--border); padding: 4rem 2rem 2rem;
+    background: var(--bg-primary);
+  }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; max-width: 260px; margin-top: 1rem; }
+  .footer h4 {
+    font-family: var(--font-display); font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-muted); margin-bottom: 1.25rem;
+  }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.6rem; }
+  .footer a { color: var(--text-secondary); text-decoration: none; font-size: 0.825rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: var(--text-muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes glow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero-chip { animation: fadeUp 0.5s ease both 0.1s; }
+  .hero h1 { animation: fadeUp 0.5s ease both 0.2s; }
+  .hero-sub { animation: fadeUp 0.5s ease both 0.35s; }
+  .hero-actions { animation: fadeUp 0.5s ease both 0.5s; }
+  .hero-chip-dot::after { animation: glow 2s ease-in-out infinite; }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+  .reveal-delay-6 { transition-delay: 0.6s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .process-step { grid-template-columns: 1fr; gap: 3rem; }
+    .process-step.reverse { direction: ltr; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .table-head, .table-row { grid-template-columns: 1.5fr 1.5fr 1.5fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-steps-preview { flex-direction: column; gap: 0.5rem; }
+    .hero-step-arrow { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .table-head, .table-row { grid-template-columns: 1fr 1fr 1fr; }
+    .table-cell, .table-head-cell { padding: 0.85rem 1rem; font-size: 0.78rem; }
+  }
+
+/* ── Sticky CTA + Chat Widget ── */
+.ehscn-sticky-cta {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
+}
+.ehscn-sticky-cta .cta-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #36c6aa, #2d80b9);
+  color: #111827; text-decoration: none;
+  font-family: 'Sora', sans-serif; font-size: 0.85rem; font-weight: 600;
+  border-radius: 50px; border: none; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease; white-space: nowrap;
+}
+.ehscn-sticky-cta .cta-btn:hover {
+  background: linear-gradient(135deg, #2db896, #2670a3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(0,0,0,0.06);
+}
+.ehscn-sticky-cta .cta-btn .cta-icon {
+  font-size: 1rem; line-height: 1;
+}
+.ehscn-sticky-cta .chat-bubble {
+  width: 48px; height: 48px; border-radius: 50%;
+  background-color: #36c6aa; color: #111827;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; text-decoration: none; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+}
+.ehscn-sticky-cta .chat-bubble:hover {
+  background-color: #2db896;
+  transform: scale(1.08);
+}
+@media (max-width: 480px) {
+  .ehscn-sticky-cta .cta-btn { padding: 0.6rem 1rem; font-size: 0.78rem; }
+  .ehscn-sticky-cta .chat-bubble { width: 42px; height: 42px; font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="02-services.html" class="nav-link">Services <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="02-services.html">All Services</a>
+          <a href="11-service-detail-audits.html">Safety Audits</a>
+          <a href="13-service-training.html">Training</a>
+          <a href="14-service-policy-development.html">Policy Development</a>
+          <a href="15-service-consulting.html">Consulting</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="04-industries.html" class="nav-link">Industries <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="04-industries.html">All Industries</a>
+          <a href="12-industry-construction.html">Construction</a>
+          <a href="16-industry-manufacturing.html">Manufacturing</a>
+          <a href="17-industry-logistics.html">Logistics</a>
+          <a href="18-industry-energy.html">Energy</a>
+          <a href="19-industry-facilities.html">Facilities &amp; CRE</a>
+          <a href="20-industry-insurance.html">Insurance</a>
+          <a href="21-industry-automotive.html">Automotive</a>
+          <a href="22-industry-ehs-compliance.html">EHS Compliance</a>
+        </div>
+      </div>
+      <a href="03-how-it-works.html" class="nav-link active">How It Works</a>
+      <div class="nav-dropdown">
+        <a href="javascript:void(0)" class="nav-link">Resources <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu">
+          <a href="09-case-studies.html">Case Studies</a>
+          <a href="24-podcast.html">Podcast</a>
+          <a href="23-events.html">Events</a>
+          <a href="06-faq.html">FAQ</a>
+          <a href="25-new-features.html">New Features</a>
+          <a href="25-new-features.html">Blog</a>
+          <a href="41-whitepaper.html">Whitepaper</a>
+        </div>
+      </div>
+      <a href="05-about.html" class="nav-link">About</a>
+      <a href="08-become-consultant.html" class="nav-link">For Consultants</a>
+    </div>
+    <div class="nav-actions">
+      <a href="07-contact.html" class="btn-ghost">Log In</a>
+      <a href="07-contact.html" class="btn-nav-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-chip">
+      <span class="hero-chip-dot"></span>
+      Simple. Fast. Trusted.
+    </div>
+    <h1>How <span class="gradient-text">EHSCN</span> Works</h1>
+    <p class="hero-sub">We've simplified EHS consulting down to three steps. From describing your need to receiving expert deliverables — the whole process is designed to be fast, transparent, and results-driven.</p>
+    <div class="hero-actions">
+      <a href="07-contact.html" class="btn btn-primary">Post a Job Now <span class="btn-arrow">&rarr;</span></a>
+      <a href="#process" class="btn btn-outline">See the Process <span class="btn-arrow">&darr;</span></a>
+    </div>
+    <div class="hero-steps-preview">
+      <div class="hero-step-pill">
+        <div class="hero-step-num">1</div>
+        Submit Your Request
+      </div>
+      <div class="hero-step-arrow"></div>
+      <div class="hero-step-pill">
+        <div class="hero-step-num">2</div>
+        We Match You
+      </div>
+      <div class="hero-step-arrow"></div>
+      <div class="hero-step-pill">
+        <div class="hero-step-num">3</div>
+        Get Results
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3-STEP PROCESS -->
+<section class="process section" id="process">
+  <div class="process-inner">
+    <div class="process-header reveal">
+      <div class="section-eyebrow" style="justify-content:center;">The EHSCN Process</div>
+      <div class="section-title">Three steps to expert EHS coverage</div>
+      <p class="section-sub">No lengthy procurement cycles, no agency markups, no guesswork. Our streamlined process gets you the right expert in days, not weeks.</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="process-step">
+      <div class="step-visual reveal">
+        <div class="step-visual-card visual-step1">
+          <div class="mock-form">
+            <div class="mock-form-title">Tell Us What You Need</div>
+            <div class="mock-chips">
+              <span class="mock-chip mock-chip-active">Safety Audit</span>
+              <span class="mock-chip mock-chip-inactive">Training</span>
+              <span class="mock-chip mock-chip-inactive">Policy Dev</span>
+              <span class="mock-chip mock-chip-inactive">Consulting</span>
+            </div>
+            <div class="mock-input-row">
+              <div class="mock-input"></div>
+              <div class="mock-input"></div>
+            </div>
+            <div class="mock-input"></div>
+            <div class="mock-textarea"></div>
+            <div class="mock-btn"></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-content reveal reveal-delay-2">
+        <div class="step-number-badge">
+          <div class="step-num-circle">1</div>
+          <div class="step-num-label">Step One</div>
+        </div>
+        <h2 class="step-title">Submit Your Request</h2>
+        <p class="step-desc">Tell us what you need — whether it's an OSHA compliance audit, safety training, policy development, or an ongoing consulting engagement. Our intake form takes less than five minutes and gives us everything we need to find your ideal match.</p>
+        <div class="step-features">
+          <div class="step-feature">
+            <div class="step-feature-icon">&#128203;</div>
+            <div class="step-feature-text"><strong>Choose your service type</strong> — audits, training, consulting, risk assessments, emergency preparedness, and more.</div>
+          </div>
+          <div class="step-feature">
+            <div class="step-feature-icon">&#127759;</div>
+            <div class="step-feature-text"><strong>Specify your location and timeline</strong> — we match you with professionals already in your region who are available when you need them.</div>
+          </div>
+          <div class="step-feature">
+            <div class="step-feature-icon">&#127981;</div>
+            <div class="step-feature-text"><strong>Share industry context</strong> — manufacturing, construction, healthcare, or energy. Industry expertise matters, and we match for it.</div>
+          </div>
+          <div class="step-feature">
+            <div class="step-feature-icon">&#9200;</div>
+            <div class="step-feature-text"><strong>Get a response within 24 hours</strong> — our team reviews every request personally and follows up quickly.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-connector"></div>
+
+    <!-- STEP 2 -->
+    <div class="process-step reverse">
+      <div class="step-visual reveal">
+        <div class="step-visual-card visual-step2">
+          <div style="width:100%;">
+            <div class="mock-match-header">Top Matches Found &mdash; 48hrs</div>
+            <div style="height:0.5rem;"></div>
+            <div class="mock-profile">
+              <div class="mock-avatar">&#128119;</div>
+              <div class="mock-profile-info">
+                <div class="mock-profile-name">J. Ramirez, CSP</div>
+                <div class="mock-profile-meta">OSHA 30 &bull; Construction &bull; Phoenix, AZ</div>
+              </div>
+              <div class="mock-match-score">98% match</div>
+            </div>
+            <div style="height:0.75rem;"></div>
+            <div class="mock-profile">
+              <div class="mock-avatar mock-avatar-secondary">&#128115;</div>
+              <div class="mock-profile-info">
+                <div class="mock-profile-name">S. Chen, CIH</div>
+                <div class="mock-profile-meta">Industrial Hygiene &bull; Manufacturing &bull; Tempe, AZ</div>
+              </div>
+              <div class="mock-match-score mock-match-score-gray">91% match</div>
+            </div>
+            <div style="height:0.75rem;"></div>
+            <div class="mock-profile">
+              <div class="mock-avatar mock-avatar-tertiary">&#128116;</div>
+              <div class="mock-profile-info">
+                <div class="mock-profile-name">M. Okafor, ARM</div>
+                <div class="mock-profile-meta">Risk Management &bull; Multi-industry &bull; Scottsdale, AZ</div>
+              </div>
+              <div class="mock-match-score mock-match-score-gray">87% match</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="step-content reveal reveal-delay-2">
+        <div class="step-number-badge">
+          <div class="step-num-circle">2</div>
+          <div class="step-num-label">Step Two</div>
+        </div>
+        <h2 class="step-title">We Match You with the Right Expert</h2>
+        <p class="step-desc">Our team reviews your request and hand-selects professionals from our vetted network. Every consultant has been background-checked, credentialed, and assessed for industry fit. You get a curated shortlist — not a pile of unfiltered resumes.</p>
+        <div class="step-features">
+          <div class="step-feature">
+            <div class="step-feature-icon">&#9989;</div>
+            <div class="step-feature-text"><strong>Pre-vetted and verified</strong> — every consultant in our network has passed background checks, credential verification, and skills assessment before they're ever matched.</div>
+          </div>
+          <div class="step-feature">
+            <div class="step-feature-icon">&#127919;</div>
+            <div class="step-feature-text"><strong>Precise matching criteria</strong> — certifications (CSP, CIH, ARM, OHST), industry experience, location, language, and availability all factor into your match.</div>
+          </div>
+          <div class="step-feature">
+            <div class="step-feature-icon">&#128222;</div>
+            <div class="step-feature-text"><strong>We connect you directly</strong> — once matched, you speak with your consultant to align on scope, schedule, and deliverables before any work begins.</div>
+          </div>
+          <div class="step-feature">
+            <div class="step-feature-icon">&#128200;</div>
+            <div class="step-feature-text"><strong>No placement fees, ever</strong> — EHSCN never charges you a finder's fee. What you see is what you pay for — the expert's work.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-connector"></div>
+
+    <!-- STEP 3 -->
+    <div class="process-step">
+      <div class="step-visual reveal">
+        <div class="step-visual-card visual-step3">
+          <div style="width:100%; font-family:var(--font-display); font-size:0.68rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--aqua); margin-bottom:0.75rem;">Your Deliverables</div>
+          <div class="mock-deliverable">
+            <div class="mock-deliverable-icon icon-green">&#128203;</div>
+            <div class="mock-deliverable-info">
+              <div class="mock-deliverable-title">Full Audit Report</div>
+              <div class="mock-deliverable-sub">PDF &bull; 42 pages &bull; Delivered May 14</div>
+            </div>
+            <div class="mock-check">&#10003;</div>
+          </div>
+          <div class="mock-deliverable">
+            <div class="mock-deliverable-icon icon-teal">&#128196;</div>
+            <div class="mock-deliverable-info">
+              <div class="mock-deliverable-title">Corrective Action Plan</div>
+              <div class="mock-deliverable-sub">Excel &bull; Priority matrix &bull; Delivered May 15</div>
+            </div>
+            <div class="mock-check">&#10003;</div>
+          </div>
+          <div class="mock-deliverable">
+            <div class="mock-deliverable-icon icon-amber">&#127891;</div>
+            <div class="mock-deliverable-info">
+              <div class="mock-deliverable-title">Training Completion Certs</div>
+              <div class="mock-deliverable-sub">18 employees &bull; OSHA 10 &bull; Delivered May 17</div>
+            </div>
+            <div class="mock-check">&#10003;</div>
+          </div>
+          <div class="mock-deliverable" style="opacity:0.5;">
+            <div class="mock-deliverable-icon" style="background:rgba(0,0,0,0.06); border:1px solid var(--border);">&#128101;</div>
+            <div class="mock-deliverable-info">
+              <div class="mock-deliverable-title">30-Day Follow-Up Review</div>
+              <div class="mock-deliverable-sub">Scheduled June 14</div>
+            </div>
+            <div class="mock-check mock-check-pending">&#8594;</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-content reveal reveal-delay-2">
+        <div class="step-number-badge">
+          <div class="step-num-circle">3</div>
+          <div class="step-num-label">Step Three</div>
+        </div>
+        <h2 class="step-title">Get Results &amp; Peace of Mind</h2>
+        <p class="step-desc">Your expert gets to work — on-site, remote, or both — and delivers professional-grade documentation, reports, and training records. No ambiguity. No follow-up chasing. You walk away with what you actually need.</p>
+        <div class="step-features">
+          <div class="step-feature">
+            <div class="step-feature-icon">&#128196;</div>
+            <div class="step-feature-text"><strong>Professional documentation</strong> — audit reports, corrective action plans, training records, and compliance certificates delivered on time.</div>
+          </div>
+          <div class="step-feature">
+            <div class="step-feature-icon">&#128273;</div>
+            <div class="step-feature-text"><strong>Compliance-ready outputs</strong> — everything is formatted to satisfy OSHA, EPA, DOT, and other regulatory documentation requirements.</div>
+          </div>
+          <div class="step-feature">
+            <div class="step-feature-icon">&#128101;</div>
+            <div class="step-feature-text"><strong>Direct expert access</strong> — your consultant remains available for follow-up questions, regulatory inquiries, and re-engagements.</div>
+          </div>
+          <div class="step-feature">
+            <div class="step-feature-icon">&#128516;</div>
+            <div class="step-feature-text"><strong>Satisfaction guaranteed</strong> — if a deliverable doesn't meet scope, EHSCN steps in to make it right. Your outcomes matter to us.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY EHSCN -->
+<section class="why-ehscn">
+  <div class="why-inner">
+    <div class="why-header reveal">
+      <div class="section-eyebrow" style="justify-content:center;">Why Organizations Choose Us</div>
+      <div class="section-title">Built differently, on purpose</div>
+      <p class="section-sub">Every decision we've made — from vetting standards to pricing structure — was designed to serve the client, not the agency model.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-icon">&#9989;</div>
+        <h3>Pre-Vetted Experts</h3>
+        <p>Every consultant passes background checks, credential verification, and a skills interview before entering our network. You never start from scratch on trust.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-icon">&#127760;</div>
+        <h3>Nationwide Coverage</h3>
+        <p>Consultants in all 50 states, across every major metro and rural area. One relationship handles your entire geographic footprint.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-card-icon">&#128176;</div>
+        <h3>No Placement Fees</h3>
+        <p>EHSCN never charges you a finder's fee or percentage markup. You pay for the work — period. Our model is transparent and client-aligned.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <div class="why-card-icon">&#127881;</div>
+        <h3>Certified &amp; Insured</h3>
+        <p>All consultants carry appropriate professional certifications (CSP, CIH, ARM, OHST, etc.) and maintain their own professional liability insurance.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-5">
+        <div class="why-card-icon">&#127919;</div>
+        <h3>Industry-Specific Matching</h3>
+        <p>We don't send a generalist when you need a specialist. Our matching process ensures you get someone who's worked your exact industry.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-6">
+        <div class="why-card-icon">&#9889;</div>
+        <h3>Fast Turnaround</h3>
+        <p>Most clients receive their consultant match within 24–48 hours. For urgent needs, we have a priority response track that moves same-day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="comparison">
+  <div class="comparison-inner">
+    <div class="comparison-header reveal">
+      <div class="section-eyebrow" style="justify-content:center;">How We Stack Up</div>
+      <div class="section-title">EHSCN vs. Traditional Approach</div>
+      <p class="section-sub">Staffing agencies and large consulting firms serve their business models first. EHSCN was built to do the opposite.</p>
+    </div>
+    <div class="comparison-table reveal">
+      <div class="table-head">
+        <div class="table-head-cell"></div>
+        <div class="table-head-cell highlight">EHSCN</div>
+        <div class="table-head-cell dim">Traditional Agency / Firm</div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell">Time to Match</div>
+        <div class="table-cell ehscn-cell"><span class="check-yes">24–48 hours</span></div>
+        <div class="table-cell trad-cell"><span class="check-no">2–6 weeks</span></div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell">Placement Fees</div>
+        <div class="table-cell ehscn-cell"><span class="check-yes">None — ever</span></div>
+        <div class="table-cell trad-cell"><span class="check-no">15–30% markup</span></div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell">Geographic Coverage</div>
+        <div class="table-cell ehscn-cell"><span class="check-yes">All 50 states</span></div>
+        <div class="table-cell trad-cell"><span class="check-no">Regional offices only</span></div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell">Industry Expertise Match</div>
+        <div class="table-cell ehscn-cell"><span class="check-yes">Precision-matched</span></div>
+        <div class="table-cell trad-cell"><span class="check-no">Best available generalist</span></div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell">Credential Verification</div>
+        <div class="table-cell ehscn-cell"><span class="check-yes">Background + credentials</span></div>
+        <div class="table-cell trad-cell"><span class="check-no">Self-reported only</span></div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell">Flexibility</div>
+        <div class="table-cell ehscn-cell"><span class="check-yes">Project-by-project</span></div>
+        <div class="table-cell trad-cell"><span class="check-no">Annual retainer required</span></div>
+      </div>
+      <div class="table-row">
+        <div class="table-cell">Transparency</div>
+        <div class="table-cell ehscn-cell"><span class="check-yes">Direct consultant contact</span></div>
+        <div class="table-cell trad-cell"><span class="check-no">Always through account rep</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-feature">
+  <div class="testimonial-inner">
+    <span class="testimonial-quote-mark">&ldquo;</span>
+    <div class="testimonial-stars-lg">&starf;&starf;&starf;&starf;&starf;</div>
+    <blockquote class="testimonial-quote">
+      We had an OSHA inspection looming and needed a certified consultant in our facility within 72 hours. EHSCN matched us with a CSP who had direct experience in our exact process — electrical manufacturing. The audit report was in our hands four days later. That kind of speed and precision is simply not available through traditional channels.
+    </blockquote>
+    <div class="testimonial-divider"></div>
+    <div class="testimonial-person">
+      <div class="testimonial-avatar">&#128119;</div>
+      <div class="testimonial-author-block">
+        <div class="testimonial-author-name">Marcus Delgado</div>
+        <div class="testimonial-author-title">VP of Environmental Health &amp; Safety &mdash; Apex Electronics Group</div>
+      </div>
+      <div class="testimonial-company-logo">&#127979; APEX ELECTRONICS</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <div class="section-eyebrow" style="justify-content:center; margin-bottom:1rem;">Get Started Today</div>
+    <h2>Ready to Get Started?</h2>
+    <p>Post your job in minutes and get matched with a vetted EHS professional within 48 hours. No contracts, no placement fees, no hassle.</p>
+    <div class="cta-actions">
+      <a href="07-contact.html" class="btn btn-primary">Post a Job <span class="btn-arrow">&rarr;</span></a>
+      <a href="07-contact.html" class="btn btn-outline">Talk to Our Team</a>
+    </div>
+    <p class="cta-note">No commitment required. Free to post. You only pay for work delivered.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<section style="padding:5rem 2rem;background: #f4f6f9;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+    <div>
+      <div style="font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:#36c6aa;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;"><span style="width:24px;height:1px;background:#36c6aa;"></span>Get in Touch</div>
+      <h2 style="font-family:'Sora',sans-serif;font-size:2rem;font-weight:700;color: #111827;margin-bottom:1rem;letter-spacing:-0.02em;">Let's Talk About Your Safety Needs</h2>
+      <p style="color:rgba(17,24,39,0.6);line-height:1.7;margin-bottom:2rem;">Share your details and a member of our team will reach out within 24 hours.</p>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;font-size:0.875rem;color:rgba(17,24,39,0.6);">
+        <span style="width:40px;height:40px;border-radius:10px;background: #ffffff;border:1px solid rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;">&#128222;</span>
+        (888) 555-EHSCN
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;font-size:0.875rem;color:rgba(17,24,39,0.6);">
+        <span style="width:40px;height:40px;border-radius:10px;background: #ffffff;border:1px solid rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;">&#128231;</span>
+        hello@ehsconsultingnetwork.com
+      </div>
+    </div>
+    <div style="background: #ffffff;border:1px solid rgba(0,0,0,0.08);border-radius:20px;padding:2rem;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;">
+        <div><label style="display:block;font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(17,24,39,0.4);margin-bottom:0.5rem;">First Name</label><input type="text" placeholder="Jane" style="width:100%;padding:0.75rem 1rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background: #f4f6f9;color: #111827;font-size:0.875rem;"></div>
+        <div><label style="display:block;font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(17,24,39,0.4);margin-bottom:0.5rem;">Last Name</label><input type="text" placeholder="Smith" style="width:100%;padding:0.75rem 1rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background: #f4f6f9;color: #111827;font-size:0.875rem;"></div>
+      </div>
+      <div style="margin-bottom:1rem;"><label style="display:block;font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(17,24,39,0.4);margin-bottom:0.5rem;">Work Email</label><input type="email" placeholder="jane@company.com" style="width:100%;padding:0.75rem 1rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background: #f4f6f9;color: #111827;font-size:0.875rem;"></div>
+      <div style="margin-bottom:1rem;"><label style="display:block;font-family:'Sora',sans-serif;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:rgba(17,24,39,0.4);margin-bottom:0.5rem;">How Can We Help?</label><textarea placeholder="Tell us about your safety needs..." style="width:100%;padding:0.75rem 1rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background: #f4f6f9;color: #111827;font-size:0.875rem;min-height:80px;resize:vertical;"></textarea></div>
+      <button style="width:100%;padding:0.875rem;border-radius:10px;background:#E8913A;color:#111827;font-family:'Sora',sans-serif;font-size:0.875rem;font-weight:700;border:none;cursor:pointer;">Send Message &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="../assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:36px;"></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+          <li><a href="13-service-training.html">Training</a></li>
+          <li><a href="14-service-policy-development.html">Policy Development</a></li>
+          <li><a href="15-service-consulting.html">Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="05-about.html">About Us</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="07-contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="25-new-features.html">Blog</a></li>
+          <li><a href="06-faq.html">FAQ</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+          <li><a href="10-referral-program.html">Referral Program</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms of Service</a>
+        <a href="43-privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+<!-- EHSCN-STICKY-CTA -->
+<div class="ehscn-sticky-cta">
+  <a href="07-contact.html" class="chat-bubble" title="Chat with us">&#128172;</a>
+  <a href="07-contact.html" class="cta-btn"><span class="cta-icon">&#128197;</span> Book a Discovery Call</a>
+</div>
+
+</body>
+</html>

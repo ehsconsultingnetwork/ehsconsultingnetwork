@@ -145,6 +145,7 @@
   .v2-font { font-family: 'Sora', sans-serif; }
   .v3-font { font-family: 'EB Garamond', serif; }
   .v4-font { font-family: 'Work Sans', sans-serif; }
+  .v5-font { font-family: 'Sora', sans-serif; }
 
   /* ─── PAGE LIST ─── */
   .page-index {
@@ -157,11 +158,14 @@
   .page-grid {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
   }
+  .page-item {
+    position: relative;
+  }
   .page-link {
-    display: block; padding: 0.625rem 0.875rem;
+    display: flex; align-items: center; padding: 0.625rem 0.875rem;
     background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04);
     border-radius: 8px; font-size: 0.75rem; color: rgba(232,236,241,0.45);
-    text-decoration: none; transition: all 0.2s;
+    text-decoration: none; transition: all 0.2s; cursor: pointer;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .page-link:hover {
@@ -169,6 +173,40 @@
     color: #36c6aa;
   }
   .page-link .page-num { color: rgba(232,236,241,0.2); margin-right: 0.5rem; font-weight: 600; }
+  .page-link .page-name { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  .page-link .page-arrow {
+    margin-left: 0.4rem; font-size: 0.55rem; color: rgba(232,236,241,0.2);
+    transition: transform 0.2s;
+  }
+  .page-item:hover .page-arrow { transform: rotate(180deg); color: #36c6aa; }
+
+  /* Variant dropdown */
+  .page-variants {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 50;
+    padding-top: 4px;
+  }
+  .page-item:hover .page-variants { display: block; }
+  .page-variants-inner {
+    background: #1a2433; border: 1px solid rgba(54,198,170,0.2);
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  .pv-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.55rem 0.75rem; font-size: 0.7rem;
+    color: rgba(232,236,241,0.55); text-decoration: none;
+    transition: all 0.15s; border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .pv-link:last-child { border-bottom: none; }
+  .pv-link:hover { background: rgba(54,198,170,0.08); color: #36c6aa; }
+  .pv-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .pv-dot-v1 { background: #E8913A; }
+  .pv-dot-v2 { background: #36c6aa; }
+  .pv-dot-v3 { background: #059669; }
+  .pv-dot-v4 { background: #FF6B00; }
+  .pv-dot-v5 { background: #2ba88e; }
 
   /* ─── FOOTER ─── */
   .master-footer {
@@ -192,6 +230,7 @@
   .variant-card:nth-child(2) { animation: fadeUp 0.5s ease both 0.3s; }
   .variant-card:nth-child(3) { animation: fadeUp 0.5s ease both 0.4s; }
   .variant-card:nth-child(4) { animation: fadeUp 0.5s ease both 0.5s; }
+  .variant-card:nth-child(5) { animation: fadeUp 0.5s ease both 0.6s; }
 </style>
 </head>
 <body>
@@ -203,15 +242,29 @@
       <img src="assets/EHS Logo White.png" alt="EHS Consulting Network">
     </div>
     <h1>EHSCN <span>Design Variants</span></h1>
-    <p>Four distinct design directions for the EHS Consulting Network platform. Click any variant to explore the full 65-page clickthrough prototype.</p>
+    <p>Five distinct design directions for the EHS Consulting Network platform. Click any variant to explore the full 65-page clickthrough prototype.</p>
+  </div>
+
+  <!-- DEMO GUIDE & ROADMAP CTAs -->
+  <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+    <a href="demo-guide.html" style="display:inline-flex; align-items:center; gap:0.75rem; padding:0.875rem 2rem; background:linear-gradient(135deg, rgba(54,198,170,0.12), rgba(45,128,185,0.12)); border:1px solid rgba(54,198,170,0.25); border-radius:12px; color:#36c6aa; text-decoration:none; font-family:'Sora',sans-serif; font-size:0.95rem; font-weight:600; transition:all 0.3s;">
+      <span style="font-size:1.1rem;">&#9654;</span> Demo Walkthrough Guide <span style="opacity:0.5;">&rarr;</span>
+    </a>
+    <a href="competitive-intelligence.html" style="display:inline-flex; align-items:center; gap:0.75rem; padding:0.875rem 2rem; background:linear-gradient(135deg, rgba(240,192,64,0.12), rgba(255,142,83,0.08)); border:1px solid rgba(240,192,64,0.25); border-radius:12px; color:#f0c040; text-decoration:none; font-family:'Sora',sans-serif; font-size:0.95rem; font-weight:600; transition:all 0.3s;">
+      <span style="font-size:1.1rem;">&#128269;</span> Competitive Intelligence <span style="opacity:0.5;">&rarr;</span>
+    </a>
+    <a href="build-roadmap.html" style="display:inline-flex; align-items:center; gap:0.75rem; padding:0.875rem 2rem; background:linear-gradient(135deg, rgba(45,128,185,0.12), rgba(54,198,170,0.08)); border:1px solid rgba(108,180,238,0.25); border-radius:12px; color:#6cb4ee; text-decoration:none; font-family:'Sora',sans-serif; font-size:0.95rem; font-weight:600; transition:all 0.3s;">
+      <span style="font-size:1.1rem;">&#9776;</span> Build Roadmap <span style="opacity:0.5;">&rarr;</span>
+    </a>
   </div>
 
   <!-- STATS -->
   <div class="stats-bar">
-    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Variants</div></div>
-    <div class="stat"><div class="stat-num">260</div><div class="stat-label">Total Pages</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Variants</div></div>
+    <div class="stat"><div class="stat-num">325</div><div class="stat-label">Total Pages</div></div>
     <div class="stat"><div class="stat-num">65</div><div class="stat-label">Pages Per Variant</div></div>
     <div class="stat"><div class="stat-num">12</div><div class="stat-label">Page Categories</div></div>
+    <div class="stat"><div class="stat-num" style="background:linear-gradient(135deg, #e8ecf1 30%, #2d80b9);">AI</div><div class="stat-label">Powered</div></div>
   </div>
 
   <!-- VARIANT CARDS -->
@@ -329,77 +382,691 @@
       </div>
     </a>
 
+
+    <!-- V5: Light Enterprise -->
+    <a href="variant-5/01-home.html" class="variant-card">
+      <div class="variant-preview">
+        <iframe src="variant-5/01-home.html" loading="lazy" tabindex="-1"></iframe>
+        <div class="variant-preview-overlay"></div>
+        <div class="variant-number">Variant 5</div>
+      </div>
+      <div class="variant-body">
+        <div class="variant-title">Light Enterprise</div>
+        <div class="variant-desc">White mode inversion of Dark Enterprise. Same Sora geometric headlines, glass-morphism cards, and grid overlays — now on clean white with refined shadows. Crisp, modern SaaS feel.</div>
+        <div class="variant-tokens">
+          <div class="variant-token">
+            <div class="token-colors">
+              <div class="token-swatch" style="background:#ffffff; border-color: #ddd;"></div>
+              <div class="token-swatch" style="background:#f4f6f9; border-color: #ddd;"></div>
+              <div class="token-swatch" style="background:#2ba88e;"></div>
+              <div class="token-swatch" style="background:#2570a3;"></div>
+              <div class="token-swatch" style="background:#d47f2e;"></div>
+            </div>
+          </div>
+          <div class="variant-token">
+            <span class="token-font v5-font">Sora</span> + Montserrat
+          </div>
+        </div>
+        <div class="variant-cta">Explore Variant 5 <span class="variant-cta-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
   </div>
 
   <!-- PAGE INDEX -->
   <div class="page-index">
     <h2>All 65 Pages Per Variant</h2>
     <div class="page-grid">
-      <a href="01-home.html" class="page-link"><span class="page-num">01</span>Home</a>
-      <a href="02-services.html" class="page-link"><span class="page-num">02</span>Services</a>
-      <a href="03-how-it-works.html" class="page-link"><span class="page-num">03</span>How It Works</a>
-      <a href="04-industries.html" class="page-link"><span class="page-num">04</span>Industries</a>
-      <a href="05-about.html" class="page-link"><span class="page-num">05</span>About</a>
-      <a href="06-faq.html" class="page-link"><span class="page-num">06</span>FAQ</a>
-      <a href="07-contact.html" class="page-link"><span class="page-num">07</span>Contact</a>
-      <a href="08-become-consultant.html" class="page-link"><span class="page-num">08</span>For Consultants</a>
-      <a href="09-case-studies.html" class="page-link"><span class="page-num">09</span>Case Studies</a>
-      <a href="10-referral-program.html" class="page-link"><span class="page-num">10</span>Referral Program</a>
-      <a href="11-service-detail-audits.html" class="page-link"><span class="page-num">11</span>Safety Audits</a>
-      <a href="12-industry-construction.html" class="page-link"><span class="page-num">12</span>Construction</a>
-      <a href="13-service-training.html" class="page-link"><span class="page-num">13</span>Training</a>
-      <a href="14-service-policy-development.html" class="page-link"><span class="page-num">14</span>Policy Development</a>
-      <a href="15-service-consulting.html" class="page-link"><span class="page-num">15</span>Consulting</a>
-      <a href="16-industry-manufacturing.html" class="page-link"><span class="page-num">16</span>Manufacturing</a>
-      <a href="17-industry-logistics.html" class="page-link"><span class="page-num">17</span>Logistics</a>
-      <a href="18-industry-energy.html" class="page-link"><span class="page-num">18</span>Energy</a>
-      <a href="19-industry-facilities.html" class="page-link"><span class="page-num">19</span>Facilities & CRE</a>
-      <a href="20-industry-insurance.html" class="page-link"><span class="page-num">20</span>Insurance</a>
-      <a href="21-industry-automotive.html" class="page-link"><span class="page-num">21</span>Automotive</a>
-      <a href="22-industry-ehs-compliance.html" class="page-link"><span class="page-num">22</span>EHS Compliance</a>
-      <a href="23-events.html" class="page-link"><span class="page-num">23</span>Events</a>
-      <a href="24-podcast.html" class="page-link"><span class="page-num">24</span>Podcast</a>
-      <a href="25-new-features.html" class="page-link"><span class="page-num">25</span>New Features</a>
-      <a href="26-seo-safety-consultants.html" class="page-link"><span class="page-num">26</span>Safety Consultants</a>
-      <a href="27-seo-ehs-consulting.html" class="page-link"><span class="page-num">27</span>EHS Consulting</a>
-      <a href="28-seo-ehs-consulting-firms.html" class="page-link"><span class="page-num">28</span>EHS Consulting Firms</a>
-      <a href="29-seo-ehs-consulting-companies.html" class="page-link"><span class="page-num">29</span>EHS Consulting Companies</a>
-      <a href="30-seo-ehs-compliance-services.html" class="page-link"><span class="page-num">30</span>EHS Compliance Services</a>
-      <a href="31-seo-safety-consulting-services.html" class="page-link"><span class="page-num">31</span>Safety Consulting</a>
-      <a href="32-seo-safety-audit-companies.html" class="page-link"><span class="page-num">32</span>Safety Audit Companies</a>
-      <a href="33-seo-safety-training-providers.html" class="page-link"><span class="page-num">33</span>Safety Training</a>
-      <a href="34-seo-safety-consulting-companies.html" class="page-link"><span class="page-num">34</span>Safety Consulting Co.</a>
-      <a href="35-seo-osha-compliance-consulting.html" class="page-link"><span class="page-num">35</span>OSHA Compliance</a>
-      <a href="36-seo-ehs-outsourcing.html" class="page-link"><span class="page-num">36</span>EHS Outsourcing</a>
-      <a href="37-seo-environmental-health-safety.html" class="page-link"><span class="page-num">37</span>Environmental H&S</a>
-      <a href="38-careers.html" class="page-link"><span class="page-num">38</span>Careers</a>
-      <a href="39-media-kit.html" class="page-link"><span class="page-num">39</span>Media Kit</a>
-      <a href="40-contact-confirmation.html" class="page-link"><span class="page-num">40</span>Confirmation</a>
-      <a href="41-whitepaper.html" class="page-link"><span class="page-num">41</span>Whitepaper</a>
-      <a href="42-terms-of-service.html" class="page-link"><span class="page-num">42</span>Terms of Service</a>
-      <a href="43-privacy-policy.html" class="page-link"><span class="page-num">43</span>Privacy Policy</a>
-      <a href="44-subscription-terms.html" class="page-link"><span class="page-num">44</span>Subscription Terms</a>
-      <a href="45-event-leading-indicators.html" class="page-link"><span class="page-num">45</span>Event: Leading Indicators</a>
-      <a href="46-event-heat-protection.html" class="page-link"><span class="page-num">46</span>Event: Heat Protection</a>
-      <a href="47-event-women-in-safety.html" class="page-link"><span class="page-num">47</span>Event: Women in Safety</a>
-      <a href="48-event-giving-back.html" class="page-link"><span class="page-num">48</span>Event: Giving Back</a>
-      <a href="49-podcast-ep1-welcome.html" class="page-link"><span class="page-num">49</span>Podcast Ep 1</a>
-      <a href="50-podcast-ep2-ai-safety.html" class="page-link"><span class="page-num">50</span>Podcast Ep 2</a>
-      <a href="51-podcast-ep3-data-science.html" class="page-link"><span class="page-num">51</span>Podcast Ep 3</a>
-      <a href="52-podcast-ep4-safety-culture.html" class="page-link"><span class="page-num">52</span>Podcast Ep 4</a>
-      <a href="53-podcast-ep5-career-growth.html" class="page-link"><span class="page-num">53</span>Podcast Ep 5</a>
-      <a href="54-podcast-ep6-worker-blame.html" class="page-link"><span class="page-num">54</span>Podcast Ep 6</a>
-      <a href="55-podcast-ep7-future-of-safety.html" class="page-link"><span class="page-num">55</span>Podcast Ep 7</a>
-      <a href="56-podcast-ep8-nonprofit-safety.html" class="page-link"><span class="page-num">56</span>Podcast Ep 8</a>
-      <a href="57-podcast-ep9-consulting-tips.html" class="page-link"><span class="page-num">57</span>Podcast Ep 9</a>
-      <a href="58-podcast-ep10-construction-mental-health.html" class="page-link"><span class="page-num">58</span>Podcast Ep 10</a>
-      <a href="59-feature-ai-matching.html" class="page-link"><span class="page-num">59</span>Feature: AI Matching</a>
-      <a href="60-feature-scheduling.html" class="page-link"><span class="page-num">60</span>Feature: Scheduling</a>
-      <a href="61-feature-standby-list.html" class="page-link"><span class="page-num">61</span>Feature: Standby List</a>
-      <a href="62-feature-job-drafts.html" class="page-link"><span class="page-num">62</span>Feature: Job Drafts</a>
-      <a href="63-feature-payments.html" class="page-link"><span class="page-num">63</span>Feature: Payments</a>
-      <a href="64-feature-faster-posting.html" class="page-link"><span class="page-num">64</span>Feature: Faster Posting</a>
-      <a href="65-feature-dashboards.html" class="page-link"><span class="page-num">65</span>Feature: Dashboards</a>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">01</span><span class="page-name">Home</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="01-home.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/01-home.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/01-home.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/01-home.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/01-home.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">02</span><span class="page-name">Services</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="02-services.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/02-services.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/02-services.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/02-services.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/02-services.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">03</span><span class="page-name">How It Works</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="03-how-it-works.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/03-how-it-works.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/03-how-it-works.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/03-how-it-works.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/03-how-it-works.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">04</span><span class="page-name">Industries</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="04-industries.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/04-industries.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/04-industries.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/04-industries.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/04-industries.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">05</span><span class="page-name">About</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="05-about.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/05-about.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/05-about.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/05-about.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/05-about.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">06</span><span class="page-name">FAQ</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="06-faq.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/06-faq.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/06-faq.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/06-faq.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/06-faq.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">07</span><span class="page-name">Contact</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="07-contact.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/07-contact.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/07-contact.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/07-contact.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/07-contact.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">08</span><span class="page-name">For Consultants</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="08-become-consultant.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/08-become-consultant.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/08-become-consultant.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/08-become-consultant.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/08-become-consultant.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">09</span><span class="page-name">Case Studies</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="09-case-studies.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/09-case-studies.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/09-case-studies.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/09-case-studies.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/09-case-studies.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">10</span><span class="page-name">Referral Program</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="10-referral-program.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/10-referral-program.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/10-referral-program.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/10-referral-program.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/10-referral-program.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">11</span><span class="page-name">Safety Audits</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="11-service-detail-audits.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/11-service-detail-audits.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/11-service-detail-audits.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/11-service-detail-audits.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/11-service-detail-audits.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">12</span><span class="page-name">Construction</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="12-industry-construction.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/12-industry-construction.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/12-industry-construction.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/12-industry-construction.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/12-industry-construction.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">13</span><span class="page-name">Training</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="13-service-training.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/13-service-training.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/13-service-training.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/13-service-training.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/13-service-training.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">14</span><span class="page-name">Policy Development</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="14-service-policy-development.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/14-service-policy-development.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/14-service-policy-development.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/14-service-policy-development.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/14-service-policy-development.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">15</span><span class="page-name">Consulting</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="15-service-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/15-service-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/15-service-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/15-service-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/15-service-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">16</span><span class="page-name">Manufacturing</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="16-industry-manufacturing.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/16-industry-manufacturing.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/16-industry-manufacturing.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/16-industry-manufacturing.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/16-industry-manufacturing.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">17</span><span class="page-name">Logistics</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="17-industry-logistics.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/17-industry-logistics.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/17-industry-logistics.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/17-industry-logistics.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/17-industry-logistics.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">18</span><span class="page-name">Energy</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="18-industry-energy.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/18-industry-energy.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/18-industry-energy.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/18-industry-energy.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/18-industry-energy.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">19</span><span class="page-name">Facilities & CRE</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="19-industry-facilities.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/19-industry-facilities.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/19-industry-facilities.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/19-industry-facilities.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/19-industry-facilities.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">20</span><span class="page-name">Insurance</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="20-industry-insurance.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/20-industry-insurance.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/20-industry-insurance.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/20-industry-insurance.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/20-industry-insurance.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">21</span><span class="page-name">Automotive</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="21-industry-automotive.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/21-industry-automotive.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/21-industry-automotive.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/21-industry-automotive.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/21-industry-automotive.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">22</span><span class="page-name">EHS Compliance</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="22-industry-ehs-compliance.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/22-industry-ehs-compliance.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/22-industry-ehs-compliance.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/22-industry-ehs-compliance.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/22-industry-ehs-compliance.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">23</span><span class="page-name">Events</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="23-events.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/23-events.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/23-events.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/23-events.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/23-events.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">24</span><span class="page-name">Podcast</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="24-podcast.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/24-podcast.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/24-podcast.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/24-podcast.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/24-podcast.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">25</span><span class="page-name">New Features</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="25-new-features.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/25-new-features.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/25-new-features.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/25-new-features.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/25-new-features.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">26</span><span class="page-name">Safety Consultants</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="26-seo-safety-consultants.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/26-seo-safety-consultants.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/26-seo-safety-consultants.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/26-seo-safety-consultants.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/26-seo-safety-consultants.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">27</span><span class="page-name">EHS Consulting</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="27-seo-ehs-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/27-seo-ehs-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/27-seo-ehs-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/27-seo-ehs-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/27-seo-ehs-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">28</span><span class="page-name">EHS Consulting Firms</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="28-seo-ehs-consulting-firms.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/28-seo-ehs-consulting-firms.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/28-seo-ehs-consulting-firms.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/28-seo-ehs-consulting-firms.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/28-seo-ehs-consulting-firms.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">29</span><span class="page-name">EHS Consulting Companies</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="29-seo-ehs-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/29-seo-ehs-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/29-seo-ehs-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/29-seo-ehs-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/29-seo-ehs-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">30</span><span class="page-name">EHS Compliance Services</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="30-seo-ehs-compliance-services.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/30-seo-ehs-compliance-services.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/30-seo-ehs-compliance-services.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/30-seo-ehs-compliance-services.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/30-seo-ehs-compliance-services.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">31</span><span class="page-name">Safety Consulting</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="31-seo-safety-consulting-services.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/31-seo-safety-consulting-services.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/31-seo-safety-consulting-services.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/31-seo-safety-consulting-services.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/31-seo-safety-consulting-services.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">32</span><span class="page-name">Safety Audit Companies</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="32-seo-safety-audit-companies.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/32-seo-safety-audit-companies.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/32-seo-safety-audit-companies.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/32-seo-safety-audit-companies.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/32-seo-safety-audit-companies.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">33</span><span class="page-name">Safety Training</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="33-seo-safety-training-providers.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/33-seo-safety-training-providers.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/33-seo-safety-training-providers.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/33-seo-safety-training-providers.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/33-seo-safety-training-providers.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">34</span><span class="page-name">Safety Consulting Co.</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="34-seo-safety-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/34-seo-safety-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/34-seo-safety-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/34-seo-safety-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/34-seo-safety-consulting-companies.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">35</span><span class="page-name">OSHA Compliance</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="35-seo-osha-compliance-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/35-seo-osha-compliance-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/35-seo-osha-compliance-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/35-seo-osha-compliance-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/35-seo-osha-compliance-consulting.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">36</span><span class="page-name">EHS Outsourcing</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="36-seo-ehs-outsourcing.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/36-seo-ehs-outsourcing.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/36-seo-ehs-outsourcing.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/36-seo-ehs-outsourcing.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/36-seo-ehs-outsourcing.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">37</span><span class="page-name">Environmental H&S</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="37-seo-environmental-health-safety.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/37-seo-environmental-health-safety.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/37-seo-environmental-health-safety.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/37-seo-environmental-health-safety.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/37-seo-environmental-health-safety.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">38</span><span class="page-name">Careers</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="38-careers.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/38-careers.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/38-careers.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/38-careers.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/38-careers.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">39</span><span class="page-name">Media Kit</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="39-media-kit.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/39-media-kit.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/39-media-kit.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/39-media-kit.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/39-media-kit.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">40</span><span class="page-name">Confirmation</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="40-contact-confirmation.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/40-contact-confirmation.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/40-contact-confirmation.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/40-contact-confirmation.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/40-contact-confirmation.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">41</span><span class="page-name">Whitepaper</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="41-whitepaper.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/41-whitepaper.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/41-whitepaper.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/41-whitepaper.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/41-whitepaper.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">42</span><span class="page-name">Terms of Service</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="42-terms-of-service.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/42-terms-of-service.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/42-terms-of-service.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/42-terms-of-service.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/42-terms-of-service.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">43</span><span class="page-name">Privacy Policy</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="43-privacy-policy.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/43-privacy-policy.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/43-privacy-policy.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/43-privacy-policy.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/43-privacy-policy.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">44</span><span class="page-name">Subscription Terms</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="44-subscription-terms.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/44-subscription-terms.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/44-subscription-terms.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/44-subscription-terms.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/44-subscription-terms.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">45</span><span class="page-name">Event: Leading Indicators</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="45-event-leading-indicators.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/45-event-leading-indicators.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/45-event-leading-indicators.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/45-event-leading-indicators.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/45-event-leading-indicators.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">46</span><span class="page-name">Event: Heat Protection</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="46-event-heat-protection.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/46-event-heat-protection.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/46-event-heat-protection.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/46-event-heat-protection.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/46-event-heat-protection.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">47</span><span class="page-name">Event: Women in Safety</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="47-event-women-in-safety.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/47-event-women-in-safety.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/47-event-women-in-safety.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/47-event-women-in-safety.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/47-event-women-in-safety.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">48</span><span class="page-name">Event: Giving Back</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="48-event-giving-back.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/48-event-giving-back.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/48-event-giving-back.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/48-event-giving-back.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/48-event-giving-back.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">49</span><span class="page-name">Podcast Ep 1</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="49-podcast-ep1-welcome.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/49-podcast-ep1-welcome.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/49-podcast-ep1-welcome.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/49-podcast-ep1-welcome.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/49-podcast-ep1-welcome.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">50</span><span class="page-name">Podcast Ep 2</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="50-podcast-ep2-ai-safety.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/50-podcast-ep2-ai-safety.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/50-podcast-ep2-ai-safety.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/50-podcast-ep2-ai-safety.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/50-podcast-ep2-ai-safety.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">51</span><span class="page-name">Podcast Ep 3</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="51-podcast-ep3-data-science.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/51-podcast-ep3-data-science.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/51-podcast-ep3-data-science.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/51-podcast-ep3-data-science.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/51-podcast-ep3-data-science.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">52</span><span class="page-name">Podcast Ep 4</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="52-podcast-ep4-safety-culture.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/52-podcast-ep4-safety-culture.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/52-podcast-ep4-safety-culture.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/52-podcast-ep4-safety-culture.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/52-podcast-ep4-safety-culture.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">53</span><span class="page-name">Podcast Ep 5</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="53-podcast-ep5-career-growth.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/53-podcast-ep5-career-growth.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/53-podcast-ep5-career-growth.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/53-podcast-ep5-career-growth.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/53-podcast-ep5-career-growth.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">54</span><span class="page-name">Podcast Ep 6</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="54-podcast-ep6-worker-blame.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/54-podcast-ep6-worker-blame.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/54-podcast-ep6-worker-blame.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/54-podcast-ep6-worker-blame.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/54-podcast-ep6-worker-blame.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">55</span><span class="page-name">Podcast Ep 7</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="55-podcast-ep7-future-of-safety.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/55-podcast-ep7-future-of-safety.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/55-podcast-ep7-future-of-safety.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/55-podcast-ep7-future-of-safety.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/55-podcast-ep7-future-of-safety.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">56</span><span class="page-name">Podcast Ep 8</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="56-podcast-ep8-nonprofit-safety.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/56-podcast-ep8-nonprofit-safety.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/56-podcast-ep8-nonprofit-safety.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/56-podcast-ep8-nonprofit-safety.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/56-podcast-ep8-nonprofit-safety.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">57</span><span class="page-name">Podcast Ep 9</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="57-podcast-ep9-consulting-tips.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/57-podcast-ep9-consulting-tips.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/57-podcast-ep9-consulting-tips.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/57-podcast-ep9-consulting-tips.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/57-podcast-ep9-consulting-tips.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">58</span><span class="page-name">Podcast Ep 10</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="58-podcast-ep10-construction-mental-health.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/58-podcast-ep10-construction-mental-health.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/58-podcast-ep10-construction-mental-health.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/58-podcast-ep10-construction-mental-health.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/58-podcast-ep10-construction-mental-health.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">59</span><span class="page-name">Feature: AI Matching</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="59-feature-ai-matching.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/59-feature-ai-matching.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/59-feature-ai-matching.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/59-feature-ai-matching.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/59-feature-ai-matching.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">60</span><span class="page-name">Feature: Scheduling</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="60-feature-scheduling.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/60-feature-scheduling.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/60-feature-scheduling.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/60-feature-scheduling.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/60-feature-scheduling.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">61</span><span class="page-name">Feature: Standby List</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="61-feature-standby-list.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/61-feature-standby-list.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/61-feature-standby-list.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/61-feature-standby-list.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/61-feature-standby-list.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">62</span><span class="page-name">Feature: Job Drafts</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="62-feature-job-drafts.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/62-feature-job-drafts.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/62-feature-job-drafts.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/62-feature-job-drafts.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/62-feature-job-drafts.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">63</span><span class="page-name">Feature: Payments</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="63-feature-payments.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/63-feature-payments.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/63-feature-payments.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/63-feature-payments.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/63-feature-payments.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">64</span><span class="page-name">Feature: Faster Posting</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="64-feature-faster-posting.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/64-feature-faster-posting.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/64-feature-faster-posting.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/64-feature-faster-posting.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/64-feature-faster-posting.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
+      <div class="page-item">
+      <div class="page-link"><span class="page-num">65</span><span class="page-name">Feature: Dashboards</span><span class="page-arrow">&#9660;</span></div>
+      <div class="page-variants"><div class="page-variants-inner">
+        <a href="65-feature-dashboards.html" class="pv-link"><span class="pv-dot pv-dot-v1"></span>V1 Editorial Warm</a>
+        <a href="variant-2/65-feature-dashboards.html" class="pv-link"><span class="pv-dot pv-dot-v2"></span>V2 Dark Enterprise</a>
+        <a href="variant-3/65-feature-dashboards.html" class="pv-link"><span class="pv-dot pv-dot-v3"></span>V3 Clean Authority</a>
+        <a href="variant-4/65-feature-dashboards.html" class="pv-link"><span class="pv-dot pv-dot-v4"></span>V4 Bold Industrial</a>
+        <a href="variant-5/65-feature-dashboards.html" class="pv-link"><span class="pv-dot pv-dot-v5"></span>V5 Light Enterprise</a>
+      </div></div>
+    </div>
     </div>
   </div>
 

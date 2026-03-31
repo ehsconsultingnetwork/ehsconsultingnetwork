@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Bono Safety for Nonprofits: Giving Back Through EHS Expertise — EHSCN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('../assets/montserrat/Montserrat-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Montserrat'; src: url('../assets/montserrat/Montserrat-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Montserrat'; src: url('../assets/montserrat/Montserrat-Bold.ttf'); font-weight: 700; }
+
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f4f6f9;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0f2f5;
+    --border: rgba(0,0,0,0.08);
+    --border-hover: rgba(54,198,170,0.3);
+    --aqua: #2ba88e;
+    --aqua-bright: #36c6aa;
+    --blue: #2570a3;
+    --blue-bright: #2d80b9;
+    --amber: #d47f2e;
+    --amber-bright: #E8913A;
+    --teal: #0d9488;
+    --teal-bright: #2dd4bf;
+    --emerald: #10b981;
+    --emerald-bright: #34d399;
+    --text-primary: #111827;
+    --text-secondary: rgba(17,24,39,0.6);
+    --text-muted: rgba(17,24,39,0.4);
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --max-width: 1200px;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--text-primary); background: var(--bg-primary); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.15; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); }
+
+  /* NAV */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(0,0,0,0.6); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 64px; }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 36px; }
+  .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+  .nav-dropdown { position: relative; }
+  .nav-link { color: var(--text-secondary); text-decoration: none; font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; padding: 0.5rem 0.75rem; border-radius: 8px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.25rem; }
+  .nav-link:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); }
+  .caret { font-size: 0.55rem; opacity: 0.5; }
+  .dropdown-menu { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px); min-width: 220px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.375rem; opacity: 0; visibility: hidden; transition: all 0.2s ease; box-shadow: 0 20px 60px rgba(0,0,0,0.08); z-index: 200; }
+  .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  .dropdown-menu a { display: block; padding: 0.5rem 0.75rem; color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; border-radius: 8px; transition: all 0.15s; }
+  .dropdown-menu a:hover { color: var(--text-primary); background: rgba(0,0,0,0.05); }
+  .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-ghost { font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; transition: all 0.2s; border: 1px solid transparent; }
+  .btn-ghost:hover { color: var(--text-primary); border-color: var(--border); }
+  .btn-nav-primary { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: #ffffff; background: var(--aqua); padding: 0.5rem 1.25rem; border-radius: 8px; text-decoration: none; transition: all 0.25s; }
+  .btn-nav-primary:hover { background: var(--aqua-bright); box-shadow: 0 0 20px rgba(54,198,170,0.3); }
+
+  /* HERO */
+  .hero { position: relative; padding-top: 64px; overflow: hidden; background: var(--bg-secondary); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 80% 30%, rgba(13,148,136,0.12) 0%, transparent 65%), radial-gradient(ellipse 40% 50% at 15% 80%, rgba(16,185,129,0.07) 0%, transparent 60%); pointer-events: none; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%); }
+  .hero-inner { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; padding: 3.5rem 2rem 4rem; width: 100%; }
+
+  .breadcrumb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.75rem; }
+  .breadcrumb a { color: var(--text-muted); text-decoration: none; font-size: 0.78rem; font-weight: 500; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--aqua); }
+  .breadcrumb-sep { color: var(--text-muted); font-size: 0.75rem; }
+  .breadcrumb-current { color: var(--text-secondary); font-size: 0.78rem; font-weight: 500; }
+
+  .hero-meta-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .event-type-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.75rem; border-radius: 100px; font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .event-type-badge.webinar { background: rgba(45,128,185,0.12); color: var(--blue-bright); border: 1px solid rgba(45,128,185,0.2); }
+  .event-type-badge.community { background: rgba(16,185,129,0.1); color: var(--emerald-bright); border: 1px solid rgba(16,185,129,0.18); }
+  .date-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem; border-radius: 100px; background: rgba(13,148,136,0.1); border: 1px solid rgba(13,148,136,0.2); color: var(--teal-bright); font-family: var(--font-display); font-size: 0.72rem; font-weight: 600; }
+
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; color: var(--text-primary); line-height: 1.05; max-width: 740px; margin-bottom: 1.25rem; letter-spacing: -0.04em; }
+  .hero h1 .gradient-text { background: linear-gradient(135deg, var(--teal-bright) 0%, var(--emerald-bright) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1rem; color: var(--text-secondary); line-height: 1.7; max-width: 620px; }
+
+  /* IMPACT STRIP */
+  .impact-strip { background: var(--bg-primary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
+  .impact-strip::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 50% 120% at 50% 50%, rgba(13,148,136,0.05) 0%, transparent 70%); pointer-events: none; }
+  .impact-strip-inner { max-width: var(--max-width); margin: 0 auto; padding: 2.5rem 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; position: relative; z-index: 1; }
+  .impact-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg-card); transition: all 0.3s ease; }
+  .impact-item:hover { border-color: rgba(13,148,136,0.25); background: var(--bg-card-hover); transform: translateY(-3px); }
+  .impact-num { font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; line-height: 1; background: linear-gradient(135deg, var(--teal-bright), var(--emerald-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.04em; }
+  .impact-label { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); line-height: 1.4; text-align: center; max-width: 160px; }
+
+  /* EVENT LAYOUT */
+  .event-layout { padding: 4rem 2rem 5rem; position: relative; z-index: 1; }
+  .event-layout-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1fr 340px; gap: 3.5rem; align-items: start; }
+
+  /* BODY */
+  .event-body h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+  .event-body h3 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.875rem; margin-top: 2rem; }
+  .event-body p { font-size: 0.925rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.25rem; }
+  .event-body ul { margin: 0.75rem 0 1.5rem 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .event-body ul li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; }
+  .event-body ul li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal-bright); flex-shrink: 0; margin-top: 0.45rem; }
+
+  .section-divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+  /* IMPACT CALLOUT (inline in body) */
+  .impact-callout { background: rgba(13,148,136,0.05); border-radius: var(--radius-lg); padding: 1.5rem 1.75rem; margin: 1.75rem 0; border: 1px solid rgba(13,148,136,0.12); display: flex; gap: 1rem; align-items: flex-start; }
+  .impact-callout-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .impact-callout-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
+  .impact-callout-text strong { color: var(--teal-bright); }
+
+  /* TAKEAWAYS BOX */
+  .takeaways-box { background: rgba(13,148,136,0.04); border-radius: var(--radius-lg); padding: 2rem; margin: 2rem 0; border: 1px solid rgba(13,148,136,0.14); }
+  .takeaways-box h3 { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal-bright); margin-bottom: 1.25rem; margin-top: 0; }
+  .takeaways-box ul { margin: 0; }
+  .takeaways-box ul li { font-size: 0.875rem; color: var(--text-primary); line-height: 1.6; font-weight: 500; }
+  .takeaways-box ul li::before { background: var(--teal-bright); }
+
+  /* SPEAKER CARD */
+  .speaker-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 2rem; border: 1px solid var(--border); margin: 2.5rem 0; }
+  .speaker-card-header { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
+  .speaker-avatar-lg { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--emerald-bright)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: #ffffff; flex-shrink: 0; letter-spacing: -0.02em; }
+  .speaker-card-meta h4 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem; }
+  .speaker-card-meta .role { font-size: 0.82rem; color: var(--teal-bright); font-weight: 600; }
+  .speaker-card-meta .org { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
+  .speaker-card p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.75; }
+  .speaker-creds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .cred-badge { padding: 0.25rem 0.65rem; border-radius: 100px; background: rgba(13,148,136,0.08); color: var(--teal-bright); font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; border: 1px solid rgba(13,148,136,0.14); }
+
+  /* SIDEBAR */
+  .event-sidebar { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 1.25rem; }
+  .sidebar-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 1.75rem; border: 1px solid var(--border); }
+  .sidebar-card.featured { background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-hover) 100%); border-color: rgba(13,148,136,0.18); }
+  .sidebar-card h3 { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1.25rem; }
+
+  .detail-row { display: flex; align-items: flex-start; gap: 0.875rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .detail-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--bg-secondary); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+  .detail-content label { font-family: var(--font-display); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); display: block; margin-bottom: 0.2rem; }
+  .detail-content span { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+
+  .register-form { display: flex; flex-direction: column; gap: 0.75rem; }
+  .register-form input { padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary); font-family: var(--font-body); font-size: 0.875rem; transition: border-color 0.2s; }
+  .register-form input::placeholder { color: var(--text-muted); }
+  .register-form input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,0.08); }
+  .btn-register { width: 100%; padding: 0.9rem 1.5rem; border-radius: 10px; background: var(--teal); color: #ffffff; font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; border: none; cursor: pointer; transition: all 0.25s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .btn-register:hover { background: var(--teal-bright); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(13,148,136,0.28); }
+  .register-note { font-size: 0.7rem; color: var(--text-muted); text-align: center; line-height: 1.5; }
+
+  .sidebar-speaker { display: flex; align-items: center; gap: 0.875rem; }
+  .sidebar-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--emerald-bright)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: #ffffff; flex-shrink: 0; }
+  .sidebar-speaker-info h4 { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.15rem; }
+  .sidebar-speaker-info span { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* COMMUNITY BANNER */
+  .community-banner { background: linear-gradient(135deg, rgba(13,148,136,0.08) 0%, rgba(16,185,129,0.05) 100%); border-radius: var(--radius); padding: 1.25rem 1.5rem; border: 1px solid rgba(13,148,136,0.15); }
+  .community-banner .banner-label { font-family: var(--font-display); font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal-bright); margin-bottom: 0.375rem; }
+  .community-banner .banner-title { font-family: var(--font-display); font-size: 0.875rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; }
+  .community-banner p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.875rem; }
+  .banner-link { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; color: var(--teal-bright); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; transition: gap 0.2s; }
+  .banner-link:hover { gap: 0.6rem; }
+
+  /* RELATED */
+  .related { padding: 4rem 2rem 5rem; background: var(--bg-secondary); position: relative; z-index: 1; }
+  .related-inner { max-width: var(--max-width); margin: 0 auto; }
+  .section-eyebrow { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--aqua); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--aqua); }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--text-primary); line-height: 1.15; margin-bottom: 2.5rem; letter-spacing: -0.03em; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .event-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 1.75rem; border: 1px solid var(--border); transition: all 0.3s ease; display: flex; flex-direction: column; gap: 1rem; position: relative; overflow: hidden; text-decoration: none; }
+  .event-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; opacity: 0; transition: opacity 0.3s; }
+  .event-card.webinar::before { background: linear-gradient(90deg, var(--blue), var(--aqua)); }
+  .event-card.workshop::before { background: linear-gradient(90deg, var(--aqua), var(--aqua-bright)); }
+  .event-card:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.05); }
+  .event-card:hover::before { opacity: 1; }
+  .event-card-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 100px; font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .event-card-badge.webinar { background: rgba(45,128,185,0.1); color: var(--blue-bright); border: 1px solid rgba(45,128,185,0.15); }
+  .event-card-badge.workshop { background: rgba(54,198,170,0.1); color: var(--aqua); border: 1px solid rgba(54,198,170,0.15); }
+  .event-card-date { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+  .event-card h3 { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--text-primary); line-height: 1.35; }
+  .event-card p { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.65; flex: 1; }
+  .event-card-speaker { display: flex; align-items: center; gap: 0.6rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+  .event-card-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--aqua)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 0.65rem; font-weight: 700; color: #ffffff; flex-shrink: 0; }
+  .event-card-speaker-info { font-size: 0.75rem; color: var(--text-secondary); }
+  .event-card-speaker-info strong { font-weight: 600; color: var(--text-primary); }
+  .event-link { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; color: var(--aqua); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; margin-top: auto; transition: gap 0.2s; }
+  .event-link:hover { gap: 0.6rem; }
+
+  /* FOOTER */
+  .footer { border-top: 1px solid var(--border); padding: 4rem 2rem 2rem; background: var(--bg-primary); }
+  .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; max-width: 260px; margin-top: 1rem; }
+  .footer h4 { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.6rem; }
+  .footer a { color: var(--text-secondary); text-decoration: none; font-size: 0.825rem; transition: color 0.2s; }
+  .footer a:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-inner > * { animation: fadeUp 0.6s ease both; }
+  .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.35s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.5s; }
+
+  @media (max-width: 960px) {
+    .event-layout-inner { grid-template-columns: 1fr; }
+    .event-sidebar { position: static; }
+    .impact-strip-inner { grid-template-columns: 1fr; gap: 1rem; }
+    .related-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .related-grid { grid-template-columns: 1fr; }
+  }
+
+/* ── Sticky CTA + Chat Widget ── */
+.ehscn-sticky-cta {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
+}
+.ehscn-sticky-cta .cta-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #36c6aa, #2d80b9);
+  color: #111827; text-decoration: none;
+  font-family: 'Sora', sans-serif; font-size: 0.85rem; font-weight: 600;
+  border-radius: 50px; border: none; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s ease; white-space: nowrap;
+}
+.ehscn-sticky-cta .cta-btn:hover {
+  background: linear-gradient(135deg, #2db896, #2670a3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(0,0,0,0.06);
+}
+.ehscn-sticky-cta .cta-btn .cta-icon {
+  font-size: 1rem; line-height: 1;
+}
+.ehscn-sticky-cta .chat-bubble {
+  width: 48px; height: 48px; border-radius: 50%;
+  background-color: #36c6aa; color: #111827;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; text-decoration: none; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+}
+.ehscn-sticky-cta .chat-bubble:hover {
+  background-color: #2db896;
+  transform: scale(1.08);
+}
+@media (max-width: 480px) {
+  .ehscn-sticky-cta .cta-btn { padding: 0.6rem 1rem; font-size: 0.78rem; }
+  .ehscn-sticky-cta .chat-bubble { width: 42px; height: 42px; font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="01-home.html" class="nav-logo"><img src="assets/EHS Logo White.png" alt="EHS Consulting Network"></a>
+    <div class="nav-links">
+      <div class="nav-dropdown">
+        <a href="02-services.html" class="nav-link">Services <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu"><a href="02-services.html">All Services</a><a href="11-service-detail-audits.html">Safety Audits</a><a href="13-service-training.html">Training</a><a href="14-service-policy-development.html">Policy Development</a><a href="15-service-consulting.html">Consulting</a></div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="04-industries.html" class="nav-link">Industries <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu"><a href="04-industries.html">All Industries</a><a href="12-industry-construction.html">Construction</a><a href="16-industry-manufacturing.html">Manufacturing</a><a href="22-industry-ehs-compliance.html">EHS Compliance</a></div>
+      </div>
+      <a href="03-how-it-works.html" class="nav-link">How It Works</a>
+      <div class="nav-dropdown">
+        <a href="javascript:void(0)" class="nav-link">Resources <span class="caret">&#9662;</span></a>
+        <div class="dropdown-menu"><a href="09-case-studies.html">Case Studies</a><a href="24-podcast.html">Podcast</a><a href="23-events.html">Events</a><a href="06-faq.html">FAQ</a><a href="25-new-features.html">New Features</a>
+          <a href="25-new-features.html">Blog</a>
+          <a href="41-whitepaper.html">Whitepaper</a></div>
+      </div>
+      <a href="05-about.html" class="nav-link">About</a>
+      <a href="08-become-consultant.html" class="nav-link">For Consultants</a>
+    </div>
+    <div class="nav-actions">
+      <a href="07-contact.html" class="btn-ghost">Log In</a>
+      <a href="07-contact.html" class="btn-nav-primary">Book a Call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="01-home.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="23-events.html">Events</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Pro Bono Safety for Nonprofits</span>
+    </nav>
+    <div class="hero-meta-row">
+      <div class="event-type-badge webinar">&#128187; Webinar</div>
+      <div class="event-type-badge community">&#129309; Community</div>
+      <div class="date-badge">&#128197; July 10, 2026</div>
+    </div>
+    <h1>Pro Bono Safety for Nonprofits:<br><span class="gradient-text">Giving Back Through EHS Expertise</span></h1>
+    <p class="hero-sub">Discover how EHS professionals can volunteer their expertise to serve nonprofits, community organizations, and underserved workplaces — and why pro bono safety work is one of the most powerful ways to build your professional legacy.</p>
+  </div>
+</section>
+
+<!-- IMPACT STRIP -->
+<div class="impact-strip">
+  <div class="impact-strip-inner">
+    <div class="impact-item">
+      <div class="impact-num">1.4M</div>
+      <div class="impact-label">Nonprofit workers in the U.S. without dedicated EHS support</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-num">3x</div>
+      <div class="impact-label">Higher incident rates in nonprofits vs. similarly-sized for-profits</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-num">92%</div>
+      <div class="impact-label">Of EHS consultants who volunteer report greater professional fulfillment</div>
+    </div>
+  </div>
+</div>
+
+<!-- EVENT LAYOUT -->
+<section class="event-layout">
+  <div class="event-layout-inner">
+
+    <!-- Main Content -->
+    <div class="event-body">
+
+      <h2>About This Webinar</h2>
+      <p>Nonprofit organizations — homeless shelters, food banks, community health clinics, youth programs — often face significant workplace hazards without the resources or expertise to address them. Slippery loading dock floors. Improperly stored cleaning chemicals. Volunteers lifting without training. Drivers operating fleet vehicles without documented safety checks.</p>
+      <p>Meanwhile, thousands of credentialed EHS professionals have the exact skills needed to close these gaps — and many are looking for meaningful ways to give back to their communities. The bridge between these two groups is what this webinar is all about.</p>
+      <p>Join <strong>Rashida Carter, CHMM</strong>, Executive Director of the Community Safety Alliance, for a practical guide to building a pro bono EHS practice: how to identify nonprofit partners, scope an engagement, deliver high-impact safety services, and document your work for both professional development and liability protection.</p>
+
+      <div class="impact-callout">
+        <div class="impact-callout-icon">&#127760;</div>
+        <div class="impact-callout-text"><strong>The Community Safety Alliance</strong> has connected over 480 credentialed EHS volunteers with nonprofit organizations across 38 states — delivering more than 6,200 hours of donated safety expertise since 2019.</div>
+      </div>
+
+      <h3>What You'll Learn</h3>
+      <ul>
+        <li>Why nonprofits are disproportionately affected by workplace safety gaps — and what your credentials can do about it</li>
+        <li>How to identify qualified nonprofit partners through CSA's matching platform and local community channels</li>
+        <li>How to scope a pro bono engagement: initial assessment, deliverables, timeline, and boundaries</li>
+        <li>Legal and liability protections available to volunteer EHS professionals — what your insurance covers and doesn't</li>
+        <li>How to document pro bono hours for CEU credit and CSP recertification with BCSP</li>
+        <li>Success stories: consultants who built lasting community partnerships and elevated their professional reputation in the process</li>
+      </ul>
+
+      <hr class="section-divider">
+
+      <h3>Session Agenda</h3>
+      <ul>
+        <li><strong>0:00 – 5:00 &nbsp;</strong> Welcome and the case for pro bono EHS: the data behind nonprofit workplace safety gaps</li>
+        <li><strong>5:00 – 14:00 &nbsp;</strong> Finding your match: identifying nonprofit partners and structuring the initial conversation</li>
+        <li><strong>14:00 – 22:00 &nbsp;</strong> Scoping and delivering a pro bono engagement: from walk-through to written report</li>
+        <li><strong>22:00 – 26:00 &nbsp;</strong> Protecting yourself: liability, documentation, and CEU credit for volunteer hours</li>
+        <li><strong>26:00 – 30:00 &nbsp;</strong> Q&amp;A and next steps to get matched with a nonprofit partner</li>
+      </ul>
+
+      <div class="takeaways-box">
+        <h3>Key Takeaways</h3>
+        <ul>
+          <li>A step-by-step framework for scoping and delivering a pro bono safety engagement at a nonprofit</li>
+          <li>A sample engagement letter and scope-of-work template you can adapt for your first pro bono project</li>
+          <li>Guidance on liability protections under the Volunteer Protection Act and your E&amp;O policy</li>
+          <li>Instructions for logging pro bono hours with BCSP toward CSP/OHST recertification</li>
+          <li>Access to the Community Safety Alliance's nonprofit matching platform (free for EHSCN members)</li>
+        </ul>
+      </div>
+
+      <hr class="section-divider">
+
+      <h3>Who Should Attend</h3>
+      <p>This session is ideal for credentialed EHS professionals — CSPs, CHMMs, CIHs, OHSTs — who want to contribute to their communities while earning CEUs and expanding their professional portfolio. It is also valuable for early-career safety professionals looking to gain hands-on experience in a meaningful setting, and for nonprofit operations staff exploring how to access pro bono safety expertise for the first time.</p>
+
+      <!-- Speaker Card -->
+      <div class="speaker-card">
+        <div class="speaker-card-header">
+          <div class="speaker-avatar-lg">RC</div>
+          <div class="speaker-card-meta">
+            <h4>Rashida Carter, CHMM</h4>
+            <div class="role">Executive Director</div>
+            <div class="org">Community Safety Alliance</div>
+          </div>
+        </div>
+        <p>Rashida Carter is a Certified Hazardous Materials Manager (CHMM) with 18 years of experience in environmental health, community safety, and nonprofit operations. As founding Executive Director of the Community Safety Alliance, she has built one of the largest volunteer EHS networks in the country — matching credentialed professionals with nonprofits, community development organizations, and underserved workplaces across 38 states. Prior to founding CSA, Rashida served as the Director of Environmental Programs at a national housing nonprofit and spent six years with the EPA's Office of Environmental Justice. She is a nationally recognized advocate for equitable access to workplace safety expertise and has testified before Congress on the safety needs of the nonprofit workforce.</p>
+        <div class="speaker-creds">
+          <span class="cred-badge">CHMM</span>
+          <span class="cred-badge">BS &mdash; Environmental Science</span>
+          <span class="cred-badge">MPA &mdash; Nonprofit Leadership</span>
+          <span class="cred-badge">EPA Alumni</span>
+          <span class="cred-badge">CSA Founder</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="event-sidebar">
+
+      <!-- Registration -->
+      <div class="sidebar-card featured">
+        <h3>Register — Free</h3>
+        <div class="register-form">
+          <input type="text" placeholder="First name">
+          <input type="text" placeholder="Last name">
+          <input type="email" placeholder="Work email">
+          <input type="text" placeholder="Organization">
+          <select style="padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary); font-family: var(--font-body); font-size: 0.875rem; transition: border-color 0.2s; -webkit-appearance: none;">
+            <option value="" style="background: var(--bg-secondary);">I am a... (select one)</option>
+            <option style="background: var(--bg-secondary);">EHS Consultant / Professional</option>
+            <option style="background: var(--bg-secondary);">Nonprofit Operations Staff</option>
+            <option style="background: var(--bg-secondary);">Student / Early Career</option>
+            <option style="background: var(--bg-secondary);">Other</option>
+          </select>
+          <button class="btn-register">Reserve My Spot &rarr;</button>
+          <div class="register-note">Free to attend &middot; Replay available to registrants &middot; CEU eligible</div>
+        </div>
+      </div>
+
+      <!-- Event Details -->
+      <div class="sidebar-card">
+        <h3>Event Details</h3>
+        <div class="detail-row">
+          <div class="detail-icon">&#128197;</div>
+          <div class="detail-content">
+            <label>Date</label>
+            <span>July 10, 2026</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">&#128336;</div>
+          <div class="detail-content">
+            <label>Time</label>
+            <span>12:00 &ndash; 12:30 PM MT</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">&#9201;</div>
+          <div class="detail-content">
+            <label>Duration</label>
+            <span>30 minutes + Q&amp;A</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">&#128187;</div>
+          <div class="detail-content">
+            <label>Format</label>
+            <span>Live Webinar &mdash; Zoom</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">&#127891;</div>
+          <div class="detail-content">
+            <label>CEU Credit</label>
+            <span>0.5 hrs &mdash; BCSP eligible</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">&#127381;</div>
+          <div class="detail-content">
+            <label>Cost</label>
+            <span>Free</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speaker -->
+      <div class="sidebar-card">
+        <h3>Featured Speaker</h3>
+        <div class="sidebar-speaker">
+          <div class="sidebar-avatar">RC</div>
+          <div class="sidebar-speaker-info">
+            <h4>Rashida Carter, CHMM</h4>
+            <span>Executive Director, Community Safety Alliance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Community Banner -->
+      <div class="community-banner">
+        <div class="banner-label">Partner Program</div>
+        <div class="banner-title">Community Safety Alliance</div>
+        <p>Get matched with a nonprofit partner ready for EHS support — and start earning CEUs for your volunteer work today.</p>
+        <a href="05-about.html" class="banner-link">Explore the CSA Network &rarr;</a>
+      </div>
+
+    </aside>
+  </div>
+</section>
+
+<!-- RELATED EVENTS -->
+<section class="related">
+  <div class="related-inner">
+    <div class="section-eyebrow">More Events</div>
+    <h2 class="section-title">Continue Learning</h2>
+    <div class="related-grid">
+
+      <a href="45-event-leading-indicators.html" class="event-card webinar">
+        <div>
+          <span class="event-card-badge webinar">&#128187; Webinar</span>
+        </div>
+        <div class="event-card-date">April 17, 2026 &middot; 10:00 AM MT</div>
+        <h3>Leading vs. Lagging Indicators: Building Proactive Safety Programs</h3>
+        <p>Understand the difference between predictive and reactive safety metrics — and build a program that prevents incidents before they happen.</p>
+        <div class="event-card-speaker">
+          <div class="event-card-avatar">MR</div>
+          <div class="event-card-speaker-info"><strong>Dr. Marcus Reid</strong>, CSP, PhD</div>
+        </div>
+        <span class="event-link">View Event &rarr;</span>
+      </a>
+
+      <a href="46-event-heat-protection.html" class="event-card webinar">
+        <div>
+          <span class="event-card-badge webinar">&#128187; Webinar</span>
+        </div>
+        <div class="event-card-date">May 8, 2026 &middot; 11:00 AM MT</div>
+        <h3>Heat Stress Prevention: Protecting Your Workforce in Extreme Conditions</h3>
+        <p>Evidence-based strategies for identifying heat illness risk factors and building a compliant heat illness prevention plan before summer peaks.</p>
+        <div class="event-card-speaker">
+          <div class="event-card-avatar">ET</div>
+          <div class="event-card-speaker-info"><strong>Ed Taube</strong>, COSS, Cal/OSHA Certified</div>
+        </div>
+        <span class="event-link">View Event &rarr;</span>
+      </a>
+
+      <a href="47-event-women-in-safety.html" class="event-card workshop">
+        <div>
+          <span class="event-card-badge workshop">&#127979; Workshop</span>
+        </div>
+        <div class="event-card-date">June 19, 2026 &middot; 9:00 AM MT</div>
+        <h3>Women in Safety Leadership: Breaking Barriers and Building Legacy</h3>
+        <p>A panel of senior women EHS leaders shares candid strategies for advancing into leadership, navigating male-dominated environments, and lifting others up.</p>
+        <div class="event-card-speaker">
+          <div class="event-card-avatar">SL</div>
+          <div class="event-card-speaker-info"><strong>Sarah Lim &amp; Panel</strong>, CSP</div>
+        </div>
+        <span class="event-link">View Event &rarr;</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="01-home.html"><img src="../assets/EHS Logo White.png" alt="EHS Consulting Network" style="height:36px;"></a>
+        <p>The EHS Consulting Network connects organizations with vetted safety professionals for audits, training, compliance, and consulting &mdash; nationwide.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="11-service-detail-audits.html">Safety Audits</a></li>
+          <li><a href="13-service-training.html">Training</a></li>
+          <li><a href="14-service-policy-development.html">Policy Development</a></li>
+          <li><a href="15-service-consulting.html">Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="05-about.html">About Us</a></li>
+          <li><a href="03-how-it-works.html">How It Works</a></li>
+          <li><a href="09-case-studies.html">Case Studies</a></li>
+          <li><a href="38-careers.html">Careers</a></li>
+          <li><a href="07-contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="25-new-features.html">Blog</a></li>
+          <li><a href="06-faq.html">FAQ</a></li>
+          <li><a href="23-events.html">Events</a></li>
+          <li><a href="08-become-consultant.html">For Consultants</a></li>
+          <li><a href="10-referral-program.html">Referral Program</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 EHS Consulting Network. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="42-terms-of-service.html">Terms of Service</a>
+        <a href="43-privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- EHSCN-STICKY-CTA -->
+<div class="ehscn-sticky-cta">
+  <a href="07-contact.html" class="chat-bubble" title="Chat with us">&#128172;</a>
+  <a href="07-contact.html" class="cta-btn"><span class="cta-icon">&#128197;</span> Book a Discovery Call</a>
+</div>
+
+</body>
+</html>

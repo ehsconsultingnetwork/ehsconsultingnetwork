@@ -44,3 +44,4 @@ PTS_EHSCN_FrontEnd/
 # large firecrawl raw output with base64/binary data
 knowledge-base/yellowbird/_crawl-raw.json
 knowledge-base/yellowbird/_crawl-batch2.json
+.vercel

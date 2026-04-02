@@ -1,184 +1,180 @@
 # EHSCN Platform — Feature Map & Build Roadmap
 
-**Current state:** Phase 1 complete (5 marketing pages + auth shell + Supabase)
-**Existing platform parity target:** ~40 hours across 4 sprints
-**Actual pace:** ~5x faster than estimated (2hrs delivered 10hrs of scope in Phase 1)
+**Current state:** Phase 1 complete — 5 marketing pages + auth shell + Supabase + deployed
+**Live URL:** https://ehscn-platform.vercel.app
+**Pace:** Phase 1 scoped at ~10 hrs, delivered in ~2 hrs
 
 ---
 
-## Route Map
+## What's Live Now (Phase 1)
 
-### LIVE Pages (Phase 1 — Complete)
+| Page | URL | Status |
+|------|-----|--------|
+| Homepage | `/` | ✅ Live |
+| FAQ & Resources | `/resources` | ✅ Live |
+| Contact Us | `/contact` | ✅ Live — form saves to database |
+| How It Works | `/how-it-works` | ✅ Live |
+| Blog / Updates | `/blog` | ✅ Live |
+| Sign In | `/login` | ✅ Live — Supabase auth |
+| Sign Up | `/signup` | ✅ Live — Client/Consultant role selection |
+| Dashboard | `/dashboard` | ✅ Live — post-login welcome |
+| All other pages | `/*` | ✅ Coming Soon with feature descriptions |
 
-| Route | Page | Features |
-|-------|------|----------|
-| `/` | Homepage | Hero, services grid, stats, testimonials, comparison table, CTAs |
-| `/resources` | FAQ & Resources | 19-question accordion across 5 categories |
-| `/contact` | Contact Us | Full form → Supabase, contact info sidebar, business hours |
-| `/how-it-works` | Platform Overview | 3-step process with visual mock cards, comparison table |
-| `/blog` | Updates & Features | Timeline with release badges, newsletter signup |
-| `/login` | Sign In | Email/password auth via Supabase |
-| `/signup` | Register | Role selection (Client/Consultant), profile auto-creation |
-| `/dashboard` | Welcome (placeholder) | Post-login landing, "coming soon" |
-
-### Coming Soon — Marketing Pages (Content Only, No Backend)
-
-These pages exist in the nav/footer but show "Coming Soon." They're marketing content pages that can be built from the wireframe HTML — no backend logic needed.
-
-| Route | Page | Wireframe Source | Sprint |
-|-------|------|-----------------|--------|
-| `/about` | About Us | `variant-5/05-about.html` | 2A |
-| `/consultants` | For Consultants / Join | `variant-5/08-become-consultant.html` | 2A |
-| `/services` | All Services | `variant-5/02-services.html` | 2A |
-| `/services/audits` | Safety Audits | `variant-5/11-service-detail-audits.html` | 2A |
-| `/services/training` | Training | `variant-5/13-service-training.html` | 2A |
-| `/services/policy` | Policy Development | `variant-5/14-service-policy-development.html` | 2A |
-| `/services/consulting` | Consulting | `variant-5/15-service-consulting.html` | 2A |
-| `/industries` | All Industries | `variant-5/04-industries.html` | 2B |
-| `/industries/construction` | Construction | `variant-5/12-industry-construction.html` | 2B |
-| `/industries/manufacturing` | Manufacturing | `variant-5/16-industry-manufacturing.html` | 2B |
-| `/industries/logistics` | Logistics | `variant-5/17-industry-logistics.html` | 2B |
-| `/industries/energy` | Energy | `variant-5/18-industry-energy.html` | 2B |
-| `/industries/facilities` | Facilities & CRE | `variant-5/19-industry-facilities.html` | 2B |
-| `/industries/insurance` | Insurance | `variant-5/20-industry-insurance.html` | 2B |
-| `/industries/automotive` | Automotive | `variant-5/21-industry-automotive.html` | 2B |
-| `/industries/ehs-compliance` | EHS Compliance | `variant-5/22-industry-ehs-compliance.html` | 2B |
-| `/resources/case-studies` | Case Studies | `variant-5/09-case-studies.html` | 2C |
-| `/resources/podcast` | Podcast | `variant-5/24-podcast.html` | 2C |
-| `/resources/events` | Events | `variant-5/23-events.html` | 2C |
-| `/careers` | Careers | `variant-5/38-careers.html` | 2D |
-| `/referral` | Referral Program | `variant-5/10-referral-program.html` | 2D |
-| `/terms` | Terms of Service | `variant-5/42-terms-of-service.html` | 2A |
-| `/privacy` | Privacy Policy | `variant-5/43-privacy-policy.html` | 2A |
-
-### Coming Soon — Platform Features (Backend + Frontend)
-
-These are the core platform features from the existing EHSCN system that need to be rebuilt. Organized by sprint priority.
+**Auth & Database:** 3 roles (Client, Consultant, Admin), RLS policies tested, auto-profile creation on signup.
 
 ---
 
-## Sprint 2A: Job Posting & Dashboards (~10 hrs)
-*Goal: Clients can post jobs, everyone sees a role-based dashboard*
+## Roadmap: Three Layers
 
-| Route | Feature | What It Does | Maps To (Old Platform) |
-|-------|---------|-------------|----------------------|
-| `/dashboard` | **Role-Based Dashboard** | Client: job status cards (Pending/Approved/In Progress/Completed/Closed) + stats. Consultant: available jobs feed + bid stats + earnings. Admin: user counts, job counts, weekly trend chart | Frontend: `/jobs` (client), `/` (consultant), Internal Dashboard (admin) |
-| `/dashboard/jobs` | **My Jobs** (Client) | List/filter jobs by status, search, advanced filters (date, budget), pagination, inline actions | Frontend: `features/jobs/` |
-| `/dashboard/jobs/new` | **Post a Job** | Multi-step form: title, scope of service, description, location (Mapbox), timeline, budget, insurance reqs, payment terms, file uploads | Frontend: `features/jobs/post-job/` |
-| `/dashboard/jobs/[id]` | **Job Details** | Full job view, list of bids (anonymized), accept/reject bids, export PDF, extend deadline, close/revoke job | Frontend: `features/jobs/details/` |
-| `/dashboard/jobs/chat-intake` | **AI Job Intake** | Claude-powered conversational job creation with tool calling — extracts form fields from natural language | Backend: `chat-intake.routes.js` |
+We're building against three targets simultaneously:
 
-**Database tables needed:**
-```
-jobs (id, client_id, title, scope, description, location, budget, 
-      insurance_reqs, payment_terms, status, documents[], created_at)
-```
+1. **Their existing platform** — what Cameron's team already has (Angular + Express + MongoDB)
+2. **YellowBird** — the competitor with a 3-year head start
+3. **Differentiation** — features neither platform has that give EHSCN an edge
 
 ---
 
-## Sprint 2B: Bidding & Admin (~10 hrs)
-*Goal: Consultants can bid on jobs, admin can approve everything*
+## Sprint 2A: Job Posting + Core Pages (~10 hrs billed / ~2-3 hrs actual)
+*Goal: Clients can post jobs. Marketing pages fleshed out.*
 
-| Route | Feature | What It Does | Maps To (Old Platform) |
-|-------|---------|-------------|----------------------|
-| `/dashboard/bids` | **My Bids** (Consultant) | List bids by status (Pending/Accepted/In Progress/Completed), earnings stats, success rate | Frontend: `features/jobs/bids/` |
-| `/dashboard/bids/[id]` | **Bid Details** | Bid amount, timeline, agreement status, project status, actions (withdraw, accept agreement, mark complete) | Frontend: `features/jobs/bid-details/` |
-| `/dashboard/discover` | **Job Discovery** (Consultant) | Browse available jobs with filters (keyword, budget range, deadline, location, scope, insurance) | Frontend: `features/home/` |
-| `/dashboard/admin` | **Admin Dashboard** | User counts, job counts, consultant counts, weekly trends chart | Admin: Internal Dashboard |
-| `/dashboard/admin/consultants` | **Consultant Approvals** | List all consultants, approve/deny/pend, edit 50+ profile fields, add notes | Admin: Approvals module |
-| `/dashboard/admin/jobs` | **Job Management** | List all jobs, approve/reject, assign consultants, track transactions, manage files | Admin: Jobs module |
-| `/dashboard/admin/clients` | **Client Management** | List clients, edit profiles, add notes, create accounts | Admin: Clients module |
+### Platform Features
 
-**Database tables needed:**
-```
-bids (id, job_id, consultant_id, amount, status, start_date, 
-      completion_date, agreement_status, project_status, created_at)
-```
+| Route | Feature | What It Does |
+|-------|---------|-------------|
+| `/dashboard/jobs/new` | **Post a Job** | Multi-step form: title, scope, location (map), budget, insurance requirements, file uploads, payment terms |
+| `/dashboard/jobs/chat-intake` | **AI Job Intake** | Chat with AI to create a job posting conversationally — extracts fields from natural language |
+| `/dashboard/jobs` | **My Jobs (Client)** | List jobs by status (Pending/Approved/In Progress/Completed/Closed), search, filters, actions |
+| `/dashboard/jobs/[id]` | **Job Details** | Full job view, see bids, accept/reject, export PDF, extend deadline |
+| `/dashboard` | **Role-Based Dashboard** | Client: job status cards + stats. Consultant: available jobs + earnings. Admin: platform metrics |
 
----
+### Marketing Pages (from wireframes — content build, no backend)
 
-## Sprint 2C: Communication & Contracts (~10 hrs)
-*Goal: Users can message each other, sign agreements, complete projects*
-
-| Route | Feature | What It Does | Maps To (Old Platform) |
-|-------|---------|-------------|----------------------|
-| `/dashboard/messages` | **Real-Time Chat** | Conversation list, message thread, file sharing, read receipts, reply threading | Frontend: `features/messages/` + Backend Socket.IO |
-| `/dashboard/messages/[id]` | **Conversation** | Full chat UI with file upload, infinite scroll history, typing indicators | Same |
-| `/dashboard/agreements/[bidId]` | **Digital Agreement** | Terms display, signature pad (canvas), IP logging, acceptance flow | Frontend: `features/jobs/agreement/` |
-| `/dashboard/jobs/[id]/complete` | **Project Completion** | Consultant submits deliverables, client verifies, reject/resubmit cycle, final confirmation | Frontend: completion dialogs |
-| `/dashboard/jobs/[id]/rate` | **Rating** | 1-5 star rating with written feedback after project completion | Frontend: rating dialog |
-| — | **Notifications** | In-app real-time alerts for all events (bids, approvals, messages, completions) via Supabase Realtime | Backend: notification.service.js + Socket.IO |
-
-**Database tables needed:**
-```
-conversations (id, client_id, consultant_id, job_id, last_message_at)
-messages (id, conversation_id, sender_id, type, content, file_data, 
-          reply_to_id, read_by[], created_at)
-notifications (id, recipient_id, event, title, message, read, created_at)
-agreements (id, bid_id, status, signed_at, ip_address, signature_url)
-ratings (id, job_id, rater_id, rated_id, score, feedback, created_at)
-```
+| Route | Source Wireframe |
+|-------|-----------------|
+| `/about` | `variant-5/05-about.html` |
+| `/consultants` | `variant-5/08-become-consultant.html` |
+| `/services`, `/services/audits`, `/services/training`, `/services/policy`, `/services/consulting` | `variant-5/02, 11, 13, 14, 15` |
+| `/terms`, `/privacy` | `variant-5/42, 43` |
 
 ---
 
-## Sprint 2D: Profiles, Email & Polish (~10 hrs)
-*Goal: Full profiles, email notifications, production polish*
+## Sprint 2B: Bidding + Admin (~10 hrs billed / ~2-3 hrs actual)
+*Goal: Consultants can bid. Admin can approve everything.*
 
-| Route | Feature | What It Does | Maps To (Old Platform) |
-|-------|---------|-------------|----------------------|
-| `/dashboard/profile` | **Consultant Profile** | Certifications, insurance details, expertise areas (15+), industries, languages, service locations, travel prefs, emergency contacts | Frontend: `features/users/consultant-profile/` |
-| `/dashboard/profile` | **Client Profile** | Company info, job stats dashboard (total jobs, budget, completion rate), recent/active jobs | Frontend: `features/users/client-profile/` |
-| `/dashboard/settings` | **User Settings** | Email update, password change, notification preferences, theme, account deletion | Frontend: `features/settings/` |
-| `/dashboard/transactions` | **Transaction History** | Payment records, filtering by status/date, stats (total paid, received, pending) | Frontend: `features/transactions/` |
-| — | **Email Notifications** | Transactional emails: welcome, bid received, bid accepted/rejected, agreement sent, project complete, password reset | Backend: email templates + Mailtrap/Resend |
-| — | **File Upload System** | Chunked uploads with progress, document storage (Supabase Storage or S3) | Backend: upload.routes.js |
-| — | **PDF Export** | Async job detail export with progress tracking | Backend: jobExport.worker.js |
+### Platform Features
 
-**Database tables needed:**
-```
-consultant_profiles (id, user_id, certifications[], insurance{}, expertise[], 
-                     industries[], languages[], locations[], travel_prefs)
-transactions (id, job_id, client_id, amount, type, status, created_at)
-```
+| Route | Feature | What It Does |
+|-------|---------|-------------|
+| `/dashboard/discover` | **Job Discovery** | Browse available jobs with filters (budget, deadline, location, scope, insurance) |
+| `/dashboard/bids` | **My Bids (Consultant)** | Track bids by status, earnings stats, success rate |
+| `/dashboard/bids/[id]` | **Bid Details** | Amount, timeline, agreement status, project status, actions |
+| `/dashboard/admin` | **Admin Dashboard** | User counts, job counts, weekly trends chart |
+| `/dashboard/admin/consultants` | **Consultant Approvals** | Review applications, verify credentials/insurance, approve/deny |
+| `/dashboard/admin/jobs` | **Job Management** | Approve/reject jobs, assign consultants, track transactions |
+| `/dashboard/admin/clients` | **Client Management** | View/edit accounts, add notes |
 
----
+### Marketing Pages
 
-## Feature-to-Route Summary (Send to Cameron)
-
-| What Cameron Knows | Route in New Platform | Sprint | Status |
-|--------------------|-----------------------|--------|--------|
-| Homepage | `/` | 1 | ✅ Live |
-| Resources / FAQ | `/resources` | 1 | ✅ Live |
-| Contact page | `/contact` | 1 | ✅ Live |
-| How it works | `/how-it-works` | 1 | ✅ Live |
-| Blog / Updates | `/blog` | 1 | ✅ Live |
-| Login / Signup | `/login`, `/signup` | 1 | ✅ Live |
-| About, Services, Industries pages | `/about`, `/services/*`, `/industries/*` | 2A | Coming Soon |
-| **Post a job** | `/dashboard/jobs/new` | **2A** | Planned |
-| **AI job intake chatbot** | `/dashboard/jobs/chat-intake` | **2A** | Planned |
-| **Client dashboard (my jobs)** | `/dashboard` + `/dashboard/jobs` | **2A** | Planned |
-| **Consultant job discovery** | `/dashboard/discover` | **2B** | Planned |
-| **Place bids on jobs** | `/dashboard/bids` | **2B** | Planned |
-| **Admin approve consultants** | `/dashboard/admin/consultants` | **2B** | Planned |
-| **Admin manage jobs** | `/dashboard/admin/jobs` | **2B** | Planned |
-| **Real-time messaging** | `/dashboard/messages` | **2C** | Planned |
-| **Digital agreement signing** | `/dashboard/agreements/[id]` | **2C** | Planned |
-| **Project completion flow** | `/dashboard/jobs/[id]/complete` | **2C** | Planned |
-| **Notifications** | In-app (all pages) | **2C** | Planned |
-| **Consultant profile (certs, insurance)** | `/dashboard/profile` | **2D** | Planned |
-| **Settings (password, email, prefs)** | `/dashboard/settings` | **2D** | Planned |
-| **Transaction history** | `/dashboard/transactions` | **2D** | Planned |
-| **Email notifications** | Background service | **2D** | Planned |
+| Route | Source Wireframe |
+|-------|-----------------|
+| `/industries/*` (8 pages) | `variant-5/04, 12, 16-22` |
 
 ---
 
-## Timeline Estimate (at Phase 1 pace)
+## Sprint 2C: Communication + Contracts (~10 hrs billed / ~3-4 hrs actual)
+*Goal: Users can message, sign agreements, complete projects.*
 
-| Sprint | Scope | Estimated | At 5x Pace |
-|--------|-------|-----------|-----------|
-| Phase 1 | Base website + auth | ~10 hrs | **2 hrs** ✅ |
-| Sprint 2A | Jobs + dashboards | ~10 hrs | ~2-3 hrs |
-| Sprint 2B | Bidding + admin | ~10 hrs | ~2-3 hrs |
-| Sprint 2C | Chat + contracts | ~10 hrs | ~3-4 hrs |
-| Sprint 2D | Profiles + email + polish | ~10 hrs | ~2-3 hrs |
-| **Total to parity** | | **~40 hrs** | **~12-15 hrs actual** |
+| Route | Feature | What It Does |
+|-------|---------|-------------|
+| `/dashboard/messages` | **Real-Time Chat** | Conversations with file sharing, read receipts, reply threading |
+| `/dashboard/agreements/[id]` | **Digital Agreement** | Terms display, signature pad, IP logging |
+| `/dashboard/jobs/[id]/complete` | **Project Completion** | Submit deliverables → client verify → reject/resubmit → confirm |
+| `/dashboard/jobs/[id]/rate` | **Rating System** | 1-5 stars with feedback, both directions |
+| *(all pages)* | **Notifications** | In-app real-time alerts via Supabase Realtime |
+
+### Marketing Pages
+
+| Route | Source Wireframe |
+|-------|-----------------|
+| `/resources/case-studies` | `variant-5/09-case-studies.html` |
+| `/resources/podcast` | `variant-5/24-podcast.html` |
+| `/resources/events` | `variant-5/23-events.html` |
+
+---
+
+## Sprint 2D: Profiles + Email + Polish (~10 hrs billed / ~2-3 hrs actual)
+*Goal: Full profiles, email notifications, production polish.*
+
+| Route | Feature | What It Does |
+|-------|---------|-------------|
+| `/dashboard/profile` | **Consultant Profile** | Certifications, insurance, 15+ expertise areas, industries, languages, travel prefs |
+| `/dashboard/profile` | **Client Profile** | Company info, job stats dashboard, recent/active jobs |
+| `/dashboard/settings` | **Settings** | Email, password, notification preferences, account management |
+| `/dashboard/transactions` | **Transactions** | Payment history, filtering, stats |
+| *(background)* | **Email Notifications** | Welcome, bid received, bid status, agreement, completion, password reset |
+| *(background)* | **File Upload System** | Chunked uploads with progress, document storage |
+| *(background)* | **PDF Export** | Async job detail export with progress tracking |
+
+### Marketing Pages
+
+| Route | Source Wireframe |
+|-------|-----------------|
+| `/careers` | `variant-5/38-careers.html` |
+| `/referral` | `variant-5/10-referral-program.html` |
+
+---
+
+## Beyond Parity: YellowBird Features + EHSCN Differentiators
+
+Once we hit parity with the existing platform (~Sprints 2A-2D), these are the features that put EHSCN ahead of YellowBird.
+
+### What YellowBird Has That We'd Add
+
+| Feature | YellowBird Status | Priority | Sprint |
+|---------|-------------------|----------|--------|
+| **AI Job Matching** | Live (Oct 2025) | High | 2A (basic) → 3A (AI) |
+| **Stripe Payments** | Live (May 2025) — consultant payouts in 7-14 days | High | 3A |
+| **Background Checks** | Required for all consultants | High | 3A |
+| **Insurance Tracking** | Dashboard with expiration alerts, auto-pause on lapse | High | 3A |
+| **Job Drafts** | Save incomplete postings, resume later | Medium | 2A |
+| **Standby List** | Backup queue for already-matched jobs | Medium | 3B |
+| **Credential Verification** | Automated against national databases | Medium | 3A |
+| **Consultant Onboarding Pipeline** | Kanban: Applied → Background → Credentials → Insurance → Active | Medium | 3A |
+
+### What EHSCN Can Do That YellowBird Doesn't
+
+| Differentiator | Why It Matters | Sprint |
+|----------------|---------------|--------|
+| **Public Consultant Directory** | YellowBird hides profiles behind matching — EHSCN lets clients browse and choose | 3B |
+| **Published Pricing** | YellowBird claims "transparent" but hides rates — EHSCN publishes starting prices | 2A (content) |
+| **Environmental Services** | YellowBird ignores the "E" in EHS — EHSCN covers environmental compliance | 2A (content) |
+| **Real-Time Booking** | YellowBird takes 24-48 hrs to match — EHSCN shows live availability + instant book | 3B |
+| **Named Testimonials** | YellowBird uses anonymous quotes — EHSCN uses real names + photos | 2A (content) |
+| **ROI Calculator** | Interactive tool showing potential savings vs traditional staffing | 3B |
+| **Mobile-First Field Access** | YellowBird is web-only — EHSCN optimized for safety managers on-site | 3B |
+| **Regulatory Update Center** | Track OSHA/EPA changes — neither platform does this | 3B |
+
+---
+
+## Full Timeline Summary
+
+| Phase | Scope | Billed | Actual (est.) | Status |
+|-------|-------|--------|---------------|--------|
+| **Phase 1** | Base website + auth + DB | 10 hrs | 2 hrs | ✅ **Done** |
+| **Sprint 2A** | Jobs + dashboards + core pages | 10 hrs | 2-3 hrs | Next |
+| **Sprint 2B** | Bidding + admin + industry pages | 10 hrs | 2-3 hrs | Planned |
+| **Sprint 2C** | Chat + contracts + notifications | 10 hrs | 3-4 hrs | Planned |
+| **Sprint 2D** | Profiles + email + polish | 10 hrs | 2-3 hrs | Planned |
+| **Phase 3A** | Payments + compliance + verification | 10 hrs | 3-4 hrs | Future |
+| **Phase 3B** | Differentiators (directory, booking, ROI) | 10 hrs | 3-4 hrs | Future |
+| **Total to full platform** | | **~70 hrs** | **~20 hrs actual** | |
+
+---
+
+## What Cameron Sees Tomorrow
+
+Every page in the site is either:
+- **Live** — fully built and functional
+- **Coming Soon** — with the feature name, icon, and description of what it will do
+
+He can click through the entire navigation and see exactly what's planned at every URL. The roadmap above maps each feature to a sprint and estimated timeline.

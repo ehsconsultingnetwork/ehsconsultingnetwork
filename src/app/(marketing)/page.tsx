@@ -1,9 +1,62 @@
+import Link from "next/link";
+import { Hero } from "@/components/sections/hero";
+import { StatsRow } from "@/components/sections/stats-row";
+import { TrustMarquee } from "@/components/sections/trust-marquee";
+import { ServiceCards } from "@/components/sections/service-cards";
+import { HowSteps } from "@/components/sections/how-steps";
+import { IndustriesGrid } from "@/components/sections/industries-grid";
+import { Testimonials } from "@/components/sections/testimonials";
+import { ComparisonTable } from "@/components/sections/comparison-table";
+import { CTABanner } from "@/components/sections/cta-banner";
+import { StickyCTA } from "@/components/sections/sticky-cta";
+
 export default function HomePage() {
   return (
-    <main className="min-h-screen flex items-center justify-center">
-      <h1 className="font-display text-4xl font-bold">
-        EHS Consulting <span className="gradient-text">Network</span>
-      </h1>
-    </main>
+    <>
+      <Hero
+        chip="Trusted EHS Partner"
+        title={
+          <>
+            Your Safety Program,
+            <br />
+            <span className="gradient-text">Executed Nationwide</span>
+          </>
+        }
+        subtitle="Connect with vetted Environmental Health & Safety professionals in 48 hours or less. No placement fees. No guesswork. Just expert execution."
+        primaryCta={{ label: "Post a Job", href: "/contact" }}
+        secondaryCta={{ label: "See How It Works", href: "/how-it-works" }}
+      >
+        <StatsRow />
+      </Hero>
+
+      <TrustMarquee />
+
+      <ServiceCards />
+
+      {/* Mid-page inline CTA */}
+      <div className="bg-bg-primary py-12 text-center">
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 px-10 py-4 rounded-[var(--radius-default)] font-display font-bold text-base text-white transition-all duration-200 hover:shadow-[0_8px_30px_rgba(54,198,170,0.35)] hover:-translate-y-px"
+          style={{
+            background: "linear-gradient(135deg, var(--color-aqua), var(--color-blue-bright))",
+          }}
+        >
+          Find an EHS Consultant →
+        </Link>
+      </div>
+
+      <HowSteps />
+
+      <IndustriesGrid />
+
+      <Testimonials />
+
+      <ComparisonTable />
+
+      <CTABanner />
+
+      <StickyCTA />
+    </>
   );
 }

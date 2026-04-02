@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
@@ -39,11 +40,15 @@ export default function LoginPage() {
       <div className="bg-bg-primary border border-border rounded-2xl p-8 shadow-lg">
         {/* Logo */}
         <div className="mb-8 text-center">
-          <Link href="/" className="inline-block font-display text-2xl font-bold">
-            <span className="text-text-primary">EHS</span>
-            <span className="bg-gradient-to-r from-aqua to-aqua-light bg-clip-text text-transparent">
-              CN
-            </span>
+          <Link href="/" className="inline-block">
+            <Image
+              src="/images/ehs-logo-color.png"
+              alt="EHS Consulting Network"
+              width={220}
+              height={50}
+              className="h-12 w-auto mx-auto"
+              priority
+            />
           </Link>
         </div>
 

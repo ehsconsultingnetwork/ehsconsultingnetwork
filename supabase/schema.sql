@@ -12,8 +12,9 @@ alter table public.profiles enable row level security;
 
 create policy "Users can view own profile" on public.profiles for select using (auth.uid() = id);
 create policy "Users can update own profile" on public.profiles for update using (auth.uid() = id);
+-- Use auth.jwt() to check role from JWT metadata — avoids infinite recursion
 create policy "Admins can view all profiles" on public.profiles for select using (
-  exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
+  (auth.jwt() -> 'user_metadata' ->> 'role') = 'admin'
 );
 
 -- contact_submissions table
@@ -30,8 +31,14 @@ alter table public.contact_submissions enable row level security;
 
 create policy "Anyone can submit contact form" on public.contact_submissions for insert with check (true);
 create policy "Admins can view contact submissions" on public.contact_submissions for select using (
-  exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
+  (auth.jwt() -> 'user_metadata' ->> 'role') = 'admin'
 );
+
+-- Grant permissions for anon and authenticated roles
+grant insert on public.contact_submissions to anon;
+grant select on public.contact_submissions to anon;
+grant all on public.contact_submissions to authenticated;
+grant all on public.profiles to authenticated;
 
 -- Auto-create profile on signup trigger
 create or replace function public.handle_new_user()

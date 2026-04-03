@@ -13,7 +13,11 @@ export async function submitContactForm(
   const name = `${firstName} ${lastName}`.trim();
   const email = formData.get("email") as string;
   const company = formData.get("company") as string;
+  const phone = formData.get("phone") as string;
   const message = formData.get("message") as string;
+
+  // Append phone to message since contact_submissions table has no phone column
+  const fullMessage = phone ? `${message}\n\nPhone: ${phone}` : message;
 
   if (!name || !email || !message) {
     return { success: false, error: "Please fill in all required fields." };
@@ -22,7 +26,7 @@ export async function submitContactForm(
   const supabase = await createClient();
   const { error } = await supabase
     .from("contact_submissions")
-    .insert({ name, email, company: company || null, message });
+    .insert({ name, email, company: company || null, message: fullMessage });
 
   if (error) {
     console.error("Contact form error:", error);

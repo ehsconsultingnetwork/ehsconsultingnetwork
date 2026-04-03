@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
 import { Timeline } from "@/components/sections/timeline";
+import { NewsletterForm } from "@/components/sections/newsletter-form";
 
 export const metadata: Metadata = {
   title: "Platform Updates & New Features — EHS Consulting Network",
@@ -30,7 +31,8 @@ export default function BlogPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             {/* Left: copy */}
             <div>
-              <h2 className="font-display font-extrabold text-text-primary leading-tight mb-4"
+              <h2
+                className="font-display font-extrabold text-text-primary leading-tight mb-4"
                 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)" }}
               >
                 Stay Ahead of{" "}
@@ -43,28 +45,7 @@ export default function BlogPage() {
 
             {/* Right: email form */}
             <div>
-              <form
-                className="flex flex-col sm:flex-row gap-3"
-                aria-label="Subscribe to platform updates"
-                onSubmit={undefined}
-              >
-                <label htmlFor="newsletter-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  required
-                  placeholder="your@email.com"
-                  className="flex-1 px-4 py-3 bg-bg-primary border border-border rounded-[var(--radius-default)] font-body text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-aqua focus:shadow-[0_0_0_3px_rgba(54,198,170,0.08)] transition-all duration-200"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[var(--radius-default)] font-display font-semibold text-sm bg-amber text-white transition-all duration-200 hover:shadow-[0_4px_20px_rgba(212,127,46,0.4)] hover:-translate-y-px whitespace-nowrap cursor-pointer"
-                >
-                  Subscribe
-                </button>
-              </form>
+              <NewsletterForm />
               <p className="mt-3 text-xs text-text-muted font-display">
                 No spam, ever. Unsubscribe any time.
               </p>

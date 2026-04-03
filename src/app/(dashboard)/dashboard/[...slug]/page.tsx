@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 const featureMap: Record<string, { title: string; description: string; icon: string }> = {
@@ -67,6 +68,24 @@ const featureMap: Record<string, { title: string; description: string; icon: str
     description: "View and manage client accounts, company profiles, and platform access.",
   },
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const key = slug.join("/");
+  const feature = featureMap[key];
+  return {
+    title: feature
+      ? `${feature.title} — EHSCN Dashboard`
+      : "Coming Soon — EHSCN Dashboard",
+    description:
+      feature?.description ||
+      "This dashboard feature is coming soon to the EHS Consulting Network platform.",
+  };
+}
 
 export default async function DashboardComingSoon({
   params,

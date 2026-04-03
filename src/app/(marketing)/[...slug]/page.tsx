@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 const pageMap: Record<string, { title: string; description: string; icon: string }> = {
@@ -122,6 +123,24 @@ const pageMap: Record<string, { title: string; description: string; icon: string
     description: "How we collect, use, and protect your personal information.",
   },
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const key = slug.join("/");
+  const page = pageMap[key];
+  return {
+    title: page
+      ? `${page.title} — EHS Consulting Network`
+      : "Coming Soon — EHS Consulting Network",
+    description:
+      page?.description ||
+      "This page is coming soon to the EHS Consulting Network platform.",
+  };
+}
 
 export default async function ComingSoonPage({
   params,

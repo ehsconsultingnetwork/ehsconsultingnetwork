@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MobileMenu } from "./mobile-menu";
@@ -52,13 +52,18 @@ export const NAV_LINKS: NavLink[] = [
   { label: "For Consultants", href: "/consultants" },
 ];
 
-function DropdownMenu({ items }: { items: { label: string; href: string }[] }) {
+function DropdownMenu({ items, menuId }: { items: { label: string; href: string }[]; menuId: string }) {
   return (
-    <div className="absolute top-full left-0 py-2 min-w-[200px] bg-white rounded-[var(--radius-default)] shadow-xl border border-border animate-fade-up">
+    <div
+      id={menuId}
+      role="menu"
+      className="absolute top-full left-0 py-2 min-w-[200px] bg-white rounded-[var(--radius-default)] shadow-xl border border-border animate-fade-up"
+    >
       {items.map((item) => (
         <Link
           key={item.href}
           href={item.href}
+          role="menuitem"
           className="block px-4 py-2 text-sm text-text-secondary hover:text-aqua hover:bg-glow transition-colors font-body"
         >
           {item.label}
@@ -70,21 +75,40 @@ function DropdownMenu({ items }: { items: { label: string; href: string }[] }) {
 
 function NavItem({ link }: { link: NavLink }) {
   const [open, setOpen] = useState(false);
+  const blurTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleOpen = () => {
+    if (blurTimeoutRef.current) clearTimeout(blurTimeoutRef.current);
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    blurTimeoutRef.current = setTimeout(() => setOpen(false), 150);
+  };
 
   if (link.children) {
+    const menuId = `nav-menu-${link.label.toLowerCase().replace(/\s+/g, "-")}`;
     return (
       <div
         className="relative"
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
+        onMouseEnter={handleOpen}
+        onMouseLeave={handleClose}
+        onFocus={handleOpen}
+        onBlur={handleClose}
       >
-        <button className="px-3 py-2 font-display text-[0.8rem] font-medium text-white/80 hover:text-white flex items-center gap-1">
+        <button
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={menuId}
+          className="px-3 py-2 font-display text-[0.8rem] font-medium text-white/80 hover:text-white flex items-center gap-1"
+        >
           {link.label}
           <svg
             width="12"
             height="12"
             viewBox="0 0 12 12"
             fill="none"
+            aria-hidden="true"
             className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
           >
             <path
@@ -96,7 +120,7 @@ function NavItem({ link }: { link: NavLink }) {
             />
           </svg>
         </button>
-        {open && <DropdownMenu items={link.children} />}
+        {open && <DropdownMenu items={link.children} menuId={menuId} />}
       </div>
     );
   }

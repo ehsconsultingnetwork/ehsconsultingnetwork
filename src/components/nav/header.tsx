@@ -163,9 +163,9 @@ export function Header() {
             <Image
               src="/images/ehs-logo-white.png"
               alt="EHS Consulting Network"
-              height={36}
-              width={180}
-              style={{ height: "36px", width: "auto" }}
+              height={44}
+              width={220}
+              style={{ height: "44px", width: "auto" }}
               priority
             />
           </Link>

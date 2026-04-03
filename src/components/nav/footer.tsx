@@ -36,9 +36,9 @@ export function Footer() {
               <Image
                 src="/images/ehs-logo-color.png"
                 alt="EHS Consulting Network"
-                height={36}
-                width={180}
-                style={{ height: "36px", width: "auto" }}
+                height={40}
+                width={200}
+                style={{ height: "40px", width: "auto" }}
               />
             </Link>
             <p className="text-[0.825rem] text-text-secondary leading-relaxed font-body max-w-xs">

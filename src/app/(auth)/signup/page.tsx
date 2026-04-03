@@ -55,9 +55,9 @@ export default function SignupPage() {
             <Image
               src="/images/ehs-logo-color.png"
               alt="EHS Consulting Network"
-              width={220}
-              height={50}
-              className="h-12 w-auto mx-auto"
+              width={260}
+              height={60}
+              className="h-16 w-auto mx-auto"
               priority
             />
           </Link>

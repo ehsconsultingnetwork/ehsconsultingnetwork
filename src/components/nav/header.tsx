@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { MobileMenu } from "./mobile-menu";
 import { AuthStatus } from "./auth-status";
 
@@ -73,7 +74,7 @@ function DropdownMenu({ items, menuId }: { items: { label: string; href: string 
   );
 }
 
-function NavItem({ link }: { link: NavLink }) {
+function NavItem({ link, pathname }: { link: NavLink; pathname: string }) {
   const [open, setOpen] = useState(false);
   const blurTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -87,6 +88,9 @@ function NavItem({ link }: { link: NavLink }) {
   };
 
   if (link.children) {
+    // Determine the group prefix from the first child that has a real path segment
+    const groupPrefix = link.children[0]?.href.split("/").slice(0, 2).join("/") ?? "";
+    const isActive = groupPrefix ? pathname.startsWith(groupPrefix) : false;
     const menuId = `nav-menu-${link.label.toLowerCase().replace(/\s+/g, "-")}`;
     return (
       <div
@@ -100,7 +104,12 @@ function NavItem({ link }: { link: NavLink }) {
           aria-haspopup="menu"
           aria-expanded={open}
           aria-controls={menuId}
-          className="px-3 py-2 font-display text-[0.8rem] font-medium text-white/80 hover:text-white flex items-center gap-1"
+          className={[
+            "px-3 py-2 font-display text-[0.8rem] font-medium flex items-center gap-1 transition-colors",
+            isActive
+              ? "text-white border-b-2 border-aqua"
+              : "text-white/80 hover:text-white",
+          ].join(" ")}
         >
           {link.label}
           <svg
@@ -125,10 +134,16 @@ function NavItem({ link }: { link: NavLink }) {
     );
   }
 
+  const isActive = pathname === link.href;
   return (
     <Link
       href={link.href!}
-      className="px-3 py-2 font-display text-[0.8rem] font-medium text-white/80 hover:text-white"
+      className={[
+        "px-3 py-2 font-display text-[0.8rem] font-medium transition-colors",
+        isActive
+          ? "text-white border-b-2 border-aqua"
+          : "text-white/80 hover:text-white",
+      ].join(" ")}
     >
       {link.label}
     </Link>
@@ -137,6 +152,7 @@ function NavItem({ link }: { link: NavLink }) {
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
@@ -157,7 +173,7 @@ export function Header() {
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
-              <NavItem key={link.label} link={link} />
+              <NavItem key={link.label} link={link} pathname={pathname} />
             ))}
           </nav>
 

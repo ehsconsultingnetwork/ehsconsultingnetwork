@@ -28,6 +28,13 @@ export const metadata: Metadata = {
   title: 'EHS Consulting Network — Vetted Safety Professionals, Nationwide',
   description:
     'Connect with vetted EHS consultants for safety audits, training, compliance, and policy development. The EHSCN platform matches your organization with experienced Environmental Health & Safety professionals nationwide.',
+  openGraph: {
+    title: 'EHS Consulting Network',
+    description:
+      'Connect with vetted EHS consultants for safety audits, training, compliance, and consulting — nationwide.',
+    siteName: 'EHSCN',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({

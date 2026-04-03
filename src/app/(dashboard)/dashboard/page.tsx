@@ -1,16 +1,300 @@
-export default function DashboardPage() {
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { Button } from "@/components/ui/button";
+
+// ─── Types ───────────────────────────────────────────────────────────────────
+
+type Role = "client" | "consultant" | "admin";
+
+interface StatusCard {
+  icon: string;
+  label: string;
+  value: string;
+  sublabel: string;
+}
+
+interface QuickAction {
+  label: string;
+  description: string;
+  href: string;
+  variant: "primary" | "outline";
+  accentClass?: string;
+}
+
+interface DashboardConfig {
+  subtitle: string;
+  statusCards: StatusCard[];
+  quickActions: QuickAction[];
+}
+
+// ─── Dashboard configs per role ───────────────────────────────────────────────
+
+const configs: Record<Role, DashboardConfig> = {
+  client: {
+    subtitle: "Here's an overview of your EHS activity.",
+    statusCards: [
+      { icon: "📋", label: "Open Jobs",      value: "0", sublabel: "Active job postings"    },
+      { icon: "🔍", label: "Pending Bids",   value: "0", sublabel: "Awaiting your review"   },
+      { icon: "✅", label: "Completed",      value: "0", sublabel: "Successfully delivered" },
+      { icon: "💬", label: "Messages",       value: "0", sublabel: "Unread conversations"   },
+    ],
+    quickActions: [
+      {
+        label: "Post a New Job",
+        description: "Describe your EHS need and get matched with a vetted professional.",
+        href: "/dashboard/jobs/new",
+        variant: "primary",
+      },
+      {
+        label: "Browse Consultants",
+        description: "Explore our network of certified EHS professionals.",
+        href: "/dashboard/discover",
+        variant: "outline",
+      },
+      {
+        label: "AI Job Intake",
+        description: "Chat with our AI assistant to create a job posting.",
+        href: "/dashboard/jobs/chat-intake",
+        variant: "outline",
+        accentClass: "border-border-hover bg-glow",
+      },
+    ],
+  },
+
+  consultant: {
+    subtitle: "Here's your consulting activity.",
+    statusCards: [
+      { icon: "🔍", label: "Available Jobs", value: "0", sublabel: "Matching your expertise" },
+      { icon: "💼", label: "Active Bids",    value: "0", sublabel: "Proposals submitted"     },
+      { icon: "✅", label: "Completed",      value: "0", sublabel: "Projects delivered"      },
+      { icon: "⭐", label: "Rating",         value: "—", sublabel: "Client satisfaction"     },
+    ],
+    quickActions: [
+      {
+        label: "Discover Jobs",
+        description: "Find EHS opportunities that match your expertise.",
+        href: "/dashboard/discover",
+        variant: "primary",
+      },
+      {
+        label: "My Bids",
+        description: "Track your submitted proposals and active projects.",
+        href: "/dashboard/bids",
+        variant: "outline",
+      },
+      {
+        label: "Update Profile",
+        description: "Keep your certifications and availability current.",
+        href: "/dashboard/profile",
+        variant: "outline",
+      },
+    ],
+  },
+
+  admin: {
+    subtitle: "Platform overview and management.",
+    quickActions: [
+      {
+        label: "Manage Consultants",
+        description: "Review applications, approve profiles, and manage consultant accounts.",
+        href: "/dashboard/admin/consultants",
+        variant: "primary",
+      },
+      {
+        label: "Manage Jobs",
+        description: "Monitor active job postings and oversee matching activity.",
+        href: "/dashboard/admin/jobs",
+        variant: "outline",
+      },
+      {
+        label: "Manage Clients",
+        description: "View client accounts and their job activity.",
+        href: "/dashboard/admin/clients",
+        variant: "outline",
+      },
+    ],
+    statusCards: [
+      { icon: "👥", label: "Total Users",        value: "0", sublabel: "Registered accounts"     },
+      { icon: "📋", label: "Active Jobs",         value: "0", sublabel: "Open job postings"       },
+      { icon: "✅", label: "Pending Approvals",   value: "0", sublabel: "Consultant applications" },
+      { icon: "💰", label: "This Month",          value: "$0", sublabel: "Platform activity"      },
+    ],
+  },
+};
+
+// ─── Sub-components ───────────────────────────────────────────────────────────
+
+function StatusCardGrid({ cards }: { cards: StatusCard[] }) {
   return (
-    <div className="min-h-screen flex items-center justify-center px-6">
-      <div className="text-center max-w-lg">
-        <h1 className="font-display text-4xl font-bold mb-4">
-          <span className="text-text-primary">Welcome to </span>
-          <span className="bg-gradient-to-r from-aqua to-aqua-light bg-clip-text text-transparent">
-            EHSCN
-          </span>
-        </h1>
-        <p className="font-body text-text-muted text-lg">
-          Your dashboard is coming soon.
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {cards.map((card) => (
+        <div
+          key={card.label}
+          className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6 flex flex-col gap-3"
+        >
+          <span className="text-2xl" aria-hidden="true">{card.icon}</span>
+          <div>
+            <p className="font-display text-3xl font-bold text-text-primary leading-none mb-1">
+              {card.value}
+            </p>
+            <p className="font-body text-sm font-semibold text-text-primary">{card.label}</p>
+            <p className="font-body text-xs text-text-muted mt-0.5">{card.sublabel}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function QuickActionCards({ actions }: { actions: QuickAction[] }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {actions.map((action) => (
+        <a
+          key={action.href}
+          href={action.href}
+          className={[
+            "group flex flex-col gap-4 p-6 rounded-[var(--radius-lg)] border transition-all duration-200",
+            "hover:border-border-hover hover:bg-glow hover:shadow-[0_0_24px_var(--color-glow)]",
+            action.accentClass
+              ? action.accentClass
+              : "bg-bg-card border-border",
+          ].join(" ")}
+        >
+          <div className="flex items-start justify-between gap-2">
+            <Button
+              href={action.href}
+              variant={action.variant}
+              className="pointer-events-none text-sm px-4 py-2"
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              {action.label}
+            </Button>
+            <span
+              className="text-text-muted group-hover:text-aqua-bright transition-colors duration-200 mt-1"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </div>
+          <p className="font-body text-sm text-text-secondary leading-relaxed">
+            {action.description}
+          </p>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function EmptyActivity() {
+  return (
+    <div className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-12 flex flex-col items-center gap-4 text-center">
+      <div
+        className="w-16 h-16 rounded-full bg-bg-secondary border border-border flex items-center justify-center"
+        aria-hidden="true"
+      >
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="text-text-muted"
+        >
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <path d="M9 12h6M9 16h4" />
+        </svg>
+      </div>
+      <div>
+        <p className="font-body text-sm text-text-muted">
+          No recent activity yet. Post your first job to get started!
         </p>
+      </div>
+    </div>
+  );
+}
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
+
+export default async function DashboardPage() {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .single();
+
+  const role: Role =
+    (profile?.role as Role) ||
+    (user.user_metadata?.role as Role) ||
+    "client";
+
+  const name: string =
+    profile?.full_name ||
+    user.user_metadata?.full_name ||
+    "there";
+
+  const config = configs[role];
+
+  const headingLabel =
+    role === "admin" ? "Admin Dashboard" : `Welcome back, ${name}`;
+
+  return (
+    <div className="bg-bg-secondary min-h-[calc(100vh-var(--height-nav))]">
+      <div className="max-w-[var(--width-max)] mx-auto px-6 py-12 flex flex-col gap-10">
+
+        {/* Welcome */}
+        <header className="flex flex-col gap-2">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-text-primary leading-tight">
+            {role === "admin" ? (
+              <span className="gradient-text">{headingLabel}</span>
+            ) : (
+              <>
+                Welcome back,{" "}
+                <span className="gradient-text">{name}</span>
+              </>
+            )}
+          </h1>
+          <p className="font-body text-text-secondary text-base">
+            {config.subtitle}
+          </p>
+        </header>
+
+        {/* Status cards */}
+        <section aria-label="Activity summary">
+          <StatusCardGrid cards={config.statusCards} />
+        </section>
+
+        {/* Quick actions */}
+        <section aria-label="Quick actions">
+          <h2 className="font-display text-lg font-semibold text-text-primary mb-4">
+            Quick Actions
+          </h2>
+          <QuickActionCards actions={config.quickActions} />
+        </section>
+
+        {/* Recent activity */}
+        <section aria-label="Recent activity">
+          <h2 className="font-display text-lg font-semibold text-text-primary mb-4">
+            Recent Activity
+          </h2>
+          <EmptyActivity />
+        </section>
+
       </div>
     </div>
   );

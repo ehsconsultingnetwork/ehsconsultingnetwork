@@ -8,7 +8,7 @@ import { IndustriesGrid } from "@/components/sections/industries-grid";
 import { Testimonials } from "@/components/sections/testimonials";
 import { ComparisonTable } from "@/components/sections/comparison-table";
 import { CTABanner } from "@/components/sections/cta-banner";
-import { StickyCTA } from "@/components/sections/sticky-cta";
+
 
 export default async function HomePage({
   searchParams,
@@ -69,7 +69,6 @@ export default async function HomePage({
 
       <CTABanner />
 
-      <StickyCTA />
     </>
   );
 }

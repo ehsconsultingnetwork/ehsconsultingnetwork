@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Sora } from 'next/font/google'
 import localFont from 'next/font/local'
+import { StickyCTA } from '@/components/sections/sticky-cta'
 import './globals.css'
 
 const sora = Sora({
@@ -38,6 +39,7 @@ export default function RootLayout({
     <html lang="en" className={`${sora.variable} ${montserrat.variable}`}>
       <body className="bg-bg-primary text-text-primary font-body">
         {children}
+        <StickyCTA />
       </body>
     </html>
   )

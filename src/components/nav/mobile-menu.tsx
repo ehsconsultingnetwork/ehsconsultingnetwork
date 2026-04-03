@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
+import { signOut } from "@/actions/auth";
 import { NavLink } from "./header";
 
 interface MobileMenuProps {
@@ -72,7 +74,28 @@ function AccordionItem({
   );
 }
 
+interface AuthUser {
+  name: string;
+  role: string;
+}
+
 export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) {
+        setUser({
+          name: user.user_metadata?.full_name || user.email || "",
+          role: user.user_metadata?.role || "client",
+        });
+      }
+      setAuthLoading(false);
+    });
+  }, []);
+
   if (!open) return null;
 
   return (
@@ -121,20 +144,50 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
 
         {/* Bottom CTA */}
         <div className="p-4 flex flex-col gap-3 border-t border-border">
-          <Link
-            href="/login"
-            onClick={onClose}
-            className="block text-center px-4 py-2.5 font-display text-[0.85rem] font-medium text-text-primary border border-border rounded-[var(--radius-default)] hover:border-aqua hover:text-aqua transition-colors"
-          >
-            Log In
-          </Link>
-          <Link
-            href="/contact"
-            onClick={onClose}
-            className="block text-center px-4 py-2.5 font-display text-[0.85rem] font-semibold text-white bg-aqua hover:bg-aqua-bright rounded-[var(--radius-default)] transition-colors"
-          >
-            Book a Call &rarr;
-          </Link>
+          {!authLoading && user ? (
+            <>
+              <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-default)] bg-bg-secondary">
+                <span className="font-display text-[0.85rem] font-medium text-text-primary flex-1 truncate">
+                  {user.name}
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-aqua/20 text-aqua text-[0.6rem] font-bold uppercase flex-shrink-0">
+                  {user.role}
+                </span>
+              </div>
+              <Link
+                href="/dashboard"
+                onClick={onClose}
+                className="block text-center px-4 py-2.5 font-display text-[0.85rem] font-semibold text-white bg-aqua hover:bg-aqua-bright rounded-[var(--radius-default)] transition-colors"
+              >
+                Dashboard
+              </Link>
+              <form action={signOut}>
+                <button
+                  type="submit"
+                  className="w-full text-center px-4 py-2.5 font-display text-[0.85rem] font-medium text-text-primary border border-border rounded-[var(--radius-default)] hover:border-red-300 hover:text-red-500 transition-colors"
+                >
+                  Log Out
+                </button>
+              </form>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                onClick={onClose}
+                className="block text-center px-4 py-2.5 font-display text-[0.85rem] font-medium text-text-primary border border-border rounded-[var(--radius-default)] hover:border-aqua hover:text-aqua transition-colors"
+              >
+                Log In
+              </Link>
+              <Link
+                href="/contact"
+                onClick={onClose}
+                className="block text-center px-4 py-2.5 font-display text-[0.85rem] font-semibold text-white bg-aqua hover:bg-aqua-bright rounded-[var(--radius-default)] transition-colors"
+              >
+                Book a Call &rarr;
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </div>

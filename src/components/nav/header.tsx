@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MobileMenu } from "./mobile-menu";
+import { AuthStatus } from "./auth-status";
 
 export interface NavLink {
   label: string;
@@ -137,19 +138,8 @@ export function Header() {
           </nav>
 
           {/* Desktop actions */}
-          <div className="hidden lg:flex items-center gap-3">
-            <Link
-              href="/login"
-              className="px-4 py-2 font-display text-[0.8rem] font-medium text-white/80 hover:text-white border border-white/20 rounded-[var(--radius-default)] transition-colors"
-            >
-              Log In
-            </Link>
-            <Link
-              href="/contact"
-              className="px-4 py-2 font-display text-[0.8rem] font-semibold text-white bg-aqua hover:bg-aqua-bright rounded-[var(--radius-default)] transition-colors"
-            >
-              Book a Call &rarr;
-            </Link>
+          <div className="hidden lg:flex items-center">
+            <AuthStatus />
           </div>
 
           {/* Mobile hamburger */}

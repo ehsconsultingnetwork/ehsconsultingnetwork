@@ -42,7 +42,7 @@ export default function SignupPage() {
       return;
     }
 
-    router.push("/dashboard");
+    router.push("/?signup=success");
     router.refresh();
   }
 

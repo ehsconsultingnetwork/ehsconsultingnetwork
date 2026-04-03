@@ -10,9 +10,22 @@ import { ComparisonTable } from "@/components/sections/comparison-table";
 import { CTABanner } from "@/components/sections/cta-banner";
 import { StickyCTA } from "@/components/sections/sticky-cta";
 
-export default function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ signup?: string }>;
+}) {
+  const { signup } = await searchParams;
+
   return (
     <>
+      {signup === "success" && (
+        <div className="bg-aqua/10 border-b border-aqua/20 px-6 py-4 text-center">
+          <p className="font-display text-sm font-medium text-aqua">
+            Account created! Check your email to confirm, then you can log in.
+          </p>
+        </div>
+      )}
       <Hero
         chip="Trusted EHS Partner"
         title={

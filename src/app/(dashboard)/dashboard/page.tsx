@@ -46,21 +46,21 @@ const configs: Record<Role, DashboardConfig> = {
     ],
     quickActions: [
       {
-        label: "Post a New Job",
-        description: "Describe your EHS need and get matched with a vetted professional.",
-        href: "/dashboard/jobs/new",
+        label: "My Jobs",
+        description: "View and manage all your posted jobs, bids received, and project status.",
+        href: "/dashboard/jobs",
         variant: "primary",
       },
       {
-        label: "Browse Consultants",
-        description: "Explore our network of certified EHS professionals.",
-        href: "/dashboard/discover",
+        label: "Post a New Job",
+        description: "Describe your EHS need and get matched with a vetted professional.",
+        href: "/dashboard/jobs/new",
         variant: "outline",
       },
       {
         label: "AI Job Intake",
-        description: "Chat with our AI assistant to create a job posting.",
-        href: "/dashboard/jobs/chat-intake",
+        description: "Chat with our AI assistant to create a job posting in ~90 seconds.",
+        href: "/dashboard/jobs/new",
         variant: "outline",
         accentClass: "border-border-hover bg-glow",
       },
@@ -136,7 +136,7 @@ function StatusCardGrid({ cards }: { cards: StatusCard[] }) {
       {cards.map((card) => (
         <div
           key={card.label}
-          className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6 flex flex-col gap-3"
+          className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6 flex flex-col gap-3 hover:border-border-hover transition-colors"
         >
           <span className="text-2xl" aria-hidden="true">{card.icon}</span>
           <div>

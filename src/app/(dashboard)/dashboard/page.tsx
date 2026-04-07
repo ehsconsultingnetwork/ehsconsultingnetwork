@@ -169,7 +169,6 @@ function QuickActionCards({ actions }: { actions: QuickAction[] }) {
         >
           <div className="flex items-start justify-between gap-2">
             <Button
-              href={action.href}
               variant={action.variant}
               className="pointer-events-none text-sm px-4 py-2"
               tabIndex={-1}

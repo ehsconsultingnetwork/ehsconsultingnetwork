@@ -12,6 +12,12 @@ alter table public.profiles enable row level security;
 
 create policy "Users can view own profile" on public.profiles for select using (auth.uid() = id);
 create policy "Users can update own profile" on public.profiles for update using (auth.uid() = id);
+-- Authenticated users can view any profile (needed so clients can see consultant
+-- names on bids, consultants can see client names on jobs, etc.)
+create policy "Authenticated users can view all profiles"
+  on public.profiles for select
+  to authenticated
+  using (true);
 -- Use auth.jwt() to check role from JWT metadata — avoids infinite recursion
 create policy "Admins can view all profiles" on public.profiles for select using (
   (auth.jwt() -> 'user_metadata' ->> 'role') = 'admin'

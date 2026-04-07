@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { JobForm } from "@/components/jobs/job-form";
+import { JobIntakePage } from "@/components/jobs/job-intake-page";
 import Link from "next/link";
 
 export const metadata = {
@@ -18,7 +18,7 @@ export default async function NewJobPage() {
   if (role !== "client") redirect("/dashboard");
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-12">
+    <div className="max-w-7xl mx-auto px-6 py-12">
       <div className="mb-8">
         <Link
           href="/dashboard/jobs"
@@ -30,12 +30,11 @@ export default async function NewJobPage() {
           Post a <span className="gradient-text">New Job</span>
         </h1>
         <p className="mt-2 text-text-secondary">
-          Describe your EHS need and we&rsquo;ll match you with vetted
-          professionals.
+          Chat with our AI assistant — it&rsquo;ll fill the form as you describe your project.
         </p>
       </div>
 
-      <JobForm />
+      <JobIntakePage />
     </div>
   );
 }

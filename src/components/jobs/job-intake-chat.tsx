@@ -7,6 +7,7 @@ interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   quickOptions?: string[];
+  hidden?: boolean;
 }
 
 interface JobIntakeChatProps {
@@ -22,7 +23,7 @@ function TypingIndicator() {
         <span
           key={i}
           className="w-2 h-2 rounded-full bg-text-muted"
-          style={{ animation: `bounce 1s ease-in-out ${i * 0.15}s infinite` }}
+          style={{ animation: `typing-bounce 1s ease-in-out ${i * 0.15}s infinite` }}
         />
       ))}
     </div>
@@ -86,6 +87,9 @@ export function JobIntakeChat({ onFieldsUpdate, onComplete, isComplete }: JobInt
         } = await res.json();
 
         setMessages((prev) => [
+          ...(userText === null && prev.length === 0
+            ? [{ role: "user" as const, content: "start", hidden: true }]
+            : []),
           ...prev,
           { role: "assistant", content: data.reply, quickOptions: data.quickOptions },
         ]);
@@ -172,7 +176,7 @@ export function JobIntakeChat({ onFieldsUpdate, onComplete, isComplete }: JobInt
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
-        {messages.map((msg, i) => (
+        {messages.filter(msg => !msg.hidden).map((msg, i) => (
           <div
             key={i}
             className={`flex flex-col gap-2 ${msg.role === "user" ? "items-end" : "items-start"}`}

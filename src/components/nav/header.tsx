@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { MobileMenu } from "./mobile-menu";
 import { AuthStatus } from "./auth-status";
+import type { AuthUser } from "@/lib/auth/get-user";
 
 export interface NavLink {
   label: string;
@@ -150,7 +151,7 @@ function NavItem({ link, pathname }: { link: NavLink; pathname: string }) {
   );
 }
 
-export function Header() {
+export function Header({ user }: { user: AuthUser | null }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
 
@@ -179,7 +180,7 @@ export function Header() {
 
           {/* Desktop actions */}
           <div className="hidden lg:flex items-center">
-            <AuthStatus />
+            <AuthStatus user={user} />
           </div>
 
           {/* Mobile hamburger */}
@@ -199,6 +200,7 @@ export function Header() {
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
         links={NAV_LINKS}
+        user={user}
       />
     </>
   );

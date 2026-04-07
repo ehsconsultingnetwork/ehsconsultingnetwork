@@ -1,9 +1,12 @@
 import { Header } from "@/components/nav/header";
+import { getAuthUser } from "@/lib/auth/get-user";
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const user = await getAuthUser();
+
   return (
     <>
-      <Header />
+      <Header user={user} />
       <main className="pt-[var(--height-nav)]">{children}</main>
     </>
   );

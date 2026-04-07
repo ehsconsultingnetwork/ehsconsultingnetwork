@@ -55,13 +55,19 @@ export default async function JobDetailPage({
     ? "/dashboard/discover"
     : "/dashboard/admin/jobs";
 
+  const backLabel = isOwner
+    ? "My Jobs"
+    : isConsultant
+    ? "Discover"
+    : "Job Management";
+
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <Link
         href={backHref}
         className="text-sm text-text-muted hover:text-aqua transition-colors"
       >
-        ← Back
+        ← Back to {backLabel}
       </Link>
 
       <div className="mt-4 flex items-start justify-between gap-4 mb-8">

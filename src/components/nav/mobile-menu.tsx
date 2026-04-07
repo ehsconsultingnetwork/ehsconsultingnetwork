@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
 import { signOut } from "@/actions/auth";
 import { NavLink } from "./header";
+import type { AuthUser } from "@/lib/auth/get-user";
 
 interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
   links: NavLink[];
+  user: AuthUser | null;
 }
 
 function AccordionItem({
@@ -74,28 +75,7 @@ function AccordionItem({
   );
 }
 
-interface AuthUser {
-  name: string;
-  role: string;
-}
-
-export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [authLoading, setAuthLoading] = useState(true);
-
-  useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) {
-        setUser({
-          name: user.user_metadata?.full_name || user.email || "",
-          role: user.user_metadata?.role || "client",
-        });
-      }
-      setAuthLoading(false);
-    });
-  }, []);
-
+export function MobileMenu({ open, onClose, links, user }: MobileMenuProps) {
   if (!open) return null;
 
   return (
@@ -144,7 +124,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
 
         {/* Bottom CTA */}
         <div className="p-4 flex flex-col gap-3 border-t border-border">
-          {!authLoading && user ? (
+          {user ? (
             <>
               <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-default)] bg-bg-secondary">
                 <span className="font-display text-[0.85rem] font-medium text-text-primary flex-1 truncate">

@@ -1,34 +1,12 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
 import { signOut } from "@/actions/auth";
+import type { AuthUser } from "@/lib/auth/get-user";
 
-interface AuthUser {
-  name: string;
-  role: string;
+interface AuthStatusProps {
+  user: AuthUser | null;
 }
 
-export function AuthStatus() {
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) {
-        setUser({
-          name: user.user_metadata?.full_name || user.email || "",
-          role: user.user_metadata?.role || "client",
-        });
-      }
-      setLoading(false);
-    });
-  }, []);
-
-  if (loading) return null;
-
+export function AuthStatus({ user }: AuthStatusProps) {
   if (!user) {
     return (
       <div className="flex items-center gap-3">

@@ -7,9 +7,10 @@ import { submitBid, type BidFormState } from "@/actions/bids";
 interface BidFormProps {
   jobId: string;
   jobTitle: string;
+  postSubmitRedirect?: (bidId: string) => string;
 }
 
-export function BidForm({ jobId, jobTitle }: BidFormProps) {
+export function BidForm({ jobId, jobTitle, postSubmitRedirect }: BidFormProps) {
   const router = useRouter();
   const [state, formAction, pending] = useActionState<BidFormState, FormData>(
     submitBid,
@@ -18,9 +19,12 @@ export function BidForm({ jobId, jobTitle }: BidFormProps) {
 
   useEffect(() => {
     if (state.success && state.bidId) {
-      router.push(`/dashboard/bids/${state.bidId}`);
+      const dest = postSubmitRedirect
+        ? postSubmitRedirect(state.bidId)
+        : `/dashboard/bids/${state.bidId}`;
+      router.push(dest);
     }
-  }, [state, router]);
+  }, [state, router, postSubmitRedirect]);
 
   return (
     <form action={formAction} className="space-y-5">

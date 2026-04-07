@@ -6,6 +6,7 @@ import {
   getAvailableJobs,
   getAdminJobCounts,
 } from "@/lib/jobs/queries";
+import { getConsultantBidCounts } from "@/lib/bids/queries";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -259,12 +260,23 @@ export default async function DashboardPage() {
     statusCards: [...configs[role].statusCards],
   };
 
-  // Inject real job counts per role
+  // Inject real counts per role
   if (role === "client") {
     const counts = await getClientJobCounts(user.id);
+    // Pending Bids = sum of bids on this client's jobs (across all jobs)
+    const { count: pendingBidsCount } = await supabase
+      .from("bids")
+      .select("id, jobs!inner(client_id)", { count: "exact", head: true })
+      .eq("status", "pending")
+      .eq("jobs.client_id", user.id);
+
     config.statusCards[0] = {
       ...config.statusCards[0],
-      value: String((counts.pending || 0) + (counts.approved || 0)),
+      value: String((counts.pending || 0) + (counts.approved || 0) + (counts.in_progress || 0)),
+    };
+    config.statusCards[1] = {
+      ...config.statusCards[1],
+      value: String(pendingBidsCount || 0),
     };
     config.statusCards[2] = {
       ...config.statusCards[2],
@@ -272,9 +284,18 @@ export default async function DashboardPage() {
     };
   } else if (role === "consultant") {
     const availableJobs = await getAvailableJobs();
+    const bidCounts = await getConsultantBidCounts(user.id);
     config.statusCards[0] = {
       ...config.statusCards[0],
       value: String(availableJobs.length),
+    };
+    config.statusCards[1] = {
+      ...config.statusCards[1],
+      value: String(bidCounts.pending),
+    };
+    config.statusCards[2] = {
+      ...config.statusCards[2],
+      value: String(bidCounts.accepted),
     };
   } else if (role === "admin") {
     const jobCounts = await getAdminJobCounts();

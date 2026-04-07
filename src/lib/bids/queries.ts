@@ -82,3 +82,15 @@ export async function hasConsultantBidOnJob(consultantId: string, jobId: string)
     .maybeSingle();
   return !!data;
 }
+
+// Consultant: get their existing bid on a specific job (if any)
+export async function getConsultantBidForJob(consultantId: string, jobId: string): Promise<Bid | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("bids")
+    .select("*")
+    .eq("consultant_id", consultantId)
+    .eq("job_id", jobId)
+    .maybeSingle();
+  return data as Bid | null;
+}

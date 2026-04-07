@@ -5,6 +5,8 @@ import { getJob } from "@/lib/jobs/queries";
 import { closeJob, deleteJob } from "@/actions/jobs";
 import { JobStatusBadge } from "@/components/jobs/job-status-badge";
 import { SCOPE_LABELS } from "@/lib/jobs/constants";
+import { getConsultantBidForJob } from "@/lib/bids/queries";
+import { BidForm } from "@/components/bids/bid-form";
 
 export async function generateMetadata({
   params,
@@ -35,6 +37,11 @@ export default async function JobDetailPage({
   const isOwner = job.client_id === user.id;
   const isAdmin = role === "admin";
   const isConsultant = role === "consultant";
+
+  // Fetch consultant's existing bid on this job (if any)
+  const existingBid = isConsultant
+    ? await getConsultantBidForJob(user.id, job.id)
+    : null;
 
   // Non-owners who aren't admin/consultant can't view other clients' jobs
   if (!isOwner && !isAdmin && !isConsultant) redirect("/dashboard");
@@ -221,16 +228,37 @@ export default async function JobDetailPage({
               </section>
             )}
 
-          {/* Consultant bid CTA */}
-          {isConsultant && job.status === "approved" && (
-            <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6">
-              <button
-                disabled
-                className="w-full px-4 py-3 bg-amber/50 text-white font-display font-semibold text-sm rounded-[var(--radius-default)] cursor-not-allowed"
-              >
-                Place Bid — Coming Soon
-              </button>
-            </section>
+          {/* Consultant bid section */}
+          {isConsultant && (
+            <>
+              {job.status === "approved" && !existingBid && (
+                <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6">
+                  <BidForm jobId={job.id} jobTitle={job.title} />
+                </section>
+              )}
+
+              {job.status === "approved" && existingBid && (
+                <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6">
+                  <p className="text-sm text-text-secondary mb-3">
+                    You&apos;ve already submitted a bid on this job.
+                  </p>
+                  <Link
+                    href={`/dashboard/bids/${existingBid.id}`}
+                    className="inline-flex items-center gap-1 text-sm font-display font-semibold text-aqua hover:underline"
+                  >
+                    View your bid &rarr;
+                  </Link>
+                </section>
+              )}
+
+              {job.status !== "approved" && (
+                <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6">
+                  <p className="text-sm text-text-muted text-center">
+                    Bidding closed
+                  </p>
+                </section>
+              )}
+            </>
           )}
         </div>
       </div>

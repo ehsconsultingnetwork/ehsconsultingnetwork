@@ -90,9 +90,9 @@ const configs: Record<Role, DashboardConfig> = {
         variant: "outline",
       },
       {
-        label: "Active Projects",
-        description: "Review awarded work and completed engagements.",
-        href: "/dashboard/bids?status=accepted",
+        label: "My Profile",
+        description: "Build your profile and submit for admin approval to start bidding.",
+        href: "/dashboard/profile",
         variant: "outline",
       },
     ],

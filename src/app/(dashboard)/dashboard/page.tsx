@@ -1,6 +1,11 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
+import {
+  getClientJobCounts,
+  getAvailableJobs,
+  getAdminJobCounts,
+} from "@/lib/jobs/queries";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -248,7 +253,40 @@ export default async function DashboardPage() {
     user.user_metadata?.full_name ||
     "there";
 
-  const config = configs[role];
+  // Clone the config so we can inject live values
+  const config: DashboardConfig = {
+    ...configs[role],
+    statusCards: [...configs[role].statusCards],
+  };
+
+  // Inject real job counts per role
+  if (role === "client") {
+    const counts = await getClientJobCounts(user.id);
+    config.statusCards[0] = {
+      ...config.statusCards[0],
+      value: String((counts.pending || 0) + (counts.approved || 0)),
+    };
+    config.statusCards[2] = {
+      ...config.statusCards[2],
+      value: String(counts.completed || 0),
+    };
+  } else if (role === "consultant") {
+    const availableJobs = await getAvailableJobs();
+    config.statusCards[0] = {
+      ...config.statusCards[0],
+      value: String(availableJobs.length),
+    };
+  } else if (role === "admin") {
+    const jobCounts = await getAdminJobCounts();
+    config.statusCards[1] = {
+      ...config.statusCards[1],
+      value: String(jobCounts.approved + jobCounts.in_progress),
+    };
+    config.statusCards[2] = {
+      ...config.statusCards[2],
+      value: String(jobCounts.pending),
+    };
+  }
 
   const headingLabel =
     role === "admin" ? "Admin Dashboard" : `Welcome back, ${name}`;

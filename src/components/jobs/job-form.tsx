@@ -73,7 +73,12 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
     if (prefilledValues.scope && !userTouchedRef.current.has('scope')) setScope(prefilledValues.scope);
     if (prefilledValues.budget_type && !userTouchedRef.current.has('budget_type')) setBudgetType(prefilledValues.budget_type);
     // Auto-expand step 2 if AI filled optional fields
-    if (prefilledValues.proposal_deadline || prefilledValues.estimated_duration) {
+    if (
+      prefilledValues.proposal_deadline ||
+      prefilledValues.estimated_duration ||
+      prefilledValues.budget_type ||
+      prefilledValues.budget_min
+    ) {
       setShowDetails(true);
     }
 

@@ -5,7 +5,11 @@ import { JobIntakeChat } from "@/components/jobs/job-intake-chat";
 import { JobForm } from "@/components/jobs/job-form";
 import type { JobIntakeFields } from "@/lib/jobs/types";
 
-export function JobIntakePage() {
+interface JobIntakePageProps {
+  postSubmitRedirect?: (jobId: string) => string;
+}
+
+export function JobIntakePage({ postSubmitRedirect }: JobIntakePageProps = {}) {
   const [currentFields, setCurrentFields] = useState<Partial<JobIntakeFields>>({});
   const [isComplete, setIsComplete] = useState(false);
 
@@ -26,7 +30,7 @@ export function JobIntakePage() {
 
       {/* Form panel — right on desktop, bottom on mobile */}
       <div className="w-full md:w-[55%]">
-        <JobForm prefilledValues={currentFields} isReady={isComplete} />
+        <JobForm prefilledValues={currentFields} isReady={isComplete} postSubmitRedirect={postSubmitRedirect} />
       </div>
     </div>
   );

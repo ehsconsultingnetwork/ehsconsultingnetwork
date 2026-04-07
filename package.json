@@ -25,6 +25,7 @@
   },
   "homepage": "https://github.com/place-to-stand/ehscn-platform#readme",
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.82.0",
     "@mendable/firecrawl-js": "4.18.0",
     "@supabase/ssr": "^0.10.0",
     "@supabase/supabase-js": "^2.101.1",

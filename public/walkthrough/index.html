@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EHSCN Platform — Build Update</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0f1a;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .hero {
+      background: linear-gradient(135deg, #0a0f1a 0%, #0d1f35 50%, #0a1a2e 100%);
+      border-bottom: 1px solid #1e3a5f;
+      padding: 64px 48px 56px;
+      text-align: center;
+    }
+    .hero-logo {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #94a3b8;
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+    .hero-date {
+      font-size: 13px;
+      color: #475569;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 15, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e293b;
+      padding: 0 48px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav a {
+      display: block;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .nav a:hover { color: #e2e8f0; border-bottom-color: #38bdf8; }
+    .nav a.active { color: #38bdf8; border-bottom-color: #38bdf8; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px 80px;
+    }
+
+    /* ── Role badges ── */
+    .role-badge {
+      display: inline-block;
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .role-client   { background: #0c2a4a; color: #38bdf8; border: 1px solid #1e4d7a; }
+    .role-consultant { background: #0a2a1a; color: #34d399; border: 1px solid #1a5c38; }
+    .role-admin    { background: #2a1a0a; color: #fb923c; border: 1px solid #5c3a1a; }
+    .role-new      { background: #1a1a2e; color: #a78bfa; border: 1px solid #3a2a5c; }
+
+    /* ── Section header ── */
+    .section { margin-top: 72px; }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .section-header-text h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+    .section-header-text p { font-size: 15px; color: #64748b; }
+
+    /* ── Screen cards ── */
+    .screen-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
+
+    .screen-card {
+      background: #0d1526;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .screen-card:hover { border-color: #334155; }
+
+    .screen-meta {
+      padding: 20px 24px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .screen-meta-left { flex: 1; min-width: 0; }
+    .screen-meta-left h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 4px;
+    }
+    .screen-meta-left p {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    /* Right column: role badge stacked over live link */
+    .screen-meta-right {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .screen-url {
+      font-size: 11px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      color: #38bdf8;
+      background: #0a1f35;
+      border: 1px solid #1e3a5f;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .screen-url:hover {
+      background: #0d2a4a;
+      border-color: #38bdf8;
+    }
+    .screen-url::after { content: ' ↗'; opacity: 0.6; }
+
+    /* ── Image ── */
+    .screen-image {
+      position: relative;
+      background: #060c18;
+      cursor: zoom-in;
+    }
+    .screen-image img {
+      width: 100%;
+      display: block;
+      max-height: 600px;
+      object-fit: cover;
+      object-position: top;
+      transition: max-height 0.3s ease;
+    }
+    .screen-image.expanded img { max-height: none; }
+    .expand-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(10, 15, 26, 0.85);
+      border: 1px solid #334155;
+      color: #64748b;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .screen-image.expanded .expand-hint { display: none; }
+
+    /* ── Feature tags ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+    }
+    .tag.new { background: #1a1a2e; color: #a78bfa; border-color: #3a2a5c; }
+    .tag.ai  { background: #1a2a1a; color: #34d399; border-color: #2a5c38; }
+
+    /* ── Summary cards ── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 72px;
+    }
+    @media (max-width: 800px) { .summary-grid { grid-template-columns: 1fr; } }
+    .summary-card {
+      background: #0d1526;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .summary-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
+    .summary-card ul { list-style: none; }
+    .summary-card ul li {
+      font-size: 14px;
+      color: #94a3b8;
+      padding: 4px 0 4px 16px;
+      position: relative;
+    }
+    .summary-card ul li::before { content: '✓'; position: absolute; left: 0; color: #38bdf8; font-size: 11px; }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, #1e3a5f, transparent); margin: 64px 0; }
+
+    /* ── Comparison table ── */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 32px;
+      font-size: 14px;
+    }
+    .compare-table th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #475569;
+      border-bottom: 1px solid #1e293b;
+    }
+    .compare-table th:nth-child(2) { color: #64748b; }
+    .compare-table th:nth-child(3) { color: #38bdf8; }
+    .compare-table td {
+      padding: 14px 16px;
+      color: #94a3b8;
+      border-bottom: 1px solid #0f1e32;
+      vertical-align: top;
+    }
+    .compare-table td:first-child { font-weight: 600; color: #cbd5e1; width: 22%; }
+    .compare-table td:nth-child(2) { color: #475569; }
+    .compare-table td:nth-child(3) { color: #e2e8f0; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tr:hover td { background: rgba(30, 41, 59, 0.3); }
+    .old { color: #ef4444 !important; }
+    .new-feature { color: #34d399 !important; }
+
+    /* ── Coming soon block ── */
+    .coming-soon {
+      background: #0d1526;
+      border: 1px dashed #1e3a5f;
+      border-radius: 12px;
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .coming-soon h3 { font-size: 18px; font-weight: 700; color: #f1f5f9; margin-bottom: 10px; }
+    .coming-soon p { font-size: 14px; color: #475569; max-width: 480px; margin: 0 auto; }
+
+    footer {
+      text-align: center;
+      padding: 48px;
+      font-size: 13px;
+      color: #334155;
+      border-top: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Hero ── -->
+<div class="hero">
+  <div class="hero-logo">EHS Consulting Network</div>
+  <h1>Platform Build Update</h1>
+  <p>A walkthrough of every screen we've built — client and consultant views — with what's new, what's changed, and where it all lives in the app.</p>
+  <div class="hero-date">April 2026 · Phase 1 &amp; 2 Complete</div>
+</div>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <a href="#summary">Summary</a>
+  <a href="#comparison">vs. Old Platform</a>
+  <a href="#client">Client</a>
+  <a href="#consultant">Consultant</a>
+  <a href="#admin">Admin</a>
+</nav>
+
+<div class="container">
+
+  <!-- ── Summary ── -->
+  <div id="summary" class="summary-grid">
+    <div class="summary-card">
+      <h3>Client</h3>
+      <ul>
+        <li>AI-assisted job posting</li>
+        <li>Jobs list with status tabs</li>
+        <li>Flat bids received view</li>
+        <li>Accept bid → job goes live</li>
+        <li>Mark job complete</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>Consultant</h3>
+      <ul>
+        <li>LinkedIn-style profile builder</li>
+        <li>16 EHS expertise flags</li>
+        <li>Cert &amp; insurance uploads</li>
+        <li>Submit for admin approval</li>
+        <li>Discover &amp; bid on jobs</li>
+      </ul>
+    </div>
+    <div class="summary-card">
+      <h3>Admin</h3>
+      <ul>
+        <li>Job moderation queue</li>
+        <li>Consultant approval queue</li>
+        <li>Approve / reject with reason</li>
+        <li>Internal notes per consultant</li>
+        <li>Admin tools — redesign in progress</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── Comparison ── -->
+  <div id="comparison" class="section">
+    <div class="section-header">
+      <div><span class="role-badge role-new">What Changed</span></div>
+      <div class="section-header-text">
+        <h2>New Platform vs. Old Angular Build</h2>
+        <p>The same core marketplace rebuilt on a simpler stack with AI and a proper vetting workflow baked in.</p>
+      </div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Old Platform (Angular)</th>
+          <th>New Platform (Next.js)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Stack</td>
+          <td class="old">Angular + Node/Express + separate DB server</td>
+          <td class="new-feature">Single Next.js app — frontend, backend, and API in one deploy</td>
+        </tr>
+        <tr>
+          <td>Auth</td>
+          <td class="old">Custom JWT, manually maintained</td>
+          <td class="new-feature">Supabase Auth — magic link, email/password, session management out of the box</td>
+        </tr>
+        <tr>
+          <td>Deployment</td>
+          <td class="old">Multi-server, manual process</td>
+          <td class="new-feature">Push to GitHub → Vercel auto-deploys in ~90 seconds</td>
+        </tr>
+        <tr>
+          <td>Job Posting</td>
+          <td class="old">Manual form with blank fields</td>
+          <td class="new-feature">AI-assisted: describe in plain language, AI structures the posting</td>
+        </tr>
+        <tr>
+          <td>Consultant Vetting</td>
+          <td class="old">Manual spreadsheet process outside the platform</td>
+          <td class="new-feature">Self-service profile → submit → admin review queue → approve/reject — all in-app</td>
+        </tr>
+        <tr>
+          <td>Expertise Tracking</td>
+          <td class="old">Basic categories</td>
+          <td class="new-feature">16 EHS-specific flags: OSHA 1910/1926/1917, ISO, PSM, Hazmat, Auditing, etc.</td>
+        </tr>
+        <tr>
+          <td>File Storage</td>
+          <td class="old">Local server or manually wired S3</td>
+          <td class="new-feature">Supabase Storage with signed URLs — certs and insurance docs attached to profiles</td>
+        </tr>
+        <tr>
+          <td>Bid Acceptance</td>
+          <td class="old">Multi-step, race conditions possible</td>
+          <td class="new-feature">Single atomic DB transaction — accepts one, rejects others, moves job to In Progress</td>
+        </tr>
+        <tr>
+          <td>Security</td>
+          <td class="old">Application-level auth checks</td>
+          <td class="new-feature">Row-Level Security at the database — wrong data is physically inaccessible</td>
+        </tr>
+        <tr>
+          <td>Admin Tools</td>
+          <td class="old">Separate admin panel at different URL</td>
+          <td class="new-feature">Same dashboard, role-aware — admin sees different screens at same URLs. Redesign in progress.</td>
+        </tr>
+        <tr>
+          <td>AI</td>
+          <td class="old">None</td>
+          <td class="new-feature">Job intake: chat → structured posting. More coming (matching, messages)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════
+       CLIENT
+  ══════════════════════════════════════════ -->
+  <div id="client" class="section">
+    <div class="section-header">
+      <span class="role-badge role-client">Client</span>
+      <div class="section-header-text">
+        <h2>Client Experience</h2>
+        <p>Post EHS jobs, review bids from approved consultants, accept the best fit, and track work through to completion. Clients log in at <strong style="color:#e2e8f0">/login</strong> and land on their dashboard.</p>
+      </div>
+    </div>
+
+    <div class="screen-grid">
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Dashboard</h3>
+            <p>Role-specific landing page showing live counts: open jobs, pending bids awaiting review, completed engagements, and messages. Every stat card is a direct link to that filtered view.</p>
+            <div class="tags">
+              <span class="tag">Live data</span>
+              <span class="tag">Clickable stat cards</span>
+              <span class="tag">Quick actions</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-client">Client</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard" target="_blank">/dashboard</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="client-01-dashboard.png" alt="Client Dashboard" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Jobs List</h3>
+            <p>All posted jobs with status tabs: All, Pending (awaiting admin approval), Approved (live and accepting bids), In Progress, Completed, Closed. Jobs are sorted by creation date with budget, location, and scope visible at a glance.</p>
+            <div class="tags">
+              <span class="tag">Status tabs</span>
+              <span class="tag">Filterable</span>
+              <span class="tag">Admin-gated visibility</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-client">Client</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/jobs" target="_blank">/dashboard/jobs</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="client-02-jobs-list.png" alt="Client Jobs List" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>AI-Assisted Job Posting</h3>
+            <p>Instead of staring at a blank form, clients describe what they need in plain language. The AI extracts the job type, location, timeline, and budget — then structures it into a properly categorized posting. The form fields pre-populate from the conversation.</p>
+            <div class="tags">
+              <span class="tag ai">AI-powered</span>
+              <span class="tag">Natural language input</span>
+              <span class="tag">Auto-structured form</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-client">Client</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/jobs/new" target="_blank">/dashboard/jobs/new</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="client-03-post-job.png" alt="Post a Job" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Job Detail — With Bids</h3>
+            <p>Each job detail page shows the full job description alongside all received bids. Clients can review each consultant's proposal, cover letter, and rate, then Accept or Reject directly from this view. Accepting is atomic — it locks in the winner and auto-rejects everyone else.</p>
+            <div class="tags">
+              <span class="tag">Bid management</span>
+              <span class="tag">One-click accept</span>
+              <span class="tag">Atomic transaction</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-client">Client</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/jobs" target="_blank">/dashboard/jobs/[id]</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="client-04-job-detail.png" alt="Job Detail with Bids" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>All Bids Received</h3>
+            <p>A flat view of every bid across all jobs — not just one job at a time. Tabbed by status: All, Pending, Accepted, Not Selected, Withdrawn. Each bid card shows the job context, consultant name, rate, and submission date. New — the old platform didn't have a cross-job bids view.</p>
+            <div class="tags">
+              <span class="tag new">New feature</span>
+              <span class="tag">Cross-job view</span>
+              <span class="tag">Status tabs</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-client">Client</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/jobs/bids" target="_blank">/dashboard/jobs/bids</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="client-05-bids-received.png" alt="All Bids Received" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Job Detail — Bid Accepted &amp; In Progress</h3>
+            <p>After a bid is accepted the job moves to "In Progress." The client sees who won the job and can mark it complete when the work is done. Marking complete is final — it closes the job and updates both parties' dashboards.</p>
+            <div class="tags">
+              <span class="tag">Job lifecycle</span>
+              <span class="tag">Mark complete</span>
+              <span class="tag">Status progression</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-client">Client</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/jobs" target="_blank">/dashboard/jobs/[id]</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="client-06-job-detail-with-bids.png" alt="Job Detail In Progress" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════
+       CONSULTANT
+  ══════════════════════════════════════════ -->
+  <div id="consultant" class="section">
+    <div class="section-header">
+      <span class="role-badge role-consultant">Consultant</span>
+      <div class="section-header-text">
+        <h2>Consultant Experience</h2>
+        <p>Build a credentialed profile, get admin-approved, then discover and bid on EHS jobs. Consultants log in at <strong style="color:#e2e8f0">/login</strong> and see a different dashboard than clients.</p>
+      </div>
+    </div>
+
+    <div class="screen-grid">
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Consultant Dashboard</h3>
+            <p>Shows available jobs matching the consultant's expertise (excluding jobs already bid on), active bids under review, awarded projects in progress, and completed engagements. Same URL as client dashboard — the app routes based on role automatically.</p>
+            <div class="tags">
+              <span class="tag">Live counts</span>
+              <span class="tag">Role-specific view</span>
+              <span class="tag">My Profile quick link</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-consultant">Consultant</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard" target="_blank">/dashboard</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="consultant-01-dashboard.png" alt="Consultant Dashboard" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Consultant Profile — Overview</h3>
+            <p>The main profile page is read-only with an Edit link on each of the 7 sections. At the top: an approval status banner (amber = incomplete, blue = pending review, green = approved, red = rejected with reason). Below it: a weighted completion bar. Only consultants who hit the threshold — name + expertise + cert or insurance — see the "Submit for Review" button.</p>
+            <div class="tags">
+              <span class="tag new">New feature</span>
+              <span class="tag">7 sections</span>
+              <span class="tag">Completion bar</span>
+              <span class="tag">Approval status</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-consultant">Consultant</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/profile" target="_blank">/dashboard/profile</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="consultant-02-profile.png" alt="Consultant Profile" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Edit Profile — Basic Info</h3>
+            <p>Name, company, phone, and a free-text bio (max 1000 chars). Saves to two tables simultaneously: the base profiles table (name/phone/company) and consultant_profiles (bio). Redirects back to the main profile on save.</p>
+            <div class="tags">
+              <span class="tag new">New</span>
+              <span class="tag">Server action</span>
+              <span class="tag">Dual-table save</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-consultant">Consultant</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/profile/edit/basic" target="_blank">/profile/edit/basic</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="consultant-03-profile-edit-basic.png" alt="Edit Basic Info" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Edit Profile — EHS Expertise</h3>
+            <p>16 EHS-specific expertise checkboxes in three groups: Regulations (OSHA 1910/1926/1917, ISO 14001/45001, PSM), Disciplines (Industrial Hygiene, Ergonomics, Hazmat, Environmental Permitting, etc.), and Services (Auditing, Incident Investigation, Compliance Assessment, etc.). Plus a free-text "other" field and industries multi-select. This specificity is what makes matching meaningful — not just "safety" but exactly which standards.</p>
+            <div class="tags">
+              <span class="tag new">New</span>
+              <span class="tag">16 EHS flags</span>
+              <span class="tag">3 groups</span>
+              <span class="tag">Industries multi-select</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-consultant">Consultant</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/profile/edit/expertise" target="_blank">/profile/edit/expertise</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="consultant-04-profile-edit-expertise.png" alt="Edit Expertise" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Edit Profile — Certifications</h3>
+            <p>Add professional certifications with issuing authority, issue date, expiry date, and an optional file upload (stored in Supabase Storage). The platform auto-detects expiry — within 90 days shows an amber warning, expired shows red. Multiple certs, each removable.</p>
+            <div class="tags">
+              <span class="tag new">New</span>
+              <span class="tag">File uploads</span>
+              <span class="tag">Expiry warnings</span>
+              <span class="tag">Multi-cert list</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-consultant">Consultant</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/profile/edit/certifications" target="_blank">/profile/edit/certifications</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="consultant-05-profile-edit-certifications.png" alt="Edit Certifications" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Edit Profile — Insurance</h3>
+            <p>Toggles for Professional Liability, General Liability, and Workers Comp. Each toggle reveals provider, policy number, coverage amount, and certificate file upload. Having at least PL or GL is one of the submission requirements — it signals to clients the consultant is operating professionally.</p>
+            <div class="tags">
+              <span class="tag new">New</span>
+              <span class="tag">3 insurance types</span>
+              <span class="tag">Certificate uploads</span>
+              <span class="tag">Submission requirement</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-consultant">Consultant</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/profile/edit/insurance" target="_blank">/profile/edit/insurance</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="consultant-06-profile-edit-insurance.png" alt="Edit Insurance" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Job Discovery Feed</h3>
+            <p>All approved jobs available to bid on. The available count on the dashboard is already filtered to exclude jobs the consultant has already bid on — so "6 available" means 6 new opportunities. An approval banner appears at the top when the consultant isn't yet approved.</p>
+            <div class="tags">
+              <span class="tag">Filtered by bid history</span>
+              <span class="tag">Search &amp; filter</span>
+              <span class="tag">Approval-gated</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-consultant">Consultant</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/discover" target="_blank">/dashboard/discover</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="consultant-07-discover.png" alt="Discover Jobs" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>Job Detail — Bid Form</h3>
+            <p>Approved consultants see the full job description on the left and the bid form in the sidebar. Unapproved consultants see an approval status banner in place of the form — the gate is enforced at both the UI layer and the database layer (the server action checks approval_status before inserting).</p>
+            <div class="tags">
+              <span class="tag">Dual-layer approval gate</span>
+              <span class="tag">Bid form</span>
+              <span class="tag">Cover letter + rate</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-consultant">Consultant</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/discover" target="_blank">/dashboard/jobs/[id]</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="consultant-08-job-detail-with-bidform.png" alt="Job Detail with Bid Form" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-meta">
+          <div class="screen-meta-left">
+            <h3>My Bids</h3>
+            <p>All submitted bids with status tabs: Pending, Accepted, Rejected, Withdrawn. Each card shows the job title, budget range, submission date, and current status. Accepted bids also show the job status (In Progress or Completed) so consultants can track active work from this view.</p>
+            <div class="tags">
+              <span class="tag">Status tabs</span>
+              <span class="tag">Job status passthrough</span>
+              <span class="tag">Withdraw option</span>
+            </div>
+          </div>
+          <div class="screen-meta-right">
+            <span class="role-badge role-consultant">Consultant</span>
+            <a class="screen-url" href="https://ehscn-platform-kamryn-johnsons-projects.vercel.app/dashboard/bids" target="_blank">/dashboard/bids</a>
+          </div>
+        </div>
+        <div class="screen-image" onclick="this.classList.toggle('expanded')">
+          <img src="consultant-09-my-bids.png" alt="My Bids" />
+          <span class="expand-hint">Click to expand</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════
+       ADMIN
+  ══════════════════════════════════════════ -->
+  <div id="admin" class="section">
+    <div class="section-header">
+      <span class="role-badge role-admin">Admin</span>
+      <div class="section-header-text">
+        <h2>Admin Tools</h2>
+        <p>Job moderation and consultant approvals are live. The admin dashboard is being redesigned — updated screens coming in the next phase.</p>
+      </div>
+    </div>
+
+    <div class="coming-soon">
+      <h3>Admin redesign in progress</h3>
+      <p>The current admin build handles job approval and consultant vetting. We're redesigning the admin experience for the next phase — updated screens will be added here when ready.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  EHSCN Platform · Phase 1 &amp; 2 Build Update · April 2026
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

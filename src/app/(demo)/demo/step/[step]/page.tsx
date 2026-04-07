@@ -69,7 +69,7 @@ export default async function DemoStepPage({
             </p>
           </div>
           <JobIntakePage
-            postSubmitRedirect={(id) => `/demo/step/3?job=${id}`}
+            postSubmitRedirectBase="/demo/step/3?job="
           />
         </div>
       )}
@@ -84,7 +84,7 @@ export default async function DemoStepPage({
         <DemoJobDetail
           job={job}
           role="consultant"
-          postBidRedirect={(bidId) => `/demo/step/5?job=${jobId}&bid=${bidId}`}
+          postBidRedirectBase={`/demo/step/5?job=${jobId}&bid=`}
         />
       )}
 

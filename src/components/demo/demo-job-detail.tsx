@@ -8,10 +8,10 @@ interface DemoJobDetailProps {
   job: Job;
   role: 'client' | 'consultant';
   /** Only used when role === 'consultant' */
-  postBidRedirect?: (bidId: string) => string;
+  postBidRedirectBase?: string;
 }
 
-export function DemoJobDetail({ job, role, postBidRedirect }: DemoJobDetailProps) {
+export function DemoJobDetail({ job, role, postBidRedirectBase }: DemoJobDetailProps) {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <div className="mt-4 mb-8">
@@ -86,7 +86,7 @@ export function DemoJobDetail({ job, role, postBidRedirect }: DemoJobDetailProps
               <BidForm
                 jobId={job.id}
                 jobTitle={job.title}
-                postSubmitRedirect={postBidRedirect}
+                postSubmitRedirectBase={postBidRedirectBase}
               />
             </section>
           )}

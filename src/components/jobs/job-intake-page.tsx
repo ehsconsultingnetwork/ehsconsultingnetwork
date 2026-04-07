@@ -6,10 +6,10 @@ import { JobForm } from "@/components/jobs/job-form";
 import type { JobIntakeFields } from "@/lib/jobs/types";
 
 interface JobIntakePageProps {
-  postSubmitRedirect?: (jobId: string) => string;
+  postSubmitRedirectBase?: string;
 }
 
-export function JobIntakePage({ postSubmitRedirect }: JobIntakePageProps = {}) {
+export function JobIntakePage({ postSubmitRedirectBase }: JobIntakePageProps = {}) {
   const [currentFields, setCurrentFields] = useState<Partial<JobIntakeFields>>({});
   const [isComplete, setIsComplete] = useState(false);
 
@@ -30,7 +30,7 @@ export function JobIntakePage({ postSubmitRedirect }: JobIntakePageProps = {}) {
 
       {/* Form panel — right on desktop, bottom on mobile */}
       <div className="w-full md:w-[55%]">
-        <JobForm prefilledValues={currentFields} isReady={isComplete} postSubmitRedirect={postSubmitRedirect} />
+        <JobForm prefilledValues={currentFields} isReady={isComplete} postSubmitRedirectBase={postSubmitRedirectBase} />
       </div>
     </div>
   );

@@ -26,10 +26,10 @@ const initialState: JobFormState = { success: false };
 interface JobFormProps {
   prefilledValues?: Partial<JobIntakeFields>;
   isReady?: boolean;
-  postSubmitRedirect?: (jobId: string) => string;
+  postSubmitRedirectBase?: string;
 }
 
-export function JobForm({ prefilledValues, isReady = false, postSubmitRedirect }: JobFormProps) {
+export function JobForm({ prefilledValues, isReady = false, postSubmitRedirectBase }: JobFormProps) {
   const router = useRouter();
   const [showDetails, setShowDetails] = useState(false);
   const [scope, setScope] = useState<string>("");
@@ -46,12 +46,12 @@ export function JobForm({ prefilledValues, isReady = false, postSubmitRedirect }
 
   useEffect(() => {
     if (state.success && state.jobId) {
-      const dest = postSubmitRedirect
-        ? postSubmitRedirect(state.jobId)
+      const dest = postSubmitRedirectBase
+        ? `${postSubmitRedirectBase}${state.jobId}`
         : `/dashboard/jobs/${state.jobId}`;
       router.push(dest);
     }
-  }, [state.success, state.jobId, router, postSubmitRedirect]);
+  }, [state.success, state.jobId, router, postSubmitRedirectBase]);
 
   // Sync AI-extracted fields into local controlled state
   useEffect(() => {

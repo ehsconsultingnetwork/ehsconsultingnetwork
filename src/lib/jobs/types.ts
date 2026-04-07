@@ -48,3 +48,10 @@ export interface JobCounts {
   closed: number;
   rejected: number;
 }
+
+export type JobIntakeFields = Pick<Job,
+  | 'title' | 'description' | 'scope' | 'scope_other'
+  | 'location_city' | 'location_state' | 'start_date'
+  | 'proposal_deadline' | 'estimated_duration'
+  | 'budget_min' | 'budget_max' | 'budget_type'
+>;

@@ -37,6 +37,12 @@ export function JobIntakeChat({ onFieldsUpdate, onComplete, isComplete }: JobInt
   const [collapsed, setCollapsed] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const initialized = useRef(false);
+  const messagesRef = useRef<ChatMessage[]>([]);
+  const fieldsRef = useRef<Partial<JobIntakeFields>>({});
+
+  // Keep refs in sync with state
+  useEffect(() => { messagesRef.current = messages; }, [messages]);
+  useEffect(() => { fieldsRef.current = currentFields; }, [currentFields]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -44,9 +50,10 @@ export function JobIntakeChat({ onFieldsUpdate, onComplete, isComplete }: JobInt
 
   const sendMessage = useCallback(
     async (userText: string | null) => {
+      const baseMessages = messagesRef.current;
       const updatedMessages: ChatMessage[] = userText
-        ? [...messages, { role: "user" as const, content: userText }]
-        : messages;
+        ? [...baseMessages, { role: "user" as const, content: userText }]
+        : baseMessages;
 
       if (userText) {
         setMessages(updatedMessages);
@@ -60,19 +67,14 @@ export function JobIntakeChat({ onFieldsUpdate, onComplete, isComplete }: JobInt
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             messages: updatedMessages.map((m) => ({ role: m.role, content: m.content })),
-            currentFields,
+            currentFields: fieldsRef.current,
           }),
         });
 
         if (!res.ok) {
-          const err = await res.json();
-          setMessages((prev) => [
-            ...prev,
-            {
-              role: "assistant",
-              content: err.error ?? "Something went wrong. Please try again.",
-            },
-          ]);
+          const body = await res.json().catch(() => ({}));
+          const errMsg = (body as { error?: string }).error ?? "Something went wrong. Please try again.";
+          setMessages((prev) => [...prev, { role: "assistant", content: errMsg }]);
           return;
         }
 
@@ -84,7 +86,7 @@ export function JobIntakeChat({ onFieldsUpdate, onComplete, isComplete }: JobInt
         } = await res.json();
 
         setMessages((prev) => [
-          ...(userText ? prev : []),
+          ...prev,
           { role: "assistant", content: data.reply, quickOptions: data.quickOptions },
         ]);
 
@@ -96,11 +98,16 @@ export function JobIntakeChat({ onFieldsUpdate, onComplete, isComplete }: JobInt
         if (data.isComplete) {
           onComplete();
         }
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          { role: "assistant", content: "Connection issue — please try again." },
+        ]);
       } finally {
         setLoading(false);
       }
     },
-    [messages, currentFields, onFieldsUpdate, onComplete]
+    [onFieldsUpdate, onComplete]
   );
 
   // Trigger opening greeting exactly once on mount

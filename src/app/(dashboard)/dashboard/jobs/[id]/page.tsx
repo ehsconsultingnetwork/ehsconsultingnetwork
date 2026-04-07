@@ -8,6 +8,8 @@ import { SCOPE_LABELS } from "@/lib/jobs/constants";
 import { getConsultantBidForJob } from "@/lib/bids/queries";
 import { BidForm } from "@/components/bids/bid-form";
 import { JobBidsList } from "@/components/bids/job-bids-list";
+import { getConsultantProfile } from '@/lib/profile/queries';
+import { ApprovalStatusBanner } from '@/components/profile/approval-status-banner';
 
 export async function generateMetadata({
   params,
@@ -42,6 +44,10 @@ export default async function JobDetailPage({
   // Fetch consultant's existing bid on this job (if any)
   const existingBid = isConsultant
     ? await getConsultantBidForJob(user.id, job.id)
+    : null;
+
+  const consultantApprovalStatus = isConsultant
+    ? (await getConsultantProfile(user.id))?.approval_status ?? 'not_submitted'
     : null;
 
   // Non-owners who aren't admin/consultant can't view other clients' jobs
@@ -253,7 +259,16 @@ export default async function JobDetailPage({
             <>
               {job.status === "approved" && !existingBid && (
                 <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6">
-                  <BidForm jobId={job.id} jobTitle={job.title} />
+                  {consultantApprovalStatus === 'approved' ? (
+                    <BidForm jobId={job.id} jobTitle={job.title} />
+                  ) : (
+                    <ApprovalStatusBanner
+                      status={consultantApprovalStatus ?? 'not_submitted'}
+                      rejectionReason={null}
+                      canSubmit={false}
+                      incompleteSections={[]}
+                    />
+                  )}
                 </section>
               )}
 

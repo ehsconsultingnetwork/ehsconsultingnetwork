@@ -6,6 +6,8 @@ import { JobCard } from "@/components/jobs/job-card";
 import { EmptyState } from "@/components/jobs/empty-state";
 import { SCOPE_LABELS, US_STATES } from "@/lib/jobs/constants";
 import type { JobScope, JobFilters } from "@/lib/jobs/types";
+import { getConsultantProfile } from '@/lib/profile/queries';
+import { ApprovalStatusBanner } from '@/components/profile/approval-status-banner';
 
 export const metadata = {
   title: "Discover Jobs — EHSCN Dashboard",
@@ -26,6 +28,9 @@ export default async function DiscoverPage({
   const role = user.user_metadata?.role || "client";
   if (role === "client") redirect("/dashboard/jobs");
 
+  const consultantProfileData = await getConsultantProfile(user.id);
+  const isApproved = consultantProfileData?.approval_status === 'approved';
+
   const filters: JobFilters = {
     scope: params.scope as JobScope | undefined,
     state: params.state,
@@ -45,6 +50,17 @@ export default async function DiscoverPage({
           Browse available EHS opportunities matching your expertise.
         </p>
       </div>
+
+      {!isApproved && (
+        <div className="mb-6">
+          <ApprovalStatusBanner
+            status={consultantProfileData?.approval_status ?? 'not_submitted'}
+            rejectionReason={consultantProfileData?.rejection_reason}
+            canSubmit={false}
+            incompleteSections={[]}
+          />
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
         {/* Filters sidebar */}

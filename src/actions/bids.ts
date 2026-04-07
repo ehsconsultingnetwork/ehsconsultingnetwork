@@ -17,6 +17,19 @@ export async function submitBid(
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { success: false, error: "Not authenticated" };
 
+  const { data: consultantProfile } = await supabase
+    .from('consultant_profiles')
+    .select('approval_status')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (consultantProfile?.approval_status !== 'approved') {
+    return {
+      success: false,
+      error: 'Your profile must be approved by an admin before you can bid on jobs.',
+    };
+  }
+
   const job_id = formData.get("job_id") as string;
   const amount_raw = formData.get("amount") as string;
   const cover_message = formData.get("cover_message") as string;

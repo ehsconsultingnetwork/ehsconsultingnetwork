@@ -7,6 +7,7 @@ import { JobStatusBadge } from "@/components/jobs/job-status-badge";
 import { SCOPE_LABELS } from "@/lib/jobs/constants";
 import { getConsultantBidForJob } from "@/lib/bids/queries";
 import { BidForm } from "@/components/bids/bid-form";
+import { JobBidsList } from "@/components/bids/job-bids-list";
 
 export async function generateMetadata({
   params,
@@ -119,6 +120,10 @@ export default async function JobDetailPage({
               </h2>
               <p className="text-text-primary">{job.scope_other}</p>
             </section>
+          )}
+
+          {isOwner && (
+            <JobBidsList jobId={job.id} jobStatus={job.status} />
           )}
         </div>
 

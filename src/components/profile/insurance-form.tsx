@@ -1,11 +1,13 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
 import { upsertInsurance } from '@/lib/profile/actions';
 import { FileUpload } from './file-upload';
 import type { Insurance } from '@/lib/profile/types';
 
 export function InsuranceForm({ insurance }: { insurance: Insurance | null }) {
+  const router = useRouter();
   const [hasPL, setHasPL] = useState(insurance?.has_professional_liability ?? false);
   const [hasGL, setHasGL] = useState(insurance?.has_general_liability ?? false);
   const [hasWC, setHasWC] = useState(insurance?.has_workers_comp ?? false);
@@ -38,7 +40,7 @@ export function InsuranceForm({ insurance }: { insurance: Insurance | null }) {
         has_workers_comp: hasWC,
       });
       setSaved(true);
-      setTimeout(() => setSaved(false), 2000);
+      setTimeout(() => router.push('/dashboard/profile'), 800);
     });
   }
 

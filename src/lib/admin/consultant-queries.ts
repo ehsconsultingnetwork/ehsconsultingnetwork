@@ -14,18 +14,32 @@ export async function getConsultantsByStatus(
   status: 'pending' | 'approved' | 'rejected' | 'not_submitted',
 ): Promise<ConsultantWithProfile[]> {
   const supabase = await createClient();
+  // Query consultant_profiles first (filtered by status), then join profiles.
+  // Filtering on the parent table via .eq('related_table.col', val) only nulls
+  // out the embedded object — it does not filter out parent rows. Querying the
+  // child table directly gives a correct WHERE on approval_status.
   const { data, error } = await supabase
-    .from('profiles')
-    .select('id, full_name, company, consultant_profiles(*)')
-    .eq('role', 'consultant')
-    .eq('consultant_profiles.approval_status', status)
-    .order('created_at', { ascending: true });
+    .from('consultant_profiles')
+    .select('*, profiles!inner(id, full_name, company)')
+    .eq('approval_status', status)
+    .order('submitted_at', { ascending: true });
 
   if (error) {
     console.error('getConsultantsByStatus error:', error);
     return [];
   }
-  return (data ?? []) as unknown as ConsultantWithProfile[];
+
+  // Reshape to ConsultantWithProfile
+  return ((data ?? []) as unknown as Array<Record<string, unknown>>).map((row) => {
+    const profile = row.profiles as Record<string, unknown>;
+    return {
+      id: profile.id as string,
+      full_name: profile.full_name as string | null,
+      email: null,
+      company: profile.company as string | null,
+      consultant_profiles: row as unknown as ConsultantProfile,
+    };
+  });
 }
 
 export async function getConsultantDetail(consultantId: string): Promise<{

@@ -11,7 +11,8 @@ interface JobIntakePageProps {
 
 export function JobIntakePage({ postSubmitRedirectBase }: JobIntakePageProps = {}) {
   const [currentFields, setCurrentFields] = useState<Partial<JobIntakeFields>>({});
-  const [isComplete, setIsComplete] = useState(false);
+  // In demo mode (postSubmitRedirectBase set), always allow posting — AI still fills the form.
+  const [isComplete, setIsComplete] = useState(!!postSubmitRedirectBase);
 
   function handleFieldsUpdate(fields: Partial<JobIntakeFields>) {
     setCurrentFields((prev) => ({ ...prev, ...fields }));

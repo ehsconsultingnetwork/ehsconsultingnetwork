@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BidStatusBadge } from "./bid-status-badge";
+import { JobStatusBadge } from "@/components/jobs/job-status-badge";
 import type { BidWithJob, BidWithConsultant } from "@/lib/bids/types";
 
 function formatCurrency(n: number): string {
@@ -39,7 +40,10 @@ export function ConsultantBidCard({ bid }: { bid: BidWithJob }) {
       </div>
       <p className="text-sm text-text-secondary line-clamp-2">{bid.cover_message}</p>
       <div className="mt-3 pt-3 border-t border-border text-xs text-text-muted">
-        Submitted {formatDate(bid.created_at)}
+        <div className="flex items-center justify-between gap-3">
+          <span>Submitted {formatDate(bid.created_at)}</span>
+          {bid.jobs?.status && <JobStatusBadge status={bid.jobs.status} />}
+        </div>
       </div>
     </Link>
   );

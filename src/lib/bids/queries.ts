@@ -1,6 +1,13 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Bid, BidStatus, BidCounts, BidWithJob, BidWithConsultant, BidWithJobAndConsultant } from "./types";
 
+export type ConsultantDashboardCounts = {
+  pendingBids: number;
+  activeProjects: number;
+  completedProjects: number;
+  totalBids: number;
+};
+
 // Consultant: get all of their bids, optionally filtered by status
 export async function getConsultantBids(consultantId: string, status?: BidStatus): Promise<BidWithJob[]> {
   const supabase = await createClient();
@@ -38,6 +45,48 @@ export async function getConsultantBidCounts(consultantId: string): Promise<BidC
       (counts as unknown as Record<string, number>)[s]++;
     }
   }
+  return counts;
+}
+
+export async function getConsultantDashboardCounts(
+  consultantId: string,
+): Promise<ConsultantDashboardCounts> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("bids")
+    .select("status, jobs(status)")
+    .eq("consultant_id", consultantId);
+
+  const counts: ConsultantDashboardCounts = {
+    pendingBids: 0,
+    activeProjects: 0,
+    completedProjects: 0,
+    totalBids: 0,
+  };
+
+  if (error || !data) return counts;
+
+  counts.totalBids = data.length;
+
+  for (const row of data) {
+    const bidStatus = row.status as BidStatus;
+    const job = row.jobs as { status?: string } | { status?: string }[] | null;
+    const jobStatus =
+      job && !Array.isArray(job) ? job.status : undefined;
+
+    if (bidStatus === "pending") {
+      counts.pendingBids++;
+    }
+
+    if (bidStatus === "accepted" && jobStatus === "in_progress") {
+      counts.activeProjects++;
+    }
+
+    if (bidStatus === "accepted" && jobStatus === "completed") {
+      counts.completedProjects++;
+    }
+  }
+
   return counts;
 }
 

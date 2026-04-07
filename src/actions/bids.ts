@@ -67,48 +67,19 @@ export async function withdrawBid(id: string) {
   revalidatePath(`/dashboard/bids/${id}`);
 }
 
-// Client accepts a bid — also auto-rejects all other bids on the job
-// and moves the job to in_progress with selected_bidder_id set
+// Client accepts a bid — the database function validates the current
+// job/bid state, rejects competing pending bids, and moves the job forward.
 export async function acceptBid(bidId: string) {
   const supabase = await createClient();
+  const { data, error } = await supabase.rpc("accept_bid", {
+    p_bid_id: bidId,
+  });
+  if (error) throw error;
 
-  // Fetch the bid to get job_id
-  const { data: bid, error: bidError } = await supabase
-    .from("bids")
-    .select("job_id, consultant_id")
-    .eq("id", bidId)
-    .single();
-  if (bidError || !bid) throw new Error("Bid not found");
+  const jobId = data as string | null;
+  if (!jobId) throw new Error("Unable to accept bid.");
 
-  // Mark this bid accepted
-  const now = new Date().toISOString();
-  const { error: acceptError } = await supabase
-    .from("bids")
-    .update({ status: "accepted", accepted_at: now })
-    .eq("id", bidId);
-  if (acceptError) throw acceptError;
-
-  // Auto-reject all other pending bids on the same job
-  const { error: rejectError } = await supabase
-    .from("bids")
-    .update({
-      status: "rejected",
-      rejected_at: now,
-      rejection_reason: "Another bid was accepted for this job.",
-    })
-    .eq("job_id", bid.job_id)
-    .eq("status", "pending")
-    .neq("id", bidId);
-  if (rejectError) console.error("Auto-reject error (non-fatal):", rejectError);
-
-  // Move job to in_progress and set selected bidder
-  const { error: jobError } = await supabase
-    .from("jobs")
-    .update({ status: "in_progress" })
-    .eq("id", bid.job_id);
-  if (jobError) throw jobError;
-
-  revalidatePath(`/dashboard/jobs/${bid.job_id}`);
+  revalidatePath(`/dashboard/jobs/${jobId}`);
   revalidatePath("/dashboard/jobs");
   revalidatePath("/dashboard/bids");
   revalidatePath("/dashboard");

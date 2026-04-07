@@ -6,7 +6,7 @@ import {
   getAvailableJobs,
   getAdminJobCounts,
 } from "@/lib/jobs/queries";
-import { getConsultantBidCounts } from "@/lib/bids/queries";
+import { getConsultantDashboardCounts } from "@/lib/bids/queries";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -73,8 +73,8 @@ const configs: Record<Role, DashboardConfig> = {
     statusCards: [
       { icon: "🔍", label: "Available Jobs", value: "0", sublabel: "Matching your expertise", href: "/dashboard/discover"              },
       { icon: "💼", label: "Active Bids",    value: "0", sublabel: "Proposals submitted",     href: "/dashboard/bids?status=pending"   },
-      { icon: "✅", label: "Completed",      value: "0", sublabel: "Projects delivered",      href: "/dashboard/bids?status=accepted"  },
-      { icon: "⭐", label: "Rating",         value: "—", sublabel: "Client satisfaction"                                              },
+      { icon: "🛠", label: "Active Projects", value: "0", sublabel: "Awarded and in progress", href: "/dashboard/bids?status=accepted" },
+      { icon: "✅", label: "Completed",      value: "0", sublabel: "Delivered engagements",    href: "/dashboard/bids?status=accepted" },
     ],
     quickActions: [
       {
@@ -90,9 +90,9 @@ const configs: Record<Role, DashboardConfig> = {
         variant: "outline",
       },
       {
-        label: "Update Profile",
-        description: "Keep your certifications and availability current.",
-        href: "/dashboard/profile",
+        label: "Active Projects",
+        description: "Review awarded work and completed engagements.",
+        href: "/dashboard/bids?status=accepted",
         variant: "outline",
       },
     ],
@@ -102,21 +102,21 @@ const configs: Record<Role, DashboardConfig> = {
     subtitle: "Platform overview and management.",
     quickActions: [
       {
-        label: "Manage Consultants",
-        description: "Review applications, approve profiles, and manage consultant accounts.",
-        href: "/dashboard/admin/consultants",
+        label: "Pending Review",
+        description: "Start with jobs awaiting moderation and approval.",
+        href: "/dashboard/admin/jobs?status=pending",
         variant: "primary",
       },
       {
-        label: "Manage Jobs",
-        description: "Monitor active job postings and oversee matching activity.",
-        href: "/dashboard/admin/jobs",
+        label: "All Jobs",
+        description: "Monitor every posting and its current lifecycle status.",
+        href: "/dashboard/admin/jobs?status=all",
         variant: "outline",
       },
       {
-        label: "Manage Clients",
-        description: "View client accounts and their job activity.",
-        href: "/dashboard/admin/clients",
+        label: "Active Engagements",
+        description: "Focus on projects that are already underway.",
+        href: "/dashboard/admin/jobs?status=in_progress",
         variant: "outline",
       },
     ],
@@ -232,7 +232,7 @@ function EmptyActivity() {
       </div>
       <div>
         <p className="font-body text-sm text-text-muted">
-          No recent activity yet. Post your first job to get started!
+          Recent activity will appear here as jobs and bids move through the workflow.
         </p>
       </div>
     </div>
@@ -258,10 +258,7 @@ export default async function DashboardPage() {
     .eq("id", user.id)
     .single();
 
-  const role: Role =
-    (profile?.role as Role) ||
-    (user.user_metadata?.role as Role) ||
-    "client";
+  const role: Role = (user.user_metadata?.role as Role) || "client";
 
   const name: string =
     profile?.full_name ||
@@ -298,18 +295,22 @@ export default async function DashboardPage() {
     };
   } else if (role === "consultant") {
     const availableJobs = await getAvailableJobs(undefined, user.id);
-    const bidCounts = await getConsultantBidCounts(user.id);
+    const consultantCounts = await getConsultantDashboardCounts(user.id);
     config.statusCards[0] = {
       ...config.statusCards[0],
       value: String(availableJobs.length),
     };
     config.statusCards[1] = {
       ...config.statusCards[1],
-      value: String(bidCounts.pending),
+      value: String(consultantCounts.pendingBids),
     };
     config.statusCards[2] = {
       ...config.statusCards[2],
-      value: String(bidCounts.accepted),
+      value: String(consultantCounts.activeProjects),
+    };
+    config.statusCards[3] = {
+      ...config.statusCards[3],
+      value: String(consultantCounts.completedProjects),
     };
   } else if (role === "admin") {
     const jobCounts = await getAdminJobCounts();

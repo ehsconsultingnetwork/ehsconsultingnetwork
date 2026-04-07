@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getJob } from "@/lib/jobs/queries";
-import { closeJob, deleteJob } from "@/actions/jobs";
+import { closeJob, completeJob, deleteJob } from "@/actions/jobs";
 import { JobStatusBadge } from "@/components/jobs/job-status-badge";
 import { SCOPE_LABELS } from "@/lib/jobs/constants";
 import { getConsultantBidForJob } from "@/lib/bids/queries";
@@ -55,6 +55,11 @@ export default async function JobDetailPage({
   const deleteAction = async () => {
     "use server";
     await deleteJob(id);
+  };
+
+  const completeAction = async () => {
+    "use server";
+    await completeJob(id);
   };
 
   const backHref = isOwner
@@ -222,6 +227,16 @@ export default async function JobDetailPage({
                     </button>
                   </form>
                 )}
+                {job.status === "in_progress" && (
+                  <form action={completeAction}>
+                    <button
+                      type="submit"
+                      className="w-full px-4 py-2 bg-aqua text-white font-display text-sm font-semibold rounded-[var(--radius-default)] hover:bg-aqua-bright transition-colors"
+                    >
+                      Mark Complete
+                    </button>
+                  </form>
+                )}
                 <form action={deleteAction}>
                   <button
                     type="submit"
@@ -256,7 +271,39 @@ export default async function JobDetailPage({
                 </section>
               )}
 
-              {job.status !== "approved" && (
+              {existingBid?.status === "accepted" && (
+                <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6">
+                  <p className="text-sm text-text-secondary mb-3">
+                    {job.status === "completed"
+                      ? "This engagement has been marked complete."
+                      : "You were awarded this job. Coordinate delivery from your bid workspace."}
+                  </p>
+                  <Link
+                    href={`/dashboard/bids/${existingBid.id}`}
+                    className="inline-flex items-center gap-1 text-sm font-display font-semibold text-aqua hover:underline"
+                  >
+                    Open project bid &rarr;
+                  </Link>
+                </section>
+              )}
+
+              {existingBid?.status === "rejected" && (
+                <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6">
+                  <p className="text-sm text-text-muted text-center">
+                    Your proposal was not selected for this job.
+                  </p>
+                </section>
+              )}
+
+              {existingBid?.status === "withdrawn" && (
+                <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6">
+                  <p className="text-sm text-text-muted text-center">
+                    You withdrew your bid for this job.
+                  </p>
+                </section>
+              )}
+
+              {job.status !== "approved" && !existingBid && (
                 <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6">
                   <p className="text-sm text-text-muted text-center">
                     Bidding closed

@@ -45,7 +45,7 @@ export default async function MyBidsPage({
             My <span className="gradient-text">Bids</span>
           </h1>
           <p className="mt-2 text-text-secondary">
-            Track your submitted proposals
+            Track your submitted proposals and awarded work
           </p>
         </div>
         <Link

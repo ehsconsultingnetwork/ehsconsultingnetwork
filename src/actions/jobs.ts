@@ -81,6 +81,20 @@ export async function closeJob(id: string) {
   revalidatePath(`/dashboard/jobs/${id}`);
 }
 
+export async function completeJob(id: string) {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("jobs")
+    .update({ status: "completed" })
+    .eq("id", id)
+    .eq("status", "in_progress");
+  if (error) throw error;
+  revalidatePath("/dashboard/jobs");
+  revalidatePath(`/dashboard/jobs/${id}`);
+  revalidatePath("/dashboard/bids");
+  revalidatePath("/dashboard");
+}
+
 export async function deleteJob(id: string) {
   const supabase = await createClient();
   const { error } = await supabase

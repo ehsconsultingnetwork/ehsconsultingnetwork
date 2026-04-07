@@ -36,6 +36,7 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
   const [values, setValues] = useState<Partial<JobIntakeFields>>({});
   const [highlighted, setHighlighted] = useState<Set<string>>(new Set());
   const prevFieldsRef = useRef<Partial<JobIntakeFields>>({});
+  const userTouchedRef = useRef<Set<string>>(new Set());
 
   const [state, formAction, pending] = useActionState<JobFormState, FormData>(
     createJob,
@@ -61,10 +62,16 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
     if (changed.length === 0) return;
 
     prevFieldsRef.current = prefilledValues;
-    setValues((prev) => ({ ...prev, ...prefilledValues }));
 
-    if (prefilledValues.scope) setScope(prefilledValues.scope);
-    if (prefilledValues.budget_type) setBudgetType(prefilledValues.budget_type);
+    // Only apply AI values for fields the user hasn't touched
+    const safeUpdate = Object.fromEntries(
+      Object.entries(prefilledValues).filter(([k]) => !userTouchedRef.current.has(k))
+    ) as Partial<JobIntakeFields>;
+    setValues((prev) => ({ ...prev, ...safeUpdate }));
+
+    // Also guard scope/budgetType sync
+    if (prefilledValues.scope && !userTouchedRef.current.has('scope')) setScope(prefilledValues.scope);
+    if (prefilledValues.budget_type && !userTouchedRef.current.has('budget_type')) setBudgetType(prefilledValues.budget_type);
     // Auto-expand step 2 if AI filled optional fields
     if (prefilledValues.proposal_deadline || prefilledValues.estimated_duration) {
       setShowDetails(true);
@@ -105,7 +112,7 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
               placeholder="e.g., OSHA Safety Audit — Manufacturing Facility"
               required
               value={values.title ?? ""}
-              onChange={(e) => setValues((v) => ({ ...v, title: e.target.value }))}
+              onChange={(e) => { userTouchedRef.current.add('title'); setValues((v) => ({ ...v, title: e.target.value })); }}
             />
           </div>
 
@@ -130,7 +137,7 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
                     name="_scope_radio"
                     value={key}
                     checked={scope === key}
-                    onChange={() => setScope(key)}
+                    onChange={() => { setScope(key); userTouchedRef.current.add('scope'); }}
                     className="sr-only"
                   />
                   <span
@@ -155,7 +162,7 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
                   placeholder="Describe what type of EHS service you need"
                   required
                   value={values.scope_other ?? ""}
-                  onChange={(e) => setValues((v) => ({ ...v, scope_other: e.target.value }))}
+                  onChange={(e) => { userTouchedRef.current.add('scope_other'); setValues((v) => ({ ...v, scope_other: e.target.value })); }}
                 />
               </div>
             )}
@@ -170,7 +177,7 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
               rows={5}
               required
               value={values.description ?? ""}
-              onChange={(e) => setValues((v) => ({ ...v, description: e.target.value }))}
+              onChange={(e) => { userTouchedRef.current.add('description'); setValues((v) => ({ ...v, description: e.target.value })); }}
             />
           </div>
 
@@ -187,7 +194,7 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
                   required
                   aria-label="City"
                   value={values.location_city ?? ""}
-                  onChange={(e) => setValues((v) => ({ ...v, location_city: e.target.value }))}
+                  onChange={(e) => { userTouchedRef.current.add('location_city'); setValues((v) => ({ ...v, location_city: e.target.value })); }}
                 />
               </div>
               <div className={`w-48 ${fieldClass("location_state")}`}>
@@ -197,9 +204,10 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
                   required
                   aria-label="State"
                   value={values.location_state ?? ""}
-                  onChange={(e) =>
-                    setValues((v) => ({ ...v, location_state: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    userTouchedRef.current.add('location_state');
+                    setValues((v) => ({ ...v, location_state: e.target.value }));
+                  }}
                 />
               </div>
             </div>
@@ -212,7 +220,7 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
               name="start_date"
               type="date"
               value={values.start_date ?? ""}
-              onChange={(e) => setValues((v) => ({ ...v, start_date: e.target.value }))}
+              onChange={(e) => { userTouchedRef.current.add('start_date'); setValues((v) => ({ ...v, start_date: e.target.value })); }}
             />
           </div>
         </section>
@@ -260,9 +268,10 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
                   name="proposal_deadline"
                   type="date"
                   value={values.proposal_deadline ?? ""}
-                  onChange={(e) =>
-                    setValues((v) => ({ ...v, proposal_deadline: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    userTouchedRef.current.add('proposal_deadline');
+                    setValues((v) => ({ ...v, proposal_deadline: e.target.value }));
+                  }}
                 />
               </div>
 
@@ -272,9 +281,10 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
                   name="estimated_duration"
                   placeholder="e.g., 2 weeks, 1 month"
                   value={values.estimated_duration ?? ""}
-                  onChange={(e) =>
-                    setValues((v) => ({ ...v, estimated_duration: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    userTouchedRef.current.add('estimated_duration');
+                    setValues((v) => ({ ...v, estimated_duration: e.target.value }));
+                  }}
                 />
               </div>
 
@@ -285,6 +295,7 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
                   options={BUDGET_TYPE_OPTIONS}
                   value={budgetType}
                   onChange={(e) => {
+                    userTouchedRef.current.add('budget_type');
                     setBudgetType(e.target.value);
                     setValues((v) => ({
                       ...v,
@@ -299,17 +310,17 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
                   <Input
                     label={budgetType === "hourly" ? "Rate ($/hr)" : "Fixed Amount ($)"}
                     name="budget_min"
-                    type="number"
-                    min={0}
-                    step={0.01}
+                    type="text"
+                    inputMode="decimal"
                     placeholder="0.00"
                     value={values.budget_min?.toString() ?? ""}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      userTouchedRef.current.add('budget_min');
                       setValues((v) => ({
                         ...v,
                         budget_min: e.target.value ? parseFloat(e.target.value) : undefined,
-                      }))
-                    }
+                      }));
+                    }}
                   />
                 </div>
               )}
@@ -320,34 +331,34 @@ export function JobForm({ prefilledValues, isReady = false }: JobFormProps) {
                     <Input
                       label="Min Budget ($)"
                       name="budget_min"
-                      type="number"
-                      min={0}
-                      step={0.01}
+                      type="text"
+                      inputMode="decimal"
                       placeholder="0.00"
                       value={values.budget_min?.toString() ?? ""}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        userTouchedRef.current.add('budget_min');
                         setValues((v) => ({
                           ...v,
                           budget_min: e.target.value ? parseFloat(e.target.value) : undefined,
-                        }))
-                      }
+                        }));
+                      }}
                     />
                   </div>
                   <div className={`flex-1 ${fieldClass("budget_max")}`}>
                     <Input
                       label="Max Budget ($)"
                       name="budget_max"
-                      type="number"
-                      min={0}
-                      step={0.01}
+                      type="text"
+                      inputMode="decimal"
                       placeholder="0.00"
                       value={values.budget_max?.toString() ?? ""}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        userTouchedRef.current.add('budget_max');
                         setValues((v) => ({
                           ...v,
                           budget_max: e.target.value ? parseFloat(e.target.value) : undefined,
-                        }))
-                      }
+                        }));
+                      }}
                     />
                   </div>
                 </div>

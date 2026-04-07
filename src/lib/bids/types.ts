@@ -31,6 +31,10 @@ export interface BidWithConsultant extends Bid {
   } | null;
 }
 
+export interface BidWithJobAndConsultant extends BidWithConsultant {
+  jobs?: import("@/lib/jobs/types").Job | null;
+}
+
 export interface BidCounts {
   all: number;
   pending: number;

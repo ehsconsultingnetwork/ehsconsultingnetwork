@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import type { Bid, BidStatus, BidCounts, BidWithJob, BidWithConsultant } from "./types";
+import type { Bid, BidStatus, BidCounts, BidWithJob, BidWithConsultant, BidWithJobAndConsultant } from "./types";
 
 // Consultant: get all of their bids, optionally filtered by status
 export async function getConsultantBids(consultantId: string, status?: BidStatus): Promise<BidWithJob[]> {
@@ -69,6 +69,47 @@ export async function getBidsForJob(jobId: string): Promise<BidWithConsultant[]>
     return [];
   }
   return (data ?? []) as BidWithConsultant[];
+}
+
+// Client: get all bids received across all of their jobs
+export async function getClientReceivedBids(
+  clientId: string,
+  status?: BidStatus,
+): Promise<BidWithJobAndConsultant[]> {
+  const supabase = await createClient();
+  let query = supabase
+    .from("bids")
+    .select("*, jobs!inner(*), profiles:consultant_id(full_name, company, phone)")
+    .eq("jobs.client_id", clientId)
+    .order("created_at", { ascending: false });
+
+  if (status) query = query.eq("status", status);
+
+  const { data, error } = await query;
+  if (error) {
+    console.error("getClientReceivedBids error:", error);
+    return [];
+  }
+  return (data ?? []) as BidWithJobAndConsultant[];
+}
+
+// Client: bid counts across all of their jobs
+export async function getClientReceivedBidCounts(clientId: string): Promise<BidCounts> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("bids")
+    .select("status, jobs!inner(client_id)")
+    .eq("jobs.client_id", clientId);
+
+  const counts: BidCounts = { all: 0, pending: 0, accepted: 0, rejected: 0, withdrawn: 0 };
+  if (error || !data) return counts;
+
+  counts.all = data.length;
+  for (const row of data) {
+    const s = row.status as BidStatus;
+    if (s in counts) (counts as unknown as Record<string, number>)[s]++;
+  }
+  return counts;
 }
 
 // Consultant: has this consultant already bid on this job?

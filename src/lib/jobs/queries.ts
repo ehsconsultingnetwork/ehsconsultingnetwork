@@ -51,14 +51,32 @@ export async function getClientJobCounts(clientId: string): Promise<JobCounts> {
   return counts;
 }
 
-export async function getAvailableJobs(filters?: JobFilters): Promise<Job[]> {
+export async function getAvailableJobs(
+  filters?: JobFilters,
+  excludeConsultantId?: string,
+): Promise<Job[]> {
   const supabase = await createClient();
+
+  // Fetch job IDs the consultant already bid on so we can exclude them
+  let excludedJobIds: string[] = [];
+  if (excludeConsultantId) {
+    const { data: bids } = await supabase
+      .from('bids')
+      .select('job_id')
+      .eq('consultant_id', excludeConsultantId);
+    excludedJobIds = (bids ?? []).map((b) => b.job_id);
+  }
+
   let query = supabase
     .from('jobs')
     .select('*')
     .eq('status', 'approved')
     .eq('visibility', 'global')
     .order('created_at', { ascending: false });
+
+  if (excludedJobIds.length > 0) {
+    query = query.not('id', 'in', `(${excludedJobIds.join(',')})`);
+  }
 
   if (filters?.scope) query = query.eq('scope', filters.scope);
   if (filters?.state) query = query.eq('location_state', filters.state);

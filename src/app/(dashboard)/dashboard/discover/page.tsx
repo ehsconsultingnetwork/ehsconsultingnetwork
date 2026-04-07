@@ -32,7 +32,7 @@ export default async function DiscoverPage({
     search: params.search,
   };
 
-  const jobs = await getAvailableJobs(filters);
+  const jobs = await getAvailableJobs(filters, user.id);
   const hasFilters = !!(params.scope || params.state || params.search);
 
   return (

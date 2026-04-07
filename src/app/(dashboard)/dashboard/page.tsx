@@ -17,6 +17,7 @@ interface StatusCard {
   label: string;
   value: string;
   sublabel: string;
+  href?: string;
 }
 
 interface QuickAction {
@@ -39,10 +40,10 @@ const configs: Record<Role, DashboardConfig> = {
   client: {
     subtitle: "Here's an overview of your EHS activity.",
     statusCards: [
-      { icon: "📋", label: "Open Jobs",      value: "0", sublabel: "Active job postings"    },
-      { icon: "🔍", label: "Pending Bids",   value: "0", sublabel: "Awaiting your review"   },
-      { icon: "✅", label: "Completed",      value: "0", sublabel: "Successfully delivered" },
-      { icon: "💬", label: "Messages",       value: "0", sublabel: "Unread conversations"   },
+      { icon: "📋", label: "Open Jobs",      value: "0", sublabel: "Active job postings",    href: "/dashboard/jobs"                   },
+      { icon: "🔍", label: "Pending Bids",   value: "0", sublabel: "Awaiting your review",   href: "/dashboard/jobs/bids?status=pending" },
+      { icon: "✅", label: "Completed",      value: "0", sublabel: "Successfully delivered", href: "/dashboard/jobs?status=completed"  },
+      { icon: "💬", label: "Messages",       value: "0", sublabel: "Unread conversations"                                             },
     ],
     quickActions: [
       {
@@ -70,10 +71,10 @@ const configs: Record<Role, DashboardConfig> = {
   consultant: {
     subtitle: "Here's your consulting activity.",
     statusCards: [
-      { icon: "🔍", label: "Available Jobs", value: "0", sublabel: "Matching your expertise" },
-      { icon: "💼", label: "Active Bids",    value: "0", sublabel: "Proposals submitted"     },
-      { icon: "✅", label: "Completed",      value: "0", sublabel: "Projects delivered"      },
-      { icon: "⭐", label: "Rating",         value: "—", sublabel: "Client satisfaction"     },
+      { icon: "🔍", label: "Available Jobs", value: "0", sublabel: "Matching your expertise", href: "/dashboard/discover"              },
+      { icon: "💼", label: "Active Bids",    value: "0", sublabel: "Proposals submitted",     href: "/dashboard/bids?status=pending"   },
+      { icon: "✅", label: "Completed",      value: "0", sublabel: "Projects delivered",      href: "/dashboard/bids?status=accepted"  },
+      { icon: "⭐", label: "Rating",         value: "—", sublabel: "Client satisfaction"                                              },
     ],
     quickActions: [
       {
@@ -133,21 +134,35 @@ const configs: Record<Role, DashboardConfig> = {
 function StatusCardGrid({ cards }: { cards: StatusCard[] }) {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      {cards.map((card) => (
-        <div
-          key={card.label}
-          className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6 flex flex-col gap-3 hover:border-border-hover transition-colors"
-        >
-          <span className="text-2xl" aria-hidden="true">{card.icon}</span>
-          <div>
-            <p className="font-display text-3xl font-bold text-text-primary leading-none mb-1">
-              {card.value}
-            </p>
-            <p className="font-body text-sm font-semibold text-text-primary">{card.label}</p>
-            <p className="font-body text-xs text-text-muted mt-0.5">{card.sublabel}</p>
+      {cards.map((card) => {
+        const inner = (
+          <>
+            <span className="text-2xl" aria-hidden="true">{card.icon}</span>
+            <div>
+              <p className="font-display text-3xl font-bold text-text-primary leading-none mb-1">
+                {card.value}
+              </p>
+              <p className="font-body text-sm font-semibold text-text-primary">{card.label}</p>
+              <p className="font-body text-xs text-text-muted mt-0.5">{card.sublabel}</p>
+            </div>
+          </>
+        );
+        const sharedClass =
+          "bg-bg-card border border-border rounded-[var(--radius-lg)] p-6 flex flex-col gap-3 transition-colors hover:border-border-hover";
+        return card.href ? (
+          <a
+            key={card.label}
+            href={card.href}
+            className={`${sharedClass} hover:bg-glow hover:shadow-[0_0_16px_var(--color-glow)]`}
+          >
+            {inner}
+          </a>
+        ) : (
+          <div key={card.label} className={sharedClass}>
+            {inner}
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -282,7 +297,7 @@ export default async function DashboardPage() {
       value: String(counts.completed || 0),
     };
   } else if (role === "consultant") {
-    const availableJobs = await getAvailableJobs();
+    const availableJobs = await getAvailableJobs(undefined, user.id);
     const bidCounts = await getConsultantBidCounts(user.id);
     config.statusCards[0] = {
       ...config.statusCards[0],

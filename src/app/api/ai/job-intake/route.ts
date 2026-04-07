@@ -4,6 +4,12 @@ import type { JobIntakeFields } from '@/lib/jobs/types';
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
+if (!process.env.ANTHROPIC_API_KEY) {
+  console.error('ANTHROPIC_API_KEY is not set');
+}
+
+const MODEL = 'claude-sonnet-4-6';
+
 const SYSTEM_PROMPT = `You are an EHS (Environmental Health & Safety) project intake assistant for the EHS Consulting Network. Your job is to interview clients about their project needs and extract structured information to populate a job posting form.
 
 You are friendly, professional, and knowledgeable about EHS services including:
@@ -80,6 +86,10 @@ export async function POST(req: NextRequest) {
       currentFields: Partial<JobIntakeFields>;
     } = await req.json();
 
+    if (!Array.isArray(messages)) {
+      return NextResponse.json({ error: 'Invalid request: messages must be an array.' }, { status: 400 });
+    }
+
     // Seed opening message if empty — triggers the greeting
     const anthropicMessages: Anthropic.Messages.MessageParam[] =
       messages.length === 0
@@ -92,7 +102,7 @@ export async function POST(req: NextRequest) {
     let isComplete = false;
 
     let response = await anthropic.messages.create({
-      model: 'claude-sonnet-4-6',
+      model: MODEL,
       max_tokens: 1024,
       system: SYSTEM_PROMPT,
       tools: TOOLS,
@@ -109,17 +119,18 @@ export async function POST(req: NextRequest) {
       for (const block of response.content) {
         if (block.type === 'tool_use') {
           if (block.name === 'update_job_fields') {
-            const input = block.input as Record<string, unknown>;
+            const raw = block.input as Record<string, unknown>;
+            const fieldUpdate: Record<string, unknown> = { ...raw };
 
             // Split "City, ST" location into separate fields
-            if (typeof input.location === 'string') {
-              const parts = input.location.split(',').map(s => s.trim());
-              input.location_city = parts[0] ?? '';
-              input.location_state = parts[1] ?? '';
-              delete input.location;
+            if (typeof fieldUpdate.location === 'string') {
+              const [city = '', state = ''] = fieldUpdate.location.split(',').map(s => s.trim());
+              fieldUpdate.location_city = city;
+              fieldUpdate.location_state = state;
+              delete fieldUpdate.location;
             }
 
-            updatedFields = { ...updatedFields, ...(input as Partial<JobIntakeFields>) };
+            updatedFields = { ...updatedFields, ...(fieldUpdate as Partial<JobIntakeFields>) };
             toolResults.push({
               type: 'tool_result',
               tool_use_id: block.id,
@@ -154,7 +165,7 @@ export async function POST(req: NextRequest) {
           { role: 'user', content: toolResults },
         ];
         response = await anthropic.messages.create({
-          model: 'claude-sonnet-4-6',
+          model: MODEL,
           max_tokens: 1024,
           system: SYSTEM_PROMPT,
           tools: TOOLS,
@@ -175,7 +186,7 @@ export async function POST(req: NextRequest) {
       error &&
       typeof error === 'object' &&
       'status' in error &&
-      (error as { status: number }).status === 429
+      [429, 529].includes((error as { status: number }).status)
     ) {
       return NextResponse.json(
         { error: 'AI service is temporarily busy. Please try again in a moment.' },

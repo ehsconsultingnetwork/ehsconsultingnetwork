@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { acceptBid, rejectBid } from "@/actions/bids";
 
-export function BidActions({ bidId }: { bidId: string }) {
+export function BidActions({ bidId, onAccepted }: { bidId: string; onAccepted?: () => void }) {
   const [isPending, startTransition] = useTransition();
   const [showReject, setShowReject] = useState(false);
   const [reason, setReason] = useState("");
@@ -17,6 +17,7 @@ export function BidActions({ bidId }: { bidId: string }) {
       return;
     startTransition(async () => {
       await acceptBid(bidId);
+      onAccepted?.();
     });
   }
 

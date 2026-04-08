@@ -9,6 +9,9 @@ interface LogoProps {
   iconSize?: number;
   /** Wrap in a Link to "/" */
   linked?: boolean;
+  /** "dark" (default) — white "Network" text for dark backgrounds
+   *  "light" — dark "Network" text for light backgrounds */
+  mode?: "dark" | "light";
 }
 
 function LogoMark({ size }: { size: number }) {
@@ -25,7 +28,8 @@ function LogoMark({ size }: { size: number }) {
   );
 }
 
-function LogoText({ scale = 1 }: { scale?: number }) {
+function LogoText({ scale = 1, mode = "dark" }: { scale?: number; mode?: "dark" | "light" }) {
+  const networkColor = mode === "light" ? "text-[#1a3a5c]" : "text-white";
   return (
     <div className="flex flex-col leading-none">
       <span
@@ -35,7 +39,7 @@ function LogoText({ scale = 1 }: { scale?: number }) {
         EHS Consulting
       </span>
       <span
-        className="font-display font-extrabold uppercase tracking-[0.18em] text-white"
+        className={`font-display font-extrabold uppercase tracking-[0.18em] ${networkColor}`}
         style={{ fontSize: `${18 * scale}px`, marginTop: `${2 * scale}px` }}
       >
         Network
@@ -44,12 +48,15 @@ function LogoText({ scale = 1 }: { scale?: number }) {
   );
 }
 
-export function Logo({ variant = "horizontal", iconSize = 44, linked = true }: LogoProps) {
+export function Logo({ variant = "horizontal", iconSize = 44, linked = true, mode = "dark" }: LogoProps) {
+  const networkColor = mode === "light" ? "text-[#1a3a5c]" : "text-white";
+  const scale = iconSize / 44;
+
   const content =
     variant === "horizontal" ? (
       <div className="flex items-center gap-3">
         <LogoMark size={iconSize} />
-        <LogoText scale={iconSize / 44} />
+        <LogoText scale={scale} mode={mode} />
       </div>
     ) : (
       <div className="flex flex-col items-center gap-4">
@@ -57,16 +64,13 @@ export function Logo({ variant = "horizontal", iconSize = 44, linked = true }: L
         <div className="text-center flex flex-col leading-none items-center">
           <span
             className="font-display font-semibold uppercase tracking-[0.25em] text-aqua"
-            style={{ fontSize: `${11 * (iconSize / 44)}px` }}
+            style={{ fontSize: `${11 * scale}px` }}
           >
             EHS Consulting
           </span>
           <span
-            className="font-display font-extrabold uppercase tracking-[0.2em] text-white"
-            style={{
-              fontSize: `${28 * (iconSize / 44)}px`,
-              marginTop: `${4 * (iconSize / 44)}px`,
-            }}
+            className={`font-display font-extrabold uppercase tracking-[0.2em] ${networkColor}`}
+            style={{ fontSize: `${28 * scale}px`, marginTop: `${4 * scale}px` }}
           >
             Network
           </span>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Chip } from "@/components/ui/badge";
 
 interface HeroProps {
-  chip: string;
+  chip: React.ReactNode;
   title: React.ReactNode;
   subtitle: string;
   primaryCta?: { label: string; href: string };
@@ -38,12 +38,12 @@ export function Hero({ chip, title, subtitle, primaryCta, secondaryCta, children
 
       {/* Content */}
       <div className="relative z-10 w-full max-w-[var(--width-max)] mx-auto px-8 py-24 text-center">
-        {/* Chip */}
+        {/* Chip / Logo slot */}
         <div
-          className="animate-fade-up mb-6 flex justify-center"
+          className="animate-fade-up mb-8 flex justify-center"
           style={{ animationDelay: "0.1s", opacity: 0 }}
         >
-          <Chip>{chip}</Chip>
+          {typeof chip === "string" ? <Chip>{chip}</Chip> : chip}
         </div>
 
         {/* H1 */}

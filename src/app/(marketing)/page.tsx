@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/ui/logo";
 import { Hero } from "@/components/sections/hero";
 import { StatsRow } from "@/components/sections/stats-row";
 import { TrustMarquee } from "@/components/sections/trust-marquee";
@@ -27,7 +28,7 @@ export default async function HomePage({
         </div>
       )}
       <Hero
-        chip="Trusted EHS Partner"
+        chip={<Logo variant="stacked" iconSize={120} linked={false} />}
         title={
           <>
             Your Safety Program,

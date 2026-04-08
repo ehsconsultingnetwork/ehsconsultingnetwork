@@ -33,7 +33,7 @@ export function Footer() {
           {/* Column 1 — Brand */}
           <div>
             <div className="mb-5">
-              <Logo variant="horizontal" iconSize={52} mode="light" linked />
+              <Logo variant="horizontal" iconSize={52} linked />
             </div>
             <p className="text-[0.825rem] text-text-secondary leading-relaxed font-body max-w-xs">
               The EHS Consulting Network connects organizations with vetted

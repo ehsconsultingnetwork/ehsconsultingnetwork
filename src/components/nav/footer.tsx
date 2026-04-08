@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "@/components/ui/logo";
 
 const SERVICES_LINKS = [
   { label: "Safety Audits", href: "/services/audits" },
@@ -32,15 +32,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-12 mb-12">
           {/* Column 1 — Brand */}
           <div>
-            <Link href="/" className="inline-block mb-5">
-              <Image
-                src="/images/ehs-logo-color.png"
-                alt="EHS Consulting Network"
-                height={52}
-                width={260}
-                style={{ height: "52px", width: "auto" }}
-              />
-            </Link>
+            <div className="mb-5">
+              <Logo variant="horizontal" iconSize={52} linked />
+            </div>
             <p className="text-[0.825rem] text-text-secondary leading-relaxed font-body max-w-xs">
               The EHS Consulting Network connects organizations with vetted
               safety professionals for audits, training, compliance, and

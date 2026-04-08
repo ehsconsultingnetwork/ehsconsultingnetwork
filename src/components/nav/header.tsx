@@ -164,9 +164,9 @@ export function Header({ user }: { user: AuthUser | null }) {
             <Image
               src="/images/ehs-logo-white.png"
               alt="EHS Consulting Network"
-              height={44}
-              width={220}
-              style={{ height: "44px", width: "auto" }}
+              height={56}
+              width={280}
+              style={{ height: "56px", width: "auto" }}
               priority
             />
           </Link>

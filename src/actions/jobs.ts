@@ -38,6 +38,11 @@ export async function createJob(
     return { success: false, error: 'Please fill in all required fields.' };
   }
 
+  // Demo client jobs skip the approval queue so the demo flow works end-to-end.
+  // Production jobs always start as 'pending' and require admin review.
+  const DEMO_CLIENT_EMAIL = 'client@ehscn-demo.com';
+  const isDemoClient = user.email === DEMO_CLIENT_EMAIL;
+
   const { data, error } = await supabase
     .from('jobs')
     .insert({
@@ -54,7 +59,7 @@ export async function createJob(
       budget_type,
       budget_min,
       budget_max,
-      status: 'pending',
+      status: isDemoClient ? 'approved' : 'pending',
       visibility: 'global',
     })
     .select('id')

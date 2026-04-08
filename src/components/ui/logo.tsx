@@ -48,33 +48,17 @@ function LogoText({ scale = 1, mode = "dark" }: { scale?: number; mode?: "dark" 
   );
 }
 
-export function Logo({ variant = "horizontal", iconSize = 44, linked = true, mode = "dark" }: LogoProps) {
-  const networkColor = mode === "light" ? "text-[#1a3a5c]" : "text-white";
-  const scale = iconSize / 44;
-
+export function Logo({ variant = "horizontal", iconSize = 44, linked = true, mode: _mode = "dark" }: LogoProps) {
+  // Text stripped for now — globe icon only.
+  // When re-adding: "NETWORK" only, Montserrat, #2d80b9, wide tracking (matching brand assets).
   const content =
     variant === "horizontal" ? (
-      <div className="flex items-center gap-3">
+      <div className="flex items-center">
         <LogoMark size={iconSize} />
-        <LogoText scale={scale} mode={mode} />
       </div>
     ) : (
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center">
         <LogoMark size={iconSize} />
-        <div className="text-center flex flex-col leading-none items-center">
-          <span
-            className="font-display font-semibold uppercase tracking-[0.25em] text-aqua"
-            style={{ fontSize: `${11 * scale}px` }}
-          >
-            EHS Consulting
-          </span>
-          <span
-            className={`font-display font-extrabold uppercase tracking-[0.2em] ${networkColor}`}
-            style={{ fontSize: `${28 * scale}px`, marginTop: `${4 * scale}px` }}
-          >
-            Network
-          </span>
-        </div>
       </div>
     );
 

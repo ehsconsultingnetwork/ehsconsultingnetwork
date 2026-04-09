@@ -18,6 +18,10 @@ export interface Job {
   budget_min: number | null;
   budget_max: number | null;
   budget_type: BudgetType | null;
+  insurance_requirements: string[];
+  payment_terms: '30_days' | '45_days' | '60_days' | 'other' | null;
+  contractor_exclusions: string | null;
+  budget_commitment: 'committed' | 'exploratory' | null;
   status: JobStatus;
   visibility: JobVisibility;
   rejection_reason: string | null;
@@ -54,4 +58,6 @@ export type JobIntakeFields = Pick<Job,
   | 'location_city' | 'location_state' | 'start_date'
   | 'proposal_deadline' | 'estimated_duration'
   | 'budget_min' | 'budget_max' | 'budget_type'
+  | 'insurance_requirements' | 'payment_terms'
+  | 'contractor_exclusions' | 'budget_commitment'
 >;

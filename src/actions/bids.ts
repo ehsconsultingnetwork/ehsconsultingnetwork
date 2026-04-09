@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { sendBidReceivedEmail, sendBidAcceptedEmail, sendBidRejectedEmail } from "@/lib/email/send";
 
 export type BidFormState = {
   success: boolean;
@@ -66,6 +67,37 @@ export async function submitBid(
   revalidatePath(`/dashboard/jobs/${job_id}`);
   revalidatePath("/dashboard/bids");
   revalidatePath("/dashboard");
+
+  // Notify the client — fetch job + client info for the email
+  try {
+    const { data: job } = await supabase
+      .from("jobs")
+      .select("title, client_id, profiles!jobs_client_id_fkey(full_name, email:id)")
+      .eq("id", job_id)
+      .single();
+    const { data: consultantProfile } = await supabase
+      .from("profiles")
+      .select("full_name")
+      .eq("id", user.id)
+      .single();
+    const { data: clientAuth } = await supabase.auth.admin.getUserById(
+      job?.client_id ?? ""
+    );
+    if (job && clientAuth?.user?.email) {
+      await sendBidReceivedEmail({
+        clientEmail: clientAuth.user.email,
+        clientName: (job.profiles as unknown as { full_name: string | null } | null)?.full_name ?? "there",
+        jobTitle: job.title,
+        jobId: job_id,
+        consultantName: consultantProfile?.full_name ?? "A consultant",
+        bidAmount: amount,
+      });
+    }
+  } catch {
+    // Non-fatal — log but don't block the response
+    console.error("sendBidReceivedEmail failed");
+  }
+
   return { success: true, bidId: data.id };
 }
 
@@ -96,13 +128,41 @@ export async function acceptBid(bidId: string) {
   revalidatePath("/dashboard/jobs");
   revalidatePath("/dashboard/bids");
   revalidatePath("/dashboard");
+
+  // Notify the consultant their bid was accepted
+  try {
+    const { data: bid } = await supabase
+      .from("bids")
+      .select("consultant_id, jobs(title)")
+      .eq("id", bidId)
+      .single();
+    if (bid) {
+      const { data: consultantAuth } = await supabase.auth.admin.getUserById(bid.consultant_id);
+      const { data: consultantProfile } = await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", bid.consultant_id)
+        .single();
+      if (consultantAuth?.user?.email) {
+        await sendBidAcceptedEmail({
+          consultantEmail: consultantAuth.user.email,
+          consultantName: consultantProfile?.full_name ?? "there",
+          jobTitle: (bid.jobs as unknown as { title: string } | null)?.title ?? "your job",
+          jobId,
+          bidId,
+        });
+      }
+    }
+  } catch {
+    console.error("sendBidAcceptedEmail failed");
+  }
 }
 
 export async function rejectBid(bidId: string, reason?: string) {
   const supabase = await createClient();
   const { data: bid } = await supabase
     .from("bids")
-    .select("job_id")
+    .select("job_id, consultant_id, jobs(title)")
     .eq("id", bidId)
     .single();
 
@@ -120,4 +180,27 @@ export async function rejectBid(bidId: string, reason?: string) {
     revalidatePath(`/dashboard/jobs/${bid.job_id}`);
   }
   revalidatePath("/dashboard/bids");
+
+  // Notify the consultant their bid was not selected
+  if (bid) {
+    try {
+      const { data: consultantAuth } = await supabase.auth.admin.getUserById(bid.consultant_id);
+      const { data: consultantProfile } = await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", bid.consultant_id)
+        .single();
+      if (consultantAuth?.user?.email) {
+        await sendBidRejectedEmail({
+          consultantEmail: consultantAuth.user.email,
+          consultantName: consultantProfile?.full_name ?? "there",
+          jobTitle: (bid.jobs as unknown as { title: string } | null)?.title ?? "the job",
+          bidId,
+          reason,
+        });
+      }
+    } catch {
+      console.error("sendBidRejectedEmail failed");
+    }
+  }
 }

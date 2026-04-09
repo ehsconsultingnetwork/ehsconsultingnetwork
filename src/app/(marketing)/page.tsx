@@ -38,7 +38,7 @@ export default async function HomePage({
         }
         subtitle="Connect with vetted Environmental Health & Safety professionals in 48 hours or less. No placement fees. No guesswork. Just expert execution."
         primaryCta={{ label: "Post a Job", href: "/contact" }}
-        secondaryCta={{ label: "See How It Works", href: "/how-it-works" }}
+        secondaryCta={{ label: "Get Hired", href: "/login" }}
       >
         <StatsRow />
       </Hero>

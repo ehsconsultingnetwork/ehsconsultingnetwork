@@ -7,6 +7,27 @@ import { Input, Textarea, Select } from "@/components/ui/input";
 import { SCOPE_LABELS, US_STATES } from "@/lib/jobs/constants";
 import type { JobScope, JobIntakeFields } from "@/lib/jobs/types";
 
+const INSURANCE_OPTIONS = [
+  { value: "general_liability", label: "General Liability (GL)" },
+  { value: "professional_liability", label: "Professional Liability (PL / E&O)" },
+  { value: "workers_comp", label: "Workers' Compensation" },
+  { value: "auto", label: "Commercial Auto" },
+  { value: "umbrella", label: "Umbrella / Excess" },
+];
+
+const PAYMENT_TERMS_OPTIONS = [
+  { value: "", label: "Select payment terms..." },
+  { value: "30_days", label: "Net 30 days" },
+  { value: "45_days", label: "Net 45 days" },
+  { value: "60_days", label: "Net 60 days" },
+  { value: "other", label: "Other / TBD" },
+];
+
+const BUDGET_COMMITMENT_OPTIONS = [
+  { value: "committed", label: "Committed — budget is approved and ready" },
+  { value: "exploratory", label: "Exploratory — gathering quotes, budget TBD" },
+];
+
 const SCOPE_OPTIONS = Object.entries(SCOPE_LABELS) as [JobScope, string][];
 
 const STATE_OPTIONS = [
@@ -34,6 +55,8 @@ export function JobForm({ prefilledValues, isReady = false, postSubmitRedirectBa
   const [showDetails, setShowDetails] = useState(false);
   const [scope, setScope] = useState<string>("");
   const [budgetType, setBudgetType] = useState<string>("");
+  const [insuranceReqs, setInsuranceReqs] = useState<Set<string>>(new Set());
+  const [budgetCommitment, setBudgetCommitment] = useState<string>("");
   const [values, setValues] = useState<Partial<JobIntakeFields>>({});
   const [highlighted, setHighlighted] = useState<Set<string>>(new Set());
   const prevFieldsRef = useRef<Partial<JobIntakeFields>>({});
@@ -374,6 +397,127 @@ export function JobForm({ prefilledValues, isReady = false, postSubmitRedirectBa
               )}
             </div>
           )}
+        </section>
+
+        {/* ── Step 3: Requirements & Terms ──────────────────────────────── */}
+        <section className="bg-bg-card border border-border rounded-[var(--radius-lg)] p-6 mt-4 space-y-6">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-8 h-8 rounded-full border-2 border-border flex items-center justify-center font-display font-bold text-sm text-text-muted">
+              3
+            </div>
+            <div>
+              <h2 className="font-display text-lg font-semibold">Requirements &amp; Terms</h2>
+              <p className="text-xs text-text-muted">Optional — helps consultants know if they qualify</p>
+            </div>
+          </div>
+
+          {/* Budget commitment */}
+          <div>
+            <p className="block font-display text-[0.7rem] font-semibold uppercase tracking-wider text-text-muted mb-3">
+              Budget Commitment
+            </p>
+            <input type="hidden" name="budget_commitment" value={budgetCommitment} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {BUDGET_COMMITMENT_OPTIONS.map((opt) => (
+                <label
+                  key={opt.value}
+                  className={`flex items-start gap-3 px-4 py-3 rounded-[var(--radius-default)] border cursor-pointer transition-all duration-150 ${
+                    budgetCommitment === opt.value
+                      ? "border-aqua bg-aqua/5 text-text-primary"
+                      : "border-border bg-bg-secondary text-text-secondary hover:border-border-hover"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="_budget_commitment_radio"
+                    value={opt.value}
+                    checked={budgetCommitment === opt.value}
+                    onChange={() => setBudgetCommitment(opt.value)}
+                    className="sr-only"
+                  />
+                  <span
+                    className={`mt-0.5 w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors ${
+                      budgetCommitment === opt.value ? "border-aqua" : "border-border"
+                    }`}
+                  >
+                    {budgetCommitment === opt.value && (
+                      <span className="w-2 h-2 rounded-full bg-aqua block" />
+                    )}
+                  </span>
+                  <span className="font-display text-sm font-medium">{opt.label}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Insurance requirements */}
+          <div>
+            <p className="block font-display text-[0.7rem] font-semibold uppercase tracking-wider text-text-muted mb-3">
+              Required Insurance
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {INSURANCE_OPTIONS.map((opt) => {
+                const checked = insuranceReqs.has(opt.value);
+                return (
+                  <label
+                    key={opt.value}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-[var(--radius-default)] border cursor-pointer transition-all duration-150 ${
+                      checked
+                        ? "border-aqua bg-aqua/5 text-text-primary"
+                        : "border-border bg-bg-secondary text-text-secondary hover:border-border-hover"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      name="insurance_requirements"
+                      value={opt.value}
+                      checked={checked}
+                      onChange={(e) => {
+                        setInsuranceReqs((prev) => {
+                          const next = new Set(prev);
+                          if (e.target.checked) next.add(opt.value);
+                          else next.delete(opt.value);
+                          return next;
+                        });
+                      }}
+                      className="sr-only"
+                    />
+                    <span
+                      className={`w-4 h-4 rounded border-2 flex-shrink-0 flex items-center justify-center transition-colors ${
+                        checked ? "border-aqua bg-aqua" : "border-border"
+                      }`}
+                    >
+                      {checked && (
+                        <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 10 10">
+                          <path d="M1.5 5l3 3 4-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      )}
+                    </span>
+                    <span className="font-display text-sm font-medium">{opt.label}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Payment terms */}
+          <div>
+            <Select
+              label="Payment Terms"
+              name="payment_terms"
+              options={PAYMENT_TERMS_OPTIONS}
+            />
+          </div>
+
+          {/* Contractor exclusions */}
+          <div>
+            <Textarea
+              label="Contractor Exclusions (optional)"
+              name="contractor_exclusions"
+              placeholder="List any firms or consultants this job cannot be awarded to..."
+              rows={2}
+            />
+          </div>
         </section>
       </div>
 

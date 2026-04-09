@@ -33,6 +33,10 @@ export async function createJob(
   const budget_max_raw = formData.get('budget_max') as string;
   const budget_min = budget_min_raw ? parseFloat(budget_min_raw) : null;
   const budget_max = budget_max_raw ? parseFloat(budget_max_raw) : null;
+  const insurance_requirements = formData.getAll('insurance_requirements') as string[];
+  const payment_terms = (formData.get('payment_terms') as string) || null;
+  const contractor_exclusions = (formData.get('contractor_exclusions') as string) || null;
+  const budget_commitment = (formData.get('budget_commitment') as string) || null;
 
   if (!title || !description || !scope || !location_city || !location_state) {
     return { success: false, error: 'Please fill in all required fields.' };
@@ -59,6 +63,10 @@ export async function createJob(
       budget_type,
       budget_min,
       budget_max,
+      insurance_requirements,
+      payment_terms,
+      contractor_exclusions,
+      budget_commitment,
       status: isDemoClient ? 'approved' : 'pending',
       visibility: 'global',
     })

@@ -194,6 +194,47 @@ export default async function JobDetailPage({
                   </dd>
                 </div>
               )}
+              {job.budget_commitment && (
+                <div>
+                  <dt className="text-text-muted">Budget Status</dt>
+                  <dd className="font-medium mt-0.5">
+                    {job.budget_commitment === "committed" ? "Committed" : "Exploratory"}
+                  </dd>
+                </div>
+              )}
+              {job.payment_terms && (
+                <div>
+                  <dt className="text-text-muted">Payment Terms</dt>
+                  <dd className="font-medium mt-0.5">
+                    {job.payment_terms === "30_days" && "Net 30"}
+                    {job.payment_terms === "45_days" && "Net 45"}
+                    {job.payment_terms === "60_days" && "Net 60"}
+                    {job.payment_terms === "other" && "Other / TBD"}
+                  </dd>
+                </div>
+              )}
+              {job.insurance_requirements && job.insurance_requirements.length > 0 && (
+                <div>
+                  <dt className="text-text-muted">Required Insurance</dt>
+                  <dd className="font-medium mt-0.5 space-y-0.5">
+                    {job.insurance_requirements.map((ins) => (
+                      <div key={ins} className="text-sm">
+                        {ins === "general_liability" && "General Liability"}
+                        {ins === "professional_liability" && "Professional Liability (E&O)"}
+                        {ins === "workers_comp" && "Workers' Compensation"}
+                        {ins === "auto" && "Commercial Auto"}
+                        {ins === "umbrella" && "Umbrella / Excess"}
+                      </div>
+                    ))}
+                  </dd>
+                </div>
+              )}
+              {job.contractor_exclusions && (
+                <div>
+                  <dt className="text-text-muted">Contractor Exclusions</dt>
+                  <dd className="font-medium mt-0.5 text-sm">{job.contractor_exclusions}</dd>
+                </div>
+              )}
               <div>
                 <dt className="text-text-muted">Posted</dt>
                 <dd className="font-medium mt-0.5">

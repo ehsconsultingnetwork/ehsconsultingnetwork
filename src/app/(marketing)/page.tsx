@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Logo } from "@/components/ui/logo";
 import { Hero } from "@/components/sections/hero";
 import { StatsRow } from "@/components/sections/stats-row";
-import { TrustMarquee } from "@/components/sections/trust-marquee";
 import { ServiceCards } from "@/components/sections/service-cards";
 import { HowSteps } from "@/components/sections/how-steps";
 import { IndustriesGrid } from "@/components/sections/industries-grid";
@@ -29,7 +28,7 @@ export default async function HomePage({
         </div>
       )}
       <Hero
-        chip={<Image src="/images/ehs-logo-icon.png" alt="EHS Consulting Network" width={120} height={47} style={{ height: "47px", width: "auto" }} />}
+        chip={<Image src="/images/ehs-logo-icon.png" alt="EHS Consulting Network" width={308} height={120} style={{ height: "120px", width: "auto" }} />}
         title={
           <>
             Your Safety Program,
@@ -44,7 +43,6 @@ export default async function HomePage({
         <StatsRow />
       </Hero>
 
-      <TrustMarquee />
 
       <ServiceCards />
 

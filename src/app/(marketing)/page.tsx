@@ -28,7 +28,15 @@ export default async function HomePage({
         </div>
       )}
       <Hero
-        chip={<Image src="/images/ehs-logo-icon.png" alt="EHS Consulting Network" width={308} height={120} style={{ height: "120px", width: "auto" }} />}
+        chip={
+          <div className="flex flex-col items-center gap-3">
+            <Image src="/images/ehs-logo-icon.png" alt="EHS Consulting Network" width={308} height={120} style={{ height: "120px", width: "auto" }} />
+            <div className="font-display leading-tight text-center">
+              <div className="font-extrabold text-text-primary" style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)" }}>EHS Consulting</div>
+              <div className="gradient-text font-extrabold tracking-[0.2em] uppercase" style={{ fontSize: "clamp(0.85rem, 1.5vw, 1.1rem)" }}>Network</div>
+            </div>
+          </div>
+        }
         title={
           <>
             Your Safety Program,

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { Logo } from "@/components/ui/logo";
 import { MobileMenu } from "./mobile-menu";
 import { AuthStatus } from "./auth-status";
@@ -160,7 +161,16 @@ export function Header({ user }: { user: AuthUser | null }) {
       <header className="fixed top-0 left-0 right-0 z-50 bg-[rgba(0,0,0,0.6)] backdrop-blur-[20px] backdrop-saturate-[180%]">
         <div className="max-w-[var(--width-max)] mx-auto flex items-center justify-between h-[var(--height-nav)] px-6">
           {/* Logo */}
-          <Logo variant="horizontal" iconSize={48} linked />
+          <Link href="/">
+            <Image
+              src="/images/ehs-logo-icon.png"
+              alt="EHS Consulting Network"
+              width={123}
+              height={48}
+              style={{ height: "48px", width: "auto" }}
+              priority
+            />
+          </Link>
 
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1">

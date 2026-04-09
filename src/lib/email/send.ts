@@ -1,6 +1,10 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Instantiated lazily so the module loads fine when RESEND_API_KEY is absent
+function getResend() {
+  if (!process.env.RESEND_API_KEY) return null;
+  return new Resend(process.env.RESEND_API_KEY);
+}
 
 const FROM = "EHSCN <notifications@ehsconsultingnetwork.com>";
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ehsconsultingnetwork.com";
@@ -21,7 +25,8 @@ export async function sendBidReceivedEmail({
   consultantName: string;
   bidAmount: number;
 }) {
-  if (!process.env.RESEND_API_KEY) return;
+  const resend = getResend();
+  if (!resend) return;
 
   await resend.emails.send({
     from: FROM,
@@ -51,7 +56,8 @@ export async function sendBidAcceptedEmail({
   jobId: string;
   bidId: string;
 }) {
-  if (!process.env.RESEND_API_KEY) return;
+  const resend = getResend();
+  if (!resend) return;
 
   await resend.emails.send({
     from: FROM,
@@ -82,7 +88,8 @@ export async function sendBidRejectedEmail({
   bidId: string;
   reason?: string;
 }) {
-  if (!process.env.RESEND_API_KEY) return;
+  const resend = getResend();
+  if (!resend) return;
 
   await resend.emails.send({
     from: FROM,

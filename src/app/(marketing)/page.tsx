@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Logo } from "@/components/ui/logo";
 import { Hero } from "@/components/sections/hero";
 import { StatsRow } from "@/components/sections/stats-row";
@@ -28,7 +29,7 @@ export default async function HomePage({
         </div>
       )}
       <Hero
-        chip={<Logo variant="stacked" iconSize={120} linked={false} />}
+        chip={<Image src="/images/ehs-logo-icon.png" alt="EHS Consulting Network" width={120} height={47} style={{ height: "47px", width: "auto" }} />}
         title={
           <>
             Your Safety Program,

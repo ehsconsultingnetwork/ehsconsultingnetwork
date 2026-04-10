@@ -45,3 +45,4 @@ PTS_EHSCN_FrontEnd/
 knowledge-base/yellowbird/_crawl-raw.json
 knowledge-base/yellowbird/_crawl-batch2.json
 .vercel
+.worktrees/

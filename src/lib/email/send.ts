@@ -105,3 +105,156 @@ export async function sendBidRejectedEmail({
     `,
   });
 }
+
+// ─── Onboarding email sequence ───────────────────────────────────────────────
+
+// Email 1: Sent immediately after consultant signup
+export async function sendOnboardingWelcomeEmail({
+  email,
+  name,
+}: {
+  email: string;
+  name: string;
+}) {
+  const resend = getResend();
+  if (!resend) return;
+  await resend.emails.send({
+    from: FROM,
+    to: email,
+    subject: "Welcome to EHSCN — let's build your profile",
+    html: `
+      <p>Hi ${name},</p>
+      <p>You're in! The next step is building your consultant profile — it takes about 5 minutes and we'll guide you through it.</p>
+      <p><a href="${BASE_URL}/onboarding">Start your profile →</a></p>
+      <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
+    `,
+  });
+}
+
+// Email 2: Sent after Step 1 (core profile) completes
+export async function sendOnboardingStep1CompleteEmail({
+  email,
+  name,
+  city,
+  state,
+}: {
+  email: string;
+  name: string;
+  city: string;
+  state: string;
+}) {
+  const resend = getResend();
+  if (!resend) return;
+  await resend.emails.send({
+    from: FROM,
+    to: email,
+    subject: "Your profile is live — here are jobs near you",
+    html: `
+      <p>Hi ${name},</p>
+      <p>Your profile is live! There are active jobs in <strong>${city}, ${state}</strong> right now.</p>
+      <p>Add your credentials to unlock bidding:</p>
+      <p><a href="${BASE_URL}/onboarding">Continue profile setup →</a></p>
+      <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
+    `,
+  });
+}
+
+// Email 3: Sent after Step 2 (credentials) completes
+export async function sendOnboardingStep2CompleteEmail({
+  email,
+  name,
+}: {
+  email: string;
+  name: string;
+}) {
+  const resend = getResend();
+  if (!resend) return;
+  await resend.emails.send({
+    from: FROM,
+    to: email,
+    subject: "One step left — upload your insurance certificate",
+    html: `
+      <p>Hi ${name},</p>
+      <p>Almost there! The last step is uploading your insurance certificate so we can verify your account.</p>
+      <p><a href="${BASE_URL}/onboarding">Upload documents →</a></p>
+      <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
+    `,
+  });
+}
+
+// Email 4: Sent after Step 3 (documents) are uploaded
+export async function sendOnboardingDocumentsReceivedEmail({
+  email,
+  name,
+}: {
+  email: string;
+  name: string;
+}) {
+  const resend = getResend();
+  if (!resend) return;
+  await resend.emails.send({
+    from: FROM,
+    to: email,
+    subject: "Got your documents — we'll review within 1 business day",
+    html: `
+      <p>Hi ${name},</p>
+      <p>We received your documents and will review them within 1 business day.</p>
+      <p>In the meantime, explore available jobs:</p>
+      <p><a href="${BASE_URL}/dashboard/discover">Browse jobs →</a></p>
+      <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
+    `,
+  });
+}
+
+// Email 5: Sent when admin approves documents (call from admin action)
+export async function sendOnboardingApprovedEmail({
+  email,
+  name,
+}: {
+  email: string;
+  name: string;
+}) {
+  const resend = getResend();
+  if (!resend) return;
+  await resend.emails.send({
+    from: FROM,
+    to: email,
+    subject: "You're a Verified Consultant — start bidding",
+    html: `
+      <p>Hi ${name},</p>
+      <p>Your documents have been verified. You're now a Verified Consultant on EHSCN.</p>
+      <p><a href="${BASE_URL}/dashboard/discover">Find jobs to bid on →</a></p>
+      <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
+    `,
+  });
+}
+
+// Email 6: 24-hour abandonment nudge (call from a scheduled job or cron)
+export async function sendOnboardingAbandonmentEmail({
+  email,
+  name,
+  step,
+}: {
+  email: string;
+  name: string;
+  step: number;
+}) {
+  const resend = getResend();
+  if (!resend) return;
+  const subjects: Record<number, string> = {
+    0: "You left something behind on EHSCN",
+    1: "Jobs in your area are waiting",
+    2: "One last step to get verified",
+  };
+  await resend.emails.send({
+    from: FROM,
+    to: email,
+    subject: subjects[step] ?? subjects[0],
+    html: `
+      <p>Hi ${name},</p>
+      <p>Your EHSCN profile is incomplete — pick up where you left off:</p>
+      <p><a href="${BASE_URL}/onboarding">Continue profile setup →</a></p>
+      <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
+    `,
+  });
+}

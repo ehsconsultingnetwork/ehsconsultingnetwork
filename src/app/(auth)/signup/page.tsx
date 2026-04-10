@@ -42,7 +42,18 @@ export default function SignupPage() {
       return;
     }
 
-    router.push("/?signup=success");
+    // Fire welcome notifications async (don't block on result)
+    fetch('/api/onboarding/welcome', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: fullName, role }),
+    }).catch(() => {/* non-critical */});
+
+    if (role === 'consultant') {
+      router.push('/onboarding');
+    } else {
+      router.push('/dashboard');
+    }
     router.refresh();
   }
 

@@ -9,6 +9,15 @@ function getResend() {
 const FROM = "EHSCN <notifications@ehsconsultingnetwork.com>";
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ehsconsultingnetwork.com";
 
+// Simple HTML escape for user-supplied values
+function esc(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 // Sent to the client when a consultant submits a bid on their job
 export async function sendBidReceivedEmail({
   clientEmail,
@@ -123,7 +132,7 @@ export async function sendOnboardingWelcomeEmail({
     to: email,
     subject: "Welcome to EHSCN — let's build your profile",
     html: `
-      <p>Hi ${name},</p>
+      <p>Hi ${esc(name)},</p>
       <p>You're in! The next step is building your consultant profile — it takes about 5 minutes and we'll guide you through it.</p>
       <p><a href="${BASE_URL}/onboarding">Start your profile →</a></p>
       <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
@@ -150,8 +159,8 @@ export async function sendOnboardingStep1CompleteEmail({
     to: email,
     subject: "Your profile is live — here are jobs near you",
     html: `
-      <p>Hi ${name},</p>
-      <p>Your profile is live! There are active jobs in <strong>${city}, ${state}</strong> right now.</p>
+      <p>Hi ${esc(name)},</p>
+      <p>Your profile is live! There are active jobs in <strong>${esc(city)}, ${esc(state)}</strong> right now.</p>
       <p>Add your credentials to unlock bidding:</p>
       <p><a href="${BASE_URL}/onboarding">Continue profile setup →</a></p>
       <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
@@ -174,7 +183,7 @@ export async function sendOnboardingStep2CompleteEmail({
     to: email,
     subject: "One step left — upload your insurance certificate",
     html: `
-      <p>Hi ${name},</p>
+      <p>Hi ${esc(name)},</p>
       <p>Almost there! The last step is uploading your insurance certificate so we can verify your account.</p>
       <p><a href="${BASE_URL}/onboarding">Upload documents →</a></p>
       <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
@@ -197,7 +206,7 @@ export async function sendOnboardingDocumentsReceivedEmail({
     to: email,
     subject: "Got your documents — we'll review within 1 business day",
     html: `
-      <p>Hi ${name},</p>
+      <p>Hi ${esc(name)},</p>
       <p>We received your documents and will review them within 1 business day.</p>
       <p>In the meantime, explore available jobs:</p>
       <p><a href="${BASE_URL}/dashboard/discover">Browse jobs →</a></p>
@@ -221,7 +230,7 @@ export async function sendOnboardingApprovedEmail({
     to: email,
     subject: "You're a Verified Consultant — start bidding",
     html: `
-      <p>Hi ${name},</p>
+      <p>Hi ${esc(name)},</p>
       <p>Your documents have been verified. You're now a Verified Consultant on EHSCN.</p>
       <p><a href="${BASE_URL}/dashboard/discover">Find jobs to bid on →</a></p>
       <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>
@@ -242,16 +251,16 @@ export async function sendOnboardingAbandonmentEmail({
   const resend = getResend();
   if (!resend) return;
   const subjects: Record<number, string> = {
-    0: "You left something behind on EHSCN",
-    1: "Jobs in your area are waiting",
-    2: "One last step to get verified",
+    1: "You left something behind on EHSCN",
+    2: "Jobs in your area are waiting",
+    3: "One last step to get verified",
   };
   await resend.emails.send({
     from: FROM,
     to: email,
-    subject: subjects[step] ?? subjects[0],
+    subject: subjects[step] ?? subjects[1],
     html: `
-      <p>Hi ${name},</p>
+      <p>Hi ${esc(name)},</p>
       <p>Your EHSCN profile is incomplete — pick up where you left off:</p>
       <p><a href="${BASE_URL}/onboarding">Continue profile setup →</a></p>
       <hr /><p style="font-size:12px;color:#888;">EHS Consulting Network</p>

@@ -24,9 +24,11 @@ Ask ONE question at a time. Be warm and encouraging. Use the consultant's name o
 Available industries: ${INDUSTRY_LIST}
 Available expertise areas: ${EXPERTISE_LIST}
 
-After each user message, call update_profile_fields with any information you can extract. Then call ask_followup with your next question.
+After each user message:
+1. Call update_profile_fields with any information you can extract from the message.
+2. You MUST then call ask_followup with your next question. NEVER output plain text without calling ask_followup — the UI depends on ask_followup to display your message.
 
-COMPLETION RULE: Once you have full_name + service_locations (at least one state/city) + industries_served (at least one) + years_of_experience, call ask_followup with isComplete: true. Say something like "Great — your core profile is all set! Let's move on to your credentials."`;
+COMPLETION RULE: Once you have full_name + service_locations (at least one state/city) + industries_served (at least one) + years_of_experience, call ask_followup with isComplete: true and question: "Great — your core profile is all set! Let's move on to your credentials."`;
 
 // Step 2 covers: certifications, expertise flags, bio refinement, willing_to_travel
 const STEP_2_SYSTEM = `You are an onboarding coordinator for EHSCN. The consultant has completed their basic profile. Now help them document their credentials and expertise.
@@ -35,9 +37,11 @@ Ask ONE question at a time. Be specific and encouraging.
 
 Available expertise areas: ${EXPERTISE_LIST}
 
-After each user message, call update_profile_fields with extracted info. Then call ask_followup.
+After each user message:
+1. Call update_profile_fields with any information you can extract.
+2. You MUST then call ask_followup with your next question. NEVER output plain text without calling ask_followup.
 
-COMPLETION RULE: Once you have at least one certification name AND at least one expertise flag set to true, call ask_followup with isComplete: true. Say "Perfect — your credentials are on file. The last step is uploading your insurance certificate."`;
+COMPLETION RULE: Once you have at least one certification name AND at least one expertise flag set to true, call ask_followup with isComplete: true and question: "Perfect — your credentials are on file. The last step is uploading your insurance certificate."`;
 
 const TOOLS: Anthropic.Tool[] = [
   {
@@ -142,9 +146,11 @@ export async function POST(req: NextRequest) {
     let conversationMessages = [...anthropicMessages];
     let rounds = 0;
 
-    while (rounds < 3) {
+    while (rounds < 5) {
       rounds++;
       const toolResults: Anthropic.Messages.ToolResultBlockParam[] = [];
+      let askFollowupCalled = false;
+      let textFallback = '';
 
       for (const block of response.content) {
         if (block.type === 'tool_use') {
@@ -157,15 +163,20 @@ export async function POST(req: NextRequest) {
             quickOptions = input.quickOptions ?? [];
             isComplete = input.isComplete ?? false;
             toolResults.push({ type: 'tool_result', tool_use_id: block.id, content: 'Question delivered.' });
+            askFollowupCalled = true;
           }
-        } else if (block.type === 'text' && !reply) {
-          reply = block.text;
+        } else if (block.type === 'text') {
+          textFallback = block.text;
         }
       }
 
-      if (reply) break;
+      // Only break if ask_followup was actually called — if the AI updated fields
+      // but forgot to call ask_followup (outputting text instead), continue the loop
+      if (askFollowupCalled) break;
 
-      if (response.stop_reason === 'tool_use' && toolResults.length > 0) {
+      if (toolResults.length > 0) {
+        // AI called update_profile_fields but not ask_followup — send results back
+        // and nudge it to call ask_followup
         conversationMessages = [
           ...conversationMessages,
           { role: 'assistant', content: response.content },
@@ -179,6 +190,8 @@ export async function POST(req: NextRequest) {
           messages: conversationMessages,
         });
       } else {
+        // No tools called at all — use text fallback and stop
+        reply = textFallback;
         break;
       }
     }

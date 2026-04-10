@@ -3,6 +3,7 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
 import type { OnboardingFields } from '@/app/api/ai/consultant-onboarding/route';
 import {
   sendOnboardingStep1CompleteEmail,
@@ -155,6 +156,9 @@ export async function getUploadUrl(path: string, contentType: string) {
   return { signedUrl: data.signedUrl, path: safePath };
 }
 
+// Static set of fields that belong to the base profiles table
+const BASE_KEYS = new Set(['full_name', 'phone', 'company']);
+
 // Get a signed download URL
 export async function getDownloadUrl(path: string) {
   const supabase = await createClient();
@@ -175,7 +179,7 @@ export async function saveOnboardingStep(
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('full_name, phone, email')
+    .select('full_name, phone')
     .eq('id', user.id)
     .single();
 
@@ -187,8 +191,6 @@ export async function saveOnboardingStep(
   const baseFields: Record<string, unknown> = {};
   const consultantFields: Record<string, unknown> = {};
   const certNames: string[] = fields.certification_names ?? [];
-
-  const BASE_KEYS = new Set(['full_name', 'phone', 'company']);
 
   for (const [k, v] of Object.entries(fields)) {
     if (k === 'certification_names') continue;
@@ -211,28 +213,29 @@ export async function saveOnboardingStep(
     if (error) throw error;
   }
 
-  // Insert certifications by name (basic — no dates yet)
+  // Upsert certifications by name (basic — no dates yet)
   if (certNames.length > 0) {
     const rows = certNames.map((certName) => ({ consultant_id: user.id, name: certName }));
-    try {
-      await supabase.from('consultant_certifications').insert(rows).select();
-    } catch {
-      // Ignore duplicate key violations — cert already exists
-    }
+    const { error: certError } = await supabase
+      .from('consultant_certifications')
+      .upsert(rows, { onConflict: 'consultant_id,name' });
+    if (certError) console.warn('[saveOnboardingStep] cert upsert warning:', certError.message);
   }
 
-  // Fire email + SMS for each stage transition
-  if (step === 1) {
-    const city = (fields.service_locations?.[0] ?? '').split(',')[0] ?? '';
-    const state = (fields.service_locations?.[0] ?? '').split(',')[1]?.trim() ?? '';
-    await sendOnboardingStep1CompleteEmail({ email, name, city, state });
-    if (phone) await sendOnboardingNudgeSms(phone, name, 2);
-  } else if (step === 2) {
-    await sendOnboardingStep2CompleteEmail({ email, name });
-    if (phone) await sendOnboardingNudgeSms(phone, name, 3);
-  } else if (step === 3) {
-    await sendOnboardingDocumentsReceivedEmail({ email, name });
-  }
+  // Fire email + SMS after response is sent (non-blocking)
+  after(async () => {
+    if (step === 1) {
+      const city = (fields.service_locations?.[0] ?? '').split(',')[0] ?? '';
+      const state = (fields.service_locations?.[0] ?? '').split(',')[1]?.trim() ?? '';
+      await sendOnboardingStep1CompleteEmail({ email, name, city, state });
+      if (phone) await sendOnboardingNudgeSms(phone, name, 2);
+    } else if (step === 2) {
+      await sendOnboardingStep2CompleteEmail({ email, name });
+      if (phone) await sendOnboardingNudgeSms(phone, name, 3);
+    } else if (step === 3) {
+      await sendOnboardingDocumentsReceivedEmail({ email, name });
+    }
+  });
 
   revalidatePath('/onboarding');
   revalidatePath('/dashboard/profile');

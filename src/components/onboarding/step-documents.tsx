@@ -13,9 +13,11 @@ export function StepDocuments() {
   const [plFile, setPlFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setError(null);
     setUploading(true);
 
     try {
@@ -26,15 +28,17 @@ export function StepDocuments() {
       };
 
       if (glFile && hasGL) {
-        const { signedUrl, path } = await getUploadUrl(`gl-cert-${Date.now()}.pdf`, glFile.type);
-        await fetch(signedUrl, { method: 'PUT', body: glFile, headers: { 'Content-Type': glFile.type } });
+        const { signedUrl, path } = await getUploadUrl(`insurance/gl-cert-${Date.now()}.pdf`, glFile.type);
+        const res = await fetch(signedUrl, { method: 'PUT', body: glFile, headers: { 'Content-Type': glFile.type } });
+        if (!res.ok) throw new Error('Failed to upload General Liability certificate. Please try again.');
         insuranceData.gl_certificate_url = path;
         insuranceData.gl_certificate_name = glFile.name;
       }
 
       if (plFile && hasPL) {
-        const { signedUrl, path } = await getUploadUrl(`pl-cert-${Date.now()}.pdf`, plFile.type);
-        await fetch(signedUrl, { method: 'PUT', body: plFile, headers: { 'Content-Type': plFile.type } });
+        const { signedUrl, path } = await getUploadUrl(`insurance/pl-cert-${Date.now()}.pdf`, plFile.type);
+        const res = await fetch(signedUrl, { method: 'PUT', body: plFile, headers: { 'Content-Type': plFile.type } });
+        if (!res.ok) throw new Error('Failed to upload Professional Liability certificate. Please try again.');
         insuranceData.pl_certificate_url = path;
         insuranceData.pl_certificate_name = plFile.name;
       }
@@ -42,6 +46,8 @@ export function StepDocuments() {
       await upsertInsurance(insuranceData);
       await saveOnboardingStep(3, {});
       setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setUploading(false);
     }
@@ -87,6 +93,12 @@ export function StepDocuments() {
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-6 bg-bg-secondary border border-border rounded-2xl p-6">
+        {error && (
+          <p className="text-sm text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg px-4 py-3 font-body">
+            {error}
+          </p>
+        )}
+
         {/* General Liability */}
         <div className="space-y-3">
           <label className="flex items-center gap-3 cursor-pointer">

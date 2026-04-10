@@ -11,7 +11,7 @@ interface Message {
 interface Props {
   step: 1 | 2;
   initialFields?: Partial<OnboardingFields>;
-  onComplete: (fields: Partial<OnboardingFields>) => void;
+  onComplete: (fields: Partial<OnboardingFields>) => Promise<void>;
 }
 
 export function OnboardingChat({ step, initialFields = {}, onComplete }: Props) {

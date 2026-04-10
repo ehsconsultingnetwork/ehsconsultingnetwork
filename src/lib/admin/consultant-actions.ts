@@ -2,7 +2,10 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { revalidatePath } from 'next/cache';
+import { sendOnboardingApprovedEmail } from '@/lib/email/send';
+import { sendDocumentsApprovedSms } from '@/lib/sms/send';
 
 export async function approveConsultant(consultantId: string) {
   const supabase = await createClient();
@@ -19,6 +22,35 @@ export async function approveConsultant(consultantId: string) {
     })
     .eq('id', consultantId);
   if (error) throw error;
+
+  // Fire approval notifications — wrapped so a failure never rolls back the approval
+  try {
+    const adminSupabase = createAdminClient();
+
+    // Fetch email via auth admin API (requires service role key)
+    const { data: authData } = await adminSupabase.auth.admin.getUserById(consultantId);
+    const email = authData?.user?.email;
+
+    // Fetch name and phone from profiles table
+    const { data: profile } = await adminSupabase
+      .from('profiles')
+      .select('full_name, phone')
+      .eq('id', consultantId)
+      .single();
+
+    const fullName = profile?.full_name ?? '';
+    const firstName = fullName.split(' ')[0] || fullName;
+    const phone = profile?.phone ?? null;
+
+    if (email) {
+      await sendOnboardingApprovedEmail({ email, name: firstName });
+    }
+    if (phone) {
+      await sendDocumentsApprovedSms(phone, firstName);
+    }
+  } catch (notifyErr) {
+    console.error('[approveConsultant] notification failed (approval still succeeded):', notifyErr);
+  }
 
   revalidatePath('/dashboard/admin/consultants');
   revalidatePath(`/dashboard/admin/consultants/${consultantId}`);

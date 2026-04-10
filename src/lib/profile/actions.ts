@@ -4,7 +4,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { after } from 'next/server';
-import type { OnboardingFields } from '@/app/api/ai/consultant-onboarding/route';
+import type { OnboardingFields } from '@/lib/profile/types';
 import {
   sendOnboardingStep1CompleteEmail,
   sendOnboardingStep2CompleteEmail,

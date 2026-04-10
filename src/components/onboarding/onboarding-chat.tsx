@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import type { OnboardingFields } from '@/app/api/ai/consultant-onboarding/route';
+import type { OnboardingFields } from '@/lib/profile/types';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -21,6 +21,14 @@ export function OnboardingChat({ step, initialFields = {}, onComplete }: Props) 
   const [quickOptions, setQuickOptions] = useState<string[]>([]);
   const [fields, setFields] = useState<Partial<OnboardingFields>>(initialFields);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const completeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Cleanup timer on unmount
+  useEffect(() => {
+    return () => {
+      if (completeTimerRef.current) clearTimeout(completeTimerRef.current);
+    };
+  }, []);
 
   // Kick off conversation on mount
   useEffect(() => { sendMessage(''); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -46,24 +54,28 @@ export function OnboardingChat({ step, initialFields = {}, onComplete }: Props) 
         body: JSON.stringify({ messages: newMessages, currentFields: fields, step }),
       });
 
-      if (!res.ok) throw new Error('Request failed');
-
       const data: {
         reply: string;
         quickOptions: string[];
         updatedFields: Partial<OnboardingFields>;
         isComplete: boolean;
+        error?: string;
       } = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data?.error ?? 'Request failed');
+      }
 
       setMessages((prev) => [...(userText ? prev : newMessages), { role: 'assistant', content: data.reply }]);
       setFields(data.updatedFields);
       setQuickOptions(data.quickOptions ?? []);
 
       if (data.isComplete) {
-        setTimeout(() => onComplete(data.updatedFields), 800);
+        completeTimerRef.current = setTimeout(() => onComplete(data.updatedFields), 800);
       }
-    } catch {
-      setMessages((prev) => [...prev, { role: 'assistant', content: 'Something went wrong. Please try again.' }]);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
+      setMessages((prev) => [...prev, { role: 'assistant', content: message }]);
     } finally {
       setLoading(false);
     }
@@ -113,7 +125,8 @@ export function OnboardingChat({ step, initialFields = {}, onComplete }: Props) 
             <button
               key={opt}
               onClick={() => sendMessage(opt)}
-              className="px-3 py-1.5 text-xs font-display font-medium rounded-full border border-aqua/40 text-aqua hover:bg-aqua/10 transition-colors"
+              disabled={loading}
+              className="px-3 py-1.5 text-xs font-display font-medium rounded-full border border-aqua/40 text-aqua hover:bg-aqua/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {opt}
             </button>

@@ -113,3 +113,39 @@ export const EDUCATION_OPTIONS = [
   'Professional Certification',
   'Other',
 ] as const;
+
+// Fields collected by the AI onboarding conversation
+export type OnboardingFields = {
+  // base profile (profiles table)
+  full_name?: string;
+  phone?: string;
+  company?: string;
+  // consultant profile (consultant_profiles table)
+  bio?: string;
+  years_of_experience?: number;
+  education?: string;
+  willing_to_travel?: boolean;
+  travel_distance_miles?: number;
+  languages?: string[];
+  industries_served?: string[];
+  service_locations?: string[];
+  // expertise flags
+  exp_osha_1910?: boolean;
+  exp_osha_1926?: boolean;
+  exp_osha_1917?: boolean;
+  exp_iso_14001?: boolean;
+  exp_iso_45001?: boolean;
+  exp_psm?: boolean;
+  exp_industrial_hygiene?: boolean;
+  exp_ergonomics?: boolean;
+  exp_fire_protection?: boolean;
+  exp_hazmat?: boolean;
+  exp_environmental_permitting?: boolean;
+  exp_contractor_safety?: boolean;
+  exp_training?: boolean;
+  exp_incident_investigation?: boolean;
+  exp_compliance_assessment?: boolean;
+  exp_auditing?: boolean;
+  expertise_other?: string[];
+  certification_names?: string[];
+};

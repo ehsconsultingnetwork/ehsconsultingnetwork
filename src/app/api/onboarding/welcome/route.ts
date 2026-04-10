@@ -8,7 +8,11 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ ok: false }, { status: 401 });
 
-  const { name } = await req.json();
+  const { name, role } = await req.json();
+
+  // Only fire consultant-specific welcome messages for consultants
+  if (role !== 'consultant') return NextResponse.json({ ok: true });
+
   const firstName = (name ?? 'there').split(' ')[0];
   const email = user.email ?? '';
   const phone = user.user_metadata?.phone ?? null;

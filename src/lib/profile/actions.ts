@@ -145,8 +145,9 @@ export async function getUploadUrl(path: string, contentType: string) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error('Not authenticated');
 
-  // Ensure the path is scoped to the user
-  const safePath = `${user.id}/${path.replace(/^.*?\//, '')}`;
+  // Scope to user — strip path traversal attempts but preserve subfolder structure
+  const sanitized = path.replace(/\.\.\//g, '').replace(/^\/+/, '');
+  const safePath = `${user.id}/${sanitized}`;
 
   const { data, error } = await supabase.storage
     .from('consultant-files')

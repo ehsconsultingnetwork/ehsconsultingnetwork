@@ -5,6 +5,9 @@ import { createClient } from '@/lib/supabase/server';
 import { INDUSTRIES, EXPERTISE_FLAGS } from '@/lib/profile/types';
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+if (!process.env.ANTHROPIC_API_KEY) {
+  console.error('ANTHROPIC_API_KEY is not set');
+}
 const MODEL = 'claude-sonnet-4-6';
 
 const INDUSTRY_LIST = INDUSTRIES.join(', ');
@@ -138,6 +141,10 @@ export async function POST(req: NextRequest) {
       currentFields: Partial<OnboardingFields>;
       step: 1 | 2;
     } = await req.json();
+
+    if (step !== 1 && step !== 2) {
+      return NextResponse.json({ error: 'Invalid step.' }, { status: 400 });
+    }
 
     if (!Array.isArray(messages)) {
       return NextResponse.json({ error: 'Invalid request: messages must be an array.' }, { status: 400 });

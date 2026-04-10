@@ -1,3 +1,5 @@
+import 'server-only';
+
 import twilio from 'twilio';
 
 function getClient() {
@@ -7,13 +9,16 @@ function getClient() {
   return twilio(sid, token);
 }
 
-const FROM = process.env.TWILIO_FROM_NUMBER ?? '';
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ehsconsultingnetwork.com';
 
 export async function sendSms(to: string, body: string): Promise<void> {
   const client = getClient();
-  if (!client || !FROM) return;
-  await client.messages.create({ from: FROM, to, body });
+  const from = process.env.TWILIO_FROM_NUMBER;
+  if (!client || !from) {
+    console.warn('[sms] Twilio not configured — skipping message to', to);
+    return;
+  }
+  await client.messages.create({ from, to, body });
 }
 
 export async function sendOnboardingWelcomeSms(phone: string, name: string): Promise<void> {
@@ -29,7 +34,11 @@ export async function sendOnboardingNudgeSms(phone: string, name: string, step: 
     2: `Hi ${name}, one more step on EHSCN — add your credentials to start bidding: ${BASE_URL}/onboarding`,
     3: `Hi ${name}, upload your insurance cert to become a Verified Consultant on EHSCN: ${BASE_URL}/onboarding`,
   };
-  await sendSms(phone, messages[step] ?? messages[1]);
+  const message = messages[step];
+  if (!message) {
+    console.warn('[sms] Unknown onboarding step', step, '— falling back to step 1');
+  }
+  await sendSms(phone, message ?? messages[1]);
 }
 
 export async function sendDocumentsApprovedSms(phone: string, name: string): Promise<void> {

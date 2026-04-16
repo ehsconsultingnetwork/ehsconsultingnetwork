@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EHSCN — Competitive Intelligence: qhsetech.com vs. safetyknights.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #09101a;
+    color: #e8ecf1;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.25;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+  .page { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem; color: #36c6aa; text-decoration: none;
+    margin-bottom: 2.5rem; transition: gap 0.2s;
+  }
+  .back-link:hover { gap: 0.75rem; }
+
+  .guide-header { margin-bottom: 3rem; }
+  .guide-header img { height: 48px; margin-bottom: 1.5rem; filter: brightness(1.1); }
+  .guide-header h1 {
+    font-family: 'Sora', sans-serif; font-size: 2.2rem; font-weight: 800;
+    letter-spacing: -0.04em; margin-bottom: 0.75rem;
+  }
+  .guide-header h1 .brand-qt {
+    background: linear-gradient(135deg, #f0c040, #ff8e53);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .guide-header h1 .brand-sk {
+    background: linear-gradient(135deg, #6cb4ee, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .guide-header .subtitle { font-size: 1.05rem; color: rgba(232,236,241,0.5); max-width: 780px; }
+
+  /* Sections */
+  h2 {
+    font-family: 'Sora', sans-serif; font-size: 1.4rem; font-weight: 700;
+    margin: 3rem 0 1rem; letter-spacing: -0.02em;
+    padding-bottom: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  h3 {
+    font-family: 'Sora', sans-serif; font-size: 1.05rem; font-weight: 600;
+    margin: 2rem 0 0.75rem; color: #f0c040;
+  }
+  h4 {
+    font-family: 'Sora', sans-serif; font-size: 0.9rem; font-weight: 600;
+    margin: 1.5rem 0 0.5rem; color: rgba(232,236,241,0.7);
+  }
+  p { margin-bottom: 1rem; color: rgba(232,236,241,0.65); }
+  strong { color: #e8ecf1; }
+
+  /* Exec summary */
+  .exec-summary {
+    background: linear-gradient(135deg, rgba(240,192,64,0.06), rgba(108,180,238,0.06));
+    border: 1px solid rgba(240,192,64,0.15);
+    border-radius: 16px; padding: 2rem 2.5rem; margin: 1.5rem 0 2.5rem;
+  }
+  .exec-summary p { color: rgba(232,236,241,0.6); margin-bottom: 0.75rem; }
+  .exec-summary p:last-child { margin-bottom: 0; }
+  .exec-label {
+    font-family: 'Sora', sans-serif; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em; color: #f0c040; margin-bottom: 1rem;
+  }
+
+  /* TOC */
+  .toc { list-style: none; margin: 1rem 0 2rem; padding: 0; }
+  .toc li { padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .toc a { color: #f0c040; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .toc-num {
+    display: inline-block; width: 2rem; color: rgba(232,236,241,0.25);
+    font-size: 0.8rem; font-family: 'Sora', sans-serif; font-weight: 600;
+  }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; font-size: 0.85rem; }
+  th {
+    text-align: left; padding: 0.75rem 1rem;
+    font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: rgba(232,236,241,0.35);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: sticky; top: 0; background: #09101a;
+  }
+  td {
+    padding: 0.75rem 1rem; color: rgba(232,236,241,0.6);
+    border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: top;
+  }
+  tr:hover td { background: rgba(240,192,64,0.02); }
+
+  /* Cards */
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 2rem; }
+  .card {
+    padding: 1.25rem 1.5rem;
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+  }
+  .card-label {
+    font-family: 'Sora', sans-serif; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: rgba(232,236,241,0.3); margin-bottom: 0.4rem;
+  }
+  .card-value {
+    font-family: 'Sora', sans-serif; font-size: 1.5rem; font-weight: 800;
+    color: #e8ecf1; margin-bottom: 0.25rem;
+  }
+  .card-desc { font-size: 0.82rem; color: rgba(232,236,241,0.4); margin: 0; }
+
+  /* Side-by-side comparison blocks */
+  .vs-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1rem 0 2rem; }
+  .vs-col {
+    padding: 1.5rem 1.75rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    position: relative;
+  }
+  .vs-col.qt {
+    border-color: rgba(240,192,64,0.22);
+    background: linear-gradient(180deg, rgba(240,192,64,0.04), rgba(255,142,83,0.02));
+  }
+  .vs-col.sk {
+    border-color: rgba(108,180,238,0.22);
+    background: linear-gradient(180deg, rgba(108,180,238,0.04), rgba(167,139,250,0.02));
+  }
+  .vs-brand {
+    font-family: 'Sora', sans-serif; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 0.5rem;
+  }
+  .vs-col.qt .vs-brand { color: #f0c040; }
+  .vs-col.sk .vs-brand { color: #6cb4ee; }
+  .vs-title {
+    font-family: 'Sora', sans-serif; font-size: 1.05rem; font-weight: 700;
+    color: #e8ecf1; margin-bottom: 0.75rem; letter-spacing: -0.01em;
+  }
+  .vs-col p { font-size: 0.88rem; color: rgba(232,236,241,0.6); margin-bottom: 0.75rem; }
+  .vs-col p:last-child { margin-bottom: 0; }
+  .vs-col ul { list-style: none; margin: 0.5rem 0; padding: 0; }
+  .vs-col ul li {
+    padding: 0.3rem 0 0.3rem 1.25rem; position: relative;
+    font-size: 0.85rem; color: rgba(232,236,241,0.6);
+  }
+  .vs-col.qt ul li::before {
+    content: ''; position: absolute; left: 0; top: 0.65rem;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(240,192,64,0.45);
+  }
+  .vs-col.sk ul li::before {
+    content: ''; position: absolute; left: 0; top: 0.65rem;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(108,180,238,0.45);
+  }
+  .vs-col ul li strong { color: #e8ecf1; }
+
+  /* Stat bar */
+  .stat-bar {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0 2rem;
+  }
+  .stat-pill {
+    padding: 0.75rem 1.25rem;
+    background: rgba(240,192,64,0.06); border: 1px solid rgba(240,192,64,0.12);
+    border-radius: 10px; text-align: center;
+    flex: 1; min-width: 120px;
+  }
+  .stat-pill .sp-num {
+    font-family: 'Sora', sans-serif; font-size: 1.3rem; font-weight: 800;
+    color: #f0c040;
+  }
+  .stat-pill .sp-label { font-size: 0.7rem; color: rgba(232,236,241,0.35); margin-top: 0.15rem; }
+  .stat-pill.sk { background: rgba(108,180,238,0.06); border-color: rgba(108,180,238,0.15); }
+  .stat-pill.sk .sp-num { color: #6cb4ee; }
+
+  /* Lists */
+  ul.detail-list { list-style: none; margin: 0.5rem 0 1.5rem; padding: 0; }
+  ul.detail-list li {
+    padding: 0.4rem 0 0.4rem 1.5rem; position: relative;
+    color: rgba(232,236,241,0.6); font-size: 0.88rem;
+  }
+  ul.detail-list li::before {
+    content: ''; position: absolute; left: 0; top: 0.7rem;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(240,192,64,0.4);
+  }
+  ul.detail-list li strong { color: #e8ecf1; }
+
+  /* Quote blocks */
+  .quote-block {
+    border-left: 3px solid rgba(240,192,64,0.3);
+    padding: 0.75rem 1.25rem; margin: 1rem 0 1.5rem;
+    background: rgba(240,192,64,0.03); border-radius: 0 8px 8px 0;
+  }
+  .quote-block p { color: rgba(232,236,241,0.55); font-style: italic; margin: 0; font-size: 0.9rem; }
+  .quote-block.sk { border-left-color: rgba(108,180,238,0.35); background: rgba(108,180,238,0.03); }
+
+  /* Section card (full width) */
+  .section-card {
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 2rem 2.5rem; margin: 1.5rem 0;
+  }
+  .section-card h4 { margin-top: 0; }
+
+  /* Industry tags */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1.5rem; }
+  .tag {
+    padding: 0.35rem 0.85rem; border-radius: 8px; font-size: 0.8rem; font-weight: 500;
+    background: rgba(240,192,64,0.08); border: 1px solid rgba(240,192,64,0.15); color: #f0c040;
+  }
+  .tag.sk { background: rgba(108,180,238,0.08); border-color: rgba(108,180,238,0.15); color: #6cb4ee; }
+
+  /* Keyword clusters */
+  .kw-cluster { margin: 0.75rem 0 1.5rem; }
+  .kw-cluster-label {
+    font-family: 'Sora', sans-serif; font-size: 0.75rem; font-weight: 700;
+    color: rgba(232,236,241,0.35); margin-bottom: 0.35rem;
+  }
+  .kw-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .kw-tag {
+    padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem;
+    background: rgba(108,180,238,0.08); border: 1px solid rgba(108,180,238,0.15); color: #6cb4ee;
+  }
+  .kw-tag.qt { background: rgba(240,192,64,0.08); border-color: rgba(240,192,64,0.15); color: #f0c040; }
+
+  /* Takeaway / gap boxes */
+  .takeaway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 2rem; }
+  .takeaway {
+    padding: 1.25rem 1.5rem;
+    background: rgba(54,198,170,0.04); border: 1px solid rgba(54,198,170,0.1);
+    border-radius: 12px;
+  }
+  .takeaway .tw-title {
+    font-family: 'Sora', sans-serif; font-size: 0.9rem; font-weight: 700;
+    color: #36c6aa; margin-bottom: 0.35rem;
+  }
+  .takeaway .tw-desc { font-size: 0.82rem; color: rgba(232,236,241,0.5); margin: 0; }
+
+  .gap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 2rem; }
+  .gap-card {
+    padding: 1.25rem 1.5rem;
+    background: rgba(255,107,107,0.04); border: 1px solid rgba(255,107,107,0.1);
+    border-radius: 12px;
+  }
+  .gap-card .gap-title {
+    font-family: 'Sora', sans-serif; font-size: 0.9rem; font-weight: 700;
+    color: #ff8e53; margin-bottom: 0.35rem;
+  }
+  .gap-card .gap-desc { font-size: 0.82rem; color: rgba(232,236,241,0.5); margin: 0; }
+  .gap-card .gap-brand {
+    display: inline-block; padding: 0.1rem 0.5rem; border-radius: 4px;
+    font-family: 'Sora', sans-serif; font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-right: 0.5rem; vertical-align: middle;
+  }
+  .gap-card .gap-brand.qt { background: rgba(240,192,64,0.15); color: #f0c040; }
+  .gap-card .gap-brand.sk { background: rgba(108,180,238,0.15); color: #6cb4ee; }
+
+  /* Asymmetry callout */
+  .asymmetry {
+    background: linear-gradient(135deg, rgba(240,192,64,0.05), rgba(108,180,238,0.05));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 2rem 2.5rem; margin: 2rem 0;
+  }
+  .asymmetry h3 { color: #e8ecf1; margin-top: 0; font-size: 1.15rem; }
+  .asymmetry .asym-row { display: grid; grid-template-columns: 1fr 50px 1fr; gap: 1rem; align-items: center; margin: 0.75rem 0; }
+  .asymmetry .asym-cell { font-size: 0.88rem; color: rgba(232,236,241,0.65); padding: 0.75rem 1rem; background: rgba(0,0,0,0.25); border-radius: 8px; }
+  .asymmetry .asym-cell.qt { border-left: 3px solid #f0c040; }
+  .asymmetry .asym-cell.sk { border-left: 3px solid #6cb4ee; }
+  .asymmetry .asym-divider {
+    text-align: center; font-family: 'Sora', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+    color: rgba(232,236,241,0.3);
+  }
+
+  .footer {
+    text-align: center; padding: 3rem 0 1rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.75rem; color: rgba(232,236,241,0.2);
+  }
+  .footer a { color: #f0c040; text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .card-grid, .takeaway-grid, .gap-grid, .vs-split { grid-template-columns: 1fr; }
+    .section-card { padding: 1.5rem; }
+    .asymmetry .asym-row { grid-template-columns: 1fr; }
+    .asymmetry .asym-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a href="index.html" class="back-link">&larr; Back to Variant Selector</a>
+
+  <div class="guide-header">
+    <img src="assets/EHS Logo White.png" alt="EHSCN">
+    <p class="subtitle" style="text-transform:uppercase; letter-spacing:0.18em; font-size:0.7rem; color:#f0c040; margin-bottom:0.5rem;">EHSCN Internal Competitive Analysis &middot; Prepared for Leadership</p>
+    <h1>Competitive Intelligence: <span class="brand-qt">qhsetech.com</span> vs. <span class="brand-sk">safetyknights.com</span></h1>
+    <p class="subtitle">A two-way reverse-engineering of the QHSE software directory play and the Safety Knights community platform &mdash; based on full crawls of <strong>303 pages and 303 screenshots</strong> captured on April 16, 2026. 120 pages from qhsetech.com (complete), 183 pages from safetyknights.com (partial; capped to preserve API credits after core marketing, community, and partner pages were captured).</p>
+  </div>
+
+  <div class="exec-summary" style="border-left-color:#ff8e53; background:rgba(255,142,83,0.06);">
+    <div class="exec-label" style="color:#ff8e53;">&#9888; Reader Note &mdash; About Tekmon</div>
+    <p style="margin:0;"><strong>This report is a competitive analysis of two third-party sites</strong> (qhsetech.com and safetyknights.com) commissioned for EHSCN leadership. <strong>Tekmon is qhsetech.com&rsquo;s featured/favored software vendor &mdash; not ours, not a partner, not an endorsement.</strong> Tekmon appears repeatedly in this report specifically because exposing qhsetech.com&rsquo;s editorial bias toward Tekmon is one of the report&rsquo;s core findings about how their directory monetizes. EHSCN has no commercial relationship with Tekmon.</p>
+  </div>
+
+  <div class="exec-summary">
+    <div class="exec-label">What We Captured &amp; Why It Matters</div>
+    <p><strong>These two sites look like they compete &mdash; but they don&rsquo;t.</strong> They represent two fundamentally different go-to-market strategies aimed at the same industry. qhsetech.com is a European-operated, SEO-driven <strong>software directory</strong> that makes money sending QHSE software buyers to vendors (primarily Tekmon). safetyknights.com is a Buffalo, NY-based <strong>free community platform</strong> that makes money selling sponsorship to vendors who want to reach safety practitioners.</p>
+    <p>One is a lead-gen content farm for software purchases. The other is a member-led watering hole for safety pros. Both were built by small teams, both use the same audience (QHSE/EHS professionals), and both have exploitable structural weaknesses. This report maps each company across 14 dimensions, compares them side-by-side, and identifies what EHSCN can borrow, avoid, and weaponize.</p>
+  </div>
+
+  <div class="stat-bar">
+    <div class="stat-pill"><div class="sp-num">303</div><div class="sp-label">Pages Crawled</div></div>
+    <div class="stat-pill"><div class="sp-num">303</div><div class="sp-label">Screenshots</div></div>
+    <div class="stat-pill"><div class="sp-num">14</div><div class="sp-label">Dimensions Compared</div></div>
+    <div class="stat-pill"><div class="sp-num">2026-04-16</div><div class="sp-label">Crawl Date</div></div>
+  </div>
+
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li><span class="toc-num">01</span> <a href="#asymmetry">The Strategic Asymmetry</a></li>
+    <li><span class="toc-num">02</span> <a href="#overview">Company Overview</a></li>
+    <li><span class="toc-num">03</span> <a href="#positioning">Positioning &amp; Messaging</a></li>
+    <li><span class="toc-num">04</span> <a href="#product">Core Product &amp; Offerings</a></li>
+    <li><span class="toc-num">05</span> <a href="#audience">Target Audience</a></li>
+    <li><span class="toc-num">06</span> <a href="#team">Team &amp; Organization</a></li>
+    <li><span class="toc-num">07</span> <a href="#trust">Social Proof &amp; Trust</a></li>
+    <li><span class="toc-num">08</span> <a href="#content">Content Strategy</a></li>
+    <li><span class="toc-num">09</span> <a href="#seo">SEO Strategy</a></li>
+    <li><span class="toc-num">10</span> <a href="#conversion">Conversion &amp; CTAs</a></li>
+    <li><span class="toc-num">11</span> <a href="#monetization">Monetization Model</a></li>
+    <li><span class="toc-num">12</span> <a href="#sitemap">Site Map &amp; Navigation</a></li>
+    <li><span class="toc-num">13</span> <a href="#weaknesses">Weaknesses &amp; Gaps</a></li>
+    <li><span class="toc-num">14</span> <a href="#ehscn">What EHSCN Can Learn</a></li>
+  </ol>
+
+  <!-- ═══════ 01 THE STRATEGIC ASYMMETRY ═══════ -->
+  <h2 id="asymmetry">01 &mdash; The Strategic Asymmetry</h2>
+  <p>Before comparing details, it&rsquo;s essential to name what&rsquo;s actually being compared. These are not two instances of the same business model &mdash; they are structurally different animals that happen to share an audience.</p>
+
+  <div class="asymmetry">
+    <h3>Two Radically Different Businesses, One Shared Audience</h3>
+    <div class="asym-row">
+      <div class="asym-cell qt"><strong>qhsetech.com</strong> &mdash; SEO-driven software directory. 82 vendors profiled, 3,321 comparison pages, 19 process categories, 13 industries. Revenue from sponsored placements, affiliate referrals, and lead resale. Heavy editorial favoritism toward Tekmon.</div>
+      <div class="asym-divider">VS</div>
+      <div class="asym-cell sk"><strong>safetyknights.com</strong> &mdash; Reddit/LinkedIn-style community for individual EHS practitioners. Free-forever membership, anonymous posting, live feed, 4 paying partners, Safety Summit event property, Monday newsletter. Revenue from sponsorships only.</div>
+    </div>
+    <div class="asym-row">
+      <div class="asym-cell qt">Monetizes the <strong>buying moment</strong>. Revenue fires when a qualified lead clicks "Visit Website" on a vendor profile or completes the Get Matched quiz.</div>
+      <div class="asym-divider">VS</div>
+      <div class="asym-cell sk">Monetizes the <strong>attention pool</strong>. Revenue fires when a sponsor pays to appear in front of the member base (banner, Preferred Partner slot, Summit sponsorship, newsletter ad).</div>
+    </div>
+    <div class="asym-row">
+      <div class="asym-cell qt"><strong>Scales via content.</strong> Every new page is another SEO fishing net. 100+ buyer-intent pages already live; programmatic comparison pages are effectively infinite.</div>
+      <div class="asym-divider">VS</div>
+      <div class="asym-cell sk"><strong>Scales via community.</strong> Every new member is another node producing posts, comments, and peer value. Growth is slower but produces defensible network effects.</div>
+    </div>
+    <div class="asym-row">
+      <div class="asym-cell qt">Editorial voice: <strong>vendor-neutral advisor</strong> (with Tekmon thumb on the scale). Built on the reputation of parent org "The QHSE Standard."</div>
+      <div class="asym-divider">VS</div>
+      <div class="asym-cell sk">Editorial voice: <strong>peer-to-peer practitioner</strong>. Built on named founders who post in the feed alongside members ("by safety people, for safety people").</div>
+    </div>
+    <div class="asym-row">
+      <div class="asym-cell qt">Zero named team. Generic <code>info@</code> email. Location = "Europe." Trust is borrowed from parent org + aggregated Capterra/G2 scores.</div>
+      <div class="asym-divider">VS</div>
+      <div class="asym-cell sk">4 named leaders with photos/bios (Branden, Dan, Ashley, Joe). Community + support emails, Buffalo NY address. Trust is personal.</div>
+    </div>
+  </div>
+
+  <!-- ═══════ 02 COMPANY OVERVIEW ═══════ -->
+  <h2 id="overview">02 &mdash; Company Overview</h2>
+
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <div class="vs-title">QHSE Software Directory (Europe)</div>
+      <p><strong>qhsetech.com</strong> is a software directory operated as a project of <strong>The QHSE Standard</strong> (qhsestandard.com). It lists 82 QHSE, EHS, ESG, and Sustainability platforms, maps them to 19 operational processes and 13 industries, and auto-generates 3,321 <code>[vendor]-vs-[vendor]</code> comparison pages for SEO.</p>
+      <ul>
+        <li><strong>Parent org:</strong> The QHSE Standard</li>
+        <li><strong>Location:</strong> Europe (unspecified city)</li>
+        <li><strong>Contact:</strong> info@qhsetech.com</li>
+        <li><strong>Named team:</strong> Zero</li>
+        <li><strong>Total pages:</strong> ~3,400+ (100+ content + 3,321 programmatic)</li>
+        <li><strong>Claimed stats:</strong> 28+ platforms (also shown as 55+ and 82), 1,000+ reviews aggregated, 19 processes, 5+ review sources</li>
+      </ul>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <div class="vs-title">Safety Community Platform (Buffalo, NY)</div>
+      <p><strong>safetyknights.com</strong> is a free community platform for individual health &amp; safety professionals. The homepage is a live Reddit-style feed of member posts &mdash; job shares, PPE questions, OSHA recordability discussions, consulting advice, new-hire onboarding Q&amp;A. Anonymous posting is a core feature.</p>
+      <ul>
+        <li><strong>Parent org:</strong> Independent</li>
+        <li><strong>Location:</strong> Buffalo, NY</li>
+        <li><strong>Contact:</strong> community@safetyknights.com, support@safetyknights.com</li>
+        <li><strong>Named team:</strong> 4 (Branden Raczkowski, Dan Abbotoy, Ashley Friedman, Joe Tilton)</li>
+        <li><strong>Total pages crawled:</strong> 183 (capped)</li>
+        <li><strong>Claimed stats:</strong> "Global home for safety professionals"; active member count not published (posts get 1–9 likes, suggesting hundreds of active members)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>How Each Describes Itself</h3>
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com &mdash; positioning quotes</div>
+      <div class="quote-block"><p>&ldquo;Find the Right Software for Operational Excellence.&rdquo;</p></div>
+      <div class="quote-block"><p>&ldquo;Stop wasting hours on research &mdash; filter, compare, and shortlist the right QHSE platform in minutes.&rdquo;</p></div>
+      <div class="quote-block"><p>&ldquo;The #1 directory for QHSE, EHS, ESG, and Sustainability software.&rdquo;</p></div>
+      <div class="quote-block"><p>&ldquo;Empowering QHSE Professionals with Smarter Software Decisions.&rdquo;</p></div>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com &mdash; positioning quotes</div>
+      <div class="quote-block sk"><p>&ldquo;The community for Health and Safety Professionals.&rdquo;</p></div>
+      <div class="quote-block sk"><p>&ldquo;A global home for safety professionals connected by a shared desire to learn, discuss, collaborate, and grow.&rdquo;</p></div>
+      <div class="quote-block sk"><p>&ldquo;A safe place for EHS. Get honest, real-world advice in a judgment-free zone. And if you ever feel hesitant, you can always post anonymously.&rdquo;</p></div>
+      <div class="quote-block sk"><p>&ldquo;The only tool you&rsquo;ll ever need to thrive as a Safety Pro. We&rsquo;re building the ultimate EHS resource &mdash; by safety people, for safety people.&rdquo;</p></div>
+    </div>
+  </div>
+
+  <!-- ═══════ 03 POSITIONING & MESSAGING ═══════ -->
+  <h2 id="positioning">03 &mdash; Positioning &amp; Messaging</h2>
+
+  <h3>Tone of Voice</h3>
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <p><strong>Editorial/advisory with vendor-neutral veneer.</strong> Reads like G2, Capterra, or Software Advice &mdash; SEO-optimized headings, industry-standard terminology (Scope 1-2-3, bow-tie, HAZOP, CAPA, 8D, Ishikawa), skim-friendly formatting. AI-assisted throughout: the Tekmon software page openly carries a footnote <em>"AI-generated FAQ &mdash; verify details with the vendor."</em></p>
+      <p>Underneath the neutral framing, there&rsquo;s a consistent Tekmon thumb on the scale &mdash; parallel phrasing in comparison tables, featured spotlights, and "Top Solutions" inclusions.</p>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <p><strong>Peer-to-peer, informal, community-first.</strong> The site does not read like marketing &mdash; it reads like a forum. Members post with their real names (or anonymously), share candid career advice, ask for help with specific problems, and reply with empathy and expertise.</p>
+      <p>Marketing copy on Mission, Guidelines, and Contact pages is brief and friendly. Partner pages shift to B2B marketing tone to accommodate partner-provided copy, but the shift is contained.</p>
+    </div>
+  </div>
+
+  <h3>Key Phrases Repeated Across the Site</h3>
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <div class="tag-row" style="margin-top:0.5rem;">
+        <span class="tag">Compare and find the best&hellip;</span>
+        <span class="tag">Filter by industry, company size, certification</span>
+        <span class="tag">Verified reviews from multiple platforms</span>
+        <span class="tag">Real data, real reviews</span>
+        <span class="tag">Process-centric approach</span>
+        <span class="tag">Aggregated reviews</span>
+        <span class="tag">Curated &amp; expert-reviewed</span>
+        <span class="tag">Side-by-side comparison</span>
+        <span class="tag">60s to your best match</span>
+        <span class="tag">Editor&rsquo;s Choice</span>
+        <span class="tag">Top Rated</span>
+        <span class="tag">Best Value</span>
+        <span class="tag">Rising Star</span>
+        <span class="tag">Unified QHSE, Sustainability &amp; ESG Platform</span>
+      </div>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <div class="tag-row" style="margin-top:0.5rem;">
+        <span class="tag sk">By safety people, for safety people</span>
+        <span class="tag sk">Judgment-free zone</span>
+        <span class="tag sk">Free forever</span>
+        <span class="tag sk">No membership fees, ever</span>
+        <span class="tag sk">The community for safety pros</span>
+        <span class="tag sk">Honest, real-world advice</span>
+        <span class="tag sk">Safety Knight</span>
+        <span class="tag sk">Preferred Partner</span>
+        <span class="tag sk">Safety Hustle</span>
+        <span class="tag sk">Post anonymously</span>
+        <span class="tag sk">What&rsquo;s new in safety?</span>
+        <span class="tag sk">Global home for safety professionals</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>How Each Differentiates</h3>
+  <table>
+    <thead><tr><th>Differentiator</th><th>qhsetech.com</th><th>safetyknights.com</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Core claim</strong></td>
+        <td>Process-centric, not category-centric &mdash; maps software to 19 specific operational processes (PTW, Materiality Assessment, Scope 3, Root Cause, CAPA, etc.)</td>
+        <td>Free forever &mdash; no membership fees at any tier. Repeated explicitly across the site.</td>
+      </tr>
+      <tr>
+        <td><strong>Vertical focus</strong></td>
+        <td>QHSE-specific (Quality + H&amp;S + Environment + ESG) vs. broad review sites</td>
+        <td>Safety vertical positioning &mdash; "a safe place for EHS" with anonymous posting for career-risky questions</td>
+      </tr>
+      <tr>
+        <td><strong>Data moat</strong></td>
+        <td>Aggregated scores from Capterra, G2, SoftwareFinder, TrustRadius</td>
+        <td>Peer-driven, not vendor-driven &mdash; the community itself is the product</td>
+      </tr>
+      <tr>
+        <td><strong>Geo angle</strong></td>
+        <td>European sensibility &mdash; deep CSRD/GRI/ESRS coverage unusual for a US-centric directory</td>
+        <td>Global but intimate &mdash; "global home" language with a small, visible 4-person core team</td>
+      </tr>
+      <tr>
+        <td><strong>Monetization tie-in</strong></td>
+        <td>Featured Spotlight placements + UTM-tagged outbound links</td>
+        <td>Safety Hustle feature &mdash; members can promote their own side businesses with admin approval</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════ 04 CORE PRODUCT ═══════ -->
+  <h2 id="product">04 &mdash; Core Product &amp; Offerings</h2>
+
+  <h3>qhsetech.com &mdash; The Directory</h3>
+
+  <h4>82 Listed Platforms (full vendor list)</h4>
+  <div class="tag-row">
+    <span class="tag">1factory</span><span class="tag">1life</span><span class="tag">Acoem (01dB)</span><span class="tag">Alcumus (Cognibox)</span><span class="tag">AlertMedia</span><span class="tag">Assignar</span><span class="tag">AssurX</span><span class="tag">Avetta</span><span class="tag">Benchmark Gensuite</span><span class="tag">Blackline Safety</span><span class="tag">Br&uuml;el &amp; Kj&aelig;r (HBK)</span><span class="tag">Cardinus</span><span class="tag">Cenosco</span><span class="tag">Certainty</span><span class="tag">Chemwatch</span><span class="tag">Cirrus Research</span><span class="tag">ComplianceQuest</span><span class="tag">Cority</span><span class="tag">D4H</span><span class="tag">Datamaran</span><span class="tag">Donesafe</span><span class="tag">EcoOnline</span><span class="tag">Effivity</span><span class="tag">EHS Insight</span><span class="tag">EMEX</span><span class="tag">Enablon</span><span class="tag">Enhesa</span><span class="tag">ERA Environmental</span><span class="tag">Everbridge</span><span class="tag">Evotix</span><span class="tag">Fatigue Science</span><span class="tag">Haz360</span><span class="tag">HSI</span><span class="tag">Ideagen</span><span class="tag">Intelex</span><span class="tag">InterDynamics</span><span class="tag">ISNetworld</span><span class="tag">IsoMetrix</span><span class="tag">Lisam</span><span class="tag">LoneAlert</span><span class="tag">Lytx</span><span class="tag">MasterControl</span><span class="tag">Metegrity</span><span class="tag">myosh</span><span class="tag">Novisto</span><span class="tag">Ok Alone</span><span class="tag">Omnilert</span><span class="tag">Onspring</span><span class="tag">Optalert</span><span class="tag">Optial</span><span class="tag">Origami Risk</span><span class="tag">Papertrail</span><span class="tag">Persefoni</span><span class="tag">Procore Safety</span><span class="tag">Prometheus Group</span><span class="tag">Protex AI</span><span class="tag">Qualio</span><span class="tag">Qualityze</span><span class="tag">Quentic</span><span class="tag">Rave Mobile Safety</span><span class="tag">Riskonnect</span><span class="tag">RLDatix</span><span class="tag">Safesite</span><span class="tag">Safety Champion</span><span class="tag">SafetyCulture</span><span class="tag">SafetyDocs</span><span class="tag">SafetyMint</span><span class="tag">Samsara</span><span class="tag">SiteDocs</span><span class="tag">SoSafe</span><span class="tag">SoundPLAN</span><span class="tag">Sphera</span><span class="tag">Symplr</span><span class="tag">Synergi Life (DNV)</span><span class="tag" style="background:rgba(240,192,64,0.25); border-color:rgba(240,192,64,0.5); font-weight:700;">Tekmon &#9733;</span><span class="tag">Tractian</span><span class="tag">TuMeke Ergonomics</span><span class="tag">Vector Solutions</span><span class="tag">Veeva Vault Quality</span><span class="tag">VelocityEHS</span><span class="tag">Watershed</span><span class="tag">Workhub</span>
+  </div>
+
+  <h4>19 QHSE Processes (The Core IA)</h4>
+  <div class="section-card">
+    <h4 style="color:#f0c040;">Safety &amp; Health (7)</h4>
+    <div class="tag-row"><span class="tag">Incident Management</span><span class="tag">Risk Assessment</span><span class="tag">Permits to Work (PTW)</span><span class="tag">Contractor Management</span><span class="tag">CAPA Management</span><span class="tag">Root Cause &amp; Investigation</span><span class="tag">Employee Training</span></div>
+    <h4 style="color:#f0c040;">Environment &amp; Sustainability (7)</h4>
+    <div class="tag-row"><span class="tag">Carbon Accounting</span><span class="tag">Scope 3 Emissions</span><span class="tag">Waste Management</span><span class="tag">Environmental Management</span><span class="tag">ESG Frameworks Reporting</span><span class="tag">Materiality Assessment</span><span class="tag">Data Collection</span></div>
+    <h4 style="color:#f0c040;">Quality &amp; Compliance (6)</h4>
+    <div class="tag-row"><span class="tag">Document Management</span><span class="tag">Audits &amp; Inspections</span><span class="tag">ISO Management</span><span class="tag">Supplier Evaluation</span><span class="tag">Complaint Management</span><span class="tag">Work Instructions</span></div>
+    <h4 style="color:rgba(232,236,241,0.5);">Plus ~10 specialized tool pages</h4>
+    <div class="tag-row"><span class="tag">Behavior-Based Safety</span><span class="tag">Near Miss Reporting</span><span class="tag">Lone Worker Safety</span><span class="tag">Job Safety Analysis</span><span class="tag">Occupational Health</span><span class="tag">Process Safety Mgmt</span><span class="tag">Emergency Response</span><span class="tag">Mobile Safety Apps</span><span class="tag">Noise Monitoring</span><span class="tag">SDS Management</span><span class="tag">Chemical Management</span><span class="tag">Ergonomics</span><span class="tag">Safety Observation</span><span class="tag">Confined Space</span><span class="tag">Digital Permit to Work</span></div>
+  </div>
+
+  <h4>13 Industries Covered (with vendor counts)</h4>
+  <table>
+    <thead><tr><th>Industry</th><th># Solutions</th><th>Tekmon in Top Solutions?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Manufacturing</strong></td><td>53</td><td>Yes</td></tr>
+      <tr><td><strong>Construction</strong></td><td>36</td><td>Yes</td></tr>
+      <tr><td><strong>Healthcare</strong></td><td>29</td><td>No</td></tr>
+      <tr><td><strong>Oil &amp; Gas</strong></td><td>26</td><td>Yes</td></tr>
+      <tr><td><strong>Mining</strong></td><td>23</td><td>Yes</td></tr>
+      <tr><td><strong>Energy &amp; Utilities</strong></td><td>16</td><td>Yes</td></tr>
+      <tr><td><strong>Chemical</strong></td><td>14</td><td>No</td></tr>
+      <tr><td><strong>Food &amp; Beverage</strong></td><td>13</td><td>Yes</td></tr>
+      <tr><td><strong>Retail</strong></td><td>13</td><td>No</td></tr>
+      <tr><td><strong>Automotive</strong></td><td>9</td><td>No</td></tr>
+      <tr><td><strong>Logistics</strong></td><td>7</td><td>No</td></tr>
+      <tr><td><strong>Pharmaceutical</strong></td><td>6</td><td>No</td></tr>
+      <tr><td><strong>Aerospace</strong></td><td>5</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem; color:rgba(232,236,241,0.45);"><em>Tekmon appears in "Top Solutions" for 8 of 13 industries &mdash; specifically every mid-market / enterprise vertical.</em></p>
+
+  <h4>How qhsetech.com Monetizes: The Tekmon Spotlight (Editorial Bias Evidence)</h4>
+  <div class="section-card" style="border-color: rgba(240,192,64,0.2);">
+    <p style="margin-bottom:0.75rem; font-size:0.85rem; color:rgba(232,236,241,0.6);"><em>The items below document qhsetech.com&rsquo;s disproportionate promotion of a single vendor. This is evidence of their revenue model &mdash; not an EHSCN endorsement of Tekmon.</em></p>
+    <p>Tekmon is the <strong>only</strong> vendor on qhsetech.com with:</p>
+    <ul class="detail-list">
+      <li>A dedicated <code>/why-tekmon</code> long-form landing page</li>
+      <li>Homepage "Featured Spotlight" block ("Editorial team highlights the platform that best combines QHSE, EHS, and ESG capabilities")</li>
+      <li>Homepage side-by-side comparison table vs. SafetyCulture and Quentic (Tekmon wins every row)</li>
+      <li>Repeated "Top Rated" inclusions in nearly every process/industry "Top Solutions" block</li>
+      <li>Pricing page promotion ("Featured &mdash; Tekmon &mdash; #1 Rated QHSE Platform")</li>
+      <li>UTM parameters on every outbound link: <code>?utm_source=qhsetech&amp;utm_medium=spotlight_cta&amp;utm_campaign=software_directory</code></li>
+    </ul>
+    <p style="margin:0; font-size:0.85rem;"><strong>Tekmon&rsquo;s own claims (from /why-tekmon):</strong> 500+ organizations, 4.8/5 average rating, 50+ countries, 99.9% uptime SLA, 8 modules (Incident Mgmt, Permits to Work, Audits &amp; Inspections, Risk Assessment, ESG &amp; Sustainability, Document Control, Contractor Management, Training &amp; Competency).</p>
+  </div>
+
+  <h3>safetyknights.com &mdash; The Community</h3>
+
+  <h4>Homepage Feed (The Product)</h4>
+  <p>Safety Knights&rsquo; homepage is a live post feed &mdash; <strong>this is the core product</strong>. Members can filter by News, Today, or Tags. Post types observed:</p>
+  <div class="tag-row">
+    <span class="tag sk">&#128680; PPE Alerts / Free Samples</span>
+    <span class="tag sk">Job opportunities</span>
+    <span class="tag sk">Consulting business startup advice</span>
+    <span class="tag sk">Product/vendor shoutouts</span>
+    <span class="tag sk">Situational safety questions</span>
+    <span class="tag sk">OSHA recordability Q&amp;A</span>
+    <span class="tag sk">Training resource requests</span>
+    <span class="tag sk">PPE sourcing (cancer survivor harness, chem-resistant jackets)</span>
+    <span class="tag sk">Polls</span>
+    <span class="tag sk">Community polls / newsletter mentions</span>
+  </div>
+
+  <h4>Active Tags (~30+)</h4>
+  <div class="tag-row">
+    <span class="tag sk">#PPE</span><span class="tag sk">#OSHA Compliance</span><span class="tag sk">#Fall Protection</span><span class="tag sk">#Safety Practices</span><span class="tag sk">#Training</span><span class="tag sk">#Recordable Injury</span><span class="tag sk">#AI</span><span class="tag sk">#Safety Consulting</span><span class="tag sk">#Chemical Safety</span><span class="tag sk">#Ergonomics</span><span class="tag sk">#Heat Stress</span><span class="tag sk">#Confined Space</span><span class="tag sk">#Lone Worker</span><span class="tag sk">#Emergency Preparedness</span><span class="tag sk">#Safety Leadership</span><span class="tag sk">#Hazmat</span>
+  </div>
+
+  <h4>Community Features (beyond the feed)</h4>
+  <div class="section-card" style="border-color: rgba(108,180,238,0.2);">
+    <ul class="detail-list">
+      <li><strong>Anonymous Posting</strong> &mdash; generic "secretknight.svg" avatar for sensitive/career-risky questions</li>
+      <li><strong>Community Milestones</strong> &mdash; sidebar celebrating achievements ("Passed my CSP exam!", "Promoted to Regional EHS Assistant Manager")</li>
+      <li><strong>Safety Hustle</strong> &mdash; member business promotions (with admin approval). Examples: Safety Meeting Co., SAM (Safety Assistance Module beta), Safety Drone Services, Columbia Southern University doctorate, 1st Aid Training Deals, Wisconsin Safety Council show</li>
+      <li><strong>Safety Quiz</strong> &mdash; trivia games (Fall Protection, Are You In Trouble, Induction Training)</li>
+      <li><strong>What&rsquo;s New in Safety?</strong> &mdash; aggregated external feed from ohsonline.com and assp.org</li>
+      <li><strong>Live Video</strong> &mdash; live-streaming nav item (used for Safety Summits and webinars)</li>
+      <li><strong>Theme toggle</strong> &mdash; light/dark mode</li>
+      <li><strong>Post composer</strong> &mdash; inline "Create" button with image upload and tag selection</li>
+    </ul>
+  </div>
+
+  <h4>Content Center (5 sub-sections)</h4>
+  <table>
+    <thead><tr><th>Section</th><th>What It Is</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Articles</strong></td><td>AI-assisted SEO articles</td><td>Bylined by Ashley Friedman or Branden Raczkowski. 7–10 internal links per article.</td></tr>
+      <tr><td><strong>Videos</strong></td><td>The People&rsquo;s Safety Summit recordings (Aug 6, 2025)</td><td>9+ videos hosted on Safety Knights YouTube (47 subscribers)</td></tr>
+      <tr><td><strong>Written Programs</strong></td><td><strong>Duplicate of Articles</strong> &mdash; SEO quality issue</td><td>Same first article appears in both feeds</td></tr>
+      <tr><td><strong>Event Webinar</strong></td><td>Calendar-based event listing with 40+ topic tags</td><td>"No Events" as of crawl date &mdash; "Create Your Event" CTA for members</td></tr>
+      <tr><td><strong>Podcast</strong></td><td>Safety Knights podcast presence</td><td>Individual episodes not fully captured in crawl</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Preferred Partners (4 profiled)</h4>
+  <table>
+    <thead><tr><th>Partner</th><th>Location</th><th>Category</th><th>Flagship Product/Service</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CIP Solutions LLC</strong></td><td>Harleysville, PA</td><td>Ergonomics consulting</td><td>CareerCare&reg; injury-prevention framework; on-site/virtual Athletic Trainers</td></tr>
+      <tr><td><strong>EHS Momentum</strong></td><td>Dallas, TX</td><td>Safety Management &amp; Risk &mdash; software</td><td>MyMomentum SaaS platform (built by a safety attorney/operator)</td></tr>
+      <tr><td><strong>MyTERA</strong></td><td>St. Louis, MO</td><td>Occupational Health / Industrial Hygiene &mdash; software</td><td>Task Exposure Risk Assessments (TERAs); partnership announced 2026-03-28</td></tr>
+      <tr><td><strong>EPSCO</strong></td><td>Medina, MN</td><td>Machine/Equipment Safety &mdash; consulting</td><td>Arc flash studies, NFPA 70E, infrared thermography</td></tr>
+    </tbody>
+  </table>
+
+  <h4>The People&rsquo;s Safety Summit (flagship event, Aug 6, 2025)</h4>
+  <p>9+ recorded sessions hosted on site:</p>
+  <ul class="detail-list">
+    <li>"Workplace Safety Re-Written with AI (But In A Good Way)" (18:55)</li>
+    <li>"Hearing Loss Is A Silent Enemy" (8:55)</li>
+    <li>"How To Handle An OSHA Inspection" (16:38)</li>
+    <li>"Let&rsquo;s Get Physical! Turning Compliance to Competence With Practice" (12:39)</li>
+    <li>"Hearts of Valor, Precision Tech: Safety&rsquo;s Bold New Frontier" (13:26)</li>
+    <li>"Trust Over Tally: The Post-Zero Path to Psychological Safety" (11:37)</li>
+    <li>"Mental Health in Workplace Safety &mdash; Panel Discussion" (42:28)</li>
+    <li>"Life of a Solo Safety Professional" (41:56)</li>
+    <li>"The Science of Elbow Grease: How Smart Movement and Ergonomic Awareness Reduce Risk" (19:49)</li>
+    <li>"Emerging Tech Won&rsquo;t Save Your Back: Design and Participation Still Beat Gadgets" (58:48, Oct 23, 2025 &mdash; post-Summit followup)</li>
+  </ul>
+
+  <!-- ═══════ 05 TARGET AUDIENCE ═══════ -->
+  <h2 id="audience">05 &mdash; Target Audience</h2>
+
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <div class="vs-title">Software-Buying Operations Leaders</div>
+      <p><strong>Primary persona:</strong> Operations leaders and QHSE professionals in mid-market to enterprise organizations shopping for software. The Get Matched quiz flow (Industry → Company Size → Key Processes → Certifications → Priorities) confirms buyer-intent funnel.</p>
+      <p><strong>Secondary persona:</strong> Software vendors who want to be listed (via <code>/list-software</code>).</p>
+      <p>Not targeted at individual practitioners, students, or small businesses &mdash; the entire content set assumes the visitor has a budget and a shortlist exercise to complete.</p>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <div class="vs-title">Individual EHS Practitioners</div>
+      <p><strong>Primary persona:</strong> Individual EHS practitioners &mdash; corporate safety managers, lone safety professionals, EHS coordinators, independent consultants, and EHS students. Post topics confirm this:</p>
+      <ul>
+        <li>Job opportunity shares (entry-level to director)</li>
+        <li>New-hire safety orientation structure questions</li>
+        <li>PPE sourcing edge cases (cancer survivor harness)</li>
+        <li>OSHA recordability edge cases</li>
+        <li>Consulting business startup advice</li>
+        <li>Training video recommendations</li>
+        <li>Peer-to-peer product betas</li>
+      </ul>
+      <p><strong>Secondary persona:</strong> EHS software/services vendors who want to reach practitioners via Partner/Sponsor placements.</p>
+    </div>
+  </div>
+
+  <!-- ═══════ 06 TEAM ═══════ -->
+  <h2 id="team">06 &mdash; Team &amp; Organization</h2>
+
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <div class="vs-title">Zero Named Team</div>
+      <p><strong>No About page bios. No LinkedIn references. No author attribution on any content.</strong> The entire site operates behind the curtain of "The QHSE Standard" parent organization.</p>
+      <ul>
+        <li><strong>Parent org:</strong> The QHSE Standard (qhsestandard.com)</li>
+        <li><strong>Contact email:</strong> info@qhsetech.com (generic)</li>
+        <li><strong>Support email:</strong> Not published separately</li>
+        <li><strong>Location:</strong> "Europe" (unspecified city/country)</li>
+        <li><strong>Phone:</strong> None published</li>
+        <li><strong>Live chat:</strong> None</li>
+      </ul>
+      <p>This is a deliberate positioning choice: the authority is institutional (parent org), not personal. It&rsquo;s also cheaper to operate &mdash; the site reads as if AI tooling does most of the content work.</p>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <div class="vs-title">4 Named Leaders</div>
+      <p>The <code>/mission</code> page profiles four founding team members with photos and first-person statements:</p>
+      <ul>
+        <li><strong>Branden Raczkowski &mdash; Director.</strong> 12 years in safety (manufacturing + general industry). Founding Safety Knight. Highly active poster on the homepage feed.</li>
+        <li><strong>Dan Abbotoy &mdash; Operations.</strong> Leads the Monday newsletter and Safety Summits (including The People&rsquo;s Safety Summit, Aug 2025).</li>
+        <li><strong>Ashley Friedman &mdash; Marketing.</strong> 12+ years full-stack B2B marketing. Bylines content articles (e.g., ergonomic training article, Apr 10, 2026).</li>
+        <li><strong>Joe Tilton &mdash; Head of Marketing.</strong> 20+ years B2B/B2C/finance. Joined Feb 2025 &mdash; signals a scaling push.</li>
+      </ul>
+      <p><strong>Contacts:</strong> community@safetyknights.com, support@safetyknights.com. <strong>Location:</strong> Buffalo, NY. <strong>Social:</strong> @safety_knights on Instagram, Safety Knights YouTube (47 subscribers &mdash; small).</p>
+    </div>
+  </div>
+
+  <!-- ═══════ 07 SOCIAL PROOF ═══════ -->
+  <h2 id="trust">07 &mdash; Social Proof &amp; Trust</h2>
+
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <div class="vs-title">Aggregated Third-Party Scores</div>
+      <p>Zero first-party reviews. <em>"Reviews on qhsetech.com (0) &mdash; No reviews yet. Be the first to review Tekmon!"</em> appears on nearly every software page.</p>
+      <p>Instead, they <strong>aggregate from external platforms</strong>: Capterra, G2, SoftwareFinder, TrustRadius.</p>
+      <ul>
+        <li><strong>Tekmon example:</strong> "4.6 · 29 total reviews across all platforms" → Capterra 4.7 (16), SoftwareFinder 4.4 (10), G2 4.5 (3)</li>
+      </ul>
+      <p><strong>Editorial badges</strong> (self-assigned):</p>
+      <ul>
+        <li><strong>Editor&rsquo;s Choice</strong> — Tekmon (the only one)</li>
+        <li><strong>Top Rated</strong> — SafetyCulture, Intelex, Qualio</li>
+        <li><strong>Best Value</strong> — VelocityEHS</li>
+        <li><strong>Rising Star</strong> — Quentic, IsoMetrix, Ideagen, Evotix</li>
+        <li><strong>Enterprise</strong> — Enablon, Cority</li>
+      </ul>
+      <p><strong>Zero customer testimonials. Zero named individuals. Zero photos.</strong></p>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <div class="vs-title">Live, Named, Peer Engagement</div>
+      <p>Trust is generated organically through the feed. Engagement metrics on each post:</p>
+      <ul>
+        <li><strong>Likes:</strong> 1–9 per post (suggests hundreds of active members, not thousands)</li>
+        <li><strong>Comments:</strong> 0–9 per post</li>
+        <li><strong>Avatars:</strong> Most members upload real profile photos; some use default SVG</li>
+        <li><strong>Author attribution:</strong> Real names (with anonymous option)</li>
+      </ul>
+      <p><strong>Community Milestones sidebar</strong> doubles as social proof:</p>
+      <ul>
+        <li>"Completed OSHA 30!"</li>
+        <li>"Passed my CSP exam on January 8th!"</li>
+        <li>"Promoted to Regional EHS Assistant Manager"</li>
+      </ul>
+      <p>The Safety Summit video library (9+ real sessions with named speakers) functions as both content and credibility.</p>
+      <p><strong>Partner announcements</strong> are framed as editorial press releases with industry statistics (e.g., MyTERA launch cites ILO data: 2.78M work-related deaths/year).</p>
+    </div>
+  </div>
+
+  <h3>Claimed Statistics</h3>
+  <table>
+    <thead><tr><th>Metric</th><th>qhsetech.com</th><th>safetyknights.com</th></tr></thead>
+    <tbody>
+      <tr><td>Platform / community scale</td><td>82 software platforms (also shown as 28+, 55+ &mdash; inconsistent)</td><td>"Global home" &mdash; no published count</td></tr>
+      <tr><td>Reviews / engagement</td><td>1,000+ aggregated reviews, 5+ sources</td><td>1–9 likes per post typical</td></tr>
+      <tr><td>Taxonomy</td><td>19 processes, 13 industries, 3,321 side-by-side comparisons</td><td>~30+ active tags, 40+ event-webinar tags</td></tr>
+      <tr><td>External trust anchors</td><td>Capterra, G2, SoftwareFinder, TrustRadius</td><td>ILO, ohsonline.com, assp.org (news feed)</td></tr>
+      <tr><td>Board / advisors</td><td>None named</td><td>None named (4 founders are the visible leadership)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════ 08 CONTENT STRATEGY ═══════ -->
+  <h2 id="content">08 &mdash; Content Strategy</h2>
+
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <div class="vs-title">100% SEO-Driven Evergreen</div>
+      <p><strong>No blog. No podcast. No webinars. No events. No community.</strong> Every page is a buyer-intent SEO page.</p>
+      <ul>
+        <li><strong>~25 buyer guides:</strong> Pricing, RFP template, Checklist, ROI Calc, Implementation, Integrations, Mobile, Cloud-vs-On-Prem, Multi-Site, Small Business, Startups, KPIs, Compliance Calendar 2026</li>
+        <li><strong>~12 editorial roundups:</strong> Best ESG Software, Best Safety Management, Best Audit Management, Incident Management, Quality Management, Risk Assessment, Env Management, Document Management, Training Management, Compliance Management, CAPA Management, Supplier Management</li>
+        <li><strong>6 compliance/standards hubs:</strong> ISO Management, CSRD, Carbon Accounting, Scope 3, ISO 45001, ISO 14001</li>
+        <li><strong>5 definitional pages:</strong> What is QHSE, EHS vs QHSE, HSE vs QHSE, QHSE KPIs, Glossary</li>
+      </ul>
+      <p>Every guide follows an identical template: hero → intro → H2 sections → pricing tier breakdown (Starter $0–10/user/mo · Professional $15–40/user/mo · Enterprise $50–100+/user/mo) → "Hidden Costs to Watch For" → FAQ accordion → related guides → Get Matched CTA.</p>
+      <p><strong>Content depth:</strong> Software profiles ~500–1,000 words. Buyer guides ~1,500–3,000 words. Process pages ~500–1,500 words. Programmatic comparison pages ~200–500 words (thin).</p>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <div class="vs-title">Feed + Events + Summit Videos</div>
+      <p>Content is generated <strong>by the community itself</strong> (homepage feed), with editorial layers on top:</p>
+      <ul>
+        <li><strong>Articles (Content Center):</strong> AI-assisted SEO articles by Ashley &amp; Branden &mdash; 7–10 internal links per article</li>
+        <li><strong>Videos:</strong> The People&rsquo;s Safety Summit library (9+ recordings from Aug 2025)</li>
+        <li><strong>Written Programs:</strong> <em>Duplicate of Articles &mdash; structural SEO issue</em></li>
+        <li><strong>Event Webinar:</strong> Calendar + 40+ topic tags; "No Events" at crawl date</li>
+        <li><strong>Podcast:</strong> Safety Knights podcast (not fully captured)</li>
+        <li><strong>Monday Newsletter:</strong> Run by Dan Abbotoy; weekly cadence</li>
+        <li><strong>Partnership announcements:</strong> Framed as editorial press releases (e.g., MyTERA launch cites ILO stats)</li>
+      </ul>
+      <p>No structured keyword cluster strategy. Post titles are conversational ("PPE for Cancer Survivor", "Recordable Question") &mdash; weak for short-tail SEO but strong for long-tail niche discovery.</p>
+    </div>
+  </div>
+
+  <!-- ═══════ 09 SEO STRATEGY ═══════ -->
+  <h2 id="seo">09 &mdash; SEO Strategy</h2>
+
+  <h3>qhsetech.com &mdash; Industrial-scale SEO</h3>
+  <p>qhsetech.com operates five distinct keyword clusters, with <strong>3,321 programmatic comparison pages</strong> as the dominant volume play.</p>
+
+  <div class="kw-cluster">
+    <div class="kw-cluster-label">"[Process] Software" Cluster (19+ pages)</div>
+    <div class="kw-tags">
+      <span class="kw-tag qt">/incident-management-software</span>
+      <span class="kw-tag qt">/capa-management-software</span>
+      <span class="kw-tag qt">/permit-to-work-software</span>
+      <span class="kw-tag qt">/risk-assessment-software</span>
+      <span class="kw-tag qt">/contractor-safety-management-software</span>
+      <span class="kw-tag qt">/document-management-software</span>
+      <span class="kw-tag qt">/training-management-software</span>
+      <span class="kw-tag qt">/best-audit-management-software</span>
+      <span class="kw-tag qt">/supplier-management-software</span>
+      <span class="kw-tag qt">/complaint-management-software</span>
+      <span class="kw-tag qt">/chemical-management-software</span>
+      <span class="kw-tag qt">/waste-management-software</span>
+      <span class="kw-tag qt">/environmental-management-software</span>
+      <span class="kw-tag qt">/noise-monitoring-software</span>
+      <span class="kw-tag qt">/emergency-response-software</span>
+      <span class="kw-tag qt">/process-safety-management-software</span>
+      <span class="kw-tag qt">/behavior-based-safety-software</span>
+      <span class="kw-tag qt">/near-miss-reporting-software</span>
+      <span class="kw-tag qt">/lone-worker-safety-software</span>
+      <span class="kw-tag qt">/job-safety-analysis-software</span>
+      <span class="kw-tag qt">/occupational-health-software</span>
+      <span class="kw-tag qt">/ergonomics-workplace-health-software</span>
+      <span class="kw-tag qt">/safety-observation-software</span>
+      <span class="kw-tag qt">/carbon-accounting-software</span>
+      <span class="kw-tag qt">/scope-3-emissions-software</span>
+      <span class="kw-tag qt">/sds-management-software</span>
+      <span class="kw-tag qt">/confined-space-management-software</span>
+    </div>
+  </div>
+
+  <div class="kw-cluster">
+    <div class="kw-cluster-label">"QHSE Software for [Industry]" Cluster (13 pages)</div>
+    <div class="kw-tags">
+      <span class="kw-tag qt">/qhse-software-oil-gas</span>
+      <span class="kw-tag qt">/qhse-software-construction</span>
+      <span class="kw-tag qt">/qhse-software-manufacturing</span>
+      <span class="kw-tag qt">/qhse-software-mining</span>
+      <span class="kw-tag qt">/qhse-software-energy-utilities</span>
+      <span class="kw-tag qt">/qhse-software-food-beverage</span>
+      <span class="kw-tag qt">/qhse-software-pharmaceuticals</span>
+      <span class="kw-tag qt">/qhse-software-healthcare</span>
+      <span class="kw-tag qt">/qhse-software-transportation</span>
+      <span class="kw-tag qt">/qhse-software-aerospace-defense</span>
+      <span class="kw-tag qt">/qhse-software-telecommunications</span>
+    </div>
+  </div>
+
+  <div class="kw-cluster">
+    <div class="kw-cluster-label">"[Vendor] vs [Vendor]" Programmatic Cluster (3,321 pages)</div>
+    <div class="kw-tags">
+      <span class="kw-tag qt">/compare/tekmon-vs-quentic</span>
+      <span class="kw-tag qt">/compare/tekmon-vs-safetyculture</span>
+      <span class="kw-tag qt">/compare/cority-vs-sphera</span>
+      <span class="kw-tag qt">/compare/enablon-vs-quentic</span>
+      <span class="kw-tag qt">/compare/safetyculture-vs-intelex</span>
+      <span class="kw-tag qt">+ 3,316 more permutations</span>
+    </div>
+  </div>
+
+  <div class="kw-cluster">
+    <div class="kw-cluster-label">Definitional &amp; ISO Clusters</div>
+    <div class="kw-tags">
+      <span class="kw-tag qt">/what-is-qhse-software</span>
+      <span class="kw-tag qt">/ehs-vs-qhse-software</span>
+      <span class="kw-tag qt">/hse-vs-qhse-software</span>
+      <span class="kw-tag qt">/qhse-glossary</span>
+      <span class="kw-tag qt">/iso-45001-software</span>
+      <span class="kw-tag qt">/iso-14001-software</span>
+      <span class="kw-tag qt">/iso-management-software-guide</span>
+      <span class="kw-tag qt">/csrd-compliance-software</span>
+    </div>
+  </div>
+
+  <p><strong>On-page SEO weakness:</strong> Descriptions are duplicated across hundreds of pages &mdash; every software page uses the same 30-word meta description.</p>
+
+  <h3>safetyknights.com &mdash; Community + Long-Tail</h3>
+  <p>Safety Knights has <strong>no structured keyword cluster strategy.</strong> The SEO angle is emergent from community activity:</p>
+
+  <ul class="detail-list">
+    <li><strong>Content volume:</strong> 183+ pages with continuous additions via feed posts, partner pages, articles, videos</li>
+    <li><strong>Internal linking density:</strong> Very high on editorial articles (7–10 links per article back to core pages) &mdash; classic SEO optimization</li>
+    <li><strong>Target keywords:</strong> Broad EHS terminology without a structured hub-and-spoke &mdash; OSHA, ergonomics, industrial hygiene, recordability, PPE, fall protection, safety consulting</li>
+    <li><strong>Long-tail strength:</strong> Forum-style post titles are perfect for weirdly specific EHS Google searches ("How do I dispose of paint booth filters that combusted in a dumpster fire?") that SEO-optimized vendors can&rsquo;t match</li>
+  </ul>
+
+  <h4>SEO Weaknesses (Safety Knights)</h4>
+  <ul class="detail-list">
+    <li>Most "content" is member-generated forum posts (low individual-page authority)</li>
+    <li>Duplicate content between Articles and Written Programs sections</li>
+    <li>Query-string-based content URLs (<code>?id=68fb9b1ea5babc8ae69e4df2</code>) instead of clean slugs</li>
+    <li>Post titles are conversational rather than keyword-optimized</li>
+    <li>Individual post pages aren&rsquo;t in the sitemap consistently</li>
+    <li>Small YouTube presence (47 subscribers) doesn&rsquo;t amplify content</li>
+  </ul>
+
+  <!-- ═══════ 10 CONVERSION ═══════ -->
+  <h2 id="conversion">10 &mdash; Conversion Architecture &amp; CTAs</h2>
+
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <div class="vs-title">Outbound Click + Quiz</div>
+      <h4 style="color:#f0c040;">CTA patterns</h4>
+      <ul>
+        <li><strong>"Take the Quiz &mdash; 60s to Your Best Match"</strong> (primary hero CTA, repeated throughout)</li>
+        <li><strong>"Get Matched &mdash; Free Quiz"</strong> (on every process &amp; industry page)</li>
+        <li><strong>"Get Your Recommendation"</strong> (pricing page)</li>
+        <li><strong>"Request Demo" / "Request a Free Demo"</strong> (Tekmon spotlight blocks)</li>
+        <li><strong>"View Full Profile →"</strong> (every software card)</li>
+        <li><strong>"Visit Website ↗"</strong> (UTM-tagged: <code>?utm_source=qhsetech&amp;utm_medium=spotlight_cta&amp;utm_campaign=software_directory</code>)</li>
+        <li><strong>"Add to Comparison" / "Compare"</strong></li>
+        <li><strong>"View Alternatives"</strong></li>
+        <li><strong>"List Your Software"</strong> (vendor acquisition)</li>
+      </ul>
+      <h4 style="color:#f0c040;">Forms captured</h4>
+      <ul>
+        <li><strong>Get Matched quiz (5 steps):</strong> Industry → Company Size → Key Processes → Certifications → Priorities</li>
+        <li><strong>Contact form:</strong> Name, Email, Subject, Message (unqualified)</li>
+      </ul>
+      <p><strong>No phone. No live chat. No HubSpot scheduler. No exit-intent modals.</strong></p>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <div class="vs-title">Register + Partner Discovery Call</div>
+      <h4 style="color:#6cb4ee;">CTA patterns</h4>
+      <ul>
+        <li><strong>"Register"</strong> / <strong>"Login"</strong> (top nav &mdash; the gate to participation)</li>
+        <li><strong>"Create"</strong> (post composer on homepage)</li>
+        <li><strong>"Book a Discovery Call"</strong> (each Preferred Partner page)</li>
+        <li><strong>"Visit Website"</strong> (partner secondary CTA)</li>
+        <li><strong>"Take the Quiz"</strong> (sidebar Safety Quiz)</li>
+        <li><strong>"Refer friends and earn rewards"</strong> (<code>/referral</code>, login-gated)</li>
+        <li><strong>"Create Your Event"</strong> (Event Webinar section &mdash; member-generated events)</li>
+        <li><strong>"Promote Your Hustle"</strong> (admin approval required per Guidelines)</li>
+        <li><strong>Theme toggle</strong> (light/dark) &mdash; retention feature</li>
+      </ul>
+      <h4 style="color:#6cb4ee;">Forms captured</h4>
+      <ul>
+        <li><strong>Register / Login</strong> &mdash; gate for all community participation</li>
+        <li><strong>Post composer</strong> &mdash; text + image + tag selection</li>
+        <li><strong>Contact form</strong> &mdash; standard (Name, Email, Subject, Message)</li>
+      </ul>
+      <p><strong>No phone. No scheduler. Auth-gated activities dominate conversion design.</strong></p>
+    </div>
+  </div>
+
+  <h3>Conversion Flow by Site</h3>
+  <table>
+    <thead><tr><th>Step</th><th>qhsetech.com</th><th>safetyknights.com</th></tr></thead>
+    <tbody>
+      <tr><td>1. Entry</td><td>SEO visitor lands on process / industry / buyer guide page</td><td>Google-driven visitor lands on forum post or article</td></tr>
+      <tr><td>2. Engagement</td><td>Reads vendor-neutral content with embedded software cards</td><td>Reads feed / article; sees Register prompt + sidebar ads</td></tr>
+      <tr><td>3. Decision</td><td>Either clicks Quiz (structured) or software profile (browse)</td><td>Either Registers to comment, or clicks Partner banner</td></tr>
+      <tr><td>4. Monetization event</td><td><strong>Outbound click on UTM-tagged "Visit Website"</strong> (vendor pays for the click/demo)</td><td><strong>Partner "Book a Discovery Call" click</strong> OR member joins (grows sponsorable audience)</td></tr>
+      <tr><td>5. Secondary</td><td>Demo request for Tekmon (featured vendor)</td><td>Member posts a Safety Hustle (another monetization surface)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════ 11 MONETIZATION ═══════ -->
+  <h2 id="monetization">11 &mdash; Monetization Model</h2>
+
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <div class="vs-title">Lead-Gen / Directory</div>
+      <p>qhsetech.com is a <strong>content/directory lead-gen business</strong>. Likely revenue streams (inferred &mdash; not published):</p>
+      <ul>
+        <li><strong>Sponsored placements:</strong> "Editor&rsquo;s Choice" (Tekmon), "Featured Spotlight" blocks, top-of-page positioning</li>
+        <li><strong>Affiliate referrals:</strong> UTM-tagged outbound links suggest commission on bookings or pay-per-click</li>
+        <li><strong>List-your-software fees:</strong> <code>/list-software</code> may charge for inclusion or premium listings</li>
+        <li><strong>Lead resale:</strong> The Get Matched quiz captures qualified buyer intent data that could be resold</li>
+      </ul>
+      <p><strong>Tekmon is the dominant revenue driver</strong> based on the frequency and prominence of placements (dedicated landing page, featured spotlight, 8 of 13 industry Top Solutions inclusions).</p>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <div class="vs-title">Sponsorship / Community</div>
+      <p>Safety Knights is a <strong>free community monetized via sponsorships</strong>. Revenue streams:</p>
+      <ul>
+        <li><strong>Preferred Partner fees</strong> &mdash; 4 partners (CIP Solutions, EHS Momentum, MyTERA, EPSCO) pay for featured placement + dedicated profile + banner ads</li>
+        <li><strong>Sponsor banner ads</strong> &mdash; separate tier (SlateSafety visible as "heat season" sponsor)</li>
+        <li><strong>Safety Hustles</strong> &mdash; members may pay for promoted placement (speculative)</li>
+        <li><strong>Safety Summit sponsorships</strong> &mdash; The People&rsquo;s Safety Summit is likely sponsor-funded</li>
+        <li><strong>Monday newsletter sponsorships</strong> &mdash; weekly newsletter likely ad-supported</li>
+        <li><strong>Affiliate referrals</strong> &mdash; <code>/referral</code> rewards program (login-gated; details not visible pre-auth)</li>
+      </ul>
+      <p><strong>"No membership fees, ever"</strong> is the anchor positioning. Sponsorship must carry 100% of revenue.</p>
+    </div>
+  </div>
+
+  <!-- ═══════ 12 SITE MAP ═══════ -->
+  <h2 id="sitemap">12 &mdash; Site Map &amp; Navigation</h2>
+
+  <h3>Top Navigation</h3>
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <ul>
+        <li><strong>QHSE Management</strong> (anchor link)</li>
+        <li><strong>Risk &amp; Compliance</strong> (anchor link)</li>
+        <li><strong>Audits &amp; ISO</strong> (anchor link)</li>
+        <li><strong>Take the Quiz — 60s to Your Best Match</strong> (primary CTA → <code>/get-matched</code>)</li>
+      </ul>
+      <p style="font-size:0.83rem; color:rgba(232,236,241,0.5);"><em>Minimal 3-link nav that all anchor to the same <code>/#solutions</code> section on the homepage. The quiz CTA is the real nav item.</em></p>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <ul>
+        <li><strong>Hustles</strong> (member business promotions)</li>
+        <li><strong>Partners</strong> (4 profiles)</li>
+        <li><strong>Sponsors</strong></li>
+        <li><strong>Mission</strong></li>
+        <li><strong>Live Video</strong></li>
+        <li><strong>Contact Us</strong></li>
+        <li>Secondary: Podcasts, Content, More, Theme toggle, Login, Register</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Page Inventory by Type</h3>
+  <table>
+    <thead><tr><th>Page Type</th><th>qhsetech.com (120 captured)</th><th>safetyknights.com (183 captured)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Marketing core</strong></td><td>4 &mdash; Home, About, Contact, List Software</td><td>5 &mdash; Home, Mission, Guidelines, Contact, Referral</td></tr>
+      <tr><td><strong>Software / Partner profiles</strong></td><td>~82 vendor pages</td><td>4 Preferred Partner pages</td></tr>
+      <tr><td><strong>Featured vendor landing</strong></td><td>1 &mdash; <code>/why-tekmon</code></td><td>&mdash;</td></tr>
+      <tr><td><strong>Auto-generated comparison</strong></td><td>3,321 <code>[v1]-vs-[v2]</code> permutations</td><td>&mdash;</td></tr>
+      <tr><td><strong>Alternatives</strong></td><td>~82</td><td>&mdash;</td></tr>
+      <tr><td><strong>Process / category pages</strong></td><td>19 core + ~15 specialized</td><td>&mdash; (category = tag filter on feed)</td></tr>
+      <tr><td><strong>Industry pages</strong></td><td>13</td><td>&mdash;</td></tr>
+      <tr><td><strong>Buyer guides / roundups</strong></td><td>~25 + ~12</td><td>&mdash;</td></tr>
+      <tr><td><strong>Definitional / glossary</strong></td><td>5</td><td>&mdash;</td></tr>
+      <tr><td><strong>Community feed</strong></td><td>&mdash;</td><td>1 homepage + most of 183 crawled = individual posts, hustles, milestones</td></tr>
+      <tr><td><strong>Content Center</strong></td><td>&mdash;</td><td>5 sub-sections (Articles, Videos, Written Programs, Event Webinar, Podcast)</td></tr>
+      <tr><td><strong>Events / Video library</strong></td><td>&mdash;</td><td>9+ Summit videos + podcast archive</td></tr>
+      <tr><td><strong>Conversion / utility</strong></td><td>2 &mdash; Get Matched, Certification Finder</td><td>2 &mdash; Login, Register</td></tr>
+      <tr><td><strong>Legal</strong></td><td>1 &mdash; Privacy Policy</td><td>1 &mdash; Guidelines (rules-of-engagement)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cross-Linking Patterns</h3>
+  <div class="vs-split">
+    <div class="vs-col qt">
+      <div class="vs-brand">qhsetech.com</div>
+      <ul>
+        <li>Every software profile links to its processes, industries, certifications, related guides, alternatives</li>
+        <li>Every process page cross-links to 10+ relevant software profiles</li>
+        <li>Every industry page lists "Top Solutions" (4–5 + "+N more")</li>
+        <li>Footer surfaces the Knowledge Hub (60+ guides) on every page</li>
+        <li>Tekmon links appear on nearly every page</li>
+      </ul>
+    </div>
+    <div class="vs-col sk">
+      <div class="vs-brand">safetyknights.com</div>
+      <ul>
+        <li>Sponsor banner ads rotate through 3 partners (CIP, EHS Momentum, MyTERA)</li>
+        <li>Partner cards link from homepage → <code>/partners/{slug}</code> → external partner site</li>
+        <li>Content Center articles have 7–10 internal links back to <code>/mission</code>, <code>/content</code>, <code>/podcasts</code>, <code>/join-us</code>, <code>/</code></li>
+        <li>Footer surfaces auxiliary pages; no sitemap</li>
+        <li>Tag filters provide horizontal discovery across feed posts</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Visual &amp; UX Templates</h3>
+  <table>
+    <thead><tr><th>Aspect</th><th>qhsetech.com</th><th>safetyknights.com</th></tr></thead>
+    <tbody>
+      <tr><td>Design aesthetic</td><td>Clean modern SaaS &mdash; white/neutral with one accent color</td><td>Utilitarian forum &mdash; blue-forward, minimal imagery</td></tr>
+      <tr><td>Homepage hero</td><td>Headline + sub-headline + single CTA + optional search</td><td>Banner ad + welcome block + live feed (no traditional hero)</td></tr>
+      <tr><td>Cards</td><td>Software cards: logo + name + category + rating + tagline + Compare</td><td>Post cards: avatar + author + body + tags + likes/comments/share (LinkedIn-style)</td></tr>
+      <tr><td>Theme support</td><td>Single (light)</td><td>Light/Dark toggle &mdash; user-configurable</td></tr>
+      <tr><td>Live chat / modals</td><td>None</td><td>None</td></tr>
+      <tr><td>Search</td><td>Search box on homepage</td><td>No search; tag filter only</td></tr>
+      <tr><td>In-page TOC</td><td>None &mdash; scroll-through layout</td><td>None</td></tr>
+      <tr><td>Icon system</td><td>Custom category icons + feature icons</td><td>Material Design icons (security, support_agent, library_books)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ═══════ 13 WEAKNESSES ═══════ -->
+  <h2 id="weaknesses">13 &mdash; Weaknesses &amp; Gaps</h2>
+  <p>Every strength has a corresponding vulnerability. These are the structural exposures for each site.</p>
+
+  <h3>qhsetech.com &mdash; Vulnerabilities</h3>
+  <div class="gap-grid">
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand qt">QT</span>Zero First-Party Reviews</p>
+      <p class="gap-desc">"Reviews on qhsetech.com (0)" appears on every vendor page. Directly contradicts the "real data, real reviews" positioning. A buyer has no community evidence to anchor decisions.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand qt">QT</span>Tekmon Favoritism Is Overt</p>
+      <p class="gap-desc">Dedicated landing page, featured spotlight, side-by-side table where Tekmon wins every row, inclusion in 8 of 13 industry Top Solutions. Sophisticated buyers will notice and discount the editorial neutrality claim.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand qt">QT</span>AI-Generated Content Disclaimer</p>
+      <p class="gap-desc">The Tekmon page openly carries "AI-generated FAQ &mdash; verify details with the vendor." Erodes editorial trust; undermines "curated &amp; expert-reviewed" copy used elsewhere.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand qt">QT</span>Duplicate Meta Descriptions</p>
+      <p class="gap-desc">Every software page uses the same 30-word meta description ("Compare and find the best QHSE, EHS, ESG, and Sustainability software..."). Significant on-page SEO weakness across hundreds of pages.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand qt">QT</span>No Team, No Faces</p>
+      <p class="gap-desc">Zero named individuals. No bios, no LinkedIn, no author attribution. Parent-org credibility ("The QHSE Standard") is thin when the parent itself is a content project.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand qt">QT</span>Stat Inconsistency</p>
+      <p class="gap-desc">Platform count is shown as 28+, 55+, and 82 in different places. "1,000+ reviews" conflicts with "0 reviews" on every page. Sloppy numbers suggest the site is more scaffolding than substance.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand qt">QT</span>Thin Comparison Pages</p>
+      <p class="gap-desc">3,321 programmatic [vendor]-vs-[vendor] pages at ~200–500 words each. Google has been penalizing this pattern since the 2024 "Helpful Content" updates. One algo change could vaporize the traffic.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand qt">QT</span>No Services Layer</p>
+      <p class="gap-desc">Helps you pick software, but can&rsquo;t help you implement, hire consultants, or build an EHS program. The purchase is where their help stops &mdash; leaving the entire implementation/services wedge wide open.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand qt">QT</span>No Community, No Content Freshness Signal</p>
+      <p class="gap-desc">No blog, no podcast, no webinars, no community engagement. Everything is evergreen SEO. No daily-return reason &mdash; visitors come once to shortlist, then leave.</p>
+    </div>
+  </div>
+
+  <h3>safetyknights.com &mdash; Vulnerabilities</h3>
+  <div class="gap-grid">
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>Small Active Community</p>
+      <p class="gap-desc">Posts get 1–9 likes, 0–9 comments &mdash; active membership appears to be in the hundreds, not thousands. "Global home for safety professionals" aspiration is not yet backed by scale.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>Duplicate Content &mdash; Articles vs Written Programs</p>
+      <p class="gap-desc">Articles and Written Programs sections show the same content. Structural SEO quality issue &mdash; Google treats this as duplicate, and the navigational redundancy confuses users.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>Small YouTube Reach</p>
+      <p class="gap-desc">Only 47 subscribers. Video content (Safety Summit recordings, 9+ sessions) is effectively confined to on-site viewing. Cross-platform amplification is negligible.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>Query-String URLs</p>
+      <p class="gap-desc"><code>/content/articles?id=68fb9b1ea5babc8ae69e4df2</code> instead of clean slugs. Hurts SEO crawlability and shareability. Easy to fix but indicates a CMS-driven shortcut.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>AI-Generated Articles Undermine Trust</p>
+      <p class="gap-desc">Ashley&rsquo;s and Branden&rsquo;s article bylines are mixed with AI-assisted content. The community has earned trust through real peer posts &mdash; putting AI articles next to them dilutes the signal.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>Referral Program Is Login-Gated</p>
+      <p class="gap-desc">Cannot be evaluated pre-login. Discovery is limited. Users can&rsquo;t understand the earn-a-reward value before committing to account creation.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>Feed Is the Product &mdash; Drift Risk</p>
+      <p class="gap-desc">If engagement declines, there is nothing else to fall back on &mdash; no services, no software, no directory. Sponsors will leave if traffic drops. Single point of failure.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>No Mobile App</p>
+      <p class="gap-desc">Community engagement hinges on the web app. No iOS/Android presence surfaced in the crawl. Practitioners in the field lose the pocket-native touchpoint.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>No Named Industry Advisors</p>
+      <p class="gap-desc">Team is 4 marketers/safety-pros. No credentialed EHS industry heavyweights lending reputation. The small-team intimacy is a strength for community but a weakness for enterprise credibility.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>Only 4 Partners</p>
+      <p class="gap-desc">Preferred Partner program has just 4 slots after 1+ year of operation. Revenue concentration risk &mdash; loss of any single partner has outsized impact.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>No Events Currently Scheduled</p>
+      <p class="gap-desc">Event Webinar section shows "No Events" at crawl time. Safety Summit was Aug 2025 &mdash; 8 months before crawl date. Event cadence appears annual at best.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title"><span class="gap-brand sk">SK</span>No Search Bar</p>
+      <p class="gap-desc">Discovery is tag-filter only. Members searching for a specific topic ("paint booth filters") have to rely on Google rather than on-site search. Retention cost.</p>
+    </div>
+  </div>
+
+  <!-- ═══════ 14 WHAT EHSCN CAN LEARN ═══════ -->
+  <h2 id="ehscn">14 &mdash; What EHSCN Can Learn From Each</h2>
+
+  <p>Neither site is a direct competitor to EHSCN, but both are instructive. qhsetech shows how to industrialize SEO content at scale. Safety Knights shows how to build practitioner community. EHSCN&rsquo;s opportunity is to combine a services marketplace (consultants &rarr; organizations) with elements of both approaches.</p>
+
+  <h3>Borrow from qhsetech.com</h3>
+  <div class="takeaway-grid">
+    <div class="takeaway">
+      <div class="tw-title">Process-centric taxonomy</div>
+      <p class="tw-desc">EHSCN can adapt the 19-process spine to organize consultant specialties. "Find an EHS consultant for [Process] in [Industry]" is a proven long-tail pattern.</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">Hub-and-spoke SEO structure</div>
+      <p class="tw-desc">Process pages → Industry pages → Buyer guides → Vendor (or consultant) profiles. EHSCN&rsquo;s variant: Service pages → Industry pages → State/city pages → Consultant profiles.</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">Get Matched quiz pattern</div>
+      <p class="tw-desc">5-step structured wizard (Industry → Company Size → Key Processes → Certifications → Priorities) is a high-converting alternative to Variant 5&rsquo;s AI chat. A/B test worth running.</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">Editorial badges as conversion levers</div>
+      <p class="tw-desc">"Editor&rsquo;s Choice," "Top Rated," "Best Value" badges signal decision-confidence. EHSCN could assign similar editorial tags to consultants (with clear criteria).</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">Side-by-side comparison table</div>
+      <p class="tw-desc">Even if programmatic [vendor]-vs-[vendor] at scale is risky, one curated comparison block on each consultant profile is a strong conversion asset.</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">UTM-tagged outbound links</div>
+      <p class="tw-desc">Every outbound click is measurable. EHSCN should apply the same rigor to every consultant-facing link to measure referral value precisely.</p>
+    </div>
+  </div>
+
+  <h3>Borrow from safetyknights.com</h3>
+  <div class="takeaway-grid">
+    <div class="takeaway">
+      <div class="tw-title">Named, visible founders</div>
+      <p class="tw-desc">The 4-person Mission page is why practitioners trust the site. EHSCN should showcase Cameron + Brandon + Damon on the About page with first-person voice &mdash; not just logos and bios.</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">Community as retention layer</div>
+      <p class="tw-desc">A gated consultant community (forum posts, milestones, peer Q&amp;A) could be a retention moat on top of the core marketplace. Branden has proven demand for peer-to-peer EHS discussion.</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">Safety Hustle as consultant self-promotion</div>
+      <p class="tw-desc">EHSCN&rsquo;s consultants could have "Hustle"-style profile pages where they showcase specialties, niches, and side ventures &mdash; a second engagement surface.</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">Anonymous posting for sensitive Qs</div>
+      <p class="tw-desc">A feature worth considering for internal review/feedback workflows. Practitioners have career-risky questions they won&rsquo;t ask with their name attached.</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">Event property as brand amplifier</div>
+      <p class="tw-desc">The People&rsquo;s Safety Summit gives Safety Knights 9+ hours of perennial video content + partner sponsorship revenue. EHSCN could host a similar "EHS Consultant Summit."</p>
+    </div>
+    <div class="takeaway">
+      <div class="tw-title">Monday Newsletter cadence</div>
+      <p class="tw-desc">Weekly newsletter (run by Dan) is a proven retention lever &mdash; gives members a reason to open a branded email and keeps EHSCN top-of-mind between jobs.</p>
+    </div>
+  </div>
+
+  <h3>Avoid in EHSCN&rsquo;s Execution</h3>
+  <div class="gap-grid">
+    <div class="gap-card">
+      <p class="gap-title">Don&rsquo;t hide the team behind a parent brand</p>
+      <p class="gap-desc">qhsetech&rsquo;s generic info@ email + "Europe" location reads as anonymous and AI-generated. EHSCN has real founders &mdash; show them.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title">Don&rsquo;t show "0 reviews" on every profile</p>
+      <p class="gap-desc">If first-party reviews take time to accumulate, hide the count until ≥3 exist, or aggregate like qhsetech does &mdash; but don&rsquo;t broadcast zero.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title">Don&rsquo;t duplicate navigation (Articles vs Written Programs)</p>
+      <p class="gap-desc">Safety Knights&rsquo; duplicate content section is a structural mistake. EHSCN should make every content section purposefully distinct.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title">Don&rsquo;t rely on programmatic thin-content pages</p>
+      <p class="gap-desc">qhsetech&rsquo;s 3,321 [vendor]-vs-[vendor] pages are one Google algo update from vaporization. EHSCN should invest in fewer, deeper pages &mdash; not 10,000 shallow ones.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title">Don&rsquo;t broadcast AI-generated disclaimers</p>
+      <p class="gap-desc">qhsetech&rsquo;s "AI-generated FAQ &mdash; verify with the vendor" erodes trust on sight. Use AI as a drafting tool, then edit to human-quality before publishing.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title">Don&rsquo;t gate the referral program</p>
+      <p class="gap-desc">Safety Knights&rsquo; login-gated <code>/referral</code> page prevents pre-auth discovery. EHSCN should show the referral value clearly before requiring signup.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title">Don&rsquo;t let the feed be the only product</p>
+      <p class="gap-desc">Safety Knights has no fallback if engagement declines. EHSCN should maintain a diversified product set (marketplace + content + community) so no single piece is load-bearing.</p>
+    </div>
+    <div class="gap-card">
+      <p class="gap-title">Don&rsquo;t leave stat inconsistency in the copy</p>
+      <p class="gap-desc">qhsetech showing 28+, 55+, and 82 platforms in different places looks careless. EHSCN must run a single-source-of-truth check before every marketing update.</p>
+    </div>
+  </div>
+
+  <div class="exec-summary" style="margin-top: 2rem; border-color: rgba(54,198,170,0.15); background: linear-gradient(135deg, rgba(54,198,170,0.06), rgba(45,128,185,0.06));">
+    <div class="exec-label" style="color: #36c6aa;">What This Means for EHSCN</div>
+    <p><strong>qhsetech.com and safetyknights.com are not competitors to EHSCN &mdash; they&rsquo;re potential distribution partners.</strong> qhsetech could list EHSCN&rsquo;s consultant marketplace alongside software profiles (if they accept service-based listings). safetyknights could host EHSCN as a 5th Preferred Partner, a Sponsor, or a Safety Hustle &mdash; their audience of individual practitioners is exactly who becomes EHSCN consultants or refers EHSCN to their employers.</p>
+    <p>The more durable insight is <strong>what each site has proven about the market</strong>: there is demonstrated demand for (a) programmatic QHSE software comparison content (qhsetech captures that traffic) and (b) peer-to-peer EHS community (safetyknights captures that attention). EHSCN sits in a third position that neither site serves &mdash; the <em>services marketplace</em> where organizations hire real consultants to solve real safety problems. That space is wide open, and EHSCN can reach it using the best-of-both playbook: process-centric SEO taxonomy + named-founder trust + consultant community + measurable conversion flows.</p>
+    <p><strong>EHSCN&rsquo;s advantage is building with full knowledge of which patterns work, which don&rsquo;t, and where every gap is.</strong></p>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2026 EHS Consulting Network &middot; Competitive Intelligence Report &middot; <a href="competitive-intelligence.html">Yellowbird Report</a> &middot; <a href="index.html">Variant Selector</a> &middot; <a href="build-roadmap.html">Build Roadmap</a></p>
+  </div>
+
+</div>
+</body>
+</html>
